@@ -6,6 +6,7 @@ interface Props {
   alt: string;
   class?: string;
   desktopOnly?: boolean;
+  eagerHero?: boolean;
   loop?: boolean;
 }
 
@@ -16,6 +17,7 @@ const {
   alt,
   class: className = '',
   desktopOnly = true,
+  eagerHero = false,
   loop = true,
 } = Astro.props;
 ---
@@ -35,3 +37,18 @@ const {
   {webmSrc && <source data-src={webmSrc} type="video/webm" />}
   {mp4Src && <source data-src={mp4Src} type="video/mp4" />}
 </video>
+{eagerHero && (
+  <script is:inline>
+    (function(){
+      var v=document.currentScript&&document.currentScript.previousElementSibling;
+      if(!v||v.tagName!=='VIDEO'||v.dataset.loaded)return;
+      if(window.matchMedia('(max-width:767px)').matches||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+      var c=navigator.connection;
+      if(c&&(c.saveData||c.effectiveType==='slow-2g'||c.effectiveType==='2g'||c.effectiveType==='3g'))return;
+      v.querySelectorAll('source[data-src]').forEach(function(s){s.src=s.dataset.src;});
+      v.dataset.loaded='true';
+      v.load();
+      var p=v.play();if(p&&p.catch)p.catch(function(){});
+    })();
+  </script>
+)}
