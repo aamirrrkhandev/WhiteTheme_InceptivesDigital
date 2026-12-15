@@ -1,0 +1,299 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import GetInTouch from '@components/layout/GetInTouch.astro';
+import { assetExists } from '@/utils/assetExists';
+
+const AGENDA_STORIES = [
+  {
+    category: 'Enterprise Technology',
+    title: 'The infrastructure challenge behind enterprise-scale AI adoption.',
+    excerpt:
+      'Why data readiness, distributed computing, inference optimization, and system interoperability matter when transitioning AI workloads into production.',
+  },
+  {
+    category: 'Cloud Computing',
+    title: 'Rethinking cloud architecture for compute-intensive AI ecosystems.',
+    excerpt:
+      'Exploring elastic infrastructure, GPU workloads, container orchestration, and FinOps in the next generation of cloud engineering.',
+  },
+  {
+    category: 'Public Sector',
+    title: 'Digital governance in the age of artificial intelligence.',
+    excerpt:
+      'How interoperable data architectures, intelligent automation, and responsible AI frameworks can support the modernization of public services.',
+  },
+  {
+    category: 'Digital Engineering',
+    title: 'Modern software architecture beyond the monolith.',
+    excerpt:
+      'Exploring API-first development, event-driven architectures, and composable enterprise systems.',
+  },
+];
+
+const TOPIC_PANELS = [
+  {
+    id: 'technical-articles',
+    title: 'Technical Articles',
+    description:
+      'Deep-dive architectural essays on agentic AI systems, cloud-native distributed platforms, data lakehouses, and enterprise engineering patterns.',
+  },
+  {
+    id: 'industry-perspectives',
+    title: 'Industry Perspectives',
+    description:
+      'Examine how AI, interoperable data, secure infrastructure and software engineering address the specific responsibilities of healthcare, public services, banking and industrial organizations.',
+    defaultActive: true,
+  },
+  {
+    id: 'executive-briefings',
+    title: 'Executive Briefings',
+    description:
+      'Concise decision briefs for CIOs, CTOs, and enterprise leaders evaluating AI operating models, governance, and technology investment priorities.',
+  },
+  {
+    id: 'research-reports',
+    title: 'Research Reports',
+    description:
+      'Structured engineering benchmarks, readiness frameworks, and cross-industry transformation playbooks.',
+  },
+];
+
+const DECISION_BRIEFS = [
+  {
+    label: 'Executive Briefing / Editorial Draft',
+    title: 'From AI adoption to operational transformation',
+    description:
+      'A decision brief for CIOs and enterprise technology leaders assessing where AI belongs in the operating model.',
+    image: '/images/insights/brief-01.webp',
+    href: '/blog',
+  },
+  {
+    label: 'Research Framework / Editorial Draft',
+    title: 'Architecting the AI-native enterprise',
+    description:
+      'A proposed technical framework for evaluating AI readiness, integration, governance and production deployment.',
+    image: '/images/insights/brief-02.webp',
+    href: '/blog',
+  },
+];
+
+const insightsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Insights & Perspectives | Inceptives Digital',
+  url: 'https://inceptivesdigital.com/insights',
+};
+---
+
+<BaseLayout
+  title="Insights & Perspectives | Inceptives Digital"
+  description="A curated editorial perspective on enterprise AI, digital engineering, cloud architecture and the technology decisions shaping tomorrow's organizations."
+  lcpImage="/images/insights/hero-bg.webp"
+  schema={insightsSchema}
+>
+  <!-- 1. Hero Banner -->
+  <section class="relative flex min-h-[540px] lg:min-h-[640px] items-center overflow-hidden bg-[#16191f] text-white">
+    {assetExists('/images/insights/hero-bg.webp') && (
+      <img
+        src="/images/insights/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="680"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+    )}
+    <div class="site-container relative z-10 py-20">
+      <div class="max-w-[800px]">
+        <h1 class="text-[36px] sm:text-[50px] lg:text-[64px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          Intelligence Behind The Headlines
+        </h1>
+        <p class="mt-6 max-w-[734px] text-[16px] lg:text-[19px] leading-[1.55] text-white/90">
+          A curated editorial perspective on enterprise AI, digital engineering, cloud architecture
+          and the technology decisions shaping tomorrow’s organizations.
+        </p>
+        <div class="mt-9">
+          <a
+            href="#featured"
+            class="inline-flex h-[52px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            Explore Stories
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The Intelligence Agenda -->
+  <section id="featured" class="bg-white py-20 lg:py-28">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Left Featured Story -->
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 mb-8">The Intelligence Agenda</h2>
+          <div class="aspect-[16/10] w-full overflow-hidden rounded-[18px] bg-[#e5e7eb]">
+            <img
+              src="/images/home/featured-story.webp"
+              alt="Beyond generative AI: The emergence of the agentic enterprise"
+              width="820"
+              height="512"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <h3 class="figma-card-h3 mt-7">
+            Beyond Generative AI: The Emergence Of The Agentic Enterprise
+          </h3>
+          <p class="mt-4 text-[16px] leading-[1.6] text-[#333842]">
+            As artificial intelligence evolves from content generation to goal-oriented execution,
+            enterprises are exploring new operating models built around autonomous agents,
+            contextual reasoning, and governed workflow orchestration.
+          </p>
+          <a
+            href="/blog"
+            class="mt-7 inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            Read Full Story
+          </a>
+        </div>
+
+        <!-- Right 4 Editorial Stories -->
+        <div class="lg:col-span-6 flex flex-col justify-between space-y-8 lg:pt-20">
+          {AGENDA_STORIES.map((story) => (
+            <article>
+              <span class="block text-[14px] font-medium text-[#525866] mb-2">{story.category}</span>
+              <h3 class="figma-card-h3">{story.title}</h3>
+              <p class="mt-2.5 text-[15px] leading-[1.55] text-[#4b5260]">{story.excerpt}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Follow The Technology That Matters (4-Panel Horizontal Accordion) -->
+  <section id="perspectives" class="bg-[#f4f5f6] py-20 lg:py-24">
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[930px] text-center mb-14">
+        Follow The Technology That Matters To Your Organization
+      </h2>
+
+      <div id="insights-topic-accordion" class="flex flex-col lg:flex-row gap-4 lg:h-[380px]">
+        {TOPIC_PANELS.map((panel) => (
+          <div
+            data-insight-panel
+            data-active={panel.defaultActive ? 'true' : 'false'}
+            role="button"
+            tabindex="0"
+            aria-expanded={panel.defaultActive ? 'true' : 'false'}
+            class="insight-panel relative overflow-hidden rounded-[20px] bg-[#e5e7eb] p-8 cursor-pointer transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] flex flex-col justify-between"
+          >
+            <h3 class="figma-card-h3">{panel.title}</h3>
+            <p class="insight-desc mt-4 text-[16px] leading-[1.6] text-[#333842] max-w-[700px]">
+              {panel.description}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Move From Insight To Decision (2 Large Brief Cards) -->
+  <section id="briefings" class="bg-white py-20 lg:py-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[490px]">Move From Insight To Decision</h2>
+        </div>
+        <div class="lg:col-span-6">
+          <p class="figma-subtitle max-w-[594px]">
+            Move from insight to decision means turning data and analysis into clear, actionable
+            choices that leaders can act on confidently and quickly.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {DECISION_BRIEFS.map((brief) => (
+          <article class="flex flex-col overflow-hidden rounded-[20px] bg-[#f4f5f6]">
+            <div class="aspect-[16/9] w-full overflow-hidden bg-[#dfe2e6]">
+              {assetExists(brief.image) && (
+                <img
+                  src={brief.image}
+                  alt={brief.title}
+                  width="820"
+                  height="460"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              )}
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-8">
+              <div>
+                <p class="text-[13px] font-medium text-[#525866]">{brief.label}</p>
+                <h3 class="figma-card-h3 mt-2">{brief.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-[#333842]">{brief.description}</p>
+              </div>
+              <a
+                href={brief.href}
+                class="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-black"
+              >
+                <span>Read More<span class="sr-only"> about {brief.title}</span></span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Get In Touch -->
+  <GetInTouch formId="insights-get-in-touch" formName="Insights Page Form" />
+</BaseLayout>
+
+<style>
+  @media (min-width: 1024px) {
+    .insight-panel {
+      flex: 0 0 220px;
+    }
+    .insight-panel[data-active='true'] {
+      flex: 1 1 auto;
+      background: linear-gradient(135deg, #ffffff 0%, #9effbe 100%);
+    }
+    .insight-panel[data-active='false'] .insight-desc {
+      opacity: 0;
+      pointer-events: none;
+    }
+  }
+  @media (max-width: 1023px) {
+    .insight-panel[data-active='true'] {
+      background: linear-gradient(135deg, #ffffff 0%, #9effbe 100%);
+    }
+  }
+</style>
+
+<script>
+  function initInsightsAccordion() {
+    const container = document.getElementById('insights-topic-accordion');
+    if (!container || container.dataset.bound === 'true') return;
+    container.dataset.bound = 'true';
+    const panels = Array.from(container.querySelectorAll<HTMLElement>('[data-insight-panel]'));
+    panels.forEach((p) => {
+      p.addEventListener('click', () => {
+        panels.forEach((el) => {
+          const active = el === p;
+          el.dataset.active = active ? 'true' : 'false';
+          el.setAttribute('aria-expanded', active ? 'true' : 'false');
+        });
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', initInsightsAccordion);
+</script>

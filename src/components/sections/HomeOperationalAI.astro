@@ -1,0 +1,82 @@
+---
+const AI_CARDS = [
+  {
+    title: 'AI Strategy & Advisory',
+    description:
+      'Identify high-value AI use cases, evaluate organizational readiness, and establish technically viable AI transformation roadmaps.',
+    image: '/images/home/ai-strategy.webp',
+    href: '/artificial-intelligence#ai-strategy-consulting',
+  },
+  {
+    title: 'Agentic AI & Generative Systems',
+    description:
+      'Engineer intelligent agents and generative AI applications capable of contextual reasoning, task execution, and workflow orchestration.',
+    image: '/images/home/ai-agentic.webp',
+    href: '/artificial-intelligence#generative-ai-development',
+  },
+  {
+    title: 'LLM & Machine Learning Engineering',
+    description:
+      'Develop domain-specific intelligence through large language models, predictive systems, and advanced machine learning architectures.',
+    image: '/images/home/ai-llm.webp',
+    href: '/artificial-intelligence#machine-learning-engineering',
+  },
+];
+---
+
+<section class="bg-white py-20 lg:py-28" data-reveal>
+  <div class="site-container">
+    <!-- Top Header Row -->
+    <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-12 lg:mb-14">
+      <div class="max-w-[600px]">
+        <h2 class="figma-h2">
+          Operationalizing AI Across The Enterprise.
+        </h2>
+        <p class="figma-subtitle mt-4">
+          Move beyond isolated AI experiments. Build intelligent systems that reason, adapt, and
+          orchestrate workflows.
+        </p>
+      </div>
+
+      <a
+        href="/artificial-intelligence"
+        class="inline-flex h-[52px] shrink-0 items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e] self-start"
+      >
+        Discover Our Applied AI Services
+      </a>
+    </div>
+
+    <!-- 3 Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 xl:gap-8">
+      {AI_CARDS.map((card) => (
+        <a
+          href={card.href}
+          class="flex flex-col overflow-hidden rounded-[18px] border border-black/10 bg-white"
+        >
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900">
+            <img
+              src={card.image}
+              alt={card.title}
+              width="560"
+              height="350"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
+            <h3 class="absolute inset-x-0 bottom-0 p-6 xl:p-7 text-[22px] xl:text-[26px] font-bold leading-[1.25] tracking-[0.01em] text-white">
+              {card.title}
+            </h3>
+          </div>
+
+          <div class="flex-1 p-6 xl:p-7">
+            <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+              {card.description}
+            </p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

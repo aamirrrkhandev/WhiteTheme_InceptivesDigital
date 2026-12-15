@@ -1,0 +1,169 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Header from '@components/layout/Header.astro';
+import Footer from '@components/layout/Footer.astro';
+import { assetExists } from '@/utils/assetExists';
+import '@styles/global.css';
+
+export interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  lcpImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage = '/images/og-default.webp',
+  lcpImage,
+  ogType = 'website',
+  noindex = false,
+  schema,
+} = Astro.props;
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://inceptivesdigital.com';
+const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImageUrl = ogImage.startsWith('http') ? ogImage : new URL(ogImage, siteOrigin).toString();
+
+const globalOrganizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Inceptives Digital',
+  legalName: 'IT Core Solutions LLC DBA Inceptives Digital',
+  url: siteOrigin,
+  logo: `${siteOrigin}/icons/logo.webp`,
+  telephone: '+1-469-788-8527',
+  email: 'info@inceptivesdigital.com',
+  sameAs: [
+    'https://www.linkedin.com/company/inceptives-digital',
+    'https://www.instagram.com/inceptivesdigital',
+    'https://www.youtube.com/@inceptivesdigital',
+  ],
+};
+
+const globalWebsiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Inceptives Digital',
+  url: siteOrigin,
+};
+
+const pageSchemas = Array.isArray(schema) ? schema : schema ? [schema] : [];
+const allSchemas = [globalOrganizationSchema, globalWebsiteSchema, ...pageSchemas];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph / Social -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Inceptives Digital" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Preload critical brand font (zero FOUT) -->
+    <link
+      rel="preload"
+      href="/fonts/BlauerNue-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/BlauerNue-Medium.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/BlauerNue-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    {lcpImage && assetExists(lcpImage) && (
+      <link rel="preload" href={lcpImage} as="image" fetchpriority="high" />
+    )}
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+
+    <!-- Structured Data (JSON-LD) -->
+    {allSchemas.map((item) => (
+      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+    ))}
+
+    <!-- Astro Native View Transitions -->
+    <ClientRouter />
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-white text-black">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-[8px] focus:bg-black focus:px-4 focus:py-2 focus:text-[14px] focus:font-medium focus:text-white"
+    >
+      Skip to main content
+    </a>
+    <Header />
+
+    <main id="main-content" class="flex-1 pt-[var(--header-height)]">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <!-- Lightweight LiveChat Facade Button (loads real LiveChat only on click) -->
+    <button
+      type="button"
+      id="livechat-facade-btn"
+      aria-label="Open Live Chat"
+      class="fixed bottom-5 right-5 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-black text-white shadow-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2fd372] cursor-pointer"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+      </svg>
+    </button>
+
+    <!-- Core Lightweight Scripts (Lenis desktop-only, Scroll Reveal, Lazy Video, Delayed Tracking) -->
+    <script>
+      import { initSmoothScroll } from '@scripts/smooth-scroll';
+      import { initReveal } from '@scripts/reveal';
+      import { initLazyVideos } from '@scripts/video-lazy';
+      import { initDelayedTracking } from '@scripts/tracking';
+
+      function bootPage() {
+        initSmoothScroll();
+        initReveal();
+        initLazyVideos();
+        initDelayedTracking();
+      }
+
+      document.addEventListener('astro:page-load', bootPage);
+    </script>
+  </body>
+</html>

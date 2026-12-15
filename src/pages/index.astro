@@ -1,0 +1,155 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import HomeHeadlines from '@components/sections/HomeHeadlines.astro';
+import HomeClientLogos from '@components/sections/HomeClientLogos.astro';
+import HomeAmbitionBanner from '@components/sections/HomeAmbitionBanner.astro';
+import HomeServicesSlider from '@components/sections/HomeServicesSlider.astro';
+import HomeIndustryAccordion from '@components/sections/HomeIndustryAccordion.astro';
+import HomeOperationalAI from '@components/sections/HomeOperationalAI.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import HomeAccolades from '@components/sections/HomeAccolades.astro';
+import HomePodcasts from '@components/sections/HomePodcasts.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+import HomeApproachSlider from '@components/sections/HomeApproachSlider.astro';
+import HomeCareersBanner from '@components/sections/HomeCareersBanner.astro';
+import HomeBlogGrid from '@components/sections/HomeBlogGrid.astro';
+import HomeCapabilitiesBento from '@components/sections/HomeCapabilitiesBento.astro';
+import GetInTouch from '@components/layout/GetInTouch.astro';
+
+const HERO_SERVICES = [
+  { label: 'AI Transformation & Strategic Advisory', href: '/artificial-intelligence#ai-transformation-consulting' },
+  { label: 'Intelligent Process Orchestration', href: '/artificial-intelligence#agentic-workflow-orchestration' },
+  { label: 'Multi-Agent Systems', href: '/artificial-intelligence#multi-agent-systems' },
+  { label: 'Delivery Accelerators', href: '/services#digital-product-development' },
+  { label: 'LLMOps & Model Orchestration', href: '/artificial-intelligence#mlops-llmops' },
+];
+
+const homeSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Inceptives Digital — Engineering Intelligence Into The Future Of Enterprise',
+  description:
+    'Accelerate business transformation through applied AI, digital product engineering, cloud computing, and enterprise technology consulting.',
+  url: 'https://inceptivesdigital.com/',
+};
+---
+
+<BaseLayout
+  title="Inceptives Digital | Engineering Intelligence Into The Future Of Enterprise"
+  description="Accelerate business transformation through applied AI, digital product engineering, cloud computing, and enterprise technology consulting."
+  lcpImage="/images/home/hero-bg.webp"
+  schema={homeSchema}
+>
+  <!-- 1. Hero Section (Exact Figma 789px height — node 11400:1628) -->
+  <section
+    aria-label="Hero"
+    class="relative flex min-h-[620px] lg:h-[789px] w-full items-center overflow-hidden bg-[#16191f]"
+  >
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/home/hero-bg.webp"
+        srcset="/images/home/hero-bg-640.webp 640w, /images/home/hero-bg-1280.webp 1280w, /images/home/hero-bg.webp 1920w"
+        sizes="100vw"
+        alt=""
+        width="1920"
+        height="1080"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        webmSrc="/videos/home/hero-bg.webm"
+        mp4Src="/videos/home/hero-bg.mp4"
+        posterSrc="/images/home/hero-bg.webp"
+        alt="Enterprise AI technology background"
+        desktopOnly={true}
+        class="absolute inset-0"
+      />
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/25"
+        aria-hidden="true"
+      />
+    </div>
+
+    <div class="site-container relative z-10 py-14 lg:py-20">
+      <div class="max-w-[900px]">
+        <h1 class="text-[38px] sm:text-[50px] lg:text-[66px] 2xl:text-[74px] font-bold leading-[1.08] tracking-[0.01em] text-white">
+          Engineering
+          <br />
+          Intelligence Into The
+          <br />
+          Future <span class="hero-accent-gradient">Of Enterprise</span>
+        </h1>
+
+        <p class="mt-6 max-w-[780px] text-[16px] lg:text-[19px] 2xl:text-[20px] leading-[1.5] text-white/90">
+          Accelerate Business Transformation Through Applied AI, Digital Product Engineering,
+          Cloud Computing, And Enterprise Technology Consulting.
+        </p>
+
+        <div class="mt-12 lg:mt-16">
+          <p class="font-mono-label text-[13px] font-medium tracking-[0.08em] text-white/90 mb-5">
+            OUR AI SERVICES
+          </p>
+
+          <div class="flex flex-wrap gap-3 sm:gap-3.5 max-w-[920px]">
+            {HERO_SERVICES.map((service) => (
+              <a
+                href={service.href}
+                class="inline-flex h-[48px] sm:h-[54px] items-center rounded-full border border-white/25 bg-black/35 px-6 sm:px-7 text-[14px] sm:text-[15px] font-normal text-white backdrop-blur-md"
+              >
+                {service.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Intelligence Behind The Headlines -->
+  <HomeHeadlines />
+
+  <!-- 3. Enterprise Client Logos (7x3 Grid) -->
+  <HomeClientLogos />
+
+  <!-- 4. Bridging Enterprise Ambition Banner -->
+  <HomeAmbitionBanner />
+
+  <!-- 5. Integrated AI, Engineering & Services Slider -->
+  <HomeServicesSlider />
+
+  <!-- 6. Interactive 6-Panel Industry Accordion -->
+  <HomeIndustryAccordion />
+
+  <!-- 7. Operationalizing AI Across The Enterprise -->
+  <HomeOperationalAI />
+
+  <!-- 8. Engineering Solutions / Case Studies Slider -->
+  <HomeCaseStudies />
+
+  <!-- 9. Pushing Boundaries. Earning Accolades -->
+  <HomeAccolades />
+
+  <!-- 10. Conversations At The Frontier (2x2 Podcasts) -->
+  <HomePodcasts />
+
+  <!-- 11. Enterprise Platforms Interactive Tabs -->
+  <HomePlatformsTabs />
+
+  <!-- 12. Technical Depth / Approach Slider -->
+  <HomeApproachSlider />
+
+  <!-- 13. Careers CTA Banner -->
+  <HomeCareersBanner />
+
+  <!-- 14. Business Growth Blog Grid (3x2) -->
+  <HomeBlogGrid />
+
+  <!-- 15. Engineering Intelligence 7-Card Bento -->
+  <HomeCapabilitiesBento />
+
+  <!-- 16. Reusable Get In Touch CTA & Lead Form -->
+  <GetInTouch formId="home-get-in-touch" formName="Home Page Contact Form" />
+</BaseLayout>

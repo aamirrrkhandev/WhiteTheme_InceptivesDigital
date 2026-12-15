@@ -1,0 +1,98 @@
+---
+const BENTO_TOP = [
+  {
+    lead: 'Intelligence beyond automation.',
+    body: 'Deploy agentic AI, large language models, and autonomous workflows across enterprise operations.',
+    image: '/images/home/bento-01.webp',
+  },
+  {
+    lead: "Engineer for what's next.",
+    body: 'Build high-performance digital products with scalable architectures and intelligent engineering.',
+    image: '/images/home/bento-02.webp',
+  },
+  {
+    lead: 'Infrastructure without limitations.',
+    body: 'Accelerate cloud-native modernization through distributed systems, DevSecOps, and resilient infrastructure.',
+    image: '/images/home/bento-03.webp',
+  },
+  {
+    lead: 'Turn data into foresight.',
+    body: 'Unlock actionable intelligence through predictive analytics, machine learning, and real-time data processing.',
+    image: '/images/home/bento-04.webp',
+  },
+];
+
+const BENTO_BOTTOM = [
+  {
+    lead: 'Connected by design.',
+    body: 'Unify enterprise applications through seamless integrations and API-driven ecosystems.',
+    image: '/images/home/bento-05.webp',
+  },
+  {
+    lead: 'Security at the core.',
+    body: 'Embed cybersecurity, governance, and compliance into every technology layer.',
+    image: '/images/home/bento-06.webp',
+  },
+  {
+    lead: 'Modernize with purpose.',
+    body: 'Transform legacy systems into adaptive, future-ready digital environments.',
+    image: '/images/home/bento-07.webp',
+  },
+];
+---
+
+<section class="bg-[#f4f5f6] py-20 lg:py-28" data-reveal>
+  <div class="site-container">
+    <div class="mx-auto max-w-[905px] text-center mb-12 lg:mb-16">
+      <h2 class="figma-h2">
+        Engineering Intelligence. Enabling What's Next.
+      </h2>
+      <p class="figma-subtitle mt-4">
+        Transform complex business challenges into intelligent, scalable, and future-ready
+        technology ecosystems.
+      </p>
+    </div>
+
+    <!-- Top 2x2 Bento Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {BENTO_TOP.map((card) => (
+        <div class="group relative flex min-h-[300px] lg:min-h-[340px] flex-col justify-end overflow-hidden rounded-[20px] bg-neutral-900 p-7 sm:p-9 text-white">
+          <img
+            src={card.image}
+            alt={card.lead}
+            width="800"
+            height="360"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover"
+            onerror="this.style.display='none'"
+          />
+          <p class="relative z-10 max-w-[600px] text-[18px] sm:text-[21px] leading-[1.45] text-white/85">
+            <strong class="font-semibold text-white">{card.lead}</strong> {card.body}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom 3-Column Bento Grid -->
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+      {BENTO_BOTTOM.map((card) => (
+        <div class="group relative flex min-h-[280px] lg:min-h-[320px] flex-col justify-end overflow-hidden rounded-[20px] bg-neutral-900 p-7 sm:p-8 text-white">
+          <img
+            src={card.image}
+            alt={card.lead}
+            width="520"
+            height="320"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover"
+            onerror="this.style.display='none'"
+          />
+          <p class="relative z-10 text-[17px] sm:text-[19px] leading-[1.45] text-white/85">
+            <strong class="font-semibold text-white">{card.lead}</strong> {card.body}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

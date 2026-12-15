@@ -1,0 +1,175 @@
+---
+import { assetExists } from '@/utils/assetExists';
+
+const PLATFORM_TABS = [
+  {
+    id: 'cloud',
+    label: 'Cloud Computing',
+    logos: [
+      { name: 'Microsoft Azure', file: 'azure.webp' },
+      { name: 'Google Cloud', file: 'google-cloud.webp' },
+      { name: 'Oracle Cloud Platform', file: 'oracle-cloud.webp' },
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'IBM Cloud', file: 'ibm-cloud.webp' },
+    ],
+  },
+  {
+    id: 'enterprise',
+    label: 'Enterprise Applications',
+    logos: [
+      { name: 'Salesforce', file: 'salesforce.svg' },
+      { name: 'SAP', file: 'sap.svg' },
+      { name: 'Microsoft Dynamics 365', file: 'dynamics365.svg' },
+      { name: 'Oracle', file: 'oracle.svg' },
+      { name: 'ServiceNow', file: 'servicenow.svg' },
+    ],
+  },
+  {
+    id: 'data',
+    label: 'Data & Analytics',
+    logos: [
+      { name: 'Snowflake', file: 'snowflake.webp' },
+      { name: 'Databricks', file: 'databricks.webp' },
+      { name: 'Microsoft Fabric', file: 'fabric.webp' },
+      { name: 'Google Cloud', file: 'google-cloud.webp' },
+      { name: 'Power BI', file: 'powerbi.webp' },
+    ],
+  },
+  {
+    id: 'ai',
+    label: 'AI & Intelligence',
+    logos: [
+      { name: 'OpenAI', file: 'openai.webp' },
+      { name: 'Anthropic', file: 'anthropic.webp' },
+      { name: 'Google Cloud', file: 'google-cloud.webp' },
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'IBM Cloud', file: 'ibm-cloud.webp' },
+    ],
+  },
+  {
+    id: 'automation',
+    label: 'Business Automation',
+    logos: [
+      { name: 'UiPath', file: 'uipath.webp' },
+      { name: 'Appian', file: 'appian.webp' },
+      { name: 'Microsoft Azure', file: 'azure.webp' },
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'IBM Cloud', file: 'ibm-cloud.webp' },
+    ],
+  },
+];
+---
+
+<section class="bg-white py-20 lg:py-24" data-reveal>
+  <div class="site-container">
+    <div class="mx-auto max-w-[1040px] text-center mb-10">
+      <h2 class="figma-h2">
+        Enterprise Platforms Engineered For
+        <br class="hidden sm:inline" />
+        Interoperability And Scale
+      </h2>
+      <p class="figma-subtitle mt-4">
+        Build Connected Digital Environments Through Cloud Platforms, Enterprise Applications.
+      </p>
+    </div>
+
+    <!-- Tab Bar -->
+    <div
+      id="platform-tabs"
+      role="tablist"
+      aria-label="Enterprise Platforms"
+      class="mx-auto max-w-[1240px] flex flex-wrap items-center justify-center lg:justify-between gap-3 sm:gap-6 rounded-[14px] border border-[#f0f1f3] bg-white px-5 sm:px-10 lg:px-14 py-4"
+    >
+      {PLATFORM_TABS.map((tab, idx) => (
+        <button
+          type="button"
+          role="tab"
+          data-platform-tab={tab.id}
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          class:list={[
+            'px-2 py-1.5 text-[15px] sm:text-[16px] lg:text-[17px] font-medium transition-colors duration-200 cursor-pointer',
+            idx === 0 ? 'text-[#00d455]' : 'text-[#1d2026]',
+          ]}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Tab Panels -->
+    <div class="mx-auto max-w-[1240px] mt-14">
+      {PLATFORM_TABS.map((tab, idx) => (
+        <div
+          role="tabpanel"
+          data-platform-panel={tab.id}
+          class:list={[
+            'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-12 items-center justify-items-center transition-opacity duration-300',
+            idx === 0 ? 'grid opacity-100' : 'hidden opacity-0',
+          ]}
+        >
+          {tab.logos.map((logo) => {
+            const logoSrc = `/icons/platforms/${logo.file}`;
+            return (
+              <div class="flex h-[64px] items-center justify-center px-3">
+                {assetExists(logoSrc) ? (
+                  <img
+                    src={logoSrc}
+                    alt={logo.name}
+                    width="175"
+                    height="48"
+                    loading="lazy"
+                    decoding="async"
+                    class="max-h-[44px] max-w-[168px] w-auto object-contain grayscale"
+                  />
+                ) : (
+                  <span class="text-[18px] font-semibold tracking-tight text-black/65">
+                    {logo.name}
+                  </span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  function initPlatformTabs() {
+    const tablist = document.getElementById('platform-tabs');
+    if (!tablist || tablist.dataset.bound === 'true') return;
+    tablist.dataset.bound = 'true';
+
+    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[data-platform-tab]'));
+    const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-platform-panel]'));
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.platformTab;
+        tabs.forEach((t) => {
+          const active = t.dataset.platformTab === target;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.classList.toggle('text-[#00d455]', active);
+          t.classList.toggle('text-[#1d2026]', !active);
+        });
+        panels.forEach((p) => {
+          const active = p.dataset.platformPanel === target;
+          if (active) {
+            p.classList.remove('hidden');
+            p.classList.add('grid');
+            requestAnimationFrame(() => {
+              p.classList.remove('opacity-0');
+              p.classList.add('opacity-100');
+            });
+          } else {
+            p.classList.remove('grid', 'opacity-100');
+            p.classList.add('hidden', 'opacity-0');
+          }
+        });
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initPlatformTabs);
+</script>

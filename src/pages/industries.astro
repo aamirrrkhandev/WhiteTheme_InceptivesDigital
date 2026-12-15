@@ -1,0 +1,359 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import GetInTouch from '@components/layout/GetInTouch.astro';
+import { assetExists } from '@/utils/assetExists';
+
+const JOURNEY_CARDS = [
+  {
+    title: 'Access & intake',
+    description: 'Digital registration, scheduling and accessible patient portals.',
+    icon: '/icons/industries/journey-01.webp',
+  },
+  {
+    title: 'Care coordination',
+    description: 'Connect authorized records, referrals and care-team workflows.',
+    icon: '/icons/industries/journey-02.webp',
+  },
+  {
+    title: 'Clinical information',
+    description: 'Retrieve relevant information with provenance and appropriate review.',
+    icon: '/icons/industries/journey-03.webp',
+  },
+  {
+    title: 'Follow-up',
+    description: 'Remote monitoring integrations, reminders and continuity of care.',
+    icon: '/icons/industries/journey-04.webp',
+  },
+  {
+    title: 'Discharge',
+    description: 'Coordinated discharge plans, medication reconciliation and handoffs to home care.',
+    icon: '/icons/industries/journey-05.webp',
+  },
+  {
+    title: 'Impacts',
+    description: 'Patient-reported outcomes, satisfaction surveys and quality metrics.',
+    icon: '/icons/industries/journey-06.webp',
+  },
+];
+
+const INTEROP_LAYERS = [
+  'Source systems',
+  'Interoperability layer',
+  'Governed health data',
+  'Care applications',
+];
+
+const PRIVACY_PILLARS = [
+  {
+    title: 'Data protection',
+    description: 'Purpose-limited access, encryption and auditability.',
+  },
+  {
+    title: 'Clinical oversight',
+    description: 'Validation and human review for clinical-facing features.',
+  },
+  {
+    title: 'Operational resilience',
+    description: 'Recovery testing, monitoring and incident escalation.',
+  },
+];
+
+const CLINICAL_LAYERS = [
+  {
+    num: '01',
+    title: 'Clinical system integration',
+    description: 'EHR connectors, FHIR resources, HL7 interfaces and event processing.',
+  },
+  {
+    num: '02',
+    title: 'Patient experience platforms',
+    description: 'Accessible portals, appointment workflows and virtual care interfaces.',
+  },
+  {
+    num: '03',
+    title: 'Healthcare data engineering',
+    description: 'Secure ingestion, data quality, terminology normalization and analytics.',
+  },
+  {
+    num: '04',
+    title: 'Applied healthcare AI',
+    description:
+      'Document extraction, retrieval and administrative copilots with evaluation and review.',
+  },
+  {
+    num: '05',
+    title: 'Cloud & reliability engineering',
+    description: 'Identity, encrypted data paths, disaster recovery and workload observability.',
+  },
+  {
+    num: '06',
+    title: 'Cloud & reliability engineering',
+    description: 'Scalable infrastructure, monitoring, and high-availability systems.',
+  },
+];
+
+const ENGINEERING_PRACTICES = [
+  {
+    title: 'Data Engineering & Integration',
+    description:
+      'Pipelines, data models and interoperability layers that move clinical and operational data reliably between systems.',
+    href: '/services',
+  },
+  {
+    title: 'Enterprise System Integration',
+    description: 'Connect EHR, ERP, billing, and partner ecosystems via governed APIs.',
+    href: '/services',
+  },
+  {
+    title: 'Government & Public Sector',
+    description: 'Modernizing public digital services with secure data exchange.',
+    href: '#government',
+  },
+  {
+    title: 'Education & Research',
+    description: 'Digital learning and research data infrastructure built for scale.',
+    href: '#education',
+  },
+  {
+    title: 'Human In The Loop Systems',
+    description: 'Governed AI workflows with clinical review and audit trails.',
+    href: '/artificial-intelligence',
+  },
+  {
+    title: 'Pharmaceuticals',
+    description: 'Clinical data engineering and compliant life-sciences software.',
+    href: '#pharmaceuticals',
+  },
+];
+
+const industriesSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Industry-Specific AI & Digital Engineering Solutions',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/industries',
+};
+---
+
+<BaseLayout
+  title="Industries | Inceptives Digital"
+  description="Modernize clinical and administrative workflows through secure health data exchange, digital care platforms, applied AI and resilient cloud-native infrastructure."
+  lcpImage="/images/industries/hero-bg.webp"
+  schema={industriesSchema}
+>
+  <!-- 1. Hero Banner -->
+  <section id="healthcare" class="relative flex min-h-[560px] lg:min-h-[680px] items-center overflow-hidden bg-[#16191f] text-white">
+    {assetExists('/images/industries/hero-bg.webp') && (
+      <img
+        src="/images/industries/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="720"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="absolute inset-0 h-full w-full object-cover"
+      />
+    )}
+    <div class="site-container relative z-10 py-20">
+      <div class="max-w-[874px]">
+        <h1 class="text-[36px] sm:text-[48px] lg:text-[62px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          Engineering Connected Healthcare Ecosystems With AI And Interoperable Data.
+        </h1>
+        <p class="mt-6 max-w-[792px] text-[16px] lg:text-[19px] leading-[1.55] text-white/90">
+          Modernize clinical and administrative workflows through secure health data exchange,
+          digital care platforms, applied AI and resilient cloud-native infrastructure.
+        </p>
+        <div class="mt-9">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[54px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            Discuss Your Digital Health Initiative
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Care Delivery Is A Systems Challenge -->
+  <section class="bg-white py-20 lg:py-24">
+    <div class="site-container">
+      <div class="max-w-[884px]">
+        <h2 class="figma-h2 max-w-[580px]">
+          Care Delivery Is A Systems Challenge.
+        </h2>
+        <p class="figma-subtitle mt-6">
+          Disconnected records, fragmented workflows and incompatible applications can make
+          information difficult to access at the point of care. We design technology around
+          clinical and administrative responsibilities, data quality, accessibility and continuity
+          of service—not simply the deployment of another application.
+        </p>
+        <a
+          href="#get-in-touch"
+          class="mt-8 inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+        >
+          Learn More<span class="sr-only"> about Healthcare Systems Engineering</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Connect The Patient Journey (3x2 Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24">
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[840px] text-center mb-14">
+        Connect The Patient Journey, Not Just The Applications
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {JOURNEY_CARDS.map((card) => (
+          <article class="rounded-[18px] bg-white p-8">
+            <div class="h-12 w-12 rounded-[10px] bg-[#f4f5f6] flex items-center justify-center mb-6">
+              {assetExists(card.icon) && (
+                <img
+                  src={card.icon}
+                  alt=""
+                  width="28"
+                  height="28"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-7 w-7 object-contain"
+                />
+              )}
+            </div>
+            <h3 class="figma-card-h3">{card.title}</h3>
+            <p class="mt-3 text-[15px] leading-[1.55] text-[#333842]">{card.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Make Clinical & Operational Data Usable Across Systems -->
+  <section class="bg-white py-20 lg:py-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7">
+          <h2 class="figma-h2 max-w-[820px]">
+            Make Clinical And Operational Data Usable Across Systems
+          </h2>
+          <p class="figma-subtitle mt-6 max-w-[800px]">
+            This involves using common data formats and interoperability standards, such as HL7
+            FHIR, along with clean data mapping, quality checks, and secure access controls.
+          </p>
+          <ul class="mt-8 space-y-4">
+            {INTEROP_LAYERS.map((layer, idx) => (
+              <li class="flex items-center gap-4 text-[18px] font-semibold text-black">
+                <span class="font-mono-label text-[14px] text-[#0047cc]">0{idx + 1}</span>
+                <span>{layer}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-[#e5e7eb]">
+            {assetExists('/images/industries/interop-data.webp') && (
+              <img
+                src="/images/industries/interop-data.webp"
+                alt="Interoperable healthcare data"
+                width="680"
+                height="510"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Design For Patient Privacy, Safety & Service Continuity -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24">
+    <div class="site-container">
+      <div class="max-w-[740px] mb-14">
+        <h2 class="figma-h2">
+          Design For Patient Privacy, Safety And Service Continuity.
+        </h2>
+        <p class="figma-subtitle mt-5">
+          Designing for patient privacy, safety, and service continuity means building systems that
+          protect sensitive health data, prevent harm from errors or outages, and keep critical care
+          services running when things fail.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {PRIVACY_PILLARS.map((item) => (
+          <article class="rounded-[18px] bg-white p-8">
+            <h3 class="figma-card-h3">{item.title}</h3>
+            <p class="mt-3 text-[15px] leading-[1.6] text-[#333842]">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Build Across Clinical, Operational & Infrastructure Layers (3x2 Numbered) -->
+  <section class="bg-white py-20 lg:py-24">
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[920px] text-center mb-14">
+        Build Across Clinical, Operational And Infrastructure Layers
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {CLINICAL_LAYERS.map((item) => (
+          <article class="rounded-[18px] bg-[#f4f5f6] p-8">
+            <span class="font-mono-label text-[16px] font-semibold text-[#1ec760]">{item.num}</span>
+            <h3 class="figma-card-h3 mt-4">{item.title}</h3>
+            <p class="mt-3 text-[15px] leading-[1.55] text-[#333842]">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Explore Relevant Engineering Practices (Horizontal Carousel) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24 overflow-hidden">
+    <div class="site-container">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+        <h2 class="figma-h2 max-w-[780px]">
+          Explore Relevant Engineering Practices.
+        </h2>
+        <a
+          href="/insights#case-studies"
+          class="inline-flex h-[48px] shrink-0 items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white self-start sm:self-auto"
+        >
+          See All Studies
+        </a>
+      </div>
+
+      <EmblaSlider id="industries-practices-slider" loop={false} align="start">
+        {ENGINEERING_PRACTICES.map((item) => (
+          <div class="flex-[0_0_84%] sm:flex-[0_0_46%] lg:flex-[0_0_28%] pr-6">
+            <a
+              href={item.href}
+              class="flex h-full min-h-[280px] flex-col justify-between rounded-[18px] bg-white p-8"
+            >
+              <div>
+                <h3 class="figma-card-h3">{item.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.55] text-[#333842]">{item.description}</p>
+              </div>
+              <span class="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-black">
+                <span>Explore</span>
+                <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </a>
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 8. Get In Touch -->
+  <GetInTouch formId="industries-get-in-touch" formName="Industries Page Form" />
+</BaseLayout>

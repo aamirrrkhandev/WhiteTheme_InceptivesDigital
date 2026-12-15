@@ -1,0 +1,180 @@
+---
+import { FOOTER_OFFICES, FOOTER_BADGES, FOOTER_LEGAL_LINKS } from '@data/navigation';
+import { assetExists } from '@/utils/assetExists';
+---
+
+<footer class="bg-white text-black">
+  <!-- Top Footer Row -->
+  <div class="site-container pt-[54px] pb-[50px]">
+    <div class="flex flex-col lg:flex-row items-start justify-between gap-12">
+      <!-- Left Brand & Contact Column (493px on desktop) -->
+      <div class="w-full lg:max-w-[508px]">
+        <a href="/" class="inline-block mb-[18px]" aria-label="Inceptives Digital Home">
+          <img
+            src="/icons/logo.webp"
+            alt="Inceptives Digital"
+            width="175"
+            height="51"
+            loading="lazy"
+            decoding="async"
+            class="h-[51px] w-auto object-contain"
+          />
+          <span
+            style="display:none"
+            class="items-center gap-2 text-[22px] font-semibold tracking-tight text-black"
+          >
+            <span class="text-[#0057ff]">Inceptives</span>
+            <span class="text-[#2fd372]">Digital</span>
+          </span>
+        </a>
+
+        <!-- Phone & Email -->
+        <ul class="space-y-1.5 mb-5 text-[16px] leading-[24px] text-black">
+          <li>
+            <a href="tel:+14697888527" class="inline-flex items-center gap-3 hover:text-[#2fd372] transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0">
+                <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z" />
+              </svg>
+              <span>(469) 788-8527</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:info@inceptivesdigital.com" class="inline-flex items-center gap-3 hover:text-[#2fd372] transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="shrink-0">
+                <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" />
+              </svg>
+              <span>info@inceptivesdigital.com</span>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Tagline -->
+        <p class="text-[16px] leading-[24px] text-black mb-8 max-w-[493px]">
+          We build apps, digital products, and AI-powered systems for businesses that cannot afford to get it wrong.
+        </p>
+
+        <!-- Partner & ISO Badges Row -->
+        <div class="flex flex-wrap items-center gap-4">
+          {FOOTER_BADGES.filter((b) => assetExists(b.src)).map((badge) => (
+            <img
+              src={badge.src}
+              alt={badge.name}
+              width={badge.width}
+              height={badge.height}
+              loading="lazy"
+              decoding="async"
+              class="h-[34px] w-auto object-contain"
+            />
+          ))}
+        </div>
+      </div>
+
+      <!-- Right Social Column (555px on desktop) -->
+      <div class="w-full lg:w-[555px]">
+        <p class="font-mono-label text-[14px] leading-[18px] tracking-[1px] text-black mb-5">
+          FIND US ELSEWHERE
+        </p>
+        <div class="flex items-center gap-[10px]">
+          <a
+            href="https://www.linkedin.com/company/inceptives-digital"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Inceptives Digital on LinkedIn"
+            class="flex h-[48px] w-[48px] items-center justify-center border border-black text-black transition-colors duration-200 hover:bg-black hover:text-white"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002ZM7 8.48H3V21h4V8.48Zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68Z" />
+            </svg>
+          </a>
+          <a
+            href="https://www.instagram.com/inceptivesdigital"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Inceptives Digital on Instagram"
+            class="flex h-[48px] w-[48px] items-center justify-center border border-black text-black transition-colors duration-200 hover:bg-black hover:text-white"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+          <a
+            href="https://www.youtube.com/@inceptivesdigital"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Inceptives Digital on YouTube"
+            class="flex h-[48px] w-[48px] items-center justify-center border border-black text-black transition-colors duration-200 hover:bg-black hover:text-white"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Middle Row: 4 Global Offices -->
+  <div class="site-container">
+    <div class="border-y border-black/12 py-[40px]">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 xl:gap-[50px]">
+        {FOOTER_OFFICES.map((office) => (
+          <div>
+            <div class="flex items-center gap-2 mb-[15px]">
+              <img
+                src={office.flagIcon}
+                alt={`${office.country} flag`}
+                width="20"
+                height="20"
+                loading="lazy"
+                decoding="async"
+                class="h-[20px] w-[20px] rounded-full object-cover shrink-0"
+                onerror="this.style.display='none'"
+              />
+              <span class="text-[16px] leading-[16px] font-medium text-black">
+                {office.country}
+              </span>
+            </div>
+            <p class="text-[16px] leading-[25.6px] text-black/90">
+              {office.address}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Row: Copyright, DMCA, Legal Links -->
+  <div class="site-container pt-[40px] pb-[60px]">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="flex flex-wrap items-center gap-4">
+        <p class="text-[14px] leading-[20px] text-black">
+          © 2026 IT Core Solutions LLC DBA Inceptives Digital. All Rights Reserved.
+        </p>
+        {assetExists('/icons/badges/dmca-protected.webp') && (
+          <img
+            src="/icons/badges/dmca-protected.webp"
+            alt="DMCA Protected"
+            width="120"
+            height="24"
+            loading="lazy"
+            decoding="async"
+            class="h-[24px] w-auto object-contain"
+          />
+        )}
+      </div>
+
+      <nav aria-label="Legal Links" class="flex flex-wrap items-center gap-5">
+        {FOOTER_LEGAL_LINKS.map((link) => (
+          <a
+            href={link.href}
+            class="text-[14px] leading-[20px] text-black transition-colors duration-150 hover:text-[#2fd372]"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</footer>

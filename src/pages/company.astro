@@ -1,0 +1,238 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import HomeClientLogos from '@components/sections/HomeClientLogos.astro';
+import GetInTouch from '@components/layout/GetInTouch.astro';
+import { assetExists } from '@/utils/assetExists';
+
+const HEADLINE_CARDS = [
+  {
+    title: 'AI Infrastructure',
+    description:
+      'Why data readiness, distributed computing, inference optimization, and system interoperability matter when transitioning AI workloads into production.',
+    image: '/images/company/topic-01.webp',
+  },
+  {
+    title: 'Cloud Architecture',
+    description:
+      'Exploring elastic infrastructure, GPU workloads, container orchestration, and FinOps in the next generation of cloud engineering.',
+    image: '/images/company/topic-02.webp',
+  },
+  {
+    title: 'AI Governance',
+    description:
+      'How interoperable data architectures, intelligent automation, and responsible AI frameworks can support the modernization of public services.',
+    image: '/images/company/topic-03.webp',
+  },
+  {
+    title: 'Software Architecture',
+    description:
+      'Exploring API-first development, event-driven architectures, and composable enterprise systems.',
+    image: '/images/company/topic-04.webp',
+  },
+  {
+    title: 'Data Engineering',
+    description:
+      'Exploring data pipelines, interoperability layers, and quality governance for reliable enterprise analytics.',
+    image: '/images/company/topic-05.webp',
+  },
+  {
+    title: 'Enterprise Platforms',
+    description:
+      'Exploring composable architectures, integration services, and scalable systems for digital transformation.',
+    image: '/images/company/topic-06.webp',
+  },
+];
+
+const INTEGRATED_SERVICES = [
+  {
+    title: 'Artificial Intelligence & Data',
+    description:
+      'Transform enterprise operations through generative AI, autonomous agents, machine learning, and scalable data architectures.',
+    icon: '/icons/services/ai-data.webp',
+    href: '/artificial-intelligence',
+  },
+  {
+    title: 'Digital Product & Software Engineering',
+    description:
+      'Engineer high-performance digital products, enterprise applications, and connected software ecosystems through modern development architectures.',
+    icon: '/icons/services/digital-engineering.webp',
+    href: '/services',
+  },
+  {
+    title: 'Cloud Computing & Infrastructure',
+    description:
+      'Build secure, scalable, and resilient technology foundations through cloud-native architectures, infrastructure automation, and managed cloud operations.',
+    icon: '/icons/services/cloud-infrastructure.webp',
+    href: '/platforms',
+  },
+  {
+    title: 'Strategy & Technology Consulting',
+    description:
+      'Align business objectives with technology investments through strategic advisory, enterprise architecture, and intelligent transformation roadmaps.',
+    icon: '/icons/company/svc-04.webp',
+    href: '/services',
+  },
+  {
+    title: 'Enterprise Platforms & Modernization',
+    description:
+      'Rearchitect legacy technology environments, integrate enterprise platforms, and enable connected, intelligent business operations.',
+    icon: '/icons/company/svc-05.webp',
+    href: '/platforms',
+  },
+  {
+    title: 'Cybersecurity & Quality Engineering',
+    description:
+      'Strengthen digital resilience through security-first architectures, automated quality assurance, and continuous governance frameworks.',
+    icon: '/icons/company/svc-06.webp',
+    href: '/services',
+  },
+];
+
+const companySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'Company | Inceptives Digital',
+  url: 'https://inceptivesdigital.com/company',
+};
+---
+
+<BaseLayout
+  title="Company | Inceptives Digital"
+  description="Accelerate business transformation through applied AI, digital product engineering, cloud computing, and enterprise technology consulting."
+  schema={companySchema}
+>
+  <!-- 1. Centered Hero -->
+  <section class="bg-white py-20 lg:py-28 text-center">
+    <div class="site-container">
+      <div class="mx-auto max-w-[1077px]">
+        <h1 class="text-[36px] sm:text-[50px] lg:text-[64px] font-bold leading-[1.1] tracking-[0.01em] text-[#1d2026]">
+          Engineering Intelligence Into The Future Of Enterprise
+        </h1>
+        <p class="figma-subtitle mx-auto mt-6 max-w-[936px]">
+          Accelerate business transformation through applied AI, digital product engineering, cloud
+          computing, and enterprise technology consulting.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="/artificial-intelligence"
+            class="inline-flex h-[54px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            Transform With AI
+          </a>
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[54px] items-center justify-center rounded-[8px] border border-black/15 bg-white px-7 text-[15px] font-medium text-black"
+          >
+            Start Your AI Journey
+          </a>
+        </div>
+      </div>
+
+      <!-- Hero Visual Collage Slot -->
+      <div class="mt-14 aspect-[16/7.5] w-full overflow-hidden rounded-[22px] bg-[#e5e7eb]">
+        {assetExists('/images/company/hero-collage.webp') && (
+          <img
+            src="/images/company/hero-collage.webp"
+            alt="Inceptives Digital Global Engineering Teams"
+            width="1607"
+            height="767"
+            loading="eager"
+            decoding="sync"
+            class="h-full w-full object-cover"
+          />
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Intelligence Behind The Headlines (3x2 Photo Cards) -->
+  <section id="capabilities" class="bg-[#f4f5f6] py-20 lg:py-28">
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[660px] text-center mb-14">
+        Intelligence Behind The Headlines
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+        {HEADLINE_CARDS.map((card) => (
+          <article class="flex flex-col overflow-hidden rounded-[20px] bg-white">
+            <div class="aspect-[16/10] w-full overflow-hidden bg-[#dfe2e6]">
+              {assetExists(card.image) && (
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  width="530"
+                  height="330"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              )}
+            </div>
+            <div class="flex-1 p-7">
+              <h3 class="figma-card-h3">{card.title}</h3>
+              <p class="mt-3 text-[15px] leading-[1.55] text-[#333842]">{card.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Client Logos (Shared) -->
+  <HomeClientLogos />
+
+  <!-- 4. Integrated AI, Engineering & Technology Services (3x2 Cards) -->
+  <section id="excellence" class="bg-white py-20 lg:py-28">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[672px]">
+            Integrated AI, Engineering, And Technology Services.
+          </h2>
+        </div>
+        <div class="lg:col-span-6">
+          <p class="figma-subtitle max-w-[730px]">
+            From strategic technology advisory to production-grade engineering, we deliver
+            end-to-end capabilities that enable organizations to innovate, modernize, and scale.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+        {INTEGRATED_SERVICES.map((svc) => (
+          <article class="flex min-h-[380px] flex-col justify-between rounded-[20px] bg-[#f4f5f6] p-8">
+            <div>
+              <div class="h-14 w-14 rounded-[12px] bg-white flex items-center justify-center mb-8">
+                {assetExists(svc.icon) && (
+                  <img
+                    src={svc.icon}
+                    alt=""
+                    width="32"
+                    height="32"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-8 w-8 object-contain"
+                  />
+                )}
+              </div>
+              <h3 class="figma-card-h3">{svc.title}</h3>
+              <p class="mt-4 text-[15px] leading-[1.6] text-[#333842]">{svc.description}</p>
+            </div>
+            <a
+              href={svc.href}
+              class="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black"
+            >
+              <span>Explore More<span class="sr-only"> about {svc.title}</span></span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Get In Touch -->
+  <GetInTouch formId="company-get-in-touch" formName="Company Page Form" />
+</BaseLayout>

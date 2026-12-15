@@ -1,0 +1,545 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+import GetInTouch from '@components/layout/GetInTouch.astro';
+import { assetExists } from '@/utils/assetExists';
+
+const SUCCESS_CARDS = [
+  {
+    num: '01',
+    title: 'Banking Platform Strategy',
+    description:
+      "A Plan For Evolving A Bank's Digital Platforms To Meet Customer Needs And Regulatory Requirements.",
+    icon: '/icons/services/story-banking.webp',
+  },
+  {
+    num: '02',
+    title: 'Healthcare IT Planning',
+    description:
+      'Healthcare IT Planning Gives Hospitals And Clinics A Clear Path To Modernize Their Systems, Connect Patient Records Across Departments, And Measure How Technology Improves Care Quality, Safety, And Efficiency Over Time.',
+    icon: '/icons/services/story-healthcare.webp',
+  },
+  {
+    num: '03',
+    title: 'Public Sector Modernization',
+    description:
+      'A Strategy For Moving Government Services Off Legacy Systems And Making Them Digital And Citizen-Friendly.',
+    icon: '/icons/services/story-public.webp',
+  },
+  {
+    num: '04',
+    title: 'Manufacturing Digital Roadmaps',
+    description:
+      'A Step-By-Step Plan For Upgrading Factory Production And Supply Chains With Digital Tools.',
+    icon: '/icons/services/story-manufacturing.webp',
+  },
+];
+
+const DELIVERY_STAGES = [
+  {
+    title: 'Capability Mapping',
+    description:
+      "A Plan For Evolving A Bank's Digital Platforms To Meet Customer Needs And Regulatory Requirements.",
+    icon: '/icons/services/stage-01.webp',
+  },
+  {
+    title: 'Technology Portfolio Assessment',
+    description:
+      'A Strategy For Moving Government Services Off Legacy Systems And Making Them Digital And Citizen-Friendly.',
+    icon: '/icons/services/stage-02.webp',
+  },
+  {
+    title: 'Investment Prioritization',
+    description:
+      'A Step-By-Step Plan For Upgrading Factory Production And Supply Chains With Digital Tools.',
+    icon: '/icons/services/stage-03.webp',
+  },
+  {
+    title: 'Target Architecture',
+    description: 'Define Principles For Data, Application And Cloud Evolution.',
+    icon: '/icons/services/stage-04.webp',
+  },
+  {
+    title: 'Roadmap Governance',
+    description: 'Assign Ownership, Milestones And Decision Criteria.',
+    icon: '/icons/services/stage-05.webp',
+  },
+  {
+    title: 'Transformation Risk Management',
+    description:
+      'Identify, Track, And Mitigate Delivery, Security, And Adoption Risks Before They Stall Progress.',
+    icon: '/icons/services/stage-06.webp',
+  },
+];
+
+const CRITICAL_ENV_CARDS = [
+  { title: 'Banking platform strategy', image: '/images/services/env-01.webp' },
+  { title: 'Healthcare IT planning', image: '/images/services/env-02.webp' },
+  { title: 'Public sector modernization', image: '/images/services/env-03.webp' },
+  { title: 'Manufacturing digital roadmaps', image: '/images/services/env-04.webp' },
+];
+
+const GOVERNED_STEPS = [
+  {
+    num: '01',
+    title: 'Business objectives',
+    description:
+      'Align executive strategy, revenue goals, and operational priorities into measurable technology outcomes.',
+  },
+  {
+    num: '02',
+    title: 'Capability baseline',
+    description:
+      'The capability baseline is a snapshot of what the organization can do today, covering its business functions, technology systems, skills, and processes. It highlights strengths, gaps, and duplication, giving a factual starting point for planning change.',
+    defaultOpen: true,
+  },
+  {
+    num: '03',
+    title: 'Target architecture',
+    description:
+      'Establish target application, data, integration, and cloud blueprints built for security and enterprise scale.',
+  },
+  {
+    num: '04',
+    title: 'Investment roadmap',
+    description:
+      'Prioritize phased initiatives, delivery milestones, and governance controls tied directly to business value.',
+  },
+];
+
+const ARCHITECTURAL_ENABLERS = [
+  { title: 'Capability maps', image: '/images/services/enabler-01.webp' },
+  { title: 'Architecture decision records', image: '/images/services/enabler-02.webp' },
+  { title: 'Portfolio scoring', image: '/images/services/enabler-03.webp' },
+  { title: 'Technology roadmaps', image: '/images/services/enabler-04.webp' },
+];
+
+const VALUE_PILLARS = [
+  { title: 'Aligned investments', icon: '/icons/services/val-01.webp' },
+  { title: 'Defined modernization priorities', icon: '/icons/services/val-02.webp' },
+  { title: 'Clear ownership', icon: '/icons/services/val-03.webp' },
+  { title: 'Reduced portfolio complexity', icon: '/icons/services/val-04.webp' },
+];
+
+const CONTINUE_EXPLORING = [
+  {
+    title: 'Technology Strategy',
+    description:
+      'Define a business-aligned technology portfolio through capability mapping, architecture assessment, AI readiness and investment governance.',
+    href: '#technology-strategy',
+  },
+  {
+    title: 'Enterprise Architecture',
+    description:
+      'Establish application, data, integration and infrastructure blueprints that align technology standards with security, resilience and organizational objectives.',
+    href: '#enterprise-architecture',
+  },
+  {
+    title: 'Business Process Optimization',
+    description:
+      'Identify operational bottlenecks, redesign workflows and integrate process analytics, intelligent automation and measurable service controls.',
+    href: '#business-process-optimization',
+  },
+  {
+    title: 'Beyond generative AI: The emergence of the agentic enterprise',
+    description:
+      'As artificial intelligence evolves from content generation to goal-oriented execution, enterprises are exploring new operating models built around autonomous agents, contextual reasoning, and governed workflow orchestration.',
+    href: '/artificial-intelligence',
+  },
+  {
+    title: 'Technology in action',
+    description: 'Explore the existing illustrative solution portfolio.',
+    href: '/insights#case-studies',
+  },
+  {
+    title: 'Strategy & Consulting',
+    description: 'View all services within this practice.',
+    href: '#technology-strategy',
+  },
+];
+
+const servicesSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Enterprise Technology Strategy & Engineering Services',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/services',
+};
+---
+
+<BaseLayout
+  title="Services | Inceptives Digital"
+  description="Define a business-aligned technology portfolio through capability mapping, architecture assessment, AI readiness and investment governance."
+  lcpImage="/images/services/hero-bg.webp"
+  schema={servicesSchema}
+>
+  <!-- 1. Hero Banner -->
+  <section class="relative flex min-h-[560px] lg:min-h-[680px] items-center overflow-hidden bg-[#16191f] text-white">
+    <img
+      src="/images/services/hero-bg.webp"
+      alt=""
+      width="1920"
+      height="720"
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <div class="site-container relative z-10 py-20">
+      <div class="max-w-[780px]">
+        <h1 class="text-[36px] sm:text-[48px] lg:text-[62px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          Aligning Enterprise Technology Investments With Architectural Direction.
+        </h1>
+        <p class="mt-6 max-w-[672px] text-[16px] lg:text-[19px] leading-[1.55] text-white/90">
+          Define a business-aligned technology portfolio through capability mapping, architecture
+          assessment, AI readiness and investment governance.
+        </p>
+        <div class="mt-9">
+          <a
+            href="#technology-strategy"
+            class="inline-flex h-[54px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            Explore Technology Strategy
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Capability Mapping Split Block (Exact Figma Right-Bleed Photo on #f4f5f6) -->
+  <section id="technology-strategy" class="bg-[#f4f5f6] pt-12 lg:pt-16 pb-10 lg:pb-12 overflow-hidden">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-center">
+        <div class="lg:col-span-6">
+          <h2 class="text-[28px] sm:text-[34px] lg:text-[36px] xl:text-[42px] font-bold leading-[1.18] tracking-[0.01em] text-[#1d2026]">
+            Capability Mapping As The
+            <br />
+            Foundation For Technology Strategy
+          </h2>
+          <p class="mt-4 max-w-[560px] text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+            Technology Decisions Need A Coherent Portfolio, Not Disconnected Procurement. We
+            Evaluate Business Capabilities, Technical Debt, Delivery Capacity And Investment
+            Dependencies To Establish A Practical Modernization Roadmap.
+          </p>
+          <a
+            href="#get-in-touch"
+            class="mt-7 inline-flex h-[46px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            Learn More<span class="sr-only"> about Capability Mapping</span>
+          </a>
+        </div>
+        <div class="lg:col-span-6 lg:mr-[calc(50%-50vw)]">
+          <div class="h-[260px] sm:h-[320px] lg:h-[350px] xl:h-[380px] w-full overflow-hidden rounded-[20px] lg:rounded-r-none">
+            <img
+              src="/images/services/capability-mapping.webp"
+              alt="Capability mapping"
+              width="960"
+              height="380"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover object-center"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Creating Success Stories (Exact Figma Right-Bleed Numbered Cards on #f4f5f6) -->
+  <section class="bg-[#f4f5f6] pt-8 pb-20 lg:pb-24 overflow-hidden">
+    <div class="site-container">
+      <h2 class="figma-h2 mb-10 lg:mb-12">
+        Creating Success Stories
+        <br />
+        Around The Globe
+      </h2>
+
+      <div class="mr-[calc(50%-50vw)]">
+        <EmblaSlider id="services-success-slider" align="start">
+          {SUCCESS_CARDS.map((card) => (
+            <div class="flex-[0_0_84%] sm:flex-[0_0_46%] lg:flex-[0_0_29.5%] pr-5">
+              <article class="service-story-card group relative flex min-h-[285px] flex-col justify-between overflow-hidden rounded-[16px] border border-black/[0.06] bg-[#f1f2f4] p-7 cursor-pointer">
+                <div
+                  class="service-story-hover-bg absolute inset-0 opacity-0 transition-opacity duration-350 ease-out group-hover:opacity-100"
+                  aria-hidden="true"
+                />
+
+                <span class="relative z-10 text-[18px] font-bold leading-none text-black">
+                  {card.num}
+                </span>
+
+                <div class="relative z-10 mt-8 flex items-end justify-between gap-3">
+                  <div class="max-w-[85%]">
+                    <h3 class="text-[18px] xl:text-[20px] font-bold leading-[1.3] text-black">
+                      {card.title}
+                    </h3>
+                    <p class="mt-2.5 text-[13px] xl:text-[14px] leading-[1.55] text-[#2a2e36]">
+                      {card.description}
+                    </p>
+                  </div>
+
+                  <span
+                    aria-hidden="true"
+                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e2e4e8] text-black transition-colors duration-300 group-hover:bg-white"
+                  >
+                    <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
+                      <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
+                </div>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3b. Enterprise Platforms Interactive Tabs (Exact Figma Screenshot) -->
+  <HomePlatformsTabs />
+
+  <!-- 4. 6 Delivery Stage Cards (3x2 — Exact Figma Screenshot on #f4f5f6) -->
+  <section id="enterprise-architecture" class="bg-[#f4f5f6] py-20 lg:py-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-12 lg:mb-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">
+            Creating Success Stories
+            <br />
+            Around The Globe
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:flex lg:justify-end">
+          <p class="max-w-[540px] text-[15px] xl:text-[16px] leading-[1.6] text-[#2a2e36]">
+            Each Capability Covers A Distinct Stage Of Delivery, From Mapping Business Functions
+            And Assessing The Current Technology Estate To Prioritizing Investments.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {DELIVERY_STAGES.map((stage) => (
+          <article class="flex min-h-[245px] flex-col justify-start rounded-[18px] border border-black/[0.07] bg-[#efefef] p-7 xl:p-8">
+            <div class="mb-6 flex h-[54px] w-[54px] items-center justify-center rounded-full border border-black/[0.06] bg-white">
+              {assetExists(stage.icon) && (
+                <img
+                  src={stage.icon}
+                  alt=""
+                  width="26"
+                  height="26"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-[26px] w-[26px] object-contain"
+                />
+              )}
+            </div>
+            <h3 class="text-[20px] xl:text-[22px] font-bold leading-[1.3] text-black">
+              {stage.title}
+            </h3>
+            <p class="mt-2.5 text-[14px] xl:text-[15px] leading-[1.55] text-[#2a2e36]">
+              {stage.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Applied Capabilities Across Business-Critical Environments (2x2 Visual Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24">
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[760px] text-center mb-14">
+        Applied Capabilities Across Business-Critical Environments
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {CRITICAL_ENV_CARDS.map((item) => (
+          <div class="relative flex aspect-[16/9] items-end overflow-hidden rounded-[20px] bg-[#16191f] p-8">
+            <img
+              src={item.image}
+              alt={item.title}
+              width="810"
+              height="456"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+            <h3 class="relative z-10 text-[24px] font-bold leading-[34px] tracking-[0.02em] text-white">
+              {item.title}
+            </h3>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. From Technical Requirements To Governed Implementation (Interactive Accordion) -->
+  <section class="bg-white py-20 lg:py-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[590px]">
+            From Technical Requirements To Governed Implementation
+          </h2>
+        </div>
+        <div class="lg:col-span-6">
+          <p class="figma-subtitle max-w-[624px]">
+            A conceptual architecture for Technology Strategy. Final design depends on the
+            enterprise environment, security requirements and workload.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5">
+          <div class="w-full overflow-hidden">
+            <img
+              src="/images/services/governed-implementation.webp"
+              alt="Governed implementation"
+              width="680"
+              height="510"
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-full object-contain"
+            />
+          </div>
+        </div>
+        <div class="lg:col-span-7 divide-y divide-black/10">
+          {GOVERNED_STEPS.map((step) => (
+            <details open={step.defaultOpen} class="group py-6 first:pt-0">
+              <summary class="flex items-center justify-between gap-4 list-none cursor-pointer">
+                <div class="flex items-center gap-5">
+                  <span class="font-mono-label text-[16px] font-semibold text-[#0047cc]">{step.num}</span>
+                  <h3 class="figma-card-h3">{step.title}</h3>
+                </div>
+                <span class="text-[22px] leading-none text-black/60">+</span>
+              </summary>
+              <p class="mt-4 pl-11 text-[16px] leading-[1.6] text-[#333842]">{step.description}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Engineering Tools & Architectural Enablers -->
+  <section id="business-process-optimization" class="bg-[#f4f5f6] py-20 lg:py-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[720px]">
+            Engineering Tools And Architectural Enablers
+          </h2>
+          <p class="figma-subtitle mt-6 max-w-[680px]">
+            Illustrative technologies and delivery methods, selected according to the engagement. We
+            combine structured architectural frameworks, strategic assessment tools, and proven
+            engineering methodologies to evaluate enterprise capabilities, guide technology
+            investments, and establish actionable transformation roadmaps aligned with business
+            objectives.
+          </p>
+          <a
+            href="#get-in-touch"
+            class="mt-8 inline-flex h-[52px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            Explore Capabilities
+          </a>
+        </div>
+        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {ARCHITECTURAL_ENABLERS.map((enabler) => (
+            <div class="relative flex min-h-[190px] items-start justify-start overflow-hidden rounded-[18px] bg-white p-7">
+              <img
+                src={enabler.image}
+                alt=""
+                width="420"
+                height="240"
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 h-full w-full object-cover object-right"
+              />
+              <p class="relative z-10 max-w-[210px] text-[20px] font-bold leading-[1.3] text-black">
+                {enabler.title}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Targeted Operational & Engineering Value -->
+  <section class="bg-white py-20 lg:py-24">
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[640px] text-center mb-14">
+        Targeted Operational And Engineering Value
+      </h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {VALUE_PILLARS.map((val) => (
+          <div class="flex flex-col items-start rounded-[18px] bg-[#f4f5f6] p-8">
+            <div class="h-[88px] flex items-center justify-start mb-6">
+              <img
+                src={val.icon}
+                alt=""
+                width="88"
+                height="88"
+                loading="lazy"
+                decoding="async"
+                class="h-[80px] w-auto object-contain"
+              />
+            </div>
+            <p class="text-[20px] font-bold leading-[1.3] text-black">{val.title}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Continue Exploring Enterprise Technology -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[520px]">
+            Continue Exploring Enterprise Technology
+          </h2>
+        </div>
+        <div class="lg:col-span-6">
+          <p class="figma-subtitle max-w-[624px]">
+            A conceptual architecture for Technology Strategy. Final design depends on the
+            enterprise environment, security requirements and workload.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {CONTINUE_EXPLORING.map((item) => (
+          <article class="flex min-h-[300px] flex-col justify-between rounded-[18px] bg-white p-8">
+            <div>
+              <h3 class="figma-card-h3">{item.title}</h3>
+              <p class="mt-4 text-[15px] leading-[1.6] text-[#333842]">{item.description}</p>
+            </div>
+            <a
+              href={item.href}
+              class="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black"
+            >
+              <span>Explore More<span class="sr-only"> about {item.title}</span></span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Get In Touch -->
+  <GetInTouch formId="services-get-in-touch" formName="Services Page Form" />
+</BaseLayout>
+
+<style>
+  .service-story-hover-bg {
+    background: linear-gradient(135deg, #ffffff 15%, #b8ffd0 100%);
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src?: ImageMetadata | string;
+  alt: string;
+  widths?: number[];
+  sizes?: string;
+  priority?: boolean;
+  quality?: number;
+  class?: string;
+  pictureClass?: string;
+  width?: number;
+  height?: number;
+  placeholderLabel?: string;
+}
+
+const {
+  src,
+  alt,
+  widths = [640, 1024, 1440, 1920, 2560, 3840],
+  sizes = '100vw',
+  priority = false,
+  quality = 85,
+  class: className = '',
+  pictureClass = '',
+  width,
+  height,
+  placeholderLabel,
+} = Astro.props;
+
+const isImportedImage = typeof src === 'object' && src !== null && 'src' in src;
+---
+
+{isImportedImage ? (
+  <Picture
+    src={src as ImageMetadata}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    formats={['avif', 'webp']}
+    quality={quality}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding={priority ? 'sync' : 'async'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    class={className}
+    pictureAttributes={{ class: pictureClass }}
+  />
+) : typeof src === 'string' && src.length > 0 ? (
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding={priority ? 'sync' : 'async'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    class={className}
+  />
+) : (
+  <div
+    role="img"
+    aria-label={alt}
+    class:list={[
+      'flex items-center justify-center bg-neutral-900/80 text-white/70 text-xs font-mono-label tracking-wider border border-white/10',
+      className,
+    ]}
+  >
+    <span>{placeholderLabel ?? alt}</span>
+  </div>
+)}

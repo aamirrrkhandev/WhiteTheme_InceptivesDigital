@@ -1,0 +1,265 @@
+---
+interface Props {
+  formId?: string;
+  formName?: string;
+}
+
+const { formId = 'get-in-touch-form', formName = 'Get In Touch Form' } = Astro.props;
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+---
+
+<section id="get-in-touch" class="bg-[#f4f5f6] py-16 lg:py-24" data-reveal>
+  <div class="site-container">
+    <div class="overflow-hidden rounded-[24px] bg-white">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+        <!-- Left Full-Bleed Building Card (Exact Figma 50/50 split) -->
+        <div class="lg:col-span-6 relative flex min-h-[420px] lg:min-h-[640px] flex-col justify-between overflow-hidden bg-[#0e131d] p-8 sm:p-12 lg:p-16 text-white">
+          <img
+            src="/images/home/get-in-touch-bg.webp"
+            alt=""
+            width="866"
+            height="786"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover"
+            onerror="this.style.display='none'"
+          />
+
+          <p class="relative z-10 max-w-[430px] text-[15px] sm:text-[17px] leading-[1.55] text-white/90">
+            We're Here To Discuss Your Project And Bring Your Ideas To Life With Premium Design &amp;
+            Development.
+          </p>
+
+          <h2 class="relative z-10 mt-12 text-[clamp(3.5rem,6.5vw,7rem)] font-bold leading-[0.95] tracking-[-0.02em] text-white">
+            Get In
+            <br />
+            Touch!
+          </h2>
+        </div>
+
+        <!-- Right Pure White Lead Form -->
+        <div class="lg:col-span-6 flex flex-col justify-center bg-white p-8 sm:p-12 lg:p-16 xl:p-20">
+          <p class="text-[20px] sm:text-[24px] font-medium tracking-[-0.015em] text-[#1d2026] mb-10">
+            Scalable Solutions From Teams Worldwide!
+          </p>
+
+          <form
+            id={formId}
+            data-lead-form
+            data-form-name={formName}
+            data-turnstile-site-key={turnstileSiteKey}
+            class="space-y-8"
+            novalidate
+          >
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div>
+                <label for={`${formId}-name`} class="block text-[14px] font-medium text-[#1d2026] mb-1">
+                  Name:
+                </label>
+                <input
+                  id={`${formId}-name`}
+                  name="Full Name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  class="w-full border-b border-black/45 bg-transparent py-2.5 text-[16px] text-black outline-none transition-colors focus:border-[#0047cc]"
+                />
+              </div>
+
+              <div>
+                <label for={`${formId}-email`} class="block text-[14px] font-medium text-[#1d2026] mb-1">
+                  Email:
+                </label>
+                <input
+                  id={`${formId}-email`}
+                  name="Email"
+                  type="email"
+                  required
+                  autocomplete="email"
+                  class="w-full border-b border-black/45 bg-transparent py-2.5 text-[16px] text-black outline-none transition-colors focus:border-[#0047cc]"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div>
+                <label for={`${formId}-phone`} class="block text-[14px] font-medium text-[#1d2026] mb-1">
+                  Phone:
+                </label>
+                <input
+                  id={`${formId}-phone`}
+                  name="Phone"
+                  type="tel"
+                  autocomplete="tel"
+                  class="w-full border-b border-black/45 bg-transparent py-2.5 text-[16px] text-black outline-none transition-colors focus:border-[#0047cc]"
+                />
+              </div>
+
+              <div>
+                <label for={`${formId}-subject`} class="block text-[14px] font-medium text-[#1d2026] mb-1">
+                  Subject:
+                </label>
+                <input
+                  id={`${formId}-subject`}
+                  name="Subject"
+                  type="text"
+                  class="w-full border-b border-black/45 bg-transparent py-2.5 text-[16px] text-black outline-none transition-colors focus:border-[#0047cc]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for={`${formId}-message`} class="block text-[14px] font-medium text-[#1d2026] mb-1">
+                Message:
+              </label>
+              <textarea
+                id={`${formId}-message`}
+                name="Message"
+                rows="4"
+                required
+                class="w-full resize-none border-b border-black/45 bg-transparent py-2.5 text-[16px] text-black outline-none transition-colors focus:border-[#0047cc]"
+              ></textarea>
+            </div>
+
+            <!-- Lazy-loaded Cloudflare Turnstile container -->
+            {turnstileSiteKey && (
+              <div data-turnstile-container class="min-h-[65px]" />
+            )}
+
+            <div class="pt-4">
+              <button
+                type="submit"
+                class="inline-flex h-[58px] w-full items-center justify-center rounded-[10px] bg-[#0047cc] px-9 text-[16px] font-medium text-white transition-all duration-200 hover:bg-[#00359e] disabled:opacity-60 cursor-pointer"
+              >
+                Submit!
+              </button>
+              <p data-form-status role="status" aria-live="polite" class="mt-3 text-[14px] font-medium"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { submitLeadForm } from '@scripts/submit-lead';
+
+  declare global {
+    interface Window {
+      turnstile?: {
+        render: (
+          el: HTMLElement,
+          opts: { sitekey: string; callback: (token: string) => void; 'expired-callback': () => void }
+        ) => string;
+        reset: (widgetId?: string) => void;
+      };
+    }
+  }
+
+  function loadTurnstileScript(): Promise<void> {
+    return new Promise((resolve) => {
+      if (window.turnstile) return resolve();
+      const existing = document.querySelector('script[data-cf-turnstile]');
+      if (existing) {
+        existing.addEventListener('load', () => resolve(), { once: true });
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true;
+      s.defer = true;
+      s.dataset.cfTurnstile = 'true';
+      s.onload = () => resolve();
+      document.head.appendChild(s);
+    });
+  }
+
+  function initLeadForms() {
+    const forms = document.querySelectorAll<HTMLFormElement>('[data-lead-form]');
+    forms.forEach((form) => {
+      if (form.dataset.bound === 'true') return;
+      form.dataset.bound = 'true';
+
+      const siteKey = form.dataset.turnstileSiteKey ?? '';
+      const container = form.querySelector<HTMLElement>('[data-turnstile-container]');
+      const statusEl = form.querySelector<HTMLElement>('[data-form-status]');
+      const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+      let turnstileToken = '';
+      let widgetId: string | undefined;
+
+      // Lazy-load Turnstile only when form enters viewport
+      if (siteKey && container) {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            if (!entries[0]?.isIntersecting) return;
+            obs.disconnect();
+            loadTurnstileScript().then(() => {
+              if (window.turnstile && container) {
+                widgetId = window.turnstile.render(container, {
+                  sitekey: siteKey,
+                  callback: (token) => (turnstileToken = token),
+                  'expired-callback': () => (turnstileToken = ''),
+                });
+              }
+            });
+          },
+          { rootMargin: '200px 0px' }
+        );
+        obs.observe(form);
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        const fd = new FormData(form);
+        const fields: Record<string, string> = {};
+        fd.forEach((val, key) => {
+          fields[key] = String(val);
+        });
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Submitting...';
+        }
+        if (statusEl) {
+          statusEl.textContent = '';
+          statusEl.className = 'text-[14px] font-medium text-[#333842]';
+        }
+
+        const result = await submitLeadForm({
+          formId: form.id,
+          formName: form.dataset.formName ?? 'Website Form',
+          fields,
+          turnstileToken,
+          turnstileRequired: Boolean(siteKey),
+        });
+
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit!';
+        }
+
+        if (result.ok) {
+          form.reset();
+          turnstileToken = '';
+          if (widgetId) window.turnstile?.reset(widgetId);
+          if (statusEl) {
+            statusEl.textContent = 'Thank you! Our team will reach out shortly.';
+            statusEl.className = 'text-[14px] font-medium text-[#00a846]';
+          }
+        } else if (statusEl) {
+          statusEl.textContent = result.error ?? 'Something went wrong. Please try again.';
+          statusEl.className = 'text-[14px] font-medium text-red-600';
+        }
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initLeadForms);
+</script>

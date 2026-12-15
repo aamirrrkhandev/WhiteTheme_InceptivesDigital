@@ -1,0 +1,208 @@
+---
+const STORIES = [
+  {
+    id: 'enterprise-tech',
+    category: 'Enterprise Technology',
+    title: 'The Infrastructure Challenge Behind Enterprise-Scale AI Adoption.',
+    excerpt:
+      'Why data readiness, distributed computing, inference optimization, and system interoperability matter when transitioning AI workloads into production.',
+    href: '/insights',
+  },
+  {
+    id: 'cloud-computing',
+    category: 'Cloud Computing',
+    title: 'Rethinking Cloud Architecture For Compute-Intensive AI Ecosystems.',
+    excerpt:
+      'Exploring elastic infrastructure, GPU workloads, container orchestration, and FinOps in the next generation of cloud engineering.',
+    href: '/insights',
+  },
+  {
+    id: 'public-sector',
+    category: 'Public Sector',
+    title: 'Digital Governance In The Age Of Artificial Intelligence.',
+    excerpt:
+      'How interoperable data architectures, intelligent automation, and responsible AI frameworks can support the modernization of public services.',
+    href: '/insights',
+  },
+  {
+    id: 'digital-engineering',
+    category: 'Digital Engineering',
+    title: 'Modern Software Architecture Beyond The Monolith.',
+    excerpt:
+      'Exploring API-first development, event-driven architectures, and composable enterprise systems.',
+    href: '/insights',
+  },
+];
+
+const INITIAL_FEATURED = {
+  category: 'Artificial Intelligence',
+  title: 'Beyond Generative AI: The Emergence Of The Agentic Enterprise.',
+  excerpt:
+    'As artificial intelligence evolves from content generation to goal-oriented execution, enterprises are exploring new operating models built around autonomous agents, contextual reasoning, and governed workflow orchestration.',
+  href: '/insights',
+};
+---
+
+<section class="bg-[#f4f5f6] py-20 lg:py-28" data-reveal>
+  <div class="site-container">
+    <!-- Section Header -->
+    <div class="max-w-[994px] mb-12 lg:mb-14">
+      <h2 class="figma-h2">
+        Intelligence Behind The Headlines
+      </h2>
+      <p class="figma-subtitle mt-4">
+        Explore technological developments, architectural breakthroughs, and strategic perspectives
+        influencing the future of global enterprises.
+      </p>
+    </div>
+
+    <!-- 2-Column Editorial Tabs Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-stretch">
+      <!-- Left Featured Story Card (image stays constant, content transitions smoothly) -->
+      <article class="lg:col-span-6 flex flex-col rounded-[20px] bg-[#ebebed] overflow-hidden">
+        <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900 rounded-b-[20px]">
+          <img
+            id="headline-featured-img"
+            src="/images/home/featured-story.webp"
+            alt="Intelligence Behind The Headlines"
+            width="860"
+            height="538"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+            onerror="this.style.display='none'"
+          />
+        </div>
+
+        <div
+          id="headline-featured-body"
+          class="flex flex-1 h-[340px] sm:h-[350px] lg:h-[360px] flex-col justify-between p-7 sm:p-9 lg:p-10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        >
+          <div>
+            <p
+              id="headline-featured-category"
+              class="font-mono-label text-[12px] sm:text-[13px] text-[#666d7a] tracking-[0.06em]"
+            >
+              FEATURED STORY &middot; {INITIAL_FEATURED.category.toUpperCase()}
+            </p>
+            <h3
+              id="headline-featured-title"
+              class="figma-card-h3 mt-3 lg:!text-[28px] lg:!leading-[38px] line-clamp-2"
+            >
+              {INITIAL_FEATURED.title}
+            </h3>
+            <p
+              id="headline-featured-excerpt"
+              class="mt-4 text-[15px] sm:text-[16px] leading-[1.6] text-[#333842] line-clamp-3"
+            >
+              {INITIAL_FEATURED.excerpt}
+            </p>
+          </div>
+
+          <a
+            id="headline-featured-link"
+            href={INITIAL_FEATURED.href}
+            class="mt-7 inline-flex items-center gap-2 text-[15px] font-semibold text-black self-start"
+          >
+            <span>Read Full Story</span>
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Right Interactive Story Tabs -->
+      <div
+        id="headlines-tab-list"
+        role="tablist"
+        aria-label="Featured Headlines"
+        class="lg:col-span-6 flex flex-col justify-between"
+      >
+        {STORIES.map((story) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-headline-tab
+            data-category={story.category}
+            data-title={story.title}
+            data-excerpt={story.excerpt}
+            data-href={story.href}
+            class="headline-tab w-full text-left py-6 first:pt-2 last:pb-2 cursor-pointer"
+          >
+            <span class="block text-[14px] font-medium text-[#525866] mb-2">
+              {story.category}
+            </span>
+            <h3 class="figma-card-h3">
+              {story.title}
+            </h3>
+            <p class="mt-2.5 text-[15px] leading-[1.55] text-[#4b5260]">
+              {story.excerpt}
+            </p>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initHeadlinesTabs() {
+    const list = document.getElementById('headlines-tab-list');
+    const imgEl = document.getElementById('headline-featured-img') as HTMLImageElement | null;
+    const body = document.getElementById('headline-featured-body');
+    const catEl = document.getElementById('headline-featured-category');
+    const titleEl = document.getElementById('headline-featured-title');
+    const excerptEl = document.getElementById('headline-featured-excerpt');
+    const linkEl = document.getElementById('headline-featured-link') as HTMLAnchorElement | null;
+
+    if (!list || !body || !catEl || !titleEl || !excerptEl || !linkEl) return;
+    if (list.dataset.bound === 'true') return;
+    list.dataset.bound = 'true';
+
+    const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[data-headline-tab]'));
+    let swapTimer: number | null = null;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (tab.getAttribute('aria-selected') === 'true') return;
+
+        tabs.forEach((t) => t.setAttribute('aria-selected', t === tab ? 'true' : 'false'));
+
+        const nextCat = tab.dataset.category ?? '';
+        const nextTitle = tab.dataset.title ?? '';
+        const nextExcerpt = tab.dataset.excerpt ?? '';
+        const nextHref = tab.dataset.href ?? '/insights';
+
+        if (swapTimer !== null) window.clearTimeout(swapTimer);
+
+        // Smooth synchronized fade + subtle scale on image and fade + slide on text (zero layout jerk)
+        if (imgEl) {
+          imgEl.style.opacity = '0.25';
+          imgEl.style.transform = 'scale(1.03)';
+        }
+        body.style.opacity = '0';
+        body.style.transform = 'translate3d(0, 8px, 0)';
+
+        swapTimer = window.setTimeout(() => {
+          catEl.textContent = `FEATURED STORY · ${nextCat.toUpperCase()}`;
+          titleEl.textContent = nextTitle;
+          excerptEl.textContent = nextExcerpt;
+          linkEl.href = nextHref;
+
+          requestAnimationFrame(() => {
+            if (imgEl) {
+              imgEl.style.opacity = '1';
+              imgEl.style.transform = 'scale(1)';
+            }
+            body.style.opacity = '1';
+            body.style.transform = 'translate3d(0, 0, 0)';
+          });
+        }, 180);
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initHeadlinesTabs);
+</script>

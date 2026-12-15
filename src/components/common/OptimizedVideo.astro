@@ -1,0 +1,37 @@
+---
+interface Props {
+  webmSrc?: string;
+  mp4Src?: string;
+  posterSrc?: string;
+  alt: string;
+  class?: string;
+  desktopOnly?: boolean;
+  loop?: boolean;
+}
+
+const {
+  webmSrc,
+  mp4Src,
+  posterSrc,
+  alt,
+  class: className = '',
+  desktopOnly = true,
+  loop = true,
+} = Astro.props;
+---
+
+<video
+  class:list={['w-full h-full object-cover', className]}
+  poster={posterSrc}
+  autoplay={false}
+  muted
+  playsinline
+  loop={loop}
+  preload="none"
+  aria-label={alt}
+  data-lazy-video
+  data-desktop-only={desktopOnly ? 'true' : 'false'}
+>
+  {webmSrc && <source data-src={webmSrc} type="video/webm" />}
+  {mp4Src && <source data-src={mp4Src} type="video/mp4" />}
+</video>

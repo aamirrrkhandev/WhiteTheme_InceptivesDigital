@@ -1,0 +1,132 @@
+---
+interface Props {
+  id: string;
+  loop?: boolean;
+  align?: 'start' | 'center' | 'end';
+  class?: string;
+}
+
+const { id, loop = true, align = 'start', class: className = '' } = Astro.props;
+---
+
+<div
+  id={id}
+  data-embla-slider
+  data-embla-loop={loop ? 'true' : 'false'}
+  data-embla-align={align}
+  class:list={['relative overflow-hidden', className]}
+>
+  <div data-embla-viewport class="overflow-hidden cursor-grab active:cursor-grabbing">
+    <div data-embla-container class="flex will-change-transform">
+      <slot />
+    </div>
+  </div>
+</div>
+
+<script>
+  import type { EmblaCarouselType } from 'embla-carousel';
+
+  let activeObserver: IntersectionObserver | null = null;
+  let activeController: AbortController | null = null;
+  const activeInstances = new Set<EmblaCarouselType>();
+
+  function cleanupSliders() {
+    if (activeObserver) {
+      activeObserver.disconnect();
+      activeObserver = null;
+    }
+    if (activeController) {
+      activeController.abort();
+      activeController = null;
+    }
+    activeInstances.forEach((instance) => {
+      try {
+        instance.destroy();
+      } catch {
+        // Ignore if DOM already swapped
+      }
+    });
+    activeInstances.clear();
+  }
+
+  async function mountSlider(root: HTMLElement, signal: AbortSignal) {
+    if (root.dataset.emblaInit === 'true' || signal.aborted) return;
+    root.dataset.emblaInit = 'true';
+
+    const viewport = root.querySelector<HTMLElement>('[data-embla-viewport]');
+    if (!viewport) return;
+
+    const { default: EmblaCarousel } = await import('embla-carousel');
+    if (signal.aborted || !document.contains(viewport)) return;
+
+    const embla = EmblaCarousel(viewport, {
+      loop: root.dataset.emblaLoop === 'true',
+      align: (root.dataset.emblaAlign as 'start' | 'center' | 'end') || 'start',
+      dragFree: false,
+      skipSnaps: false,
+    });
+    activeInstances.add(embla);
+
+    const prevBtn = document.querySelector<HTMLButtonElement>(`[data-embla-prev="${root.id}"]`);
+    const nextBtn = document.querySelector<HTMLButtonElement>(`[data-embla-next="${root.id}"]`);
+    const prevFade = document.querySelector<HTMLElement>(`[data-embla-prev-fade="${root.id}"]`);
+    const nextFade = document.querySelector<HTMLElement>(`[data-embla-next-fade="${root.id}"]`);
+
+    const updateControls = () => {
+      const canPrev = embla.canScrollPrev();
+      const canNext = embla.canScrollNext();
+
+      if (prevBtn?.dataset.autoHide === 'true') {
+        prevBtn.classList.toggle('opacity-0', !canPrev);
+        prevBtn.classList.toggle('pointer-events-none', !canPrev);
+      }
+      if (prevFade) {
+        prevFade.classList.toggle('opacity-0', !canPrev);
+      }
+      if (nextBtn?.dataset.autoHide === 'true') {
+        nextBtn.classList.toggle('opacity-0', !canNext);
+        nextBtn.classList.toggle('pointer-events-none', !canNext);
+      }
+      if (nextFade) {
+        nextFade.classList.toggle('opacity-0', !canNext);
+      }
+    };
+
+    prevBtn?.addEventListener('click', () => embla.scrollPrev(), { signal });
+    nextBtn?.addEventListener('click', () => embla.scrollNext(), { signal });
+    embla.on('select', updateControls);
+    embla.on('reInit', updateControls);
+    updateControls();
+  }
+
+  function initSliders() {
+    cleanupSliders();
+
+    const sliders = document.querySelectorAll<HTMLElement>('[data-embla-slider]');
+    if (!sliders.length) return;
+
+    const controller = new AbortController();
+    activeController = controller;
+
+    activeObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const root = entry.target as HTMLElement;
+          activeObserver?.unobserve(root);
+          void mountSlider(root, controller.signal);
+        }
+      },
+      { rootMargin: '300px 0px' }
+    );
+
+    sliders.forEach((s) => {
+      if (s.dataset.emblaInit !== 'true') {
+        activeObserver?.observe(s);
+      }
+    });
+  }
+
+  document.addEventListener('astro:before-swap', cleanupSliders);
+  document.addEventListener('astro:page-load', initSliders);
+</script>

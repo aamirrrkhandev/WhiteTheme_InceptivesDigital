@@ -1,0 +1,192 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import GetInTouch from '@components/layout/GetInTouch.astro';
+import { assetExists } from '@/utils/assetExists';
+
+const DISCIPLINES = [
+  {
+    num: '01',
+    title: 'Graphics Design',
+    description:
+      'Creative designs crafted to build strong brand identities, communicate ideas and deliver visually engaging experiences.',
+    tags: [
+      'Packaging Design',
+      'Infographic Design',
+      'Print Design',
+      'Digital Design',
+      'Illustration',
+      'Brand Identity Design',
+    ],
+    image: '/images/careers/discipline-01.webp',
+    href: '#get-in-touch',
+    defaultOpen: true,
+  },
+  {
+    num: '02',
+    title: 'Mobile Application Development',
+    description:
+      'Build native and cross-platform mobile experiences engineered for performance, reliability, and intuitive usability.',
+    tags: [
+      'Android App Development',
+      'iOS App Development',
+      'Flutter App Development',
+      'React Native App Development',
+    ],
+    image: '/images/careers/discipline-02.webp',
+    href: '#get-in-touch',
+  },
+  {
+    num: '03',
+    title: 'Website Development',
+    description:
+      'Architect scalable web applications and modern frontend systems powered by resilient APIs and clean engineering.',
+    tags: [
+      'React JS Development',
+      'Angular JS Development',
+      'Laravel Development',
+      'VueJS Development',
+    ],
+    image: '/images/careers/discipline-03.webp',
+    href: '#get-in-touch',
+  },
+  {
+    num: '04',
+    title: 'UX/UI Design',
+    description:
+      'Shape human-centered digital products through research, interaction design, prototyping, and visual craft.',
+    tags: [
+      'User Research',
+      'User Personas',
+      'Wireframing',
+      'Prototyping',
+      'Usability Testing',
+      'Visual Design',
+    ],
+    image: '/images/careers/discipline-04.webp',
+    href: '#get-in-touch',
+  },
+];
+
+const careersSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Careers | Inceptives Digital',
+  description:
+    'Work at the intersection of applied AI, digital product engineering, cloud infrastructure and enterprise modernization.',
+  url: 'https://inceptivesdigital.com/careers',
+};
+---
+
+<BaseLayout
+  title="Careers | Inceptives Digital"
+  description="Work at the intersection of applied AI, digital product engineering, cloud infrastructure and enterprise modernization."
+  schema={careersSchema}
+>
+  <!-- 1. Split Hero -->
+  <section class="bg-white py-16 lg:py-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6">
+          <h1 class="text-[36px] sm:text-[48px] lg:text-[62px] font-bold leading-[1.08] tracking-[0.01em] text-[#1d2026]">
+            Build The Systems That Move Enterprises Forward
+          </h1>
+          <p class="figma-subtitle mt-6 max-w-[700px]">
+            Work at the intersection of applied AI, digital product engineering, cloud
+            infrastructure and enterprise modernization. Bring curiosity, technical depth and a
+            commitment to building technology that serves real people and organizations.
+          </p>
+          <div class="mt-9 flex flex-wrap gap-4">
+            <a
+              href="#disciplines"
+              class="inline-flex h-[54px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+            >
+              Explore Career Paths
+            </a>
+            <a
+              href="#get-in-touch"
+              class="inline-flex h-[54px] items-center justify-center rounded-[8px] border border-black/15 bg-white px-7 text-[15px] font-medium text-black"
+            >
+              Express Your Interest
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-[#e5e7eb]">
+            {assetExists('/images/careers/hero-team.webp') && (
+              <img
+                src="/images/careers/hero-team.webp"
+                alt="Inceptives Digital Engineering Culture"
+                width="840"
+                height="565"
+                loading="eager"
+                decoding="sync"
+                class="h-full w-full object-cover"
+              />
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Disciplines List (01 - 04) -->
+  <section id="disciplines" class="bg-[#f4f5f6] py-20 lg:py-28">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[672px]">
+            Find The Discipline Where Your Expertise Can Make A Difference
+          </h2>
+        </div>
+        <div class="lg:col-span-6">
+          <p class="figma-subtitle max-w-[700px]">
+            Explore engineering, design and advisory disciplines. These are areas of professional
+            interest, not advertised vacancies.
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        {DISCIPLINES.map((disc) => (
+          <article class="rounded-[22px] bg-white p-7 sm:p-10">
+            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
+              <div class="flex items-start gap-5 sm:gap-8 flex-1">
+                <span class="font-mono-label text-[16px] font-semibold text-[#1ec760] pt-1.5 shrink-0">
+                  {disc.num}
+                </span>
+                <div class="flex-1">
+                  <h3 class="text-[24px] lg:text-[30px] font-bold leading-[1.2] tracking-[0.01em] text-black">
+                    {disc.title}
+                  </h3>
+
+                  <div class="mt-5 flex flex-wrap gap-2.5">
+                    {disc.tags.map((tag) => (
+                      <span class="rounded-[8px] border border-black/[0.08] bg-white px-4 py-2 text-[14px] text-black">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <p class="mt-5 max-w-[810px] text-[16px] leading-[1.6] text-[#333842]">
+                    {disc.description}
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href={disc.href}
+                class="inline-flex h-[46px] shrink-0 items-center justify-center rounded-[8px] bg-[#0047cc] px-6 text-[14px] font-medium text-white self-start"
+              >
+                Learn More<span class="sr-only"> about {disc.title}</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Get In Touch -->
+  <GetInTouch formId="careers-get-in-touch" formName="Careers Interest Form" />
+</BaseLayout>

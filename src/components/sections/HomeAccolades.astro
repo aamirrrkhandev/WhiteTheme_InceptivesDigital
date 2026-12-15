@@ -1,0 +1,74 @@
+---
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import { assetExists } from '@/utils/assetExists';
+
+const ACCOLADES = [
+  {
+    name: 'Exelon',
+    logo: '/icons/accolades/exelon.svg',
+    caption: 'IT Honor Roll For Diversity, Equity & Inclusion 2024 & 2022',
+  },
+  {
+    name: 'Inc. 5000',
+    logo: '/icons/accolades/inc5000.svg',
+    caption: 'IT Honor Roll For Diversity, Equity & Inclusion 2024 & 2022',
+  },
+  {
+    name: 'Gartner',
+    logo: '/icons/accolades/gartner.svg',
+    caption: 'IT Honor Roll For Diversity, Equity & Inclusion 2024 & 2022',
+  },
+  {
+    name: 'EY Entrepreneur Of The Year',
+    logo: '/icons/accolades/ey.svg',
+    caption: 'IT Honor Roll For Diversity, Equity & Inclusion 2024 & 2022',
+  },
+  {
+    name: 'Financial Times',
+    logo: '/icons/accolades/ft.svg',
+    caption: 'IT Honor Roll For Diversity, Equity & Inclusion 2024 & 2022',
+  },
+];
+---
+
+<section class="bg-[#f4f5f6] py-16 lg:py-24 overflow-hidden" data-reveal>
+  <div class="site-container">
+    <h2 class="figma-h2 mx-auto max-w-[820px] text-center mb-12 lg:mb-16">
+      Pushing Boundaries. Earning
+      <br />
+      Accolades
+    </h2>
+  </div>
+
+  <!-- Exact Figma Full-Bleed Horizontal Carousel -->
+  <div class="w-full">
+    <EmblaSlider id="home-accolades-slider" loop={true} align="center">
+      {ACCOLADES.map((item) => (
+        <div class="flex-[0_0_82%] sm:flex-[0_0_46%] md:flex-[0_0_32%] lg:flex-[0_0_23%] px-3">
+          <div class="flex h-[270px] lg:h-[290px] flex-col justify-between rounded-[18px] bg-white p-8">
+            <div class="h-[68px] flex items-center">
+              {assetExists(item.logo) ? (
+                <img
+                  src={item.logo}
+                  alt={item.name}
+                  width="200"
+                  height="62"
+                  loading="lazy"
+                  decoding="async"
+                  class="max-h-[60px] max-w-[200px] w-auto object-contain"
+                />
+              ) : (
+                <span class="text-[26px] font-bold tracking-tight text-[#1d2026]">
+                  {item.name}
+                </span>
+              )}
+            </div>
+            <p class="text-[14px] sm:text-[15px] leading-[1.5] text-[#1d2026]">
+              {item.caption}
+            </p>
+          </div>
+        </div>
+      ))}
+    </EmblaSlider>
+  </div>
+</section>

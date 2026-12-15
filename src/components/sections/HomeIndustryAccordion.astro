@@ -1,0 +1,217 @@
+---
+const INDUSTRIES = [
+  {
+    num: '01',
+    title: 'Healthcare & Life Sciences',
+    subtitle: 'Advancing clinical intelligence and connected care ecosystems.',
+    description:
+      'Build HIPAA-ready digital health platforms, interoperable EHR pipelines, and AI-assisted clinical decision workflows.',
+    image: '/images/home/industry-default.webp',
+    href: '/industries#healthcare',
+  },
+  {
+    num: '02',
+    title: 'Banking & Financial Services',
+    subtitle: 'Engineering secure, real-time financial intelligence.',
+    description:
+      'Modernize core banking systems with fraud-detection AI, compliant automation, and high-throughput digital customer experiences.',
+    image: '/images/home/industry-default.webp',
+    href: '/industries#banking',
+  },
+  {
+    num: '03',
+    title: 'Government & Public Sector',
+    subtitle: 'Modernizing citizen services with responsible AI governance.',
+    description:
+      'Deliver transparent, interoperable public digital infrastructure powered by governed data platforms and workflow automation.',
+    image: '/images/home/industry-default.webp',
+    href: '/industries#government',
+  },
+  {
+    num: '04',
+    title: 'Transportation & Logistics',
+    subtitle: 'Orchestrating intelligent mobility and connected supply chains.',
+    description:
+      'Modernize transportation networks through real-time data infrastructures, intelligent fleet management, and predictive logistics capabilities.',
+    image: '/images/home/industry-default.webp',
+    href: '/industries#logistics',
+    defaultActive: true,
+  },
+  {
+    num: '05',
+    title: 'Retail & Consumer Goods',
+    subtitle: 'Personalizing omnichannel commerce at enterprise scale.',
+    description:
+      'Unify inventory intelligence, demand forecasting, and AI-powered digital commerce experiences across every customer touchpoint.',
+    image: '/images/home/industry-default.webp',
+    href: '/industries#retail',
+  },
+  {
+    num: '06',
+    title: 'Energy & Manufacturing',
+    subtitle: 'Connecting industrial telemetry with predictive operations.',
+    description:
+      'Deploy industrial IoT analytics, digital twins, and automated quality engineering to reduce downtime and boost operational resilience.',
+    image: '/images/home/industry-default.webp',
+    href: '/industries#manufacturing',
+  },
+];
+---
+
+<section class="bg-[#f4f5f6] py-20 lg:py-28" data-reveal>
+  <div class="site-container">
+    <!-- Centered Header -->
+    <div class="mx-auto max-w-[892px] text-center mb-12 lg:mb-16">
+      <h2 class="figma-h2">
+        Engineering Technology Around The Complexities Of Your Industry
+      </h2>
+      <p class="figma-subtitle mt-4">
+        Combining domain understanding with artificial intelligence, digital engineering, and
+        enterprise technology capabilities.
+      </p>
+    </div>
+
+    <!-- Interactive 6-Panel Horizontal Accordion (Desktop) / Vertical Stack (Mobile) -->
+    <div
+      id="industry-accordion"
+      class="flex flex-col lg:flex-row gap-3.5 xl:gap-5 lg:h-[620px]"
+    >
+      {INDUSTRIES.map((ind) => (
+        <div
+          data-industry-panel
+          data-active={ind.defaultActive ? 'true' : 'false'}
+          tabindex="0"
+          role="button"
+          aria-expanded={ind.defaultActive ? 'true' : 'false'}
+          class="industry-panel group relative overflow-hidden rounded-[20px] bg-[#d8dadc] cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        >
+          <!-- Background Photo (visible when active) -->
+          <img
+            src={ind.image}
+            alt={ind.title}
+            width="900"
+            height="620"
+            loading="lazy"
+            decoding="async"
+            class="industry-bg absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
+            onerror="this.style.display='none'"
+          />
+          <div class="industry-overlay absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/15 opacity-0 transition-opacity duration-500" />
+
+          <!-- Inactive Vertical Label (Desktop) -->
+          <div class="industry-collapsed relative z-10 flex lg:flex-col items-center justify-between h-full px-6 py-5 lg:py-8">
+            <span class="lg:[writing-mode:vertical-rl] lg:rotate-180 text-[18px] lg:text-[22px] font-medium text-[#1d2026] lg:mt-auto lg:mb-6">
+              {ind.title}
+            </span>
+            <span class="flex h-[54px] w-[54px] lg:h-[62px] lg:w-[62px] shrink-0 items-center justify-center rounded-full bg-white text-[18px] font-medium text-[#1d2026]">
+              {ind.num}
+            </span>
+          </div>
+
+          <!-- Active Expanded Content -->
+          <div class="industry-expanded absolute inset-0 z-20 flex flex-col justify-end p-7 sm:p-10 lg:p-12 text-white opacity-0 pointer-events-none transition-opacity duration-300">
+            <div class="max-w-[580px] mb-8">
+              <h3 class="text-[clamp(1.65rem,2.4vw,2.5rem)] font-bold leading-[1.15] tracking-[0.01em]">
+                {ind.title}
+              </h3>
+              <p class="mt-4 text-[17px] sm:text-[19px] font-medium leading-[1.4] text-white/95">
+                {ind.subtitle}
+              </p>
+              <p class="mt-3.5 text-[15px] sm:text-[16px] leading-[1.6] text-white/80">
+                {ind.description}
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <span class="flex h-[56px] w-[56px] lg:h-[64px] lg:w-[64px] items-center justify-center rounded-full bg-[#00cc55] text-[18px] font-semibold text-white">
+                {ind.num}
+              </span>
+
+              <a
+                href={ind.href}
+                aria-label={`Explore ${ind.title}`}
+                class="flex h-[56px] w-[56px] lg:h-[64px] lg:w-[64px] items-center justify-center rounded-full bg-white text-black"
+              >
+                <svg width="20" height="20" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Desktop horizontal flex accordion */
+  @media (min-width: 1024px) {
+    .industry-panel {
+      flex: 0 0 130px;
+      height: 100%;
+    }
+    .industry-panel[data-active='true'] {
+      flex: 1 1 auto;
+      background-color: #111419;
+    }
+  }
+
+  /* Mobile vertical accordion */
+  @media (max-width: 1023px) {
+    .industry-panel {
+      min-height: 82px;
+    }
+    .industry-panel[data-active='true'] {
+      min-height: 400px;
+      background-color: #111419;
+    }
+  }
+
+  .industry-panel[data-active='true'] .industry-bg,
+  .industry-panel[data-active='true'] .industry-overlay {
+    opacity: 1;
+  }
+
+  .industry-panel[data-active='true'] .industry-collapsed {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .industry-panel[data-active='true'] .industry-expanded {
+    opacity: 1;
+    pointer-events: auto;
+  }
+</style>
+
+<script>
+  function initIndustryAccordion() {
+    const container = document.getElementById('industry-accordion');
+    if (!container || container.dataset.bound === 'true') return;
+    container.dataset.bound = 'true';
+
+    const panels = Array.from(container.querySelectorAll<HTMLElement>('[data-industry-panel]'));
+    const activate = (target: HTMLElement) => {
+      panels.forEach((p) => {
+        const isActive = p === target;
+        p.dataset.active = isActive ? 'true' : 'false';
+        p.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+      });
+    };
+
+    panels.forEach((panel) => {
+      panel.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement).closest('a')) return;
+        activate(panel);
+      });
+      panel.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activate(panel);
+        }
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initIndustryAccordion);
+</script>

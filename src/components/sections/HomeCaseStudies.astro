@@ -1,0 +1,150 @@
+---
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+
+const STUDIES = [
+  {
+    category: 'Enterprise AI & Automation',
+    title: 'Intelligent Workflow Orchestration Through Agentic AI.',
+    tags: ['AI Agents', 'LLM Engineering', 'Enterprise Automation'],
+    logo: '/icons/case-studies/feg.webp',
+    logoAlt: 'Family Entertainment Group',
+    href: '/insights#case-studies',
+  },
+  {
+    category: 'Healthcare Technology',
+    title: 'Connected Healthcare Platforms Through Interoperable Digital Architecture.',
+    tags: ['Digital Health', 'Software Engineering', 'Data Integration'],
+    logo: '/icons/case-studies/slideme.webp',
+    logoAlt: 'SlideMe Money App',
+    href: '/insights#case-studies',
+  },
+  {
+    category: 'Cloud Transformation',
+    title: 'Modernizing Enterprise Infrastructure Through Cloud-Native Architecture.',
+    tags: ['Cloud Computing', 'DevOps', 'Infrastructure Engineering'],
+    logo: '/icons/case-studies/bandnix.webp',
+    logoAlt: 'BandNix',
+    href: '/insights#case-studies',
+  },
+  {
+    category: 'Financial Technology',
+    title: 'Engineering Secure And Scalable Digital Financial Ecosystems.',
+    tags: ['FinTech', 'Enterprise Data', 'API Architecture'],
+    logo: '/icons/case-studies/goryde.webp',
+    logoAlt: 'GoRyde',
+    href: '/insights#case-studies',
+  },
+];
+---
+
+<section class="bg-[#f4f5f6] py-20 lg:py-28 overflow-hidden" data-reveal>
+  <!-- Top Header aligned to site-container -->
+  <div class="site-container">
+    <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-12 lg:mb-14">
+      <div class="max-w-[820px]">
+        <h2 class="figma-h2">
+          Engineering Solutions For Complex
+          <br class="hidden sm:inline" /> Business Challenges
+        </h2>
+        <p class="figma-subtitle mt-4">
+          Explore how artificial intelligence, enterprise technology, and modern software
+          engineering can address operational challenges across diverse industries.
+        </p>
+      </div>
+
+      <div class="flex flex-row lg:flex-col items-center lg:items-end gap-4 shrink-0">
+        <a
+          href="/insights#case-studies"
+          class="inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
+        >
+          See All Studies
+        </a>
+        <!-- Exact Figma Circular Shaft Arrows (← →) -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            data-embla-prev="home-studies-slider"
+            aria-label="Previous case study"
+            class="flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-[#f4f5f6] text-black/45 transition-colors hover:border-black/25 hover:text-black cursor-pointer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            data-embla-next="home-studies-slider"
+            aria-label="Next case study"
+            class="flex h-11 w-11 items-center justify-center rounded-full border border-black/15 bg-[#f4f5f6] text-black transition-colors hover:border-black/35 cursor-pointer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right-bleed Carousel (starts aligned with left container margin, bleeds to right edge like Figma) -->
+  <div class="studies-bleed-wrap w-full">
+    <EmblaSlider id="home-studies-slider" loop={false} align="start">
+      {STUDIES.map((study) => (
+        <div class="flex-[0_0_84%] sm:flex-[0_0_52%] md:flex-[0_0_38%] lg:flex-[0_0_28.5%] pr-6">
+          <article class="flex h-full min-h-[450px] flex-col justify-between rounded-[18px] bg-white overflow-hidden">
+            <div class="p-7 xl:p-8 flex-1 flex flex-col">
+              <span class="text-[14px] font-medium text-[#1ec760]">
+                {study.category}
+              </span>
+
+              <h3 class="mt-4 text-[24px] font-bold leading-[34px] tracking-[0.02em] text-black">
+                {study.title}
+              </h3>
+
+              <div class="mt-5 flex flex-wrap gap-2.5">
+                {study.tags.map((tag) => (
+                  <span class="rounded-[8px] border border-black/[0.08] bg-white px-3.5 py-2 text-[14px] leading-none text-black">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div class="mt-auto pt-8">
+                <img
+                  src={study.logo}
+                  alt={study.logoAlt}
+                  width="150"
+                  height="52"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-[52px] w-auto object-contain"
+                  onerror="this.style.display='none';this.nextElementSibling.style.display='inline';"
+                />
+                <span style="display:none" class="text-[16px] font-semibold text-black/70">
+                  {study.logoAlt}
+                </span>
+              </div>
+            </div>
+
+            <a
+              href={study.href}
+              class="flex items-center gap-2 border-t border-black/[0.06] px-7 xl:px-8 py-5 text-[15px] font-semibold text-black"
+            >
+              <span>Explore Solution</span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </article>
+        </div>
+      ))}
+    </EmblaSlider>
+  </div>
+</section>
+
+<style>
+  /* Aligns left edge with .site-container while letting right edge bleed full-width */
+  .studies-bleed-wrap {
+    padding-left: max(var(--container-px), calc((100vw - var(--container-max)) / 2));
+  }
+</style>
