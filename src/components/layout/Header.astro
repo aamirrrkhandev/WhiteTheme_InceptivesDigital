@@ -39,8 +39,8 @@ const currentPath = Astro.url.pathname;
       {MEGA_MENUS.map((menu) => {
         const isActive = currentPath === menu.href || currentPath.startsWith(`${menu.href}/`);
         return (
-          <button
-            type="button"
+          <a
+            href={menu.href}
             data-mega-trigger={menu.id}
             aria-expanded="false"
             aria-controls={`mega-panel-${menu.id}`}
@@ -67,7 +67,7 @@ const currentPath = Astro.url.pathname;
                 stroke-linejoin="round"
               />
             </svg>
-          </button>
+          </a>
         );
       })}
 
@@ -109,7 +109,8 @@ const currentPath = Astro.url.pathname;
     aria-hidden="true"
   ></div>
 
-  <!-- Desktop Mega Menu Panels (6 Panels, exact 1760px Figma layout) -->
+  <!-- Desktop Mega Menu Panels (6 Panels, hidden = display:none when closed — 0 initial layout cost) -->
+  <div id="mega-panels-host" hidden>
   {MEGA_MENUS.map((menu) => (
     <div
       id={`mega-panel-${menu.id}`}
@@ -218,10 +219,12 @@ const currentPath = Astro.url.pathname;
       </div>
     </div>
   ))}
+  </div>
 
-  <!-- Mobile Navigation Drawer (Smooth Accordion) -->
+  <!-- Mobile Navigation Drawer (hidden = display:none when closed — 0 initial layout cost) -->
   <div
     id="mobile-drawer"
+    hidden
     data-open="false"
     class="pointer-events-none opacity-0 -translate-y-2 fixed inset-x-0 top-[var(--header-height)] bottom-0 z-50 lg:hidden overflow-y-auto bg-white px-6 py-6 transition-all duration-250 ease-out"
     data-lenis-prevent
@@ -294,5 +297,5 @@ const currentPath = Astro.url.pathname;
 <script>
   import { initMegaMenu } from '@scripts/mega-menu';
 
-  document.addEventListener('astro:page-load', initMegaMenu);
+  initMegaMenu();
 </script>

@@ -127,6 +127,6 @@ const { id, loop = true, align = 'start', class: className = '' } = Astro.props;
     });
   }
 
-  document.addEventListener('astro:before-swap', cleanupSliders);
-  document.addEventListener('astro:page-load', initSliders);
+  window.addEventListener('pagehide', cleanupSliders);
+  initSliders();
 </script>

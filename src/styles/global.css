@@ -3,6 +3,11 @@
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 @import "./tokens.css";
 
+/* Zero-JS Native Cross-Document View Transitions */
+@view-transition {
+  navigation: auto;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
@@ -126,20 +131,18 @@
   color: transparent;
 }
 
-/* Smooth GPU-composited scroll reveal (0 CLS, 60fps) */
+/* Smooth GPU-composited scroll reveal (0 CLS, 60fps — no eager layer explosion) */
 [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 24px, 0);
   transition:
     opacity var(--duration-slow) var(--ease-smooth),
     transform var(--duration-slow) var(--ease-smooth);
-  will-change: opacity, transform;
 }
 
 [data-reveal].is-visible {
   opacity: 1;
   transform: none;
-  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -150,8 +153,9 @@
   }
 }
 
-/* Mega Menu smooth open/close transition */
+/* Mega Menu smooth open/close transition (skip off-screen layout for 849 closed nav nodes) */
 .mega-backdrop {
+  content-visibility: hidden;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -161,12 +165,14 @@
 }
 
 .mega-backdrop.is-open {
+  content-visibility: visible;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
 .mega-panel {
+  content-visibility: hidden;
   opacity: 0;
   visibility: hidden;
   transform: translate3d(0, -10px, 0);
@@ -178,6 +184,7 @@
 }
 
 .mega-panel.is-open {
+  content-visibility: visible;
   opacity: 1;
   visibility: visible;
   transform: translate3d(0, 0, 0);
@@ -197,4 +204,13 @@
 
 .accordion-inner {
   overflow: hidden;
+}
+
+/* Skip Style & Layout for closed mobile drawer (~400 nav nodes) until opened */
+#mobile-drawer[data-open="false"] {
+  content-visibility: hidden;
+}
+
+#mobile-drawer[data-open="true"] {
+  content-visibility: visible;
 }

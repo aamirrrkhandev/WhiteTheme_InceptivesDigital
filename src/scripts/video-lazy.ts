@@ -1,7 +1,7 @@
 /**
- * Lazy-loads and plays <video data-lazy-video> only AFTER page load + idle,
- * and only when in viewport on desktop.
- * Protects both Mobile & Desktop LCP/Speed Index so poster renders first.
+ * Network-aware lazy video loader:
+ * - Desktop + fast connection: starts right after first paint (~100ms) so there is no 1s freeze.
+ * - Mobile (<768px), Save-Data, 2G/3G, or reduced-motion: never downloads video; instant WebP poster only.
  */
 export function initLazyVideos(): void {
   if (typeof window === 'undefined') return;
@@ -10,7 +10,17 @@ export function initLazyVideos(): void {
 
   const isMobile = window.matchMedia('(max-width: 767px)').matches;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReducedMotion) return;
+  const conn = (navigator as Navigator & {
+    connection?: { saveData?: boolean; effectiveType?: string };
+  }).connection;
+  const isSlowOrSaveData = Boolean(
+    conn?.saveData ||
+      conn?.effectiveType === 'slow-2g' ||
+      conn?.effectiveType === '2g' ||
+      conn?.effectiveType === '3g'
+  );
+
+  if (prefersReducedMotion || isSlowOrSaveData) return;
 
   const startObserver = () => {
     const observer = new IntersectionObserver(
@@ -36,7 +46,7 @@ export function initLazyVideos(): void {
               video.dataset.loaded = 'true';
             }
             video.play().catch(() => {
-              // Autoplay may be blocked by browser policy; poster remains visible.
+              // Autoplay blocked by browser policy; poster remains visible.
             });
           } else if (video.dataset.loaded) {
             video.pause();
@@ -49,17 +59,8 @@ export function initLazyVideos(): void {
     videos.forEach((video) => observer.observe(video));
   };
 
-  const scheduleStart = () => {
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(() => startObserver(), { timeout: 2500 });
-    } else {
-      window.setTimeout(startObserver, 1200);
-    }
-  };
-
-  if (document.readyState === 'complete') {
-    scheduleStart();
-  } else {
-    window.addEventListener('load', scheduleStart, { once: true });
-  }
+  // Start right after first paint frame on desktop (no 1-2.5s window.load freeze)
+  requestAnimationFrame(() => {
+    window.setTimeout(startObserver, 80);
+  });
 }

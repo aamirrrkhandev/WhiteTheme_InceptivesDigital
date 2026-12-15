@@ -302,7 +302,7 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
         heading: 'Insights & Perspectives',
         items: [
           { label: 'Featured Insights', href: '/insights#featured' },
-          { label: 'Technical Articles', href: '/blog' },
+          { label: 'Technical Articles', href: '/insights#featured' },
           { label: 'Industry Perspectives', href: '/insights#perspectives' },
           { label: 'Executive Briefings', href: '/insights#briefings' },
           { label: 'Research Reports', href: '/insights#reports' },
@@ -311,10 +311,10 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
       {
         heading: 'News & Media',
         items: [
-          { label: 'Newsroom', href: '/press-release' },
-          { label: 'Press Releases', href: '/press-release' },
-          { label: 'Media Coverage', href: '/press-media' },
-          { label: 'Company Announcements', href: '/press-release' },
+          { label: 'Newsroom', href: '/insights#briefings' },
+          { label: 'Press Releases', href: '/insights#briefings' },
+          { label: 'Media Coverage', href: '/insights#briefings' },
+          { label: 'Company Announcements', href: '/insights#briefings' },
           { label: 'Events & Conferences', href: '/insights#events' },
         ],
       },
@@ -325,7 +325,7 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
           { label: 'eBooks', href: '/insights#ebooks' },
           { label: 'Technology Guides', href: '/insights#guides' },
           { label: 'Webinars', href: '/insights#webinars' },
-          { label: 'Engineering Perspectives', href: '/blog' },
+          { label: 'Engineering Perspectives', href: '/insights#perspectives' },
         ],
       },
       {
@@ -341,7 +341,7 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
     spotlights: [
       {
         title: 'Turning Generative AI Into Measurable Results for Business Leaders',
-        href: '/blog',
+        href: '/insights#featured',
         image: '/images/mega-menu/insights-spotlight.webp',
         ctaLabel: 'Read more',
       },
@@ -375,7 +375,7 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
         heading: 'Connect With Us',
         items: [
           { label: 'Contact Us', href: '/#get-in-touch' },
-          { label: 'Media Inquiries', href: '/press-media' },
+          { label: 'Media Inquiries', href: '/#get-in-touch' },
           { label: 'Business Inquiries', href: '/#get-in-touch' },
         ],
       },
