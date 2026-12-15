@@ -153,42 +153,62 @@
   }
 }
 
-/* Mega Menu smooth open/close transition (skip off-screen layout for 849 closed nav nodes) */
-.mega-backdrop {
+/* Mega Menu smooth zero-jerk slide down (open) & slide up (close) */
+#mega-panels-host[data-primed="false"] {
   content-visibility: hidden;
+}
+
+#mega-panels-host[data-primed="true"] {
+  content-visibility: visible;
+}
+
+.mega-backdrop {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition:
-    opacity 260ms var(--ease-smooth),
-    visibility 260ms var(--ease-smooth);
+    opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 260ms;
 }
 
 .mega-backdrop.is-open {
-  content-visibility: visible;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transition:
+    opacity 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
 }
 
 .mega-panel {
-  content-visibility: hidden;
   opacity: 0;
   visibility: hidden;
-  transform: translate3d(0, -10px, 0);
+  transform: translate3d(0, -18px, 0);
   pointer-events: none;
+  will-change: transform, opacity;
   transition:
-    opacity 260ms var(--ease-smooth),
-    transform 280ms var(--ease-smooth),
-    visibility 260ms var(--ease-smooth);
+    opacity 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 270ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 270ms;
 }
 
 .mega-panel.is-open {
-  content-visibility: visible;
   opacity: 1;
   visibility: visible;
   transform: translate3d(0, 0, 0);
+  pointer-events: none;
+  transition:
+    opacity 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0s;
+}
+
+.mega-panel.is-open .mega-box {
   pointer-events: auto;
+}
+
+[data-mega-trigger][aria-expanded="true"] {
+  color: #0047cc;
 }
 
 /* Mobile Accordion smooth height transition (pure CSS Grid) */

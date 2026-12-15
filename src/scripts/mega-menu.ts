@@ -15,26 +15,36 @@ export function initMegaMenu(): void {
   const mobileDrawer = document.getElementById('mobile-drawer');
 
   let closeTimer: number | null = null;
-  let hideHostTimer: number | null = null;
   let hideDrawerTimer: number | null = null;
+  let activeMenuId: string | null = null;
+
+  // Prime desktop mega-menu panels after initial paint so the very first hover glides smoothly without layout jerk
+  if (window.innerWidth >= 1024 && panelsHost && panelsHost.dataset.primed !== 'true') {
+    const prime = () => {
+      if (panelsHost.dataset.primed !== 'true') {
+        panelsHost.dataset.primed = 'true';
+      }
+    };
+    if ('requestIdleCallback' in window) {
+      (window as Window & { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(prime);
+    } else {
+      window.setTimeout(prime, 180);
+    }
+  }
 
   const clearTimers = () => {
     if (closeTimer !== null) {
       window.clearTimeout(closeTimer);
       closeTimer = null;
     }
-    if (hideHostTimer !== null) {
-      window.clearTimeout(hideHostTimer);
-      hideHostTimer = null;
-    }
   };
 
   const closeAll = () => {
     clearTimers();
+    activeMenuId = null;
 
     triggers.forEach((btn) => {
       btn.setAttribute('aria-expanded', 'false');
-      btn.classList.remove('text-[#2fd372]');
       const chevron = btn.querySelector<SVGElement>('[data-chevron]');
       if (chevron) chevron.style.transform = 'rotate(0deg)';
     });
@@ -45,39 +55,41 @@ export function initMegaMenu(): void {
     });
 
     backdrop?.classList.remove('is-open');
-
-    hideHostTimer = window.setTimeout(() => {
-      if (panelsHost) panelsHost.hidden = true;
-    }, 280);
   };
 
-  const scheduleClose = () => {
+  const scheduleClose = (delay = 70) => {
     if (closeTimer !== null) window.clearTimeout(closeTimer);
-    closeTimer = window.setTimeout(closeAll, 160);
+    closeTimer = window.setTimeout(closeAll, delay);
   };
 
   const openMenu = (id: string) => {
     clearTimers();
-    if (panelsHost) panelsHost.hidden = false;
+    activeMenuId = id;
+    if (panelsHost && panelsHost.dataset.primed !== 'true') {
+      panelsHost.dataset.primed = 'true';
+      void panelsHost.offsetHeight;
+    }
 
     triggers.forEach((btn) => {
       const isMatch = btn.dataset.megaTrigger === id;
       btn.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
-      btn.classList.toggle('text-[#2fd372]', isMatch);
       const chevron = btn.querySelector<SVGElement>('[data-chevron]');
       if (chevron) {
         chevron.style.transform = isMatch ? 'rotate(180deg)' : 'rotate(0deg)';
       }
     });
 
-    requestAnimationFrame(() => {
-      panels.forEach((panel) => {
-        const isMatch = panel.dataset.megaPanel === id;
-        panel.classList.toggle('is-open', isMatch);
-        panel.setAttribute('aria-hidden', isMatch ? 'false' : 'true');
-      });
-      backdrop?.classList.add('is-open');
+    panels.forEach((panel) => {
+      const isMatch = panel.dataset.megaPanel === id;
+      if (isMatch) {
+        panel.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => {
+          img.loading = 'eager';
+        });
+      }
+      panel.classList.toggle('is-open', isMatch);
+      panel.setAttribute('aria-hidden', isMatch ? 'false' : 'true');
     });
+    backdrop?.classList.add('is-open');
   };
 
   triggers.forEach((btn) => {
@@ -88,7 +100,7 @@ export function initMegaMenu(): void {
     });
 
     btn.addEventListener('mouseleave', () => {
-      if (window.innerWidth >= 1024) scheduleClose();
+      if (window.innerWidth >= 1024) scheduleClose(110);
     });
 
     btn.addEventListener('click', () => {
@@ -96,16 +108,62 @@ export function initMegaMenu(): void {
     });
   });
 
+  // Close when hovering direct nav links (like Careers) or brand logo
+  header.querySelectorAll<HTMLElement>('nav a:not([data-mega-trigger]), a[aria-label="Inceptives Digital Home"]').forEach((el) => {
+    el.addEventListener('mouseenter', () => {
+      if (window.innerWidth >= 1024) closeAll();
+    });
+  });
+
   panels.forEach((panel) => {
-    panel.addEventListener('mouseenter', clearTimers);
-    panel.addEventListener('mouseleave', () => {
-      if (window.innerWidth >= 1024) scheduleClose();
+    const box = panel.querySelector<HTMLElement>('[data-mega-box]') ?? panel;
+    box.addEventListener('mouseenter', clearTimers);
+    box.addEventListener('mouseleave', (e) => {
+      if (window.innerWidth < 1024) return;
+      // If pointer went straight up into the header nav bar, allow smooth trigger switching; otherwise close immediately (0ms delay)
+      if (e.clientY <= box.getBoundingClientRect().top + 2) {
+        scheduleClose(60);
+      } else {
+        closeAll();
+      }
     });
     panel.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', closeAll);
     });
   });
 
+  // Guarantee immediate 0ms close whenever pointer moves outside trigger strip + active white box (left, right, bottom, or top)
+  document.addEventListener(
+    'mousemove',
+    (e) => {
+      if (!activeMenuId || window.innerWidth < 1024) return;
+      const activePanel = header.querySelector<HTMLElement>(`[data-mega-panel="${activeMenuId}"]`);
+      const box = activePanel?.querySelector<HTMLElement>('[data-mega-box]');
+      const nav = header.querySelector<HTMLElement>('nav');
+      if (!box || !nav) return;
+
+      const x = e.clientX;
+      const y = e.clientY;
+      const boxRect = box.getBoundingClientRect();
+      const navRect = nav.getBoundingClientRect();
+
+      const inBox = x >= boxRect.left && x <= boxRect.right && y >= boxRect.top - 14 && y <= boxRect.bottom;
+      const inNav = x >= navRect.left - 8 && x <= navRect.right + 8 && y >= 0 && y <= boxRect.top + 4;
+
+      if (!inBox && !inNav) {
+        closeAll();
+      }
+    },
+    { passive: true }
+  );
+
+  document.documentElement.addEventListener('mouseleave', () => {
+    if (activeMenuId) closeAll();
+  });
+
+  backdrop?.addEventListener('mouseenter', () => {
+    if (window.innerWidth >= 1024) closeAll();
+  });
   backdrop?.addEventListener('click', closeAll);
 
   // Mobile Drawer

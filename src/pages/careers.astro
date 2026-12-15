@@ -1,23 +1,22 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import GetInTouch from '@components/layout/GetInTouch.astro';
-import { assetExists } from '@/utils/assetExists';
 
 const DISCIPLINES = [
   {
     num: '01',
     title: 'Graphics Design',
     description:
-      'Creative designs crafted to build strong brand identities, communicate ideas and deliver visually engaging experiences.',
+      'Creative Designs Crafted To Build Strong Brand Identities, Communicate Ideas And Deliver Visually Engaging Experiences.',
     tags: [
       'Packaging Design',
       'Infographic Design',
-      'Print Design',
-      'Digital Design',
       'Illustration',
       'Brand Identity Design',
+      'Print Design',
+      'Digital Design',
     ],
-    image: '/images/careers/discipline-01.webp',
+    image: '/images/careers/discipline-workstation.webp?v=2',
     href: '#get-in-touch',
     defaultOpen: true,
   },
@@ -25,44 +24,44 @@ const DISCIPLINES = [
     num: '02',
     title: 'Mobile Application Development',
     description:
-      'Build native and cross-platform mobile experiences engineered for performance, reliability, and intuitive usability.',
+      'Build Native And Cross-Platform Mobile Experiences Engineered For High Performance, Reliability, And Intuitive Everyday Usability.',
     tags: [
       'Android App Development',
       'iOS App Development',
       'Flutter App Development',
       'React Native App Development',
     ],
-    image: '/images/careers/discipline-02.webp',
+    image: '/images/company/topic-04.webp?v=2',
     href: '#get-in-touch',
   },
   {
     num: '03',
     title: 'Website Development',
     description:
-      'Architect scalable web applications and modern frontend systems powered by resilient APIs and clean engineering.',
+      'Architect Scalable Web Applications And Modern Frontend Systems Powered By Resilient APIs, Clean Code, And Enterprise Security.',
     tags: [
       'React JS Development',
       'Angular JS Development',
       'Laravel Development',
       'VueJS Development',
     ],
-    image: '/images/careers/discipline-03.webp',
+    image: '/images/insights/brief-02.webp?v=2',
     href: '#get-in-touch',
   },
   {
     num: '04',
     title: 'UX/UI Design',
     description:
-      'Shape human-centered digital products through research, interaction design, prototyping, and visual craft.',
+      'Shape Human-Centered Digital Products Through User Research, Interaction Design, Rapid Prototyping, And Cohesive Visual Systems.',
     tags: [
       'User Research',
       'User Personas',
+      'Usability Testing',
       'Wireframing',
       'Prototyping',
-      'Usability Testing',
       'Visual Design',
     ],
-    image: '/images/careers/discipline-04.webp',
+    image: '/images/insights/brief-01.webp?v=2',
     href: '#get-in-touch',
   },
 ];
@@ -80,109 +79,169 @@ const careersSchema = {
 <BaseLayout
   title="Careers | Inceptives Digital"
   description="Work at the intersection of applied AI, digital product engineering, cloud infrastructure and enterprise modernization."
+  lcpImage="/images/careers/hero-team.webp"
   schema={careersSchema}
 >
-  <!-- 1. Split Hero -->
-  <section class="bg-white py-16 lg:py-24">
+  <!-- 1. Split Hero (Exact Figma Trapezoid Mask + "Get Hired" Brush Badge on #f4f4f4) -->
+  <section class="bg-[#f4f4f4] py-12 lg:py-16 min-[1700px]:py-20 overflow-x-clip">
     <div class="site-container">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-center">
+        <!-- Left Copy -->
         <div class="lg:col-span-6">
-          <h1 class="text-[36px] sm:text-[48px] lg:text-[62px] font-bold leading-[1.08] tracking-[0.01em] text-[#1d2026]">
-            Build The Systems That Move Enterprises Forward
+          <h1 class="text-[36px] sm:text-[48px] lg:text-[52px] xl:text-[58px] min-[1700px]:text-[64px] font-bold leading-[1.1] tracking-[0.01em] text-black">
+            Build The Systems
+            <br />
+            That Move Enterprises
+            <br />
+            Forward
           </h1>
-          <p class="figma-subtitle mt-6 max-w-[700px]">
-            Work at the intersection of applied AI, digital product engineering, cloud
-            infrastructure and enterprise modernization. Bring curiosity, technical depth and a
-            commitment to building technology that serves real people and organizations.
+          <p class="mt-5 max-w-[580px] text-[15px] xl:text-[16px] leading-[1.6] text-[#2a2e36]">
+            Work At The Intersection Of Applied AI, Digital Product Engineering, Cloud
+            Infrastructure And Enterprise Modernization. Bring Curiosity, Technical Depth And A
+            Commitment To Building Technology That Serves Real People And Organizations.
           </p>
-          <div class="mt-9 flex flex-wrap gap-4">
+          <div class="mt-8 flex flex-wrap gap-4">
             <a
               href="#disciplines"
-              class="inline-flex h-[54px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+              class="inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[14px] font-medium text-white"
             >
               Explore Career Paths
             </a>
             <a
               href="#get-in-touch"
-              class="inline-flex h-[54px] items-center justify-center rounded-[8px] border border-black/15 bg-white px-7 text-[15px] font-medium text-black"
+              class="inline-flex h-[48px] items-center justify-center rounded-[8px] border border-[#0047cc]/40 bg-transparent px-7 text-[14px] font-medium text-black"
             >
               Express Your Interest
             </a>
           </div>
         </div>
 
+        <!-- Right Pre-Shaped Photo + Get Hired Brush Badge -->
         <div class="lg:col-span-6">
-          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-[#e5e7eb]">
-            {assetExists('/images/careers/hero-team.webp') && (
-              <img
-                src="/images/careers/hero-team.webp"
-                alt="Inceptives Digital Engineering Culture"
-                width="840"
-                height="565"
-                loading="eager"
-                decoding="sync"
-                class="h-full w-full object-cover"
-              />
-            )}
+          <div class="relative mx-auto w-full max-w-[840px] aspect-[840/566]">
+            <img
+              src="/images/careers/hero-team.webp"
+              alt="Inceptives Digital collaborative engineering team"
+              width="840"
+              height="566"
+              loading="eager"
+              decoding="sync"
+              fetchpriority="high"
+              class="h-full w-full object-contain"
+            />
+
+            <!-- Exact Figma "Get Hired" Brush Badge -->
+            <img
+              src="/images/careers/get-hired-badge.webp?v=2"
+              alt="Get Hired"
+              width="658"
+              height="384"
+              loading="eager"
+              decoding="async"
+              class="pointer-events-none absolute top-[-5.5%] left-[11%] z-10 w-[39%] h-auto object-contain select-none"
+            />
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Disciplines List (01 - 04) -->
-  <section id="disciplines" class="bg-[#f4f5f6] py-20 lg:py-28">
+  <!-- 2. Find The Discipline Where Your Expertise Can Make A Difference (Interactive Smooth Accordion on #f4f4f4) -->
+  <section id="disciplines" class="bg-[#f4f4f4] py-16 lg:py-24">
     <div class="site-container">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-10 lg:mb-14">
         <div class="lg:col-span-6">
-          <h2 class="figma-h2 max-w-[672px]">
-            Find The Discipline Where Your Expertise Can Make A Difference
+          <h2 class="figma-h2">
+            Find The Discipline Where Your
+            <br />
+            Expertise Can Make A Difference
           </h2>
         </div>
-        <div class="lg:col-span-6">
-          <p class="figma-subtitle max-w-[700px]">
-            Explore engineering, design and advisory disciplines. These are areas of professional
-            interest, not advertised vacancies.
+        <div class="lg:col-span-6 lg:flex lg:justify-end">
+          <p class="max-w-[540px] text-[14px] xl:text-[15px] leading-[1.6] text-[#2a2e36]">
+            Explore Engineering, Design And Advisory Disciplines. These Are Areas Of Professional
+            Interest, Not Advertised Vacancies.
           </p>
         </div>
       </div>
 
-      <div class="space-y-6">
-        {DISCIPLINES.map((disc) => (
-          <article class="rounded-[22px] bg-white p-7 sm:p-10">
-            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6">
-              <div class="flex items-start gap-5 sm:gap-8 flex-1">
-                <span class="font-mono-label text-[16px] font-semibold text-[#1ec760] pt-1.5 shrink-0">
-                  {disc.num}
-                </span>
-                <div class="flex-1">
-                  <h3 class="text-[24px] lg:text-[30px] font-bold leading-[1.2] tracking-[0.01em] text-black">
-                    {disc.title}
-                  </h3>
-
-                  <div class="mt-5 flex flex-wrap gap-2.5">
-                    {disc.tags.map((tag) => (
-                      <span class="rounded-[8px] border border-black/[0.08] bg-white px-4 py-2 text-[14px] text-black">
-                        {tag}
-                      </span>
-                    ))}
+      <div id="careers-discipline-accordion" class="space-y-5">
+        {DISCIPLINES.map((disc) => {
+          const isOpen = Boolean(disc.defaultOpen);
+          return (
+            <article
+              data-career-card
+              data-open={isOpen ? 'true' : 'false'}
+              class="career-card rounded-[24px] border border-black/[0.08] bg-white px-6 sm:px-10 lg:px-12 pt-8 lg:pt-10 overflow-hidden cursor-pointer transition-[padding,border-color,background-color] duration-400"
+            >
+              <!-- Top Header Row (Number + Title + Learn More Pill) -->
+              <div
+                data-career-toggle
+                role="button"
+                tabindex="0"
+                aria-expanded={isOpen ? 'true' : 'false'}
+                class="outline-none"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <div class="flex items-baseline gap-4 sm:gap-6">
+                    <span class="text-[18px] lg:text-[20px] font-bold leading-none text-black w-7 shrink-0">
+                      {disc.num}
+                    </span>
+                    <h3 class="text-[22px] sm:text-[28px] lg:text-[34px] font-bold leading-[1.2] tracking-[0.01em] text-black">
+                      {disc.title}
+                    </h3>
                   </div>
 
-                  <p class="mt-5 max-w-[810px] text-[16px] leading-[1.6] text-[#333842]">
-                    {disc.description}
-                  </p>
+                  <a
+                    href={disc.href}
+                    data-career-cta
+                    class="inline-flex h-[42px] shrink-0 items-center gap-3 rounded-full bg-[#003cc5] pl-5 pr-1.5 text-[13.5px] font-medium text-white"
+                  >
+                    <span>Learn More<span class="sr-only"> about {disc.title}</span></span>
+                    <span
+                      aria-hidden="true"
+                      class="flex h-[32px] w-[32px] items-center justify-center rounded-full bg-white text-[#003cc5]"
+                    >
+                      <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
+                        <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+
+                <!-- Skill Tags Row -->
+                <div class="mt-5 pl-0 sm:pl-[52px] flex flex-wrap gap-2.5 sm:gap-3 max-w-[920px]">
+                  {disc.tags.map((tag) => (
+                    <span class="rounded-full border border-black/[0.08] bg-[#f7f7f8] px-4 sm:px-5 py-2 text-[13px] sm:text-[14px] font-normal text-[#111318]">
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
 
-              <a
-                href={disc.href}
-                class="inline-flex h-[46px] shrink-0 items-center justify-center rounded-[8px] bg-[#0047cc] px-6 text-[14px] font-medium text-white self-start"
-              >
-                Learn More<span class="sr-only"> about {disc.title}</span>
-              </a>
-            </div>
-          </article>
-        ))}
+              <!-- Smoothly Expanding Body + Bottom-to-Top Image Transition -->
+              <div class="career-acc-body" data-career-body data-open={isOpen ? 'true' : 'false'}>
+                <div class="career-acc-inner pl-0 sm:pl-[52px] lg:pr-[52px]">
+                  <p class="career-acc-desc pt-6 max-w-[680px] text-[14px] xl:text-[15px] leading-[1.6] text-[#2a2e36]">
+                    {disc.description}
+                  </p>
+
+                  <div class="career-acc-img-wrap mt-7 overflow-hidden rounded-t-[20px]">
+                    <img
+                      src={disc.image}
+                      alt={disc.title}
+                      width="1353"
+                      height="378"
+                      loading={isOpen ? 'eager' : 'lazy'}
+                      decoding="async"
+                      class="career-acc-img h-[210px] sm:h-[290px] lg:h-[360px] w-full object-cover grayscale"
+                    />
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -190,3 +249,126 @@ const careersSchema = {
   <!-- 3. Get In Touch -->
   <GetInTouch formId="careers-get-in-touch" formName="Careers Interest Form" />
 </BaseLayout>
+
+<style>
+  /* Collapsed card keeps bottom padding; expanded card lets photo sit flush against bottom border */
+  .career-card[data-open='false'] {
+    padding-bottom: 2rem;
+  }
+
+  @media (min-width: 1024px) {
+    .career-card[data-open='false'] {
+      padding-bottom: 2.5rem;
+    }
+  }
+
+  .career-card[data-open='true'] {
+    padding-bottom: 0;
+  }
+
+  /* Smooth CSS Grid height accordion */
+  .career-acc-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .career-acc-body[data-open='true'] {
+    grid-template-rows: 1fr;
+  }
+
+  .career-acc-inner {
+    overflow: hidden;
+  }
+
+  .career-acc-desc {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition:
+      opacity 360ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 380ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .career-acc-body[data-open='true'] .career-acc-desc {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 440ms cubic-bezier(0.16, 1, 0.3, 1) 60ms,
+      transform 460ms cubic-bezier(0.16, 1, 0.3, 1) 60ms;
+  }
+
+  /* Image glides smoothly from bottom to top when tab opens */
+  .career-acc-img {
+    opacity: 0;
+    transform: translate3d(0, 64px, 0);
+    will-change: transform, opacity;
+    transition:
+      opacity 340ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 380ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .career-acc-body[data-open='true'] .career-acc-img {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 560ms cubic-bezier(0.16, 1, 0.3, 1) 80ms,
+      transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .career-acc-body,
+    .career-acc-desc,
+    .career-acc-img {
+      transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+  }
+</style>
+
+<script>
+  function initCareersDisciplines() {
+    const root = document.getElementById('careers-discipline-accordion');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-career-card]'));
+
+    const activateCard = (target: HTMLElement) => {
+      const alreadyOpen = target.dataset.open === 'true';
+      if (alreadyOpen) return;
+
+      const targetImg = target.querySelector<HTMLImageElement>('img.career-acc-img');
+      if (targetImg) targetImg.loading = 'eager';
+
+      cards.forEach((card) => {
+        const isMatch = card === target;
+        card.dataset.open = isMatch ? 'true' : 'false';
+        const toggle = card.querySelector<HTMLElement>('[data-career-toggle]');
+        const body = card.querySelector<HTMLElement>('[data-career-body]');
+        toggle?.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
+        if (body) body.dataset.open = isMatch ? 'true' : 'false';
+      });
+    };
+
+    cards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement | null;
+        if (target?.closest('[data-career-cta]')) return;
+        activateCard(card);
+      });
+
+      const toggle = card.querySelector<HTMLElement>('[data-career-toggle]');
+      toggle?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const target = e.target as HTMLElement | null;
+          if (target?.closest('[data-career-cta]')) return;
+          e.preventDefault();
+          activateCard(card);
+        }
+      });
+    });
+  }
+
+  initCareersDisciplines();
+</script>

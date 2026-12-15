@@ -142,18 +142,6 @@ const allSchemas = [globalOrganizationSchema, globalWebsiteSchema, ...pageSchema
 
     <Footer />
 
-    <!-- Lightweight LiveChat Facade Button (loads real LiveChat only on click) -->
-    <button
-      type="button"
-      id="livechat-facade-btn"
-      aria-label="Open Live Chat"
-      class="fixed bottom-5 right-5 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-black text-white shadow-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2fd372] cursor-pointer"
-    >
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-      </svg>
-    </button>
-
     <!-- Core Lightweight Scripts (Lenis desktop-only, Scroll Reveal, Lazy Video, Delayed Tracking) -->
     <script>
       import { initSmoothScroll } from '@scripts/smooth-scroll';
@@ -162,6 +150,22 @@ const allSchemas = [globalOrganizationSchema, globalWebsiteSchema, ...pageSchema
       import { initDelayedTracking } from '@scripts/tracking';
 
       function bootPage() {
+        document.addEventListener(
+          'error',
+          (e) => {
+            const img = e.target as HTMLImageElement | null;
+            if (!img || img.tagName !== 'IMG' || img.dataset.retried) return;
+            const src = img.getAttribute('src');
+            if (!src || !src.startsWith('/')) return;
+            img.dataset.retried = '1';
+            window.setTimeout(() => {
+              const sep = src.includes('?') ? '&' : '?';
+              img.src = `${src}${sep}r=1`;
+            }, 800);
+          },
+          true,
+        );
+
         requestAnimationFrame(() => {
           initReveal();
           window.setTimeout(() => {

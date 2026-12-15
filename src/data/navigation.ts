@@ -11,6 +11,7 @@ export interface MegaMenuColumn {
 
 export interface SpotlightCard {
   title: string;
+  description?: string;
   href: string;
   image: string;
   ctaLabel?: string;
@@ -20,7 +21,7 @@ export interface MegaMenuConfig {
   id: string;
   label: string;
   href: string;
-  spotlightVariant: 'full-bleed' | 'stacked-cards';
+  spotlightVariant: 'full-bleed' | 'stacked-cards' | 'feature-card';
   columns: MegaMenuColumn[];
   spotlights: SpotlightCard[];
 }
@@ -92,7 +93,7 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
       {
         title: 'Strategies for Executive AI Adoption in Generative AI Business Operations',
         href: '/insights',
-        image: '/images/mega-menu/ai-spotlight-2.webp',
+        image: '/images/mega-menu/ai-spotlight-2.webp?v=2',
       },
     ],
   },
@@ -176,7 +177,7 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
     id: 'platforms',
     label: 'Platforms',
     href: '/platforms',
-    spotlightVariant: 'stacked-cards',
+    spotlightVariant: 'feature-card',
     columns: [
       {
         heading: 'Cloud Computing',
@@ -226,10 +227,12 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
     ],
     spotlights: [
       {
-        title: 'Modernizing Enterprise Platforms with Cloud-Native AI Architectures',
-        href: '/insights',
-        image: '/images/mega-menu/platforms-spotlight.webp',
-        ctaLabel: 'Read more',
+        title: 'Agentic AI &\nGenerative Systems',
+        description:
+          'Engineer intelligent agents and generative AI applications capable of contextual reasoning, task execution, and workflow orchestration.',
+        href: '/artificial-intelligence#generative-ai-development',
+        image: '/images/home/ai-agentic.webp',
+        ctaLabel: 'Read More',
       },
     ],
   },
@@ -237,7 +240,7 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
     id: 'industries',
     label: 'Industries',
     href: '/industries',
-    spotlightVariant: 'stacked-cards',
+    spotlightVariant: 'feature-card',
     columns: [
       {
         heading: 'Healthcare & Public Services',
@@ -285,10 +288,12 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
     ],
     spotlights: [
       {
-        title: 'Industry-Specific AI Transformation Playbooks for Enterprise Leaders',
-        href: '/insights',
-        image: '/images/mega-menu/industries-spotlight.webp',
-        ctaLabel: 'Read more',
+        title: 'LLM & Machine\nLearning Engineering',
+        description:
+          'Develop domain-specific intelligence through large language models, predictive systems, and advanced machine learning architectures.',
+        href: '/artificial-intelligence#machine-learning-engineering',
+        image: '/images/home/ai-llm.webp',
+        ctaLabel: 'Read More',
       },
     ],
   },
@@ -296,7 +301,7 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
     id: 'insights',
     label: 'Insights',
     href: '/insights',
-    spotlightVariant: 'stacked-cards',
+    spotlightVariant: 'feature-card',
     columns: [
       {
         heading: 'Insights & Perspectives',
@@ -340,10 +345,12 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
     ],
     spotlights: [
       {
-        title: 'Turning Generative AI Into Measurable Results for Business Leaders',
-        href: '/insights#featured',
-        image: '/images/mega-menu/insights-spotlight.webp',
-        ctaLabel: 'Read more',
+        title: 'AI Strategy &\nAdvisory',
+        description:
+          'Identify high-value AI use cases, evaluate organizational readiness, and establish technically viable AI transformation roadmaps.',
+        href: '/artificial-intelligence#ai-strategy-consulting',
+        image: '/images/home/ai-strategy.webp',
+        ctaLabel: 'Read More',
       },
     ],
   },
@@ -351,12 +358,13 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
     id: 'company',
     label: 'Company',
     href: '/company',
-    spotlightVariant: 'stacked-cards',
+    spotlightVariant: 'full-bleed',
     columns: [
       {
         heading: 'About Inceptives',
         items: [
-          { label: 'Company Overview', href: '/about-us' },
+          { label: 'About Us', href: '/about-us' },
+          { label: 'Company Overview', href: '/company' },
           { label: 'Our Vision & Mission', href: '/about-us#vision-mission' },
           { label: 'Leadership', href: '/company#leadership' },
           { label: 'Our Approach', href: '/company#approach' },
@@ -382,10 +390,9 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
     ],
     spotlights: [
       {
-        title: 'Leading Your Company Into the AI Era: An Executive Playbook',
+        title: 'Leading Your Company Into the AI Era:\nAn Executive Playbook',
         href: '/insights',
         image: '/images/mega-menu/company-spotlight.webp',
-        ctaLabel: 'Read more',
       },
     ],
   },

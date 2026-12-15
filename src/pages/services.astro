@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
 import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
 import GetInTouch from '@components/layout/GetInTouch.astro';
 import { assetExists } from '@/utils/assetExists';
@@ -83,79 +83,100 @@ const CRITICAL_ENV_CARDS = [
 const GOVERNED_STEPS = [
   {
     num: '01',
-    title: 'Business objectives',
+    title: 'Business Objectives',
     description:
-      'Align executive strategy, revenue goals, and operational priorities into measurable technology outcomes.',
+      'Align Executive Strategy, Revenue Goals, And Operational Priorities Into Measurable Technology Outcomes.',
   },
   {
     num: '02',
-    title: 'Capability baseline',
+    title: 'Capability Baseline',
     description:
-      'The capability baseline is a snapshot of what the organization can do today, covering its business functions, technology systems, skills, and processes. It highlights strengths, gaps, and duplication, giving a factual starting point for planning change.',
+      'The Capability Baseline Is A Snapshot Of What The Organization Can Do Today, Covering Its Business Functions, Technology Systems, Skills, And Processes. It Highlights Strengths, Gaps, And Duplication, Giving A Factual Starting Point For Planning Change.',
     defaultOpen: true,
   },
   {
     num: '03',
-    title: 'Target architecture',
+    title: 'Target Architecture',
     description:
-      'Establish target application, data, integration, and cloud blueprints built for security and enterprise scale.',
+      'Establish Target Application, Data, Integration, And Cloud Blueprints Built For Security And Enterprise Scale.',
   },
   {
     num: '04',
-    title: 'Investment roadmap',
+    title: 'Investment Roadmap',
     description:
-      'Prioritize phased initiatives, delivery milestones, and governance controls tied directly to business value.',
+      'Prioritize Phased Initiatives, Delivery Milestones, And Governance Controls Tied Directly To Business Value.',
+  },
+];
+
+const APPLIED_ENV_STRIP = [
+  {
+    num: '01',
+    line1: 'Banking platform',
+    line2: 'strategy',
+    icon: '/icons/services/story-banking.webp',
+    numGreen: true,
+  },
+  {
+    num: '02',
+    line1: 'Healthcare IT',
+    line2: 'planning',
+    icon: '/icons/services/story-healthcare.webp',
+    numGreen: false,
+  },
+  {
+    num: '03',
+    line1: 'Public sector',
+    line2: 'modernization',
+    icon: '/icons/services/story-public.webp',
+    numGreen: true,
+  },
+  {
+    num: '04',
+    line1: 'Manufacturing',
+    line2: 'digital roadmaps',
+    icon: '/icons/services/story-manufacturing.webp',
+    numGreen: false,
   },
 ];
 
 const ARCHITECTURAL_ENABLERS = [
-  { title: 'Capability maps', image: '/images/services/enabler-01.webp' },
-  { title: 'Architecture decision records', image: '/images/services/enabler-02.webp' },
-  { title: 'Portfolio scoring', image: '/images/services/enabler-03.webp' },
-  { title: 'Technology roadmaps', image: '/images/services/enabler-04.webp' },
+  { line1: 'Capability', line2: 'Maps', posClass: 'sm:top-[18.6%] sm:left-[15%]' },
+  { line1: 'Architecture', line2: 'Decision Records', posClass: 'sm:top-[40.2%] sm:left-[9.5%]' },
+  { line1: 'Portfolio', line2: 'Scoring', posClass: 'sm:top-[61.8%] sm:left-[10%]' },
+  { line1: 'Technology', line2: 'Roadmaps', posClass: 'sm:top-[83.3%] sm:left-[16%]' },
 ];
 
 const VALUE_PILLARS = [
-  { title: 'Aligned investments', icon: '/icons/services/val-01.webp' },
-  { title: 'Defined modernization priorities', icon: '/icons/services/val-02.webp' },
-  { title: 'Clear ownership', icon: '/icons/services/val-03.webp' },
-  { title: 'Reduced portfolio complexity', icon: '/icons/services/val-04.webp' },
+  { lines: ['Aligned', 'Investments'], icon: '/icons/services/val-01.webp' },
+  { lines: ['Defined', 'Modernization', 'Priorities'], icon: '/icons/services/val-02.webp' },
+  { lines: ['Clear', 'Ownership'], icon: '/icons/services/val-03.webp' },
+  { lines: ['Reduced Portfolio', 'Complexity'], icon: '/icons/services/val-04.webp' },
 ];
 
-const CONTINUE_EXPLORING = [
+const CONTINUE_EXPLORING_TOP = [
   {
     title: 'Technology Strategy',
     description:
-      'Define a business-aligned technology portfolio through capability mapping, architecture assessment, AI readiness and investment governance.',
+      'Define A Business-Aligned Technology Portfolio Through Capability Mapping, Architecture Assessment, AI Readiness And Investment Governance',
     href: '#technology-strategy',
+    image: '/images/services/enabler-01.webp',
+    textMaxW: 'max-w-[260px]',
   },
   {
     title: 'Enterprise Architecture',
     description:
-      'Establish application, data, integration and infrastructure blueprints that align technology standards with security, resilience and organizational objectives.',
+      'Establish Application, Data, Integration And Infrastructure Blueprints That Align Technology Standards With Security, Resilience And Organizational Objectives.',
     href: '#enterprise-architecture',
+    image: '/images/services/enabler-02.webp',
+    textMaxW: 'max-w-[270px]',
   },
   {
     title: 'Business Process Optimization',
     description:
-      'Identify operational bottlenecks, redesign workflows and integrate process analytics, intelligent automation and measurable service controls.',
+      'Identify Operational Bottlenecks, Redesign Workflows And Integrate Process Analytics, Intelligent Automation And Measurable Service Controls',
     href: '#business-process-optimization',
-  },
-  {
-    title: 'Beyond generative AI: The emergence of the agentic enterprise',
-    description:
-      'As artificial intelligence evolves from content generation to goal-oriented execution, enterprises are exploring new operating models built around autonomous agents, contextual reasoning, and governed workflow orchestration.',
-    href: '/artificial-intelligence',
-  },
-  {
-    title: 'Technology in action',
-    description: 'Explore the existing illustrative solution portfolio.',
-    href: '/insights#case-studies',
-  },
-  {
-    title: 'Strategy & Consulting',
-    description: 'View all services within this practice.',
-    href: '#technology-strategy',
+    image: '/images/services/enabler-03.webp',
+    textMaxW: 'max-w-[330px]',
   },
 ];
 
@@ -171,36 +192,54 @@ const servicesSchema = {
 <BaseLayout
   title="Services | Inceptives Digital"
   description="Define a business-aligned technology portfolio through capability mapping, architecture assessment, AI readiness and investment governance."
-  lcpImage="/images/services/hero-bg.webp"
+  lcpImage="/images/ai/hero-bg.webp"
   schema={servicesSchema}
 >
-  <!-- 1. Hero Banner -->
+  <!-- 1. Hero Banner (Autoplay Video Background + Exact Figma 3-Line Heading) -->
   <section class="relative flex min-h-[560px] lg:min-h-[680px] items-center overflow-hidden bg-[#16191f] text-white">
-    <img
-      src="/images/services/hero-bg.webp"
-      alt=""
-      width="1920"
-      height="720"
-      loading="eager"
-      decoding="sync"
-      fetchpriority="high"
-      class="absolute inset-0 h-full w-full object-cover"
-    />
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/ai/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="720"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/ai/hero-bg.mp4"
+        posterSrc="/images/ai/hero-bg.webp"
+        alt="Enterprise technology strategy background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-black/55" aria-hidden="true" />
+    </div>
     <div class="site-container relative z-10 py-20">
-      <div class="max-w-[780px]">
-        <h1 class="text-[36px] sm:text-[48px] lg:text-[62px] font-bold leading-[1.1] tracking-[0.01em] text-white">
-          Aligning Enterprise Technology Investments With Architectural Direction.
+      <div class="max-w-[980px]">
+        <h1 class="text-[36px] sm:text-[48px] lg:text-[62px] font-bold leading-[1.12] tracking-[0.01em] text-white">
+          Aligning Enterprise
+          <br />
+          Technology <span class="hero-accent-gradient">Investments</span>
+          <br />
+          With Architectural <span class="hero-accent-gradient">Direction.</span>
         </h1>
-        <p class="mt-6 max-w-[672px] text-[16px] lg:text-[19px] leading-[1.55] text-white/90">
-          Define a business-aligned technology portfolio through capability mapping, architecture
-          assessment, AI readiness and investment governance.
+        <p class="mt-5 max-w-[540px] text-[15px] lg:text-[17px] leading-[1.55] text-white/90">
+          Define A Business-Aligned Technology Portfolio Through Capability Mapping, Architecture
+          Assessment, AI Readiness And Investment Governance.
         </p>
-        <div class="mt-9">
+        <div class="mt-8">
           <a
             href="#technology-strategy"
-            class="inline-flex h-[54px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+            class="inline-flex h-[50px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
           >
-            Explore Technology Strategy
+            <span>Explore Technology Strategy</span>
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
           </a>
         </div>
       </div>
@@ -229,13 +268,13 @@ const servicesSchema = {
             Learn More<span class="sr-only"> about Capability Mapping</span>
           </a>
         </div>
-        <div class="lg:col-span-6 lg:mr-[calc(50%-50vw)]">
-          <div class="h-[260px] sm:h-[320px] lg:h-[350px] xl:h-[380px] w-full overflow-hidden rounded-[20px] lg:rounded-r-none">
+        <div class="lg:col-span-6 lg:-mr-[max(var(--container-px),calc((100vw-var(--container-max))/2))]">
+          <div class="aspect-[918/414] w-full overflow-hidden rounded-[20px] lg:rounded-r-none">
             <img
               src="/images/services/capability-mapping.webp"
               alt="Capability mapping"
-              width="960"
-              height="380"
+              width="918"
+              height="414"
               loading="lazy"
               decoding="async"
               class="h-full w-full object-cover object-center"
@@ -255,43 +294,44 @@ const servicesSchema = {
         Around The Globe
       </h2>
 
-      <div class="mr-[calc(50%-50vw)]">
-        <EmblaSlider id="services-success-slider" align="start">
-          {SUCCESS_CARDS.map((card) => (
-            <div class="flex-[0_0_84%] sm:flex-[0_0_46%] lg:flex-[0_0_29.5%] pr-5">
-              <article class="service-story-card group relative flex min-h-[285px] flex-col justify-between overflow-hidden rounded-[16px] border border-black/[0.06] bg-[#f1f2f4] p-7 cursor-pointer">
-                <div
-                  class="service-story-hover-bg absolute inset-0 opacity-0 transition-opacity duration-350 ease-out group-hover:opacity-100"
-                  aria-hidden="true"
-                />
+      <div
+        id="services-success-rail"
+        class="services-success-rail mr-[calc(50%-50vw)] flex gap-5 overflow-x-auto pr-8 select-none cursor-grab active:cursor-grabbing"
+      >
+        {SUCCESS_CARDS.map((card) => (
+          <div class="w-[84%] sm:w-[46%] lg:w-[29.5%] shrink-0">
+            <article class="service-story-card group relative flex min-h-[285px] flex-col justify-between overflow-hidden rounded-[16px] border border-black/[0.06] bg-[#f1f2f4] p-7">
+              <div
+                class="service-story-hover-bg absolute inset-0 opacity-0 transition-opacity duration-350 ease-out group-hover:opacity-100"
+                aria-hidden="true"
+              />
 
-                <span class="relative z-10 text-[18px] font-bold leading-none text-black">
-                  {card.num}
-                </span>
+              <span class="relative z-10 text-[18px] font-bold leading-none text-black">
+                {card.num}
+              </span>
 
-                <div class="relative z-10 mt-8 flex items-end justify-between gap-3">
-                  <div class="max-w-[85%]">
-                    <h3 class="text-[18px] xl:text-[20px] font-bold leading-[1.3] text-black">
-                      {card.title}
-                    </h3>
-                    <p class="mt-2.5 text-[13px] xl:text-[14px] leading-[1.55] text-[#2a2e36]">
-                      {card.description}
-                    </p>
-                  </div>
-
-                  <span
-                    aria-hidden="true"
-                    class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e2e4e8] text-black transition-colors duration-300 group-hover:bg-white"
-                  >
-                    <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
-                      <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  </span>
+              <div class="relative z-10 mt-8 flex items-end justify-between gap-3">
+                <div class="max-w-[85%]">
+                  <h3 class="text-[18px] xl:text-[20px] font-bold leading-[1.3] text-black">
+                    {card.title}
+                  </h3>
+                  <p class="mt-2.5 text-[13px] xl:text-[14px] leading-[1.55] text-[#2a2e36]">
+                    {card.description}
+                  </p>
                 </div>
-              </article>
-            </div>
-          ))}
-        </EmblaSlider>
+
+                <span
+                  aria-hidden="true"
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e2e4e8] text-black transition-colors duration-300 group-hover:bg-white"
+                >
+                  <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
+                    <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              </div>
+            </article>
+          </div>
+        ))}
       </div>
     </div>
   </section>
@@ -374,162 +414,421 @@ const servicesSchema = {
     </div>
   </section>
 
-  <!-- 6. From Technical Requirements To Governed Implementation (Interactive Accordion) -->
-  <section class="bg-white py-20 lg:py-24">
-    <div class="site-container">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-14">
+  <!-- 6. From Technical Requirements To Governed Implementation (Exact Figma 2-Column Interactive Split) -->
+  <section class="bg-[#f4f5f6] pt-20 lg:pt-24">
+    <div class="site-container pb-12 lg:pb-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div class="lg:col-span-6">
-          <h2 class="figma-h2 max-w-[590px]">
-            From Technical Requirements To Governed Implementation
+          <h2 class="figma-h2">
+            From Technical Requirements To
+            <br class="hidden sm:inline" />
+            Governed Implementation
           </h2>
         </div>
-        <div class="lg:col-span-6">
-          <p class="figma-subtitle max-w-[624px]">
-            A conceptual architecture for Technology Strategy. Final design depends on the
-            enterprise environment, security requirements and workload.
+        <div class="lg:col-span-6 lg:flex lg:justify-end">
+          <p class="max-w-[560px] text-[15px] xl:text-[16px] leading-[1.6] text-[#2a2e36]">
+            A Conceptual Architecture For Technology Strategy. Final Design Depends On The
+            Enterprise Environment, Security Requirements And Workload.
           </p>
         </div>
       </div>
+    </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        <div class="lg:col-span-5">
-          <div class="w-full overflow-hidden">
-            <img
-              src="/images/services/governed-implementation.webp"
-              alt="Governed implementation"
-              width="680"
-              height="510"
-              loading="lazy"
-              decoding="async"
-              class="h-auto w-full object-contain"
-            />
+    <div class="border-t border-black/10">
+      <div class="site-container">
+        <div
+          id="governed-impl-tabs"
+          class="grid grid-cols-1 lg:grid-cols-12"
+        >
+          <!-- Left Visual Column with Step Number + Centered Green Bar Chart -->
+          <div class="lg:col-span-6 lg:border-r lg:border-black/10 py-12 lg:py-16 lg:pr-12 flex flex-col justify-between min-h-[380px] lg:min-h-[460px]">
+            <span
+              id="governed-step-num"
+              class="text-[28px] lg:text-[32px] font-bold leading-none text-[#2a2e36] transition-opacity duration-250"
+            >
+              02
+            </span>
+
+            <div class="my-auto flex items-center justify-center py-10">
+              <img
+                id="governed-step-graphic"
+                src="/icons/services/governed-chart.webp"
+                alt="Conceptual architecture stage visual"
+                width="260"
+                height="200"
+                loading="lazy"
+                decoding="async"
+                class="w-[210px] sm:w-[250px] h-auto object-contain transition-opacity duration-250"
+              />
+            </div>
           </div>
-        </div>
-        <div class="lg:col-span-7 divide-y divide-black/10">
-          {GOVERNED_STEPS.map((step) => (
-            <details open={step.defaultOpen} class="group py-6 first:pt-0">
-              <summary class="flex items-center justify-between gap-4 list-none cursor-pointer">
-                <div class="flex items-center gap-5">
-                  <span class="font-mono-label text-[16px] font-semibold text-[#0047cc]">{step.num}</span>
-                  <h3 class="figma-card-h3">{step.title}</h3>
+
+          <!-- Right Interactive Steps List -->
+          <div class="lg:col-span-6 py-12 lg:py-16 lg:pl-14 xl:pl-20 flex flex-col justify-center space-y-6">
+            {GOVERNED_STEPS.map((step) => {
+              const isDefault = Boolean(step.defaultOpen);
+              return (
+                <div data-gov-item data-num={step.num} data-active={isDefault ? 'true' : 'false'}>
+                  <button
+                    type="button"
+                    data-gov-btn
+                    aria-expanded={isDefault ? 'true' : 'false'}
+                    class:list={[
+                      'w-full text-left text-[24px] lg:text-[28px] font-bold leading-[1.25] tracking-[0.01em] transition-colors duration-250 cursor-pointer',
+                      isDefault ? 'text-[#00d455]' : 'text-black',
+                    ]}
+                  >
+                    {step.title}
+                  </button>
+                  <div
+                    data-gov-body
+                    class="accordion-content"
+                    data-open={isDefault ? 'true' : 'false'}
+                  >
+                    <div class="accordion-inner">
+                      <p class="pt-3 max-w-[580px] text-[15px] xl:text-[16px] leading-[1.6] text-[#2a2e36]">
+                        {step.description}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-                <span class="text-[22px] leading-none text-black/60">+</span>
-              </summary>
-              <p class="mt-4 pl-11 text-[16px] leading-[1.6] text-[#333842]">{step.description}</p>
-            </details>
-          ))}
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. Engineering Tools & Architectural Enablers -->
-  <section id="business-process-optimization" class="bg-[#f4f5f6] py-20 lg:py-24">
+  <!-- 6b. Applied Capabilities Across Business-Critical Environments (4-Column Isometric Strip — Exact Figma Screenshot) -->
+  <section class="bg-[#f8f9fa] py-20 lg:py-24">
     <div class="site-container">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-6">
-          <h2 class="figma-h2 max-w-[720px]">
-            Engineering Tools And Architectural Enablers
+      <h2 class="figma-h2 mx-auto max-w-[760px] text-center mb-12 lg:mb-14">
+        Applied capabilities across
+        <br />
+        business-critical environments
+      </h2>
+
+      <div class="env-strip-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 overflow-hidden rounded-[14px] bg-[#f1f2f4] divide-y sm:divide-y-0 lg:divide-x divide-black/[0.06]">
+        {APPLIED_ENV_STRIP.map((item) => (
+          <article class="env-strip-card relative flex min-h-[300px] lg:min-h-[340px] flex-col justify-between p-7 lg:p-8 transition-colors duration-300">
+            <span
+              class="env-strip-bar pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#00c853] opacity-0 transition-opacity duration-300"
+              aria-hidden="true"
+            />
+            <span
+              class:list={[
+                'text-[14px] font-bold leading-none',
+                item.numGreen ? 'text-[#0e7a34]' : 'text-[#737882]',
+              ]}
+            >
+              {item.num}
+            </span>
+
+            <div class="my-8 flex items-center justify-center">
+              {assetExists(item.icon) && (
+                <img
+                  src={item.icon}
+                  alt={`${item.line1} ${item.line2}`}
+                  width="180"
+                  height="130"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-[115px] lg:h-[130px] w-auto object-contain"
+                />
+              )}
+            </div>
+
+            <h3 class="text-[18px] xl:text-[20px] font-medium leading-[1.35] text-[#111318]">
+              {item.line1}
+              <br />
+              {item.line2}
+            </h3>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Engineering Tools & Architectural Enablers (Exact Figma Screenshot) -->
+  <section id="business-process-optimization" class="bg-[#f4f5f6] py-20 lg:py-24 overflow-x-clip">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div class="lg:col-span-5">
+          <h2 class="figma-h2">
+            Engineering Tools
+            <br />
+            And Architectural Enablers
           </h2>
-          <p class="figma-subtitle mt-6 max-w-[680px]">
-            Illustrative technologies and delivery methods, selected according to the engagement. We
-            combine structured architectural frameworks, strategic assessment tools, and proven
-            engineering methodologies to evaluate enterprise capabilities, guide technology
-            investments, and establish actionable transformation roadmaps aligned with business
-            objectives.
+          <p class="mt-5 max-w-[540px] text-[15px] xl:text-[16px] leading-[1.65] text-[#2a2e36]">
+            Illustrative Technologies And Delivery Methods, Selected According To The Engagement. We
+            Combine Structured Architectural Frameworks, Strategic Assessment Tools, And Proven
+            Engineering Methodologies To Evaluate Enterprise Capabilities, Guide Technology
+            Investments, And Establish Actionable Transformation Roadmaps Aligned With Business
+            Objectives.
           </p>
           <a
             href="#get-in-touch"
-            class="mt-8 inline-flex h-[52px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+            class="mt-7 inline-flex h-[48px] items-center justify-center rounded-[10px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
           >
             Explore Capabilities
           </a>
         </div>
-        <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {ARCHITECTURAL_ENABLERS.map((enabler) => (
-            <div class="relative flex min-h-[190px] items-start justify-start overflow-hidden rounded-[18px] bg-white p-7">
+
+        <div class="lg:col-span-7">
+          <div class="relative mx-auto w-full max-w-[680px] lg:ml-auto lg:mr-0 sm:aspect-[680/510]">
+            <!-- Curved Office Photo (right-aligned) -->
+            <div class="ml-auto w-full sm:w-[82%] sm:h-full flex items-center justify-end">
               <img
-                src={enabler.image}
-                alt=""
-                width="420"
-                height="240"
+                src="/images/services/governed-implementation.webp"
+                alt="Engineering tools and architectural enablers team"
+                width="763"
+                height="685"
                 loading="lazy"
                 decoding="async"
-                class="absolute inset-0 h-full w-full object-cover object-right"
+                class="w-full h-auto max-h-full object-contain rounded-r-[20px]"
               />
-              <p class="relative z-10 max-w-[210px] text-[20px] font-bold leading-[1.3] text-black">
-                {enabler.title}
-              </p>
             </div>
-          ))}
+
+            <!-- Thin Green Curved Arc + 4 Dots (Desktop/Tablet) -->
+            <svg
+              viewBox="0 0 680 510"
+              fill="none"
+              aria-hidden="true"
+              class="pointer-events-none hidden sm:block absolute inset-0 h-full w-full"
+            >
+              <defs>
+                <linearGradient id="enablerArcGrad" x1="0" y1="15" x2="0" y2="495" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00c853" stop-opacity="0" />
+                  <stop offset="16%" stop-color="#00c853" stop-opacity="0.55" />
+                  <stop offset="50%" stop-color="#00c853" stop-opacity="0.65" />
+                  <stop offset="84%" stop-color="#00c853" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#00c853" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M 114.5 15 A 352 352 0 0 0 114.5 495"
+                stroke="url(#enablerArcGrad)"
+                stroke-width="1.25"
+              />
+              <circle cx="58.5" cy="95" r="4.5" fill="#00c853" />
+              <circle cx="23.6" cy="205" r="4.5" fill="#00c853" />
+              <circle cx="25.2" cy="315" r="4.5" fill="#00c853" />
+              <circle cx="63.8" cy="425" r="4.5" fill="#00c853" />
+            </svg>
+
+            <!-- 4 Staggered White Floating Pill Cards -->
+            <div class="mt-6 grid grid-cols-1 gap-3 sm:mt-0 sm:block">
+              {ARCHITECTURAL_ENABLERS.map((enabler) => (
+                <div
+                  class:list={[
+                    'flex items-center gap-3.5 rounded-[14px] bg-white px-4 py-3 shadow-[0_12px_32px_rgba(15,23,42,0.10)] sm:absolute sm:z-10 sm:w-[240px] xl:w-[258px] sm:-translate-y-1/2',
+                    enabler.posClass,
+                  ]}
+                >
+                  <span
+                    class="h-[40px] w-[40px] shrink-0 rounded-[10px] bg-[#f2f3f5]"
+                    aria-hidden="true"
+                  />
+                  <p class="text-[15px] xl:text-[16px] font-medium leading-[1.25] text-[#111318]">
+                    {enabler.line1}
+                    <br />
+                    {enabler.line2}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 8. Targeted Operational & Engineering Value -->
+  <!-- 8. Targeted Operational & Engineering Value (Exact Figma Screenshot) -->
   <section class="bg-white py-20 lg:py-24">
     <div class="site-container">
-      <h2 class="figma-h2 mx-auto max-w-[640px] text-center mb-14">
-        Targeted Operational And Engineering Value
+      <h2 class="figma-h2 mx-auto max-w-[680px] text-center mb-12 lg:mb-14">
+        Targeted Operational And
+        <br />
+        Engineering Value
       </h2>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {VALUE_PILLARS.map((val) => (
-          <div class="flex flex-col items-start rounded-[18px] bg-[#f4f5f6] p-8">
-            <div class="h-[88px] flex items-center justify-start mb-6">
-              <img
-                src={val.icon}
-                alt=""
-                width="88"
-                height="88"
-                loading="lazy"
-                decoding="async"
-                class="h-[80px] w-auto object-contain"
-              />
-            </div>
-            <p class="text-[20px] font-bold leading-[1.3] text-black">{val.title}</p>
+          <div class="value-pillar-card relative flex min-h-[195px] lg:min-h-[215px] items-start justify-between overflow-hidden rounded-[18px] border border-black/[0.06] p-6 xl:p-7">
+            <p class="relative z-10 text-[18px] xl:text-[20px] font-medium leading-[1.35] text-[#111318]">
+              {val.lines.map((line, i) => (
+                <>
+                  {i > 0 && <br />}
+                  {line}
+                </>
+              ))}
+            </p>
+            <img
+              src={val.icon}
+              alt=""
+              width="140"
+              height="140"
+              loading="lazy"
+              decoding="async"
+              class="pointer-events-none absolute right-2 bottom-1 h-[120px] xl:h-[140px] w-auto object-contain"
+            />
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 9. Continue Exploring Enterprise Technology -->
+  <!-- 9. Continue Exploring Enterprise Technology (Exact Figma Asymmetric Bento) -->
   <section class="bg-[#f4f5f6] py-20 lg:py-24">
     <div class="site-container">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-10 lg:mb-12">
         <div class="lg:col-span-6">
-          <h2 class="figma-h2 max-w-[520px]">
-            Continue Exploring Enterprise Technology
+          <h2 class="figma-h2">
+            Continue Exploring
+            <br />
+            Enterprise Technology
           </h2>
         </div>
-        <div class="lg:col-span-6">
-          <p class="figma-subtitle max-w-[624px]">
-            A conceptual architecture for Technology Strategy. Final design depends on the
-            enterprise environment, security requirements and workload.
+        <div class="lg:col-span-6 lg:flex lg:justify-end">
+          <p class="max-w-[540px] text-[15px] xl:text-[16px] leading-[1.6] text-[#2a2e36]">
+            A Conceptual Architecture For Technology Strategy. Final Design Depends On The
+            Enterprise Environment, Security Requirements And Workload.
           </p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {CONTINUE_EXPLORING.map((item) => (
-          <article class="flex min-h-[300px] flex-col justify-between rounded-[18px] bg-white p-8">
-            <div>
-              <h3 class="figma-card-h3">{item.title}</h3>
-              <p class="mt-4 text-[15px] leading-[1.6] text-[#333842]">{item.description}</p>
+      <!-- Row 1: 3 Equal Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {CONTINUE_EXPLORING_TOP.map((item) => (
+          <article class="relative flex min-h-[290px] xl:min-h-[320px] flex-col justify-between overflow-hidden rounded-[20px] bg-white p-7 xl:p-8">
+            <img
+              src={item.image}
+              alt=""
+              width="540"
+              height="340"
+              loading="lazy"
+              decoding="async"
+              class="pointer-events-none absolute inset-0 h-full w-full object-cover object-right"
+            />
+            <div class="relative z-10">
+              <h3 class="text-[20px] xl:text-[22px] font-bold leading-[1.3] text-black">
+                {item.title}
+              </h3>
+              <p class:list={['mt-3 text-[13px] xl:text-[14px] leading-[1.55] text-[#2a2e36]', item.textMaxW]}>
+                {item.description}
+              </p>
             </div>
             <a
               href={item.href}
-              class="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black"
+              class="relative z-10 mt-8 inline-flex items-center gap-1.5 text-[14px] xl:text-[15px] font-medium text-black"
             >
               <span>Explore More<span class="sr-only"> about {item.title}</span></span>
-              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
           </article>
         ))}
+      </div>
+
+      <!-- Row 2: Wide 6-col Card + 3-col Glass Card + 3-col Building Card -->
+      <div class="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Card 4: Beyond Generative AI (Wide) -->
+        <article class="relative lg:col-span-6 flex min-h-[290px] xl:min-h-[320px] flex-col justify-between overflow-hidden rounded-[20px] bg-white p-7 xl:p-8">
+          <img
+            src="/images/services/enabler-04.webp"
+            alt=""
+            width="840"
+            height="360"
+            loading="lazy"
+            decoding="async"
+            class="pointer-events-none absolute inset-0 h-full w-full object-cover object-right"
+          />
+          <div class="relative z-10 max-w-[460px]">
+            <h3 class="text-[20px] xl:text-[22px] font-bold leading-[1.3] text-black">
+              Beyond Generative AI:
+              <br />
+              The Emergence Of The Agentic Enterprise
+            </h3>
+            <p class="mt-3 text-[13px] xl:text-[14px] leading-[1.55] text-[#2a2e36]">
+              As Artificial Intelligence Evolves From Content Generation To Goal-Oriented
+              Execution, Enterprises Are Exploring New Operating Models Built Around Autonomous
+              Agents, Contextual Reasoning, And Governed Workflow Orchestration.
+            </p>
+          </div>
+          <a
+            href="/artificial-intelligence"
+            class="relative z-10 mt-8 inline-flex items-center gap-1.5 text-[14px] xl:text-[15px] font-medium text-black"
+          >
+            <span>Explore More<span class="sr-only"> about Beyond Generative AI</span></span>
+            <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </article>
+
+        <!-- Card 5: Technology In Action (Green Glass Accent) -->
+        <article class="relative lg:col-span-3 flex min-h-[290px] xl:min-h-[320px] flex-col justify-between overflow-hidden rounded-[20px] bg-gradient-to-br from-white via-[#f5fef8] to-[#e4fced] p-7 xl:p-8">
+          <img
+            src="/images/services/glass-accent.webp"
+            alt=""
+            width="320"
+            height="280"
+            loading="lazy"
+            decoding="async"
+            class="pointer-events-none absolute right-0 bottom-0 w-[64%] max-w-[230px] h-auto object-contain"
+          />
+          <div class="relative z-10 max-w-[210px]">
+            <h3 class="text-[20px] xl:text-[22px] font-bold leading-[1.3] text-black">
+              Technology In Action
+            </h3>
+            <p class="mt-3 text-[13px] xl:text-[14px] leading-[1.55] text-[#2a2e36]">
+              Explore The Existing Illustrative Solution Portfolio
+            </p>
+          </div>
+          <a
+            href="/insights#case-studies"
+            class="relative z-10 mt-8 inline-flex items-center gap-1.5 text-[14px] xl:text-[15px] font-medium text-black"
+          >
+            <span>Explore More<span class="sr-only"> about Technology In Action</span></span>
+            <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </article>
+
+        <!-- Card 6: Strategy & Consulting (Building Accent) -->
+        <article class="relative lg:col-span-3 flex min-h-[290px] xl:min-h-[320px] flex-col justify-between overflow-hidden rounded-[20px] bg-white p-7 xl:p-8">
+          <img
+            src="/images/services/building-accent.webp"
+            alt=""
+            width="240"
+            height="340"
+            loading="lazy"
+            decoding="async"
+            class="pointer-events-none absolute right-0 bottom-0 h-[86%] w-auto object-contain"
+          />
+          <div class="relative z-10 max-w-[175px]">
+            <h3 class="text-[20px] xl:text-[22px] font-bold leading-[1.3] text-black">
+              Strategy
+              <br />
+              &amp; Consulting
+            </h3>
+            <p class="mt-3 text-[13px] xl:text-[14px] leading-[1.55] text-[#2a2e36]">
+              View All Services Within This Practice.
+            </p>
+          </div>
+          <a
+            href="#technology-strategy"
+            class="relative z-10 mt-8 inline-flex items-center gap-1.5 text-[14px] xl:text-[15px] font-medium text-black"
+          >
+            <span>Explore More<span class="sr-only"> about Strategy and Consulting</span></span>
+            <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </article>
       </div>
     </div>
   </section>
@@ -542,4 +841,100 @@ const servicesSchema = {
   .service-story-hover-bg {
     background: linear-gradient(135deg, #ffffff 15%, #b8ffd0 100%);
   }
+
+  .services-success-rail {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .services-success-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .value-pillar-card {
+    background: linear-gradient(135deg, #ffffff 35%, #eefdf4 72%, #d8fae6 100%);
+  }
+
+  .env-strip-card:hover {
+    background: linear-gradient(180deg, #e7fbf0 0%, #ddf7e8 100%);
+  }
+
+  .env-strip-card:hover .env-strip-bar {
+    opacity: 1;
+  }
 </style>
+
+<script>
+  function initGovernedSteps() {
+    const root = document.getElementById('governed-impl-tabs');
+    if (!root || root.dataset.bound === 'true') return;
+    root.dataset.bound = 'true';
+
+    const items = Array.from(root.querySelectorAll<HTMLElement>('[data-gov-item]'));
+    const numEl = document.getElementById('governed-step-num');
+    const graphicEl = document.getElementById('governed-step-graphic');
+
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('[data-gov-btn]');
+      btn?.addEventListener('click', () => {
+        const targetNum = item.dataset.num || '01';
+
+        items.forEach((el) => {
+          const isMatch = el === item;
+          el.dataset.active = isMatch ? 'true' : 'false';
+          const b = el.querySelector<HTMLButtonElement>('[data-gov-btn]');
+          const body = el.querySelector<HTMLElement>('[data-gov-body]');
+          b?.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
+          b?.classList.toggle('text-[#00d455]', isMatch);
+          b?.classList.toggle('text-black', !isMatch);
+          if (body) body.dataset.open = isMatch ? 'true' : 'false';
+        });
+
+        if (numEl && graphicEl) {
+          numEl.style.opacity = '0';
+          graphicEl.style.opacity = '0.35';
+          window.setTimeout(() => {
+            numEl.textContent = targetNum;
+            numEl.style.opacity = '1';
+            graphicEl.style.opacity = '1';
+          }, 140);
+        }
+      });
+    });
+  }
+
+  function initSuccessRailDrag() {
+    const rail = document.getElementById('services-success-rail');
+    if (!rail || rail.dataset.bound === 'true') return;
+    rail.dataset.bound = 'true';
+
+    let isDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+
+    rail.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      isDown = true;
+      startX = e.pageX - rail.offsetLeft;
+      startScrollLeft = rail.scrollLeft;
+    });
+
+    const stopDrag = () => {
+      isDown = false;
+    };
+
+    rail.addEventListener('mouseleave', stopDrag);
+    window.addEventListener('mouseup', stopDrag);
+
+    rail.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - rail.offsetLeft;
+      const walk = (x - startX) * 1.25;
+      rail.scrollLeft = startScrollLeft - walk;
+    });
+  }
+
+  initSuccessRailDrag();
+  initGovernedSteps();
+</script>

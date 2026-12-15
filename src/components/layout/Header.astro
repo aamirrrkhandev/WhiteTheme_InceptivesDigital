@@ -7,13 +7,14 @@ const currentPath = Astro.url.pathname;
 
 <header
   id="site-header"
-  class="fixed inset-x-0 top-0 z-50 bg-white border-b border-black/[0.08]"
+  class="fixed inset-x-0 top-0 z-50"
 >
-  <div class="site-container flex h-[var(--header-height)] items-center justify-between gap-6">
+  <div class="relative z-50 bg-white border-b border-black/[0.08]">
+    <div class="site-container flex h-[var(--header-height)] items-center justify-between gap-6">
     <!-- Brand Logo (175x51 exact Figma spec) -->
     <a
       href="/"
-      class="relative flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2fd372]"
+      class="relative flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0047cc]"
       aria-label="Inceptives Digital Home"
     >
       <img
@@ -23,7 +24,7 @@ const currentPath = Astro.url.pathname;
         height="51"
         loading="eager"
         decoding="sync"
-        class="h-[38px] w-auto lg:h-[51px] object-contain"
+        class="h-[34px] w-auto lg:h-[38px] xl:h-[42px] min-[1400px]:h-[51px] object-contain"
       />
       <span
         style="display:none"
@@ -35,9 +36,13 @@ const currentPath = Astro.url.pathname;
     </a>
 
     <!-- Desktop Navigation -->
-    <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-8 xl:gap-11">
+    <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-5 xl:gap-7 min-[1400px]:gap-11">
       {MEGA_MENUS.map((menu) => {
-        const isActive = currentPath === menu.href || currentPath.startsWith(`${menu.href}/`);
+        const hasActiveChild = menu.columns.some((col) =>
+          col.items.some((item) => !item.href.includes('#') && item.href !== '/' && currentPath === item.href),
+        );
+        const isActive =
+          currentPath === menu.href || currentPath.startsWith(`${menu.href}/`) || hasActiveChild;
         return (
           <a
             href={menu.href}
@@ -45,8 +50,8 @@ const currentPath = Astro.url.pathname;
             aria-expanded="false"
             aria-controls={`mega-panel-${menu.id}`}
             class:list={[
-              'group inline-flex items-center gap-1.5 py-2 text-[16px] font-normal tracking-[0.01em] transition-colors duration-200 hover:text-[#2fd372] cursor-pointer',
-              isActive ? 'text-[#2fd372]' : 'text-black',
+              'group inline-flex items-center gap-1 xl:gap-1.5 py-2 text-[14px] min-[1400px]:text-[16px] font-normal tracking-[0.01em] whitespace-nowrap transition-colors duration-200 hover:text-[#0047cc] cursor-pointer',
+              isActive ? 'text-[#0047cc]' : 'text-black',
             ]}
           >
             <span>{menu.label}</span>
@@ -77,8 +82,8 @@ const currentPath = Astro.url.pathname;
           <a
             href={link.href}
             class:list={[
-              'py-2 text-[16px] font-normal tracking-[0.01em] transition-colors duration-200 hover:text-[#2fd372]',
-              isActive ? 'text-[#2fd372]' : 'text-black',
+              'py-2 text-[14px] min-[1400px]:text-[16px] font-normal tracking-[0.01em] whitespace-nowrap transition-colors duration-200 hover:text-[#0047cc]',
+              isActive ? 'text-[#0047cc]' : 'text-black',
             ]}
           >
             {link.label}
@@ -100,125 +105,200 @@ const currentPath = Astro.url.pathname;
         <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
       </svg>
     </button>
+    </div>
   </div>
 
   <!-- Blurred Dark Backdrop for Mega Menu -->
   <div
     id="mega-backdrop"
-    class="mega-backdrop fixed inset-x-0 top-[var(--header-height)] bottom-0 z-40 hidden lg:block bg-black/40 backdrop-blur-[4px]"
+    class="mega-backdrop fixed inset-x-0 top-[var(--header-height)] bottom-0 z-30 hidden lg:block bg-black/40 backdrop-blur-[4px]"
     aria-hidden="true"
   ></div>
 
-  <!-- Desktop Mega Menu Panels (6 Panels, hidden = display:none when closed — 0 initial layout cost) -->
-  <div id="mega-panels-host" hidden>
-  {MEGA_MENUS.map((menu) => (
-    <div
-      id={`mega-panel-${menu.id}`}
-      data-mega-panel={menu.id}
-      aria-hidden="true"
-      class="mega-panel fixed inset-x-0 top-[var(--header-height)] z-50 hidden lg:block px-[var(--container-px)]"
-    >
-      <div class="mx-auto max-w-[1760px] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.16)] border-t border-black/[0.06] overflow-hidden">
-        <div class="grid grid-cols-12 min-h-[540px]">
-          <!-- Left Link Columns (3-col grid, 2 rows — exact Figma spacing) -->
-          <div class="col-span-8 xl:col-span-9 px-10 xl:px-16 py-12">
-            <div class="grid grid-cols-3 gap-x-10 xl:gap-x-14 gap-y-10">
-              {menu.columns.map((col) => (
-                <div>
-                  <h3 class="text-[15px] xl:text-[16px] font-semibold text-black mb-3.5 leading-snug">
-                    {col.heading}
-                  </h3>
-                  <ul class="space-y-2.5">
-                    {col.items.map((item) => (
-                      <li>
-                        <a
-                          href={item.href}
-                          class="block text-[14px] xl:text-[15px] font-normal text-black/80 leading-[1.45] transition-colors duration-150 hover:text-[#2fd372]"
-                        >
-                          {item.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <!-- Right Spotlight Column (474px equivalent) -->
-          {menu.spotlightVariant === 'full-bleed' && menu.spotlights[0] ? (
-            <a
-              href={menu.spotlights[0].href}
-              class="group relative col-span-4 xl:col-span-3 flex flex-col justify-end bg-neutral-900 p-9 xl:p-10 overflow-hidden"
+  <!-- Desktop Mega Menu Panels (6 Panels, exact 1:1 Figma variants) -->
+  <div id="mega-panels-host" data-primed="false">
+  {MEGA_MENUS.map((menu) => {
+    const isSingleRow = !(menu.columns.length > 3);
+    const featureCard = menu.spotlights[0];
+    return (
+      <div
+        id={`mega-panel-${menu.id}`}
+        data-mega-panel={menu.id}
+        aria-hidden="true"
+        class="mega-panel fixed inset-x-0 top-[var(--header-height)] z-40 hidden lg:block px-[var(--container-px)]"
+      >
+        <div
+          data-mega-box
+          class="mega-box mx-auto max-w-[1760px] max-h-[calc(100vh-var(--header-height)-16px)] overflow-y-auto overscroll-contain bg-white shadow-[0_22px_40px_-12px_rgba(0,0,0,0.16)]"
+          data-lenis-prevent
+        >
+          <div
+            class:list={[
+              'grid grid-cols-12',
+              isSingleRow ? 'min-h-[310px]' : 'min-h-[540px]',
+            ]}
+          >
+            <!-- Left Link Columns (exact spacious Figma proportions from xl: 1280px+) -->
+            <div
+              class:list={[
+                'col-span-8 xl:col-span-9 px-10 xl:px-16',
+                isSingleRow ? 'py-10' : 'py-12',
+              ]}
             >
-              {assetExists(menu.spotlights[0].image) && (
-                <img
-                  src={menu.spotlights[0].image}
-                  alt={menu.spotlights[0].title}
-                  width="474"
-                  height="360"
-                  loading="lazy"
-                  decoding="async"
-                  class="absolute inset-0 h-full w-full object-cover"
-                />
-              )}
-              <div class="relative z-10 text-white">
-                <p class="text-[20px] xl:text-[22px] font-medium leading-[1.35] mb-6">
-                  {menu.spotlights[0].title}
-                </p>
-                <span class="inline-flex items-center gap-2 text-[15px] font-medium text-white group-hover:text-[#2fd372] transition-colors">
-                  <span>{menu.spotlights[0].ctaLabel ?? 'Read More'}</span>
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                    <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-              </div>
-            </a>
-          ) : (
-            <div class="col-span-4 xl:col-span-3 border-l border-black/[0.08] bg-[#fafafa] px-7 xl:px-9 py-10 flex flex-col justify-start gap-5">
-              <p class="font-mono-label text-[13px] text-black/50 tracking-[0.08em]">
-                SPOTLIGHT
-              </p>
-              <div class="flex flex-col gap-5">
-                {menu.spotlights.map((card) => (
-                  <a
-                    href={card.href}
-                    class="group relative block h-[200px] w-full rounded-[14px] overflow-hidden bg-neutral-900"
-                  >
-                    {assetExists(card.image) && (
-                      <img
-                        src={card.image}
-                        alt={card.title}
-                        width="380"
-                        height="200"
-                        loading="lazy"
-                        decoding="async"
-                        class="absolute inset-0 h-full w-full object-cover"
-                      />
-                    )}
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0044cc]/90 via-[#003399]/35 to-transparent" />
-                    <div class="relative z-10 flex h-full flex-col justify-end p-5 text-white">
-                      <p class="text-[15px] xl:text-[16px] font-medium leading-[1.35]">
-                        {card.title}
-                      </p>
-                      {card.ctaLabel && (
-                        <span class="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-medium text-white/90 group-hover:text-[#2fd372] transition-colors">
-                          <span>{card.ctaLabel}</span>
-                          <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                            <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                          </svg>
-                        </span>
-                      )}
-                    </div>
-                  </a>
+              <div class="grid grid-cols-3 gap-x-10 xl:gap-x-14 gap-y-10">
+                {menu.columns.map((col) => (
+                  <div>
+                    <h3 class="text-[15px] xl:text-[16px] font-semibold text-black mb-3.5 leading-snug">
+                      {col.heading}
+                    </h3>
+                    <ul class="space-y-2.5">
+                      {col.items.map((item) => {
+                        const itemActive = !item.href.includes('#') && currentPath === item.href;
+                        return (
+                          <li>
+                            <a
+                              href={item.href}
+                              class:list={[
+                                'block text-[14px] xl:text-[15px] leading-[1.45] transition-colors duration-150 hover:text-[#0047cc]',
+                                itemActive ? 'font-medium text-[#0047cc]' : 'font-normal text-black/80',
+                              ]}
+                            >
+                              {item.label}
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
                 ))}
               </div>
             </div>
-          )}
+
+            <!-- Right Spotlight Column (3 Exact Figma Variants) -->
+            {menu.spotlightVariant === 'full-bleed' && featureCard ? (
+              <a
+                href={featureCard.href}
+                class="group relative col-span-4 xl:col-span-3 flex flex-col justify-end bg-neutral-900 p-9 xl:p-10 overflow-hidden"
+              >
+                {assetExists(featureCard.image) && (
+                  <img
+                    src={featureCard.image}
+                    alt={featureCard.title.replace(/\n/g, ' ')}
+                    width="474"
+                    height={isSingleRow ? '310' : '540'}
+                    loading="lazy"
+                    decoding="async"
+                    class="absolute inset-0 h-full w-full object-cover"
+                  />
+                )}
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                <div class="relative z-10 text-white">
+                  <p
+                    class:list={[
+                      'whitespace-pre-line font-medium leading-[1.35]',
+                      isSingleRow ? 'text-[16px] xl:text-[18px]' : 'text-[20px] xl:text-[22px]',
+                      featureCard.ctaLabel ? 'mb-6' : '',
+                    ]}
+                  >
+                    {featureCard.title}
+                  </p>
+                  {featureCard.ctaLabel && (
+                    <span class="inline-flex items-center gap-2 text-[15px] font-medium text-white group-hover:text-[#6ea3ff] transition-colors">
+                      <span>{featureCard.ctaLabel}</span>
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                        <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                  )}
+                </div>
+              </a>
+            ) : menu.spotlightVariant === 'feature-card' && featureCard ? (
+              <div class="col-span-4 xl:col-span-3 border-l border-black/[0.08] bg-white px-6 xl:px-7 py-8 flex flex-col justify-between">
+                <div>
+                  <p class="font-mono-label text-[13px] text-[#7a7f87] tracking-[0.08em] mb-4">
+                    SPOTLIGHT
+                  </p>
+                  <a
+                    href={featureCard.href}
+                    class="group block overflow-hidden rounded-[14px] border border-black/[0.08] bg-white shadow-[0_2px_10px_rgba(0,0,0,0.03)]"
+                  >
+                    <div class="relative h-[195px] xl:h-[210px] w-full overflow-hidden bg-neutral-900">
+                      {assetExists(featureCard.image) && (
+                        <img
+                          src={featureCard.image}
+                          alt={featureCard.title.replace(/\n/g, ' ')}
+                          width="426"
+                          height="210"
+                          loading="lazy"
+                          decoding="async"
+                          class="h-full w-full object-cover"
+                        />
+                      )}
+                      <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                      <p class="whitespace-pre-line absolute inset-x-0 bottom-0 p-5 text-[18px] xl:text-[20px] font-medium leading-[1.25] text-white">
+                        {featureCard.title}
+                      </p>
+                    </div>
+                    {featureCard.description && (
+                      <div class="px-5 py-4">
+                        <p class="text-[13px] xl:text-[13.5px] leading-[1.52] text-[#2a2e36]">
+                          {featureCard.description}
+                        </p>
+                      </div>
+                    )}
+                  </a>
+                </div>
+
+                {featureCard.ctaLabel && (
+                  <a
+                    href={featureCard.href}
+                    class="mt-5 inline-flex items-center gap-1.5 self-start text-[14px] font-normal text-[#333842] hover:text-[#0047cc] transition-colors"
+                  >
+                    <span>{featureCard.ctaLabel}</span>
+                    <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                      <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                )}
+              </div>
+            ) : (
+              <div class="col-span-4 xl:col-span-3 border-l border-black/[0.08] bg-white px-7 xl:px-8 py-8 flex flex-col justify-start gap-5">
+                <p class="font-mono-label text-[13px] text-[#7a7f87] tracking-[0.08em]">
+                  SPOTLIGHT
+                </p>
+                <div class="flex flex-col gap-5">
+                  {menu.spotlights.map((card) => (
+                    <a
+                      href={card.href}
+                      class="group relative block h-[200px] w-full rounded-[14px] overflow-hidden bg-neutral-900"
+                    >
+                      {assetExists(card.image) && (
+                        <img
+                          src={card.image}
+                          alt={card.title.replace(/\n/g, ' ')}
+                          width="419"
+                          height="200"
+                          loading="lazy"
+                          decoding="async"
+                          class="absolute inset-0 h-full w-full object-cover"
+                        />
+                      )}
+                      <div class="absolute inset-0 bg-gradient-to-t from-[#0044cc]/90 via-[#003399]/35 to-transparent" />
+                      <div class="relative z-10 flex h-full flex-col justify-end p-5 text-white">
+                        <p class="text-[15px] xl:text-[16px] font-medium leading-[1.35]">
+                          {card.title}
+                        </p>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </div>
-    </div>
-  ))}
+    );
+  })}
   </div>
 
   <!-- Mobile Navigation Drawer (hidden = display:none when closed — 0 initial layout cost) -->
@@ -268,7 +348,7 @@ const currentPath = Astro.url.pathname;
                     <ul class="space-y-1.5 pl-2 border-l border-black/10">
                       {col.items.map((item) => (
                         <li>
-                          <a href={item.href} class="block py-0.5 text-[14px] text-black/75 hover:text-[#2fd372]">
+                          <a href={item.href} class="block py-0.5 text-[14px] text-black/75 hover:text-[#0047cc]">
                             {item.label}
                           </a>
                         </li>
@@ -285,7 +365,7 @@ const currentPath = Astro.url.pathname;
       {DIRECT_NAV_LINKS.map((link) => (
         <a
           href={link.href}
-          class="py-4 text-[17px] font-medium text-black hover:text-[#2fd372]"
+          class="py-4 text-[17px] font-medium text-black hover:text-[#0047cc]"
         >
           {link.label}
         </a>

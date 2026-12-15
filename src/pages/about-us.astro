@@ -1,36 +1,72 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import HomeClientLogos from '@components/sections/HomeClientLogos.astro';
 import GetInTouch from '@components/layout/GetInTouch.astro';
-import { assetExists } from '@/utils/assetExists';
 
 const STATS = [
   { value: '70+', label: 'Apps Shipped' },
   { value: '9', label: 'Locations' },
   { value: '150+', label: 'Developers' },
-  { value: '7+', label: 'Years in Industry' },
+  { value: '7+', label: 'Years In Industry' },
+];
+
+const PARTNERS = [
+  { name: 'Microsoft', src: '/icons/about/partner-microsoft.webp', w: 186, h: 39, maxH: 'h-[28px] sm:h-[34px]' },
+  { name: 'Microsoft Azure', src: '/icons/about/partner-azure.webp', w: 136, h: 39, maxH: 'h-[28px] sm:h-[34px]' },
+  { name: 'Amazon Web Services', src: '/icons/about/partner-aws.webp', w: 65, h: 40, maxH: 'h-[28px] sm:h-[34px]' },
+  { name: 'Stripe', src: '/icons/about/partner-stripe.webp', w: 98, h: 40, maxH: 'h-[28px] sm:h-[34px]' },
+];
+
+const CLIENT_LOGOS = [
+  { name: 'Apple', file: 'apple.webp' },
+  { name: 'Alphabet', file: 'alphabet.webp' },
+  { name: 'Amazon', file: 'amazon.webp' },
+  { name: 'SoftBank', file: 'softbank.webp' },
+  { name: 'Accenture', file: 'accenture.webp' },
+  { name: 'Mitsubishi Electric', file: 'mitsubishi.webp' },
+  { name: 'Baidu', file: 'baidu.webp' },
+  { name: 'Microsoft', file: 'microsoft.webp' },
+  { name: 'Facebook', file: 'facebook.webp' },
+  { name: 'Samsung', file: 'samsung.webp' },
+  { name: 'AT&T', file: 'att.webp' },
+  { name: 'IBM', file: 'ibm.webp' },
+  { name: 'KDDI', file: 'kddi.webp' },
+  { name: 'Salesforce', file: 'salesforce.webp' },
+  { name: 'Applied Materials', file: 'applied-materials.webp' },
+  { name: 'VMware', file: 'vmware.webp' },
+  { name: 'Cognizant', file: 'cognizant.webp' },
+  { name: 'eBay', file: 'ebay.webp' },
+  { name: 'NXP', file: 'nxp.webp' },
+  { name: 'Fujitsu', file: 'fujitsu.webp' },
+  { name: 'Keyence', file: 'keyence.webp' },
+];
+
+const PLATFORM_RATINGS = [
+  { name: 'Clutch 5.0 Rating', src: '/icons/about/rating-clutch.webp', w: 170, h: 79, cls: 'h-[52px] sm:h-[62px] lg:h-[68px]' },
+  { name: 'Bark 5.0 Rating', src: '/icons/about/rating-bark.webp', w: 171, h: 81, cls: 'h-[52px] sm:h-[62px] lg:h-[68px]' },
+  { name: 'Trustpilot 4.7 Rating', src: '/icons/about/rating-trustpilot.webp', w: 199, h: 82, cls: 'h-[52px] sm:h-[62px] lg:h-[68px]' },
+  { name: 'Google 5.0 Rating', src: '/icons/about/rating-google.webp', w: 248, h: 64, cls: 'h-[44px] sm:h-[52px] lg:h-[56px]' },
 ];
 
 const VALUES_TOP = [
   {
     tag: 'Ownership',
-    title: 'We stay accountable for the results our work produce',
+    title: 'We Stay Accountable For The Results Our Work Produce',
     description:
-      'Clients always know who owns each part of an engagement, what has already been agreed, and what still needs attention.',
+      'Clients Always Know Who Owns Each Part Of An Engagement, What Has Already Been Agreed, And What Still Needs Attention.',
     image: '/images/about/value-01.webp',
   },
   {
     tag: 'Trust Through Consistency',
-    title: "Every agreement places a client's time, money, and expectations in our hands.",
+    title: "Every Agreement Places A Client's Time, Money, And Expectations In Our Hands.",
     description:
-      'We treat that responsibility as a standard to meet on every project, not a promise made once during a pitch.',
+      'We Treat That Responsibility As A Standard To Meet On Every Project, Not A Promise Made Once During A Pitch.',
     image: '/images/about/value-02.webp',
   },
   {
     tag: 'Honesty Over Agreement',
-    title: 'A brief is a starting point, not a fixed instruction.',
+    title: 'A Brief Is A Starting Point, Not A Fixed Instruction.',
     description:
-      'Clients always know who owns each part of an engagement, what has already been agreed, and what still needs attention.',
+      'Clients Always Know Who Owns Each Part Of An Engagement, What Has Already Been Agreed, And What Still Needs Attention.',
     image: '/images/about/value-03.webp',
   },
 ];
@@ -38,38 +74,78 @@ const VALUES_TOP = [
 const VALUES_BOTTOM = [
   {
     tag: 'Commitment Beyond Launch',
-    title: 'A product proves itself once real users start relying on it.',
+    title: 'A Product Proves Itself Once Real Users Start Relying On It.',
     description:
-      'Clients always know who owns each part of an engagement, what has already been agreed, and what still needs attention.',
+      'Clients Always Know Who Owns Each Part Of An Engagement, What Has Already Been Agreed, And What Still Needs Attention.',
     image: '/images/about/value-04.webp',
   },
   {
     tag: 'Judgment Before Execution',
-    title: 'We study the business problem before any design or development begins.',
+    title: 'We Study The Business Problem Before Any Design Or Development Begins.',
     description:
-      'Architecture, scope, security, and delivery priorities get decided early, because fixing these choices later almost always costs more than solving them upfront.',
+      'Architecture, Scope, Security, And Delivery Priorities Get Decided Early, Because Fixing These Choices Later Almost Always Costs More Than Solving Them Upfront.',
     image: '/images/about/value-05.webp',
   },
+];
+
+const TRUST_AVATARS = [
+  '/images/about/trust-01.webp',
+  '/images/about/trust-02.webp',
+  '/images/about/trust-03.webp',
+  '/images/about/trust-04.webp',
 ];
 
 const TESTIMONIALS = [
   {
     name: 'Collis Maddox',
     role: 'Owner/Designer, MaddTech',
+    avatar: '/images/about/author-collis.webp',
+    authorPosition: 'top' as const,
     quote:
-      'Inceptives Digital excels at translating complex, abstract product requirements into high-performance, production-ready software. Their execution is seamless.',
+      'Inceptives Digital Excels At Translating Complex, Abstract Product Requirements Into High-Performance, Production-Ready Software. Their Execution Is Seamless.',
   },
   {
     name: 'Kirk Flaming',
     role: 'Owner, Pulse Check Timer',
+    avatar: '/images/about/author-kirk.webp',
+    authorPosition: 'bottom' as const,
     quote:
-      'From initial product strategy to deployment, Inceptives Digital demonstrated exceptional technical discipline. They delivered a highly scalable mobile product ahead of schedule without compromising architectural integrity.',
+      'From Initial Product Strategy To Deployment, Inceptives Digital Demonstrated Exceptional Technical Discipline. They Delivered A Highly Scalable Mobile Product Ahead Of Schedule Without Compromising Architectural Integrity.',
   },
   {
     name: 'Gary Dixon',
     role: 'Founder, StakBread',
+    avatar: '/images/about/author-gary.webp',
+    authorPosition: 'top' as const,
     quote:
-      'We needed an engineering partner capable of architecting a highly scalable, complex social commerce platform. Inceptives Digital mapped out a precise technical strategy demonstrating deep understanding of data architecture, system performance, and user-centric design.',
+      'We Needed An Engineering Partner Capable Of Architecting A Highly Scalable, Complex Social Commerce Platform. Inceptives Digital Mapped Out A Precise Technical Strategy Demonstrating Deep Understanding Of Data Architecture, System Performance, And User-Centric Design.',
+  },
+];
+
+const AWARDS = [
+  {
+    name: 'TopDevelopers — Top Mobile App Developers 2025',
+    src: '/images/about/award-topdevelopers.webp',
+    w: 271,
+    h: 267,
+  },
+  {
+    name: 'Clutch — Top Application Management & Support Company Austin 2025',
+    src: '/images/about/award-clutch-austin.webp',
+    w: 246,
+    h: 267,
+  },
+  {
+    name: 'RightFirms — Top Service Provider 2025',
+    src: '/images/about/award-rightfirms.webp',
+    w: 253,
+    h: 267,
+  },
+  {
+    name: 'Clutch — Top Software Developers Gaming Texas',
+    src: '/images/about/award-clutch-gaming.webp',
+    w: 246,
+    h: 267,
   },
 ];
 
@@ -86,174 +162,357 @@ const aboutSchema = {
 <BaseLayout
   title="About Us | Inceptives Digital"
   description="Inceptives Digital is a digital product studio that combines strategy, design, engineering, and AI to solve real business problems today."
+  lcpImage="/images/about/hero-vr.webp"
+  lcpSrcset="/images/about/hero-vr-640.webp 1080w, /images/about/hero-vr.webp 1480w"
+  lcpSizes="(max-width: 1023px) 100vw, 1480px"
   schema={aboutSchema}
 >
-  <!-- 1. Hero Section -->
-  <section class="relative bg-white py-16 lg:py-24 overflow-hidden">
-    <div class="site-container">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-7">
-          <h1 class="text-[36px] sm:text-[50px] lg:text-[62px] font-bold leading-[1.08] tracking-[0.01em] text-[#1d2026]">
-            Building Digital Products With A Futuristic Approach
-          </h1>
-          <p class="figma-subtitle mt-6 max-w-[820px]">
-            Inceptives Digital is a digital product studio that combines strategy, design,
-            engineering, and AI to solve real business problems today, while building with an eye
-            on where technology is heading. A product should not just launch well. It should keep
-            working as tools, platforms, and expectations change around it.
-          </p>
-          <div class="mt-9">
-            <a
-              href="#get-in-touch"
-              class="inline-flex h-[54px] items-center justify-center rounded-[8px] bg-[#0047cc] px-8 text-[15px] font-medium text-white"
-            >
-              Talk to Our Team
-            </a>
-          </div>
+  <!-- 1. Hero Section (Exact Figma 664px height on #f4f4f4 with Right-Bleed VR Engineer & Smooth Left Fade) -->
+  <section class="relative overflow-hidden bg-[#f4f4f4] lg:h-[664px] flex items-center">
+    <!-- Right-bleed VR visual on desktop -->
+    <div class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 w-[77%] select-none">
+      <img
+        src="/images/about/hero-vr.webp"
+        alt="Engineer working with spatial VR computing"
+        width="1480"
+        height="986"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-[center_24%]"
+      />
+      <!-- Smooth Figma left fade into #f4f4f4 -->
+      <div
+        aria-hidden="true"
+        class="absolute inset-0"
+        style="background: linear-gradient(90deg, #f4f4f4 0%, #f4f4f4 26%, rgba(244, 244, 244, 0.9) 43%, rgba(244, 244, 244, 0.35) 57%, rgba(244, 244, 244, 0) 70%);"
+      />
+    </div>
+
+    <div class="site-container relative z-10 w-full py-14 lg:py-0">
+      <div class="max-w-[780px] xl:max-w-[860px]">
+        <h1 class="text-[34px] sm:text-[46px] lg:text-[52px] xl:text-[58px] min-[1700px]:text-[62px] font-bold leading-[1.12] tracking-[0.01em] text-[#141619]">
+          Building Digital Products
+          <br class="hidden sm:inline" />
+          With A Futuristic Approach
+        </h1>
+        <p class="mt-5 max-w-[650px] xl:max-w-[720px] text-[14.5px] xl:text-[15.5px] leading-[1.6] text-[#2a2e36]">
+          Inceptives Digital Is A Digital Product Studio That Combines Strategy, Design,
+          Engineering, And AI To Solve Real Business Problems Today, While Building With An Eye On
+          Where Technology Is Heading. A Product Should Not Just Launch Well. It Should Keep
+          Working As Tools, Platforms, And Expectations Change Around It.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#003cc5] px-7 text-[14px] font-medium text-white"
+          >
+            Talk To Our Team
+          </a>
         </div>
-        <div class="lg:col-span-5">
-          <div class="aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-[#e5e7eb]">
-            {assetExists('/images/about/hero-visual.webp') && (
-              <img
-                src="/images/about/hero-visual.webp"
-                alt="Building digital products with a futuristic approach"
-                width="720"
-                height="540"
-                loading="eager"
-                decoding="sync"
-                class="h-full w-full object-cover"
-              />
-            )}
+      </div>
+
+      <!-- Mobile / Tablet VR visual -->
+      <div class="mt-10 overflow-hidden rounded-[20px] lg:hidden">
+        <img
+          src="/images/about/hero-vr-640.webp"
+          alt="Engineer working with spatial VR computing"
+          width="640"
+          height="426"
+          loading="lazy"
+          decoding="async"
+          class="h-[240px] sm:h-[320px] w-full object-cover object-[center_24%]"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Key Metrics Strip (70+, 9, 150+, 7+) + Partnered With Row (Exact Figma on #f4f4f4) -->
+  <section class="bg-[#f4f4f4]">
+    <div class="border-y border-black/[0.09] py-8 lg:h-[158px] lg:py-0 flex items-center">
+      <div class="site-container w-full">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+          {STATS.map((stat) => (
+            <div>
+              <p class="text-[38px] sm:text-[46px] xl:text-[54px] font-bold leading-none text-black">
+                {stat.value}
+              </p>
+              <p class="mt-3 text-[13.5px] sm:text-[14.5px] font-normal text-[#2a2e36]">
+                {stat.label}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Partnered With Row -->
+    <div class="py-7 lg:py-8">
+      <div class="site-container">
+        <div class="flex flex-wrap items-center gap-6 sm:gap-8 lg:gap-10">
+          <span class="text-[13px] font-medium uppercase tracking-[0.05em] text-[#8a8e96] mr-2 sm:mr-4">
+            PARTNERED WITH
+          </span>
+
+          <div class="flex flex-wrap items-center gap-6 sm:gap-8">
+            {PARTNERS.map((partner, idx) => (
+              <div class="flex items-center gap-6 sm:gap-8">
+                {idx > 0 && (
+                  <span aria-hidden="true" class="hidden sm:inline-block h-[38px] w-px bg-black/[0.1]" />
+                )}
+                <img
+                  src={partner.src}
+                  alt={partner.name}
+                  width={partner.w}
+                  height={partner.h}
+                  loading="lazy"
+                  decoding="async"
+                  class={`${partner.maxH} w-auto object-contain`}
+                />
+              </div>
+            ))}
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Key Metrics Strip (70+, 9, 150+, 7+) -->
-  <section class="bg-[#f4f5f6] py-12 lg:py-16">
+  <!-- 3. Our Clients & Partnerships (Centered Heading + 7x3 Open Inner-Hairline Grid on #fafafa) -->
+  <section class="bg-[#fafafa] py-16 lg:py-20">
     <div class="site-container">
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-        {STATS.map((stat) => (
-          <div>
-            <p class="text-[40px] lg:text-[54px] font-bold leading-none text-[#1d2026]">
-              {stat.value}
-            </p>
-            <p class="mt-3 text-[15px] font-medium text-[#4b5260]">{stat.label}</p>
+      <h2 class="figma-h2 text-center mb-12 lg:mb-14">
+        Our Clients &amp; Partnerships
+      </h2>
+
+      <div class="about-client-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+        {CLIENT_LOGOS.map((logo) => (
+          <div class="about-client-cell flex h-[112px] sm:h-[126px] lg:h-[136px] items-center justify-center px-6">
+            <img
+              src={`/icons/clients/${logo.file}`}
+              alt={logo.name}
+              width="130"
+              height="42"
+              loading="lazy"
+              decoding="async"
+              class="max-h-[36px] max-w-[126px] w-auto object-contain grayscale opacity-90"
+            />
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 3. Our Clients & Partnerships (Shared) -->
-  <HomeClientLogos />
-
-  <!-- 4. Our Mission, Vision, and Philosophy -->
-  <section id="vision-mission" class="bg-white py-20 lg:py-28">
+  <!-- 4. Our Mission, Vision, And Philosophy (3D Mint Glass Target, Telescope & Compass on #f4f4f4) -->
+  <section id="vision-mission" class="bg-[#f4f4f4] py-16 lg:py-24">
     <div class="site-container">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-10 lg:mb-12">
         <div class="lg:col-span-6">
-          <h2 class="figma-h2 max-w-[440px]">
-            Our Mission, Vision, And Philosophy
+          <h2 class="figma-h2">
+            Our Mission, Vision,
+            <br />
+            And Philosophy
           </h2>
         </div>
-        <div class="lg:col-span-6">
-          <p class="figma-subtitle max-w-[540px]">
-            Guiding principles that define what we build, how we partner with founders, and why our
-            standard never wavers.
+        <div class="lg:col-span-6 lg:flex lg:justify-end">
+          <p class="max-w-[520px] text-[13.5px] xl:text-[14.5px] leading-[1.6] text-[#2a2e36]">
+            Guiding Principles That Define What We Build, How We Partner With Founders, And Why Our
+            Standard Never Wavers.
           </p>
         </div>
       </div>
 
+      <!-- Top Row: Mission & Vision -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <article class="rounded-[20px] bg-[#f4f5f6] p-8 sm:p-10">
-          <p class="font-mono-label text-[12px] font-medium text-[#1ec760]">OUR MISSION</p>
-          <h3 class="figma-card-h3 mt-3">What We’re Here to Do</h3>
-          <p class="mt-4 text-[16px] leading-[1.65] text-[#333842]">
-            That means understanding the real problem, making the difficult decisions early, and
-            carrying the work through with enough care that the final product has a clear reason to
-            exist. We are not here to add more software to the world. We are here to build the right
-            things.
-          </p>
+        <!-- Mission Card -->
+        <article class="about-mint-card relative min-h-[360px] sm:min-h-[410px] xl:min-h-[440px] overflow-hidden rounded-[24px] p-8 sm:p-11 xl:p-12">
+          <div class="relative z-10 sm:max-w-[56%]">
+            <p class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#111318]">
+              OUR MISSION
+            </p>
+            <h3 class="mt-4 text-[22px] sm:text-[26px] xl:text-[28px] font-bold leading-[1.25] text-[#14c956]">
+              What We’re Here To Do
+            </h3>
+            <p class="mt-4 text-[13.5px] xl:text-[14.5px] leading-[1.65] text-[#1f2329]">
+              That Means Understanding The Real Problem, Making The Difficult Decisions Early, And
+              Carrying The Work Through With Enough Care That The Final Product Has A Clear Reason
+              To Exist. We Are Not Here To Add More Software To The World. We Are Here To Build The
+              Right Things.
+            </p>
+          </div>
+
+          <img
+            src="/images/about/mission-target.webp"
+            alt=""
+            aria-hidden="true"
+            width="345"
+            height="390"
+            loading="lazy"
+            decoding="async"
+            class="pointer-events-none mt-6 ml-auto sm:mt-0 sm:absolute sm:right-2 sm:bottom-0 w-[190px] sm:w-[250px] xl:w-[310px] h-auto object-contain select-none"
+          />
         </article>
 
-        <article class="rounded-[20px] bg-[#f4f5f6] p-8 sm:p-10">
-          <p class="font-mono-label text-[12px] font-medium text-[#1ec760]">OUR VISION</p>
-          <h3 class="figma-card-h3 mt-3">Where We’re Going</h3>
-          <p class="mt-4 text-[16px] leading-[1.65] text-[#333842]">
-            Not because we claim to know everything, but because we ask better questions, take
-            ownership of the decisions we make, and keep raising the standard of the people and
-            products around us. As we grow, that standard should become more visible, not less.
-          </p>
+        <!-- Vision Card -->
+        <article class="about-mint-card relative min-h-[360px] sm:min-h-[410px] xl:min-h-[440px] overflow-hidden rounded-[24px] p-8 sm:p-11 xl:p-12">
+          <div class="relative z-10 sm:max-w-[54%]">
+            <p class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#111318]">
+              OUR VISION
+            </p>
+            <h3 class="mt-4 text-[22px] sm:text-[26px] xl:text-[28px] font-bold leading-[1.25] text-[#14c956]">
+              Where We’re Going
+            </h3>
+            <p class="mt-4 text-[13.5px] xl:text-[14.5px] leading-[1.65] text-[#1f2329]">
+              Not Because We Claim To Know Everything, But Because We Ask Better Questions, Take
+              Ownership Of The Decisions We Make, And Keep Raising The Standard Of The People And
+              Products Around Us. As We Grow, That Standard Should Become More Visible, Not Less.
+            </p>
+          </div>
+
+          <img
+            src="/images/about/vision-telescope.webp"
+            alt=""
+            aria-hidden="true"
+            width="359"
+            height="408"
+            loading="lazy"
+            decoding="async"
+            class="pointer-events-none mt-6 ml-auto sm:mt-0 sm:absolute sm:right-1 sm:bottom-0 w-[195px] sm:w-[260px] xl:w-[325px] h-auto object-contain select-none"
+          />
         </article>
       </div>
 
-      <article class="about-philosophy-card mt-6 rounded-[20px] p-8 sm:p-10">
-        <p class="font-mono-label text-[12px] font-medium text-[#1ec760]">OUR PHILOSOPHY</p>
-        <h3 class="figma-card-h3 mt-3">How We Think</h3>
-        <p class="mt-4 max-w-[1140px] text-[16px] leading-[1.65] text-[#333842]">
-          Clear thinking, sound judgment, responsibility, and honest communication do more for a
-          product than speed alone ever will. We give people room to think, expect them to own the
-          result, and treat leadership as a way to create stronger decision-makers rather than
-          dependency.
-        </p>
+      <!-- Bottom Full-Width Row: Philosophy -->
+      <article class="about-mint-card relative mt-6 min-h-[240px] lg:min-h-[273px] overflow-hidden rounded-[24px] p-8 sm:p-11 xl:px-12 xl:py-11 flex flex-col justify-center">
+        <div class="relative z-10 lg:max-w-[72%] xl:max-w-[1040px]">
+          <p class="text-[12px] font-bold uppercase tracking-[0.04em] text-[#111318]">
+            OUR PHILOSOPHY
+          </p>
+          <h3 class="mt-4 text-[22px] sm:text-[26px] xl:text-[28px] font-bold leading-[1.25] text-[#14c956]">
+            How We Think
+          </h3>
+          <p class="mt-4 text-[13.5px] xl:text-[14.5px] leading-[1.65] text-[#1f2329]">
+            Clear Thinking, Sound Judgment, Responsibility, And Honest Communication Do More For A
+            Product Than Speed Alone Ever Will. We Give People Room To Think, Expect Them To Own The
+            Result, And Treat Leadership As A Way To Create Stronger Decision-Makers Rather Than
+            Dependency.
+          </p>
+        </div>
+
+        <img
+          src="/images/about/philosophy-compass.webp"
+          alt=""
+          aria-hidden="true"
+          width="420"
+          height="503"
+          loading="lazy"
+          decoding="async"
+          class="pointer-events-none mt-6 ml-auto lg:mt-0 lg:absolute lg:right-8 xl:right-12 lg:top-2 w-[180px] sm:w-[220px] lg:w-[255px] xl:w-[275px] h-auto object-contain select-none"
+        />
       </article>
     </div>
   </section>
 
-  <!-- 5. Core Values / Operating Standards (3 + 2 Cards) -->
-  <section class="bg-[#f4f5f6] py-20 lg:py-28">
+  <!-- 5. Platform Ratings Strip (Clutch, Bark, Trustpilot, Google on #e9e9e9) -->
+  <section class="bg-[#e9e9e9] py-10 lg:py-12">
     <div class="site-container">
-      <h2 class="figma-h2 mx-auto max-w-[660px] text-center mb-14">
-        Intelligence Behind The Headlines
+      <div class="grid grid-cols-2 lg:grid-cols-4 items-center justify-items-center gap-8 lg:gap-12">
+        {PLATFORM_RATINGS.map((rating) => (
+          <img
+            src={rating.src}
+            alt={rating.name}
+            width={rating.w}
+            height={rating.h}
+            loading="lazy"
+            decoding="async"
+            class={`${rating.cls} w-auto object-contain`}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Intelligence Behind The Headlines (3 + 2 Centered White Cards with Bottom-Right Inverted Scoop Notch on #f4f4f4) -->
+  <section class="bg-[#f4f4f4] py-16 lg:py-24">
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[640px] text-center mb-12 lg:mb-14">
+        Intelligence Behind
+        <br />
+        The Headlines
       </h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Top 3 Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {VALUES_TOP.map((item) => (
-          <article class="flex flex-col justify-between overflow-hidden rounded-[20px] bg-white">
-            <div class="p-8">
-              <span class="font-mono-label text-[12px] font-medium text-[#1ec760]">{item.tag}</span>
-              <h3 class="figma-card-h3 mt-3">{item.title}</h3>
-              <p class="mt-3 text-[15px] leading-[1.6] text-[#333842]">{item.description}</p>
+          <article class="flex flex-col justify-between rounded-[22px] bg-white p-6 sm:p-7">
+            <div>
+              <span class="text-[13px] font-medium text-[#14c956]">{item.tag}</span>
+              <h3 class="mt-3 text-[18px] xl:text-[20px] font-bold leading-[1.32] text-[#111318]">
+                {item.title}
+              </h3>
+              <p class="mt-3 text-[13px] xl:text-[14px] leading-[1.58] text-[#2a2e36]">
+                {item.description}
+              </p>
             </div>
-            <div class="aspect-[16/9] w-full bg-[#dfe2e6] overflow-hidden">
-              {assetExists(item.image) && (
+
+            <div class="relative mt-6 aspect-[467/242] w-full">
+              <div class="about-value-notch h-full w-full overflow-hidden bg-[#dfe2e6]">
                 <img
                   src={item.image}
                   alt={item.tag}
-                  width="520"
-                  height="292"
+                  width="467"
+                  height="242"
                   loading="lazy"
                   decoding="async"
                   class="h-full w-full object-cover"
                 />
-              )}
+              </div>
+              <span
+                aria-hidden="true"
+                class="absolute bottom-0 right-0 flex w-[13.49%] aspect-square items-center justify-center rounded-full bg-[#d2d2d2] text-white"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
             </div>
           </article>
         ))}
       </div>
 
-      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[1180px] mx-auto">
+      <!-- Bottom 2 Centered Cards (Exact Same Card Width as Top 3) -->
+      <div class="mt-6 flex flex-col md:flex-row justify-center gap-6">
         {VALUES_BOTTOM.map((item) => (
-          <article class="flex flex-col justify-between overflow-hidden rounded-[20px] bg-white">
-            <div class="p-8">
-              <span class="font-mono-label text-[12px] font-medium text-[#1ec760]">{item.tag}</span>
-              <h3 class="figma-card-h3 mt-3">{item.title}</h3>
-              <p class="mt-3 text-[15px] leading-[1.6] text-[#333842]">{item.description}</p>
+          <article class="w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] flex flex-col justify-between rounded-[22px] bg-white p-6 sm:p-7">
+            <div>
+              <span class="text-[13px] font-medium text-[#14c956]">{item.tag}</span>
+              <h3 class="mt-3 text-[18px] xl:text-[20px] font-bold leading-[1.32] text-[#111318]">
+                {item.title}
+              </h3>
+              <p class="mt-3 text-[13px] xl:text-[14px] leading-[1.58] text-[#2a2e36]">
+                {item.description}
+              </p>
             </div>
-            <div class="aspect-[16/9] w-full bg-[#dfe2e6] overflow-hidden">
-              {assetExists(item.image) && (
+
+            <div class="relative mt-6 aspect-[467/242] w-full">
+              <div class="about-value-notch h-full w-full overflow-hidden bg-[#dfe2e6]">
                 <img
                   src={item.image}
                   alt={item.tag}
-                  width="580"
-                  height="326"
+                  width="467"
+                  height="242"
                   loading="lazy"
                   decoding="async"
                   class="h-full w-full object-cover"
                 />
-              )}
+              </div>
+              <span
+                aria-hidden="true"
+                class="absolute bottom-0 right-0 flex w-[13.49%] aspect-square items-center justify-center rounded-full bg-[#d2d2d2] text-white"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
             </div>
           </article>
         ))}
@@ -261,56 +520,214 @@ const aboutSchema = {
     </div>
   </section>
 
-  <!-- 6. How Do We Deliver Our Promise? (Rating + Testimonials) -->
-  <section class="bg-white py-20 lg:py-28">
+  <!-- 7. How Do We Deliver Our Promise? (4-Column Alternating Bento on #f4f4f4) -->
+  <section class="bg-[#f4f4f4] pb-16 lg:pb-24">
     <div class="site-container">
-      <div class="mx-auto max-w-[740px] text-center mb-14">
+      <div class="mx-auto max-w-[760px] text-center mb-12">
         <h2 class="figma-h2">How Do We Deliver Our Promise?</h2>
-        <p class="figma-subtitle mt-4">
-          Client-written testimonials on one side, client video testimonials on the other side.
+        <p class="mt-3 text-[14.5px] xl:text-[15.5px] leading-[1.55] text-[#2a2e36]">
+          Client-Written Testimonials On One Side, Client Video Testimonials
+          <br class="hidden sm:inline" />
+          On The Other Side.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-        <!-- Rating Summary Card -->
-        <div class="flex flex-col justify-between rounded-[20px] bg-[#f4f5f6] p-8">
-          <div>
-            <p class="text-[48px] font-bold leading-none text-[#1d2026]">4.8</p>
-            <p class="mt-3 text-[15px] leading-[1.5] text-[#333842]">
-              Average client satisfaction rating across enterprise engagements.
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+        <!-- Col 1: 4.8 Rating Summary Card -->
+        <div class="flex min-h-[420px] lg:min-h-[470px] flex-col justify-between rounded-[16px] border border-black/[0.08] bg-[#eeeeee] p-6 xl:p-7">
+          <div class="flex items-start gap-3.5">
+            <p class="text-[38px] xl:text-[42px] font-bold leading-none text-black shrink-0">
+              4.8
+            </p>
+            <p class="text-[12.5px] xl:text-[13px] leading-[1.48] text-[#2a2e36]">
+              Our Team Has Delivered More Than 56 Projects, Driving Real Results For Our Clients.
             </p>
           </div>
+
           <div class="mt-10">
-            <p class="text-[13px] font-medium text-[#525866]">Trusted by brands worldwide</p>
+            <div class="flex items-center gap-3">
+              <div class="flex items-center -space-x-2.5 shrink-0">
+                {TRUST_AVATARS.map((src, i) => (
+                  <img
+                    src={src}
+                    alt=""
+                    aria-hidden="true"
+                    width="42"
+                    height="42"
+                    loading="lazy"
+                    decoding="async"
+                    style={`z-index:${i + 1}`}
+                    class="relative h-[40px] w-[40px] rounded-[10px] border border-white/70 object-cover"
+                  />
+                ))}
+                <span
+                  style="z-index:5"
+                  class="relative flex h-[40px] w-[40px] items-center justify-center rounded-[10px] bg-[#22252a] text-[11.5px] font-semibold text-white"
+                >
+                  40+
+                </span>
+              </div>
+              <p class="text-[12px] xl:text-[12.5px] leading-[1.35] text-[#2a2e36]">
+                Trusted By
+                <br />
+                Brands Worldwide
+              </p>
+            </div>
+
             <a
               href="#get-in-touch"
-              class="mt-3 inline-flex h-[44px] items-center justify-center rounded-[8px] bg-[#0047cc] px-5 text-[14px] font-medium text-white"
+              class="mt-4 flex h-[46px] w-full items-center justify-center rounded-full bg-[#d6d6d6] text-[14.5px] font-bold text-[#141619]"
             >
-              Leave a review
+              Leave A Review
             </a>
           </div>
         </div>
 
-        <!-- 3 Client Testimonial Cards -->
+        <!-- Cols 2-4: Alternating Author + Quote Bento Columns -->
         {TESTIMONIALS.map((t) => (
-          <article class="flex flex-col justify-between rounded-[20px] bg-[#f4f5f6] p-8">
-            <p class="text-[15px] leading-[1.65] text-[#1d2026]">“{t.quote}”</p>
-            <div class="mt-8 pt-4 border-t border-black/8">
-              <p class="text-[16px] font-bold text-black">{t.name}</p>
-              <p class="text-[13px] text-[#525866] mt-0.5">{t.role}</p>
-            </div>
-          </article>
+          <div class="flex min-h-[420px] lg:min-h-[470px] flex-col gap-3.5">
+            {t.authorPosition === 'top' && (
+              <div class="flex items-center gap-3.5 rounded-[16px] border border-black/[0.08] bg-[#eeeeee] px-5 py-4">
+                <img
+                  src={t.avatar}
+                  alt={t.name}
+                  width="54"
+                  height="54"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-[54px] w-[54px] shrink-0 rounded-[10px] object-cover"
+                />
+                <div class="min-w-0">
+                  <p class="text-[15px] font-bold leading-snug text-black">{t.name}</p>
+                  <p class="text-[12.5px] leading-snug text-[#3a3f47] mt-0.5">{t.role}</p>
+                </div>
+              </div>
+            )}
+
+            <article class="flex flex-1 flex-col justify-between rounded-[16px] border border-black/[0.08] bg-[#eeeeee] p-6 xl:p-7">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5 text-[#22252a]" aria-label="5 out of 5 stars">
+                  {Array.from({ length: 5 }).map(() => (
+                    <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 00-1.176 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.059 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.29-3.957z" />
+                    </svg>
+                  ))}
+                </div>
+                <span aria-hidden="true" class="text-[18px] font-light leading-none text-black/20 select-none">
+                  +
+                </span>
+              </div>
+
+              <p class="mt-10 text-[13.5px] xl:text-[14px] leading-[1.65] text-[#6d7178]">
+                {t.quote}
+              </p>
+            </article>
+
+            {t.authorPosition === 'bottom' && (
+              <div class="flex items-center gap-3.5 rounded-[16px] border border-black/[0.08] bg-[#eeeeee] px-5 py-4">
+                <img
+                  src={t.avatar}
+                  alt={t.name}
+                  width="54"
+                  height="54"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-[54px] w-[54px] shrink-0 rounded-[10px] object-cover"
+                />
+                <div class="min-w-0">
+                  <p class="text-[15px] font-bold leading-snug text-black">{t.name}</p>
+                  <p class="text-[12.5px] leading-snug text-[#3a3f47] mt-0.5">{t.role}</p>
+                </div>
+              </div>
+            )}
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 7. Get In Touch -->
+  <!-- 8. Recognition That Reflects Our Standards (4 Award Badges on #fbfbfb) -->
+  <section class="bg-[#fbfbfb] py-16 lg:py-24">
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto text-center mb-12 lg:mb-14">
+        <span class="sm:whitespace-nowrap">Recognition That Reflects</span>
+        <br />
+        Our Standards
+      </h2>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 items-center justify-items-center gap-8 sm:gap-10 lg:gap-12">
+        {AWARDS.map((award) => (
+          <img
+            src={award.src}
+            alt={award.name}
+            width={award.w}
+            height={award.h}
+            loading="lazy"
+            decoding="async"
+            class="h-[170px] sm:h-[210px] xl:h-[246px] w-auto object-contain"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Get In Touch -->
   <GetInTouch formId="about-get-in-touch" formName="About Us Page Form" />
 </BaseLayout>
 
 <style>
-  .about-philosophy-card {
-    background: linear-gradient(135deg, #ffffff 0%, #9effbe 100%);
+  .about-mint-card {
+    background: linear-gradient(132deg, #ebebeb 0%, #edf4ef 52%, #b9f3cb 100%);
+  }
+
+  /* Exact Figma 467x242 boolean Subtract path flipped to bottom-right smooth inverted-corner notch */
+  .about-value-notch {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 467 242' preserveAspectRatio='none'%3E%3Cpath d='M392 201C392 182.222 407.222 167 426 167H433C451.778 167 467 151.778 467 133V34C467 15.2223 451.778 0 433 0H34C15.2223 0 0 15.2223 0 34V208C0 226.778 15.2223 242 34 242H358C376.778 242 392 226.778 392 208V201Z' fill='black'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 467 242' preserveAspectRatio='none'%3E%3Cpath d='M392 201C392 182.222 407.222 167 426 167H433C451.778 167 467 151.778 467 133V34C467 15.2223 451.778 0 433 0H34C15.2223 0 0 15.2223 0 34V208C0 226.778 15.2223 242 34 242H358C376.778 242 392 226.778 392 208V201Z' fill='black'/%3E%3C/svg%3E");
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  .about-client-cell {
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  @media (min-width: 1024px) {
+    .about-client-cell:nth-child(7n) {
+      border-right: none;
+    }
+    .about-client-cell:nth-child(n + 15) {
+      border-bottom: none;
+    }
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .about-client-cell:nth-child(4n) {
+      border-right: none;
+    }
+    .about-client-cell:nth-child(n + 21) {
+      border-bottom: none;
+    }
+  }
+
+  @media (min-width: 640px) and (max-width: 767px) {
+    .about-client-cell:nth-child(3n) {
+      border-right: none;
+    }
+    .about-client-cell:nth-child(n + 19) {
+      border-bottom: none;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .about-client-cell:nth-child(2n) {
+      border-right: none;
+    }
+    .about-client-cell:nth-child(n + 21) {
+      border-bottom: none;
+    }
   }
 </style>
