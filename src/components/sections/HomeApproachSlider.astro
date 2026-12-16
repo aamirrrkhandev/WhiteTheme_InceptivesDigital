@@ -4,33 +4,25 @@ import { assetExists } from '@/utils/assetExists';
 
 const APPROACH_CARDS = [
   {
-    title: 'AI-Native Engineering',
-    description:
-      'Embed intelligence directly into software architecture, developer workflows, and enterprise decision pipelines.',
-    image: '/images/home/approach-01.webp',
-    href: '/artificial-intelligence',
-    featured: false,
-  },
-  {
     title: 'Architecture-First Approach',
     description:
-      'Design resilient, modular distributed systems engineered for security, observability, and long-term scale.',
+      'Architectural integrity takes precedence over short-term implementation convenience. Every system is engineered with extensibility, interoperability and future evolution in consideration.',
     image: '/images/home/approach-02.webp',
-    href: '/services#enterprise-architecture',
+    href: '/services/enterprise-architecture',
     featured: false,
   },
   {
     title: 'Security & Governance by Design',
     description:
-      'Integrate data protection, cybersecurity, and responsible AI practices throughout the technology lifecycle.',
+      'Data protection, responsible AI practices and security controls form an integral part of our engineering lifecycle, from architecture to deployment.',
     image: '/images/home/approach-03.webp',
     href: '/company#responsible-ai',
     featured: true,
   },
   {
-    title: 'Multidisciplinary Technology Expertise',
+    title: 'Multidisciplinary Engineering Expertise',
     description:
-      'Bring together AI researchers, cloud architects, product designers, and full-stack engineers under one roof.',
+      'Specialists across AI, software architecture and infrastructure bring complementary expertise to complex engineering engagements, enabling cohesive technical execution.',
     image: '/images/home/approach-04.webp',
     href: '/company#capabilities',
     featured: false,
@@ -38,33 +30,32 @@ const APPROACH_CARDS = [
   {
     title: 'Continuous Technology Evolution',
     description:
-      'Modernize continuously with iterative delivery, automated quality engineering, and proactive platform optimization.',
+      'Engineering extends beyond initial deployment. Our approach accommodates emerging capabilities, evolving business requirements and the sustained modernization of digital systems.',
     image: '/images/home/approach-05.webp',
-    href: '/services#legacy-modernization',
+    href: '/services/legacy-modernization',
     featured: false,
   },
 ];
 ---
 
-<section class="bg-[#f4f5f6] py-20 lg:py-24 overflow-hidden" data-reveal>
+<section id="engineering-principles" class="bg-[#f4f5f6] py-20 lg:py-24 overflow-hidden" data-reveal>
   <div class="site-container">
     <div class="mx-auto max-w-[820px] text-center mb-10 lg:mb-12">
       <h2 class="figma-h2">
-        Technical Depth. Enterprise Thinking.<br class="hidden sm:inline" />
-        Continuous Innovation
+        The Principles Behind Our Engineering Practice
       </h2>
       <p class="figma-subtitle mt-4">
-        Our Approach Brings Together Multidisciplinary Engineering Capabilities,<br class="hidden sm:inline" />
-        Strategic Technology Expertise.
+        Technical rigor and architectural foresight underpin every engagement, with engineering
+        decisions grounded in the long-term ambitions of our clients.
       </p>
     </div>
   </div>
 
-  <!-- Full-Bleed Edge-to-Edge 5-Card Strip (Exact Figma Screenshot) -->
-  <div class="w-full">
+  <!-- Full-Bleed Edge-to-Edge Card Strip -->
+  <div class="relative w-full">
     <EmblaSlider id="home-approach-slider" loop={true} align="center">
       {APPROACH_CARDS.map((card) => (
-        <div class="flex-[0_0_78%] sm:flex-[0_0_44%] lg:flex-[0_0_23.5%] px-2.5 flex items-center h-[420px] lg:h-[445px]">
+        <div class="flex-[0_0_86%] sm:flex-[0_0_48%] lg:flex-[0_0_32%] px-2.5 flex items-center h-[420px] lg:h-[445px]">
           <article class="approach-card group relative flex w-full h-[350px] lg:h-[365px] hover:h-[405px] lg:hover:h-[430px] flex-col overflow-hidden rounded-[18px] bg-[#16191f] p-7 cursor-pointer transition-[height] duration-350 ease-out">
             <!-- Default Image Layer (fades out on hover; dark shade already baked in Figma export) -->
             {assetExists(card.image) && (
@@ -86,14 +77,14 @@ const APPROACH_CARDS = [
             />
 
             <!-- Default Bottom Title (fades out on hover) -->
-            <div class="relative z-10 mt-auto transition-all duration-300 ease-out group-hover:opacity-0 group-hover:translate-y-2">
+            <div class="approach-rest relative z-10 mt-auto transition-all duration-300 ease-out group-hover:opacity-0 group-hover:translate-y-2">
               <h3 class="text-[20px] xl:text-[22px] font-medium leading-[1.3] text-white">
                 {card.title}
               </h3>
             </div>
 
             <!-- Hover Content: Top Title + Description + Read More (fades in on hover) -->
-            <div class="absolute inset-0 z-20 flex flex-col justify-between p-7 xl:p-8 opacity-0 translate-y-2 pointer-events-none transition-all duration-350 ease-out group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto">
+            <div class="approach-detail absolute inset-0 z-20 flex flex-col justify-between p-7 xl:p-8 opacity-0 translate-y-2 pointer-events-none transition-all duration-350 ease-out group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto">
               <div>
                 <h3 class="text-[22px] xl:text-[24px] font-bold leading-[1.3] tracking-[0.01em] text-black">
                   {card.title}
@@ -117,11 +108,55 @@ const APPROACH_CARDS = [
         </div>
       ))}
     </EmblaSlider>
+    <button
+      type="button"
+      data-embla-prev="home-approach-slider"
+      aria-label="Previous principle"
+      class="absolute left-3 sm:left-6 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/15 bg-white text-black cursor-pointer"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      data-embla-next="home-approach-slider"
+      aria-label="Next principle"
+      class="absolute right-3 sm:right-6 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/15 bg-white text-black cursor-pointer"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
   </div>
 </section>
 
 <style>
   .approach-hover-bg {
     background: linear-gradient(135deg, #ffffff 30%, #b8ffd0 100%);
+  }
+
+  /* Phones and tablets have no hover, so the card copy stays readable. */
+  @media (hover: none) {
+    .approach-card {
+      height: auto;
+      min-height: 300px;
+    }
+    .approach-card > img {
+      opacity: 0;
+    }
+    .approach-hover-bg {
+      opacity: 1;
+    }
+    .approach-rest {
+      display: none;
+    }
+    .approach-detail {
+      position: relative;
+      inset: auto;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
   }
 </style>

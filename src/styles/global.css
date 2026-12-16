@@ -26,6 +26,12 @@
     overflow-x: clip;
   }
 
+  img,
+  video,
+  svg {
+    max-width: 100%;
+  }
+
   /* Lenis Smooth Scroll helpers */
   html.lenis,
   html.lenis body {

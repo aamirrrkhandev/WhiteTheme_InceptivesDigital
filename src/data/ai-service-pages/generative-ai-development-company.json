@@ -1,0 +1,981 @@
+{
+  "id": "generative-ai-development-company",
+  "title": "Generative AI Development Services | Inceptives Digital",
+  "description": "Custom generative AI development services for business applications, including LLM integration, RAG development, multimodal AI, and software engineering.",
+  "hero": {
+    "eyebrow": "",
+    "title": "Generative AI Development Services",
+    "subtitle": "Custom Generative AI Engineering for Business Applications",
+    "paragraphs": [
+      "Inceptives Digital is a generative AI development company that builds custom applications around foundation models and existing business software. Our generative AI development services help businesses introduce content generation, document intelligence, and knowledge-driven functionality into their products. The implementation reflects the application's technical requirements and how users will work with generated information."
+    ],
+    "bullets": [],
+    "notes": [],
+    "ctas": [
+      {
+        "kind": "Primary CTA",
+        "label": "Discuss Your Generative AI Project"
+      }
+    ],
+    "microcopy": "Bring your use case. Leave with a direction."
+  },
+  "sections": [
+    {
+      "eyebrow": "",
+      "title": "What It Takes to Bring Generative AI Into Production",
+      "subtitle": "",
+      "paragraphs": [
+        "An AI demonstration can produce impressive results without addressing the conditions of everyday use. Production applications encounter changing information and users whose requests rarely follow a predictable script. Those differences influence how the system must operate."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Generative AI vs. Traditional AI",
+          "subtitle": "",
+          "paragraphs": [
+            "Traditional machine learning commonly handles classification and prediction. Generative models specialize in producing text, images, and other content from learned patterns and supplied context. The approach serves different application requirements, although both can operate within the same product."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Where Generative AI Projects Encounter Problems",
+          "subtitle": "",
+          "paragraphs": [
+            "A prototype may perform well against a limited set of examples. Once connected to business software, gaps in source information and application behavior become harder to ignore."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "What Production-Ready Generative AI Requires",
+          "subtitle": "",
+          "paragraphs": [
+            "The model needs a defined role within the application. Engineering establishes how it receives business information, where generated results are checked, and when users retain control."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Custom Generative AI Development Services",
+      "subtitle": "",
+      "paragraphs": [
+        "Inceptives Digital provides custom generative AI development services for businesses developing new products or extending existing software. Engineering requirements follow the intended functionality and the systems already supporting the business."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Custom Generative AI Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Custom generative AI development addresses specialized product requirements through tailored model behavior and application logic. The engineering scope reflects how users interact with generated information."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Generative AI Application Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Generative AI software development services cover the application experience surrounding model-powered features. Development brings generation into web, mobile, and SaaS products through their interfaces and backend functionality."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "RAG System Development",
+          "subtitle": "",
+          "paragraphs": [
+            "RAG development establishes retrieval pipelines between language models and business knowledge. Document indexing and semantic search determine which source material reaches the model during generation."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "LLM Integration and Fine-Tuning",
+          "subtitle": "",
+          "paragraphs": [
+            "LLM integration brings foundation models such as OpenAI GPT or Anthropic Claude into existing applications. Prompt configuration shapes model behavior, while targeted fine-tuning addresses specialized requirements when evaluation demonstrates its value."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Generative AI for Content Creation",
+          "subtitle": "",
+          "paragraphs": [
+            "Content generation development introduces drafting and revision capabilities into publishing workflows. Integrations provide access to approved source material, while editorial controls govern output review."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Generative AI for Image Creation",
+          "subtitle": "",
+          "paragraphs": [
+            "Generative image development adds visual creation and editing functionality to digital products. Model integration establishes the available generation controls and how users refine results."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Document Intelligence Solutions",
+          "subtitle": "",
+          "paragraphs": [
+            "Document intelligence combines document processing with generative capabilities to interpret business records and prepare summaries. Validation checks generated findings before they enter subsequent workflows."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Generative AI Workflow Automation",
+          "subtitle": "",
+          "paragraphs": [
+            "Generative models prepare documents and other information for established business processes. Workflow integration connects those outputs with existing approval rules and application actions."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Generative AI Integration Services",
+          "subtitle": "",
+          "paragraphs": [
+            "Generative AI integration services connect foundation models with established business systems through supported APIs. Integration architecture preserves the connected application's access rules while managing how generated outputs enter existing business workflows."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Generative AI Development Solutions for Business Applications",
+      "subtitle": "",
+      "paragraphs": [
+        "Generative AI development solutions take different forms depending on how people work with information. Businesses may need a dedicated content platform, an internal research tool, or an assistant embedded in software employees already use."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI Content Production Platforms",
+          "subtitle": "",
+          "paragraphs": [
+            "Marketing teams working across several channels need consistency between campaign materials and approved brand messaging. A content production platform centralizes drafting and revision within an editorial review process."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Enterprise Research and Knowledge Systems",
+          "subtitle": "",
+          "paragraphs": [
+            "Important information often sits across documents that employees must search individually. A knowledge application brings relevant sources together and prepares answers users can trace back to the original material."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Contract and Document Review Applications",
+          "subtitle": "",
+          "paragraphs": [
+            "Reviewing agreements requires attention to specific clauses and changes between document versions. Generative document applications help legal and operations teams examine relevant passages before making decisions."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Embedded AI Copilots",
+          "subtitle": "",
+          "paragraphs": [
+            "Users working inside business applications often need assistance without leaving their current task. Embedded copilots provide contextual drafting and explanations using information available within the product."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI-Powered Creative Production Tools",
+          "subtitle": "",
+          "paragraphs": [
+            "Creative teams need ways to explore visual alternatives before approving final assets. Generative design applications let users produce variations and refine imagery within existing production workflows."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Multimodal Information Applications",
+          "subtitle": "",
+          "paragraphs": [
+            "Some applications must interpret visual material alongside written instructions. Multimodal systems combine these inputs to produce descriptions or structured information for users to inspect."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [
+            {
+              "kind": "CTA",
+              "label": "Explore how generative AI could fit into your product and the information your users work with."
+            }
+          ],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Button: Discuss Your Generative AI Use Case",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Generative AI Architecture: Models, Retrieval, and Output Handling",
+      "subtitle": "",
+      "paragraphs": [
+        "The architecture determines how a generative model interacts with the wider application. Source information must reach the model under the correct permissions, and generated results must satisfy the requirements of the software using them."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Foundation Model Selection",
+          "subtitle": "",
+          "paragraphs": [
+            "Models with similar advertised capabilities can behave differently on specialized tasks. Evaluation against representative inputs reveals which options meet the application's quality and performance requirements."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Retrieval-Augmented Generation Architecture",
+          "subtitle": "",
+          "paragraphs": [
+            "Retrieval-augmented generation provides models with information from connected knowledge sources. The retrieval layer selects relevant passages using semantic search and applies document permissions before supplying context for generation."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Prompt Architecture and Model Customization",
+          "subtitle": "",
+          "paragraphs": [
+            "Prompt architecture determines how instructions and source context appear in a model request. Fine-tuning addresses selected behavioral requirements when configuration and prompting prove insufficient."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Multimodal Model Engineering",
+          "subtitle": "",
+          "paragraphs": [
+            "Multimodal development brings visual and textual information into the same application experience. The selected models determine which formats the product can interpret or generate."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Application Orchestration and Validation",
+          "subtitle": "",
+          "paragraphs": [
+            "Generated responses often need further processing before another system uses them. The application layer manages model requests and checks whether outputs meet the required format."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Technical Challenges in Generative AI Development",
+      "subtitle": "",
+      "paragraphs": [
+        "Production requirements expose limitations that early generative AI demonstrations often miss. Inceptives Digital considers these constraints during development, while architecture decisions still allow room for adjustment."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Output Accuracy",
+          "subtitle": "",
+          "paragraphs": [
+            "Even capable models generate unsupported answers. Response evaluation tests these outputs against reference information, while retrieval grounding helps limit reliance on general model knowledge."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Data Quality",
+          "subtitle": "",
+          "paragraphs": [
+            "Outdated documents and inconsistent records weaken the information available for generation. Data preparation addresses these gaps before knowledge sources enter the retrieval pipeline."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Model Selection",
+          "subtitle": "",
+          "paragraphs": [
+            "A larger model does not always justify its inference cost or latency. Selection weighs task performance against the operating constraints of the application."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Cost Control",
+          "subtitle": "",
+          "paragraphs": [
+            "Long prompts and repeated model requests can increase inference costs. Usage analysis helps determine where smaller models or changes to context handling make economic sense."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Security and Access",
+          "subtitle": "",
+          "paragraphs": [
+            "Business data requires protection beyond the model interface. Authorization checks must also restrict which information enters retrieval results and the model's context, not only what users can see."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Integration Complexity",
+          "subtitle": "",
+          "paragraphs": [
+            "Existing applications rarely share identical data structures or API capabilities. Integration planning establishes how information moves between systems and where existing business rules must remain authoritative."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Ethical Issues in Generative AI",
+          "subtitle": "",
+          "paragraphs": [
+            "Applications generating sensitive content need safeguards suited to their intended use. Moderation rules and human review address risks that automated evaluation cannot reliably resolve."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Long-Term Reliability",
+          "subtitle": "",
+          "paragraphs": [
+            "Changes to models or underlying knowledge can alter generated responses. Version tracking and ongoing evaluation help teams understand those changes before updating production behavior."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Generative AI Development Services Across Industries",
+      "subtitle": "",
+      "paragraphs": [
+        "Industry requirements influence which information a generative application should use and what it needs to produce. These applications support different activities across business environments."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI for Healthcare",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Clinical documentation summarization",
+            "Patient communication draft generation",
+            "Approved medical knowledge synthesis"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Financial Services",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Financial report summarization",
+            "Regulatory document analysis",
+            "Customer correspondence drafting"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for eCommerce and Retail",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Product description generation",
+            "Catalog content enrichment",
+            "Product imagery generation and editing"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Education",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Personalized learning content generation",
+            "Educational material summarization",
+            "AI-assisted lesson preparation"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Travel and Hospitality",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Personalized travel itinerary generation",
+            "Destination content creation",
+            "Guest communication drafting"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for HR and Workforce",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Job description generation",
+            "Employee policy summarization",
+            "Onboarding material creation"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Generative AI Development Case Studies and Business Results",
+      "subtitle": "",
+      "paragraphs": [
+        "Explore selected digital product development projects involving AI-enabled software and relevant application engineering. These case studies examine the implementation approach and documented outcomes."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "What Clients Say About Working With Inceptives Digital",
+      "subtitle": "",
+      "paragraphs": [
+        "Client feedback provides insight into the development experience and technical collaboration behind completed software projects."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Our Generative AI Development Process",
+      "subtitle": "",
+      "paragraphs": [
+        "Generative AI projects start with a defined use case and the information available to support it. The development process moves through technical decisions that determine how the system should behave in production."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Use Case Discovery",
+          "subtitle": "",
+          "paragraphs": [
+            "A discovery sprint examines the work users need to complete and how existing software supports that activity. The team reviews available information sources and identifies the functionality that belongs in the first release."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Data Readiness and Architecture",
+          "subtitle": "",
+          "paragraphs": [
+            "Data assessment reveals whether existing records can support retrieval or model customization. Technical planning then defines the system architecture and the connections required between the model and application."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Model Development and Integration",
+          "subtitle": "",
+          "paragraphs": [
+            "Selected models enter the application through configured interfaces and backend services. Engineering establishes the required retrieval behavior and implements model-specific functionality. Integration testing checks how those components exchange information."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Evaluation, Testing, and Deployment",
+          "subtitle": "",
+          "paragraphs": [
+            "Testing examines outputs against realistic application requests and approved reference information. The team also checks integration behavior and failure handling before completing acceptance testing in the agreed environment."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Optimization and Support",
+          "subtitle": "",
+          "paragraphs": [
+            "Production usage introduces requests that initial testing may not anticipate. Teams review recurring issues and update relevant knowledge sources or model configurations as business requirements change."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Generative AI Development Technologies and Frameworks",
+      "subtitle": "",
+      "paragraphs": [
+        "Technology selection follows the product's requirements and deployment environment. The following categories cover the model, retrieval, and infrastructure technologies relevant to generative AI engineering."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Models and Frameworks",
+          "subtitle": "Foundation models and development frameworks support generative application functionality.",
+          "paragraphs": [],
+          "bullets": [
+            "OpenAI GPT models",
+            "Anthropic Claude",
+            "Google Gemini",
+            "Meta Llama",
+            "Mistral",
+            "Hugging Face Transformers",
+            "LangChain",
+            "LlamaIndex"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Image and Multimodal Models",
+          "subtitle": "Image generation and computer vision technologies support creative and multimodal applications.",
+          "paragraphs": [],
+          "bullets": [
+            "Stable Diffusion",
+            "DALL·E",
+            "ControlNet",
+            "Vision Transformers",
+            "Segment Anything Model"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Vector and Retrieval Systems",
+          "subtitle": "Retrieval infrastructure supports semantic indexing and access to relevant source material.",
+          "paragraphs": [],
+          "bullets": [
+            "Pinecone",
+            "Weaviate",
+            "FAISS",
+            "ChromaDB",
+            "Milvus",
+            "Elasticsearch"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "MLOps and Model Lifecycle",
+          "subtitle": "Lifecycle tools support model experimentation and ongoing evaluation.",
+          "paragraphs": [],
+          "bullets": [
+            "MLflow",
+            "Kubeflow",
+            "Airflow",
+            "DVC",
+            "Prompt versioning",
+            "Model evaluation pipelines"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Cloud and Infrastructure",
+          "subtitle": "Deployment infrastructure supports model hosting and application operations.",
+          "paragraphs": [],
+          "bullets": [
+            "AWS SageMaker",
+            "Google Vertex AI",
+            "Azure Machine Learning",
+            "Docker",
+            "Kubernetes",
+            "Serverless architecture"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Why Choose Inceptives Digital for Generative AI Development?",
+      "subtitle": "",
+      "paragraphs": [
+        "Inceptives Digital brings 8+ years of digital product engineering experience to custom software development. That background is particularly relevant when generative AI must operate within existing applications rather than as an isolated model interface."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Digital Product Engineering Experience",
+          "subtitle": "",
+          "paragraphs": [
+            "Experience building digital products provides the foundation for integrating generative AI into established software. Custom backend requirements receive the same attention as model functionality."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Product Discovery and Technical Scoping",
+          "subtitle": "",
+          "paragraphs": [
+            "Discovery examines the intended user experience and the information the application must handle. These findings shape development priorities before the team commits to an implementation approach."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Custom Backend and API Engineering",
+          "subtitle": "",
+          "paragraphs": [
+            "Established software often contains the information generative models need during a request. Backend API development connects that information with model functionality while preserving existing application permissions."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Structured Testing and Acceptance",
+          "subtitle": "",
+          "paragraphs": [
+            "Generative applications need evaluation against actual product requirements. Development testing examines representative requests and how the application responds when information is incomplete or an output fails validation."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Application-Level Security Planning",
+          "subtitle": "",
+          "paragraphs": [
+            "Security requirements follow the sensitivity of the business information involved. Architecture planning considers authentication and retrieval permissions before generative functionality accesses protected records."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Maintainable Software Architecture",
+          "subtitle": "",
+          "paragraphs": [
+            "Product requirements change after launch, and generative models evolve. Modular application design supports updates to model configurations and connected knowledge sources without rebuilding unrelated functionality."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Clutch Top Artificial Intelligence Company in Markham 2026",
+      "subtitle": "Clutch Top Artificial Intelligence Company in Richmond Hill 2026",
+      "paragraphs": [
+        "Clutch Top Machine Learning Company in Markham 2026",
+        "Clutch Top Chatbot Company in Markham 2026",
+        "RightFirms Top Artificial Intelligence Company 2026"
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Consult About the Technical Scope of Your Generative AI Project",
+      "subtitle": "",
+      "paragraphs": [
+        "Whether you're extending an existing product or planning a new application, the initial discussion examines your requirements and identifies a practical development approach."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [
+        {
+          "kind": "CTA",
+          "label": "Discuss Your Generative AI Project"
+        }
+      ],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Frequently Asked Questions About Generative AI Development",
+      "subtitle": "What do generative AI development services include?",
+      "paragraphs": [
+        "Generative AI development services involve building software that creates or transforms information using generative models. Projects can include LLM integration, RAG development, and multimodal functionality. The technical scope follows the application's intended outputs and existing software requirements."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": [
+        {
+          "q": "How is generative AI different from traditional AI?",
+          "a": "Traditional AI commonly analyzes information to classify data or predict outcomes. Generative AI produces new content from learned patterns and supplied context. Both approaches can contribute to the same business application, depending on its functionality."
+        },
+        {
+          "q": "How does generative AI work in business applications?",
+          "a": "A generative model processes instructions and available context to produce text, images, or other supported outputs. The surrounding application provides the necessary information and determines how the response reaches users."
+        },
+        {
+          "q": "What generative AI applications can businesses build?",
+          "a": "Businesses can develop content production platforms, document review applications, enterprise knowledge systems, and embedded AI copilots. Multimodal products also work with visual information alongside text. Application design follows the tasks users need to complete."
+        },
+        {
+          "q": "What is RAG in generative AI development?",
+          "a": "Retrieval-augmented generation supplies a model with relevant information from external knowledge sources. Businesses use this approach when applications need access to internal documentation or frequently updated information. Retrieval quality still requires evaluation because RAG does not guarantee factual accuracy."
+        },
+        {
+          "q": "Can generative AI integrate with existing business software?",
+          "a": "Yes. Generative AI applications can connect with CRM systems such as Salesforce or HubSpot, internal databases, and existing digital products through supported REST APIs. Integration allows models to work with authorized business information while established applications continue managing access permissions."
+        },
+        {
+          "q": "Should businesses use proprietary or open-weight AI models?",
+          "a": "Both proprietary and open-weight models support commercial applications. Proprietary models offer managed services, while open-weight alternatives provide different hosting and customization options. The choice reflects technical requirements and operating constraints."
+        },
+        {
+          "q": "How do developers evaluate generative AI accuracy and reliability?",
+          "a": "Developers compare model outputs against representative requests and approved reference information. Testing looks for unsupported responses and failures to follow application instructions. Monitoring helps identify problems that appear after deployment."
+        },
+        {
+          "q": "How long does generative AI development take?",
+          "a": "Development timelines reflect the product's complexity and the condition of available business information. A focused proof of concept generally requires less engineering than a production application with multiple integrations. Discovery establishes the delivery milestones."
+        },
+        {
+          "q": "How much does custom generative AI development cost?",
+          "a": "A focused generative AI MVP may start around $20,000 in preliminary project estimates. Larger applications with complex integrations may range from $80,000 to $250,000. Infrastructure and model usage also influence ongoing operating costs."
+        }
+      ]
+    },
+    {
+      "eyebrow": "",
+      "title": "Consult About the Technical Scope of Your Generative AI Project",
+      "subtitle": "",
+      "paragraphs": [
+        "Whether you're extending an existing product or planning a new application, the initial discussion examines your requirements and identifies a practical development approach."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [
+        {
+          "kind": "CTA",
+          "label": "Discuss Your Generative AI Project"
+        }
+      ],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    }
+  ]
+}

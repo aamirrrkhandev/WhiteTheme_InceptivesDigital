@@ -1,0 +1,861 @@
+{
+  "id": "rag-development-services",
+  "title": "RAG Development Services | Inceptives Digital",
+  "description": "Build AI applications grounded in your enterprise knowledge. Explore custom RAG development services, retrieval pipelines, secure integrations, and optimization.",
+  "hero": {
+    "eyebrow": "",
+    "title": "RAG Development Services",
+    "subtitle": "Give Your AI Applications Access to the Knowledge Behind Your Business",
+    "paragraphs": [
+      "Your business information changes, but language models have no automatic access to it. Inceptives Digital provides custom RAG development services that connect LLMs with enterprise documents and existing software. From retrieval pipelines to production integration, the engineering focuses on getting relevant source information into each response while respecting access permissions."
+    ],
+    "bullets": [],
+    "notes": [],
+    "ctas": [
+      {
+        "kind": "Primary CTA",
+        "label": "Explore Our RAG Solutions"
+      }
+    ],
+    "microcopy": ""
+  },
+  "sections": [
+    {
+      "eyebrow": "",
+      "title": "Our Retrieval-Augmented Generation Development Services",
+      "subtitle": "",
+      "paragraphs": [
+        "Reliable RAG applications depend on how business information enters the retrieval system and reaches the language model. Inceptives Digital handles the engineering behind that connection, from source preparation through deployment and subsequent optimization."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Custom RAG Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Get a RAG system built around your proprietary knowledge and application workflows. The solution retrieves relevant source material to support context-grounded responses."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "RAG Architecture Design & Consulting",
+          "subtitle": "",
+          "paragraphs": [
+            "Your data structure and search requirements determine the retrieval architecture. Technical planning establishes an implementation design that accounts for query patterns and infrastructure constraints."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "RAG Pipeline Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Document ingestion feeds the retrieval pipeline through content processing and indexing. The system then retrieves relevant evidence and assembles context for language model generation."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Enterprise RAG Integration Services",
+          "subtitle": "",
+          "paragraphs": [
+            "Bring RAG capabilities into existing CRMs, ERPs, and business applications. Integration work connects approved data sources without bypassing established access rules."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Advanced RAG Implementation",
+          "subtitle": "",
+          "paragraphs": [
+            "Complex retrieval tasks may require query transformation, reranking, or multi-stage evidence selection. The implementation addresses search limitations identified through technical evaluation."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "RAG Evaluation & Optimization",
+          "subtitle": "",
+          "paragraphs": [
+            "Retrieval relevance and answer grounding receive separate assessments. Test results guide changes to indexing strategies and search configurations against agreed quality targets."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "RAG Security & Access Control",
+          "subtitle": "",
+          "paragraphs": [
+            "Document permissions determine which information enters the retrieval context. Authorization checks prevent restricted source material from reaching users who lack access."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "RAG Modernization & Scaling",
+          "subtitle": "",
+          "paragraphs": [
+            "Existing RAG systems may need indexing improvements or infrastructure changes as usage increases. Engineering assessments identify bottlenecks and establish priorities for optimization."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "RAG-Powered Applications Built Around Your Business Knowledge",
+      "subtitle": "",
+      "paragraphs": [
+        "Organizational knowledge becomes more useful when employees and customers can access it within the software they already use. RAG application development services make that possible through applications designed for specific information needs."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Enterprise Knowledge Assistants",
+          "subtitle": "",
+          "paragraphs": [
+            "Give employees conversational access to company policies and internal documentation. Retrieved evidence supports answers without requiring users to navigate separate knowledge repositories."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Intelligent Enterprise Search",
+          "subtitle": "",
+          "paragraphs": [
+            "Find records and relevant passages across connected repositories. Contextual search helps users locate information even when their queries differ from the wording in source documents."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Customer Support Assistants",
+          "subtitle": "",
+          "paragraphs": [
+            "Customer questions can draw answers from approved support knowledge. The assistant retrieves relevant instructions and directs unresolved requests to a human support representative."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Document Intelligence Applications",
+          "subtitle": "",
+          "paragraphs": [
+            "Contracts and business reports become searchable through document-specific questions. Users can locate relevant clauses or supporting evidence without manually reviewing entire files."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Research and Knowledge Discovery Platforms",
+          "subtitle": "",
+          "paragraphs": [
+            "Research teams can investigate large document collections and compare findings across sources. References allow them to examine the original material behind generated summaries."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "RAG-Powered Business Copilots",
+          "subtitle": "",
+          "paragraphs": [
+            "Bring knowledge retrieval directly into CRM and ERP workflows. Employees access relevant information while working in their existing business applications."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Multimodal RAG Applications",
+          "subtitle": "",
+          "paragraphs": [
+            "Some business knowledge exists in diagrams or tables rather than written paragraphs. Multimodal retrieval makes compatible visual information available for context-grounded questions."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "When Should Your Business Choose RAG Over Other AI Approaches?",
+      "subtitle": "",
+      "paragraphs": [
+        "RAG makes sense when AI responses depend on information outside the language model, especially when that information changes frequently. Simpler approaches may be sufficient for applications with limited or highly structured data."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Business Requirement",
+          "subtitle": "Approach to Evaluate",
+          "paragraphs": [
+            "Frequently updated knowledge",
+            "RAG: Retrieve maintained source information",
+            "Specialized model behavior",
+            "Fine-Tuning: Adapt model responses",
+            "Limited document collections",
+            "Long-Context Prompting: Supply documents directly",
+            "Structured data calculations",
+            "SQL: Query authoritative records",
+            "Basic document discovery",
+            "Conventional Search: Find matching records"
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Choosing the Right RAG Architecture for Your Data and Queries",
+      "subtitle": "",
+      "paragraphs": [
+        "Retrieval architecture should follow the questions users ask and the information needed to answer them. A more elaborate system adds little value if conventional retrieval already produces sufficient evidence."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Standard RAG Architecture",
+          "subtitle": "Best suited for: Focused document questions and straightforward knowledge retrieval.",
+          "paragraphs": [
+            "A conventional retrieval pipeline searches indexed sources and passes relevant material to the language model. Its suitability depends on document coverage and retrieval quality."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Hybrid RAG Architecture",
+          "subtitle": "Best suited for: Search queries containing exact terminology alongside broader concepts.",
+          "paragraphs": [
+            "Hybrid search combines semantic retrieval with keyword matching. This can improve results when users search for product codes or specialized technical terms."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Graph-Based RAG Architecture",
+          "subtitle": "Best suited for: Questions involving relationships across connected business records.",
+          "paragraphs": [
+            "Graph-based retrieval follows structured relationships to locate supporting evidence. Its effectiveness depends on how accurately the underlying graph represents the source information."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Agentic RAG Architecture",
+          "subtitle": "Best suited for: Research questions requiring several retrieval steps.",
+          "paragraphs": [
+            "Agentic retrieval can break complex questions into smaller searches and request additional evidence. The added processing must justify its operational overhead."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Multimodal RAG Architecture",
+          "subtitle": "Best suited for: Information repositories containing images, tables, or diagrams.",
+          "paragraphs": [
+            "Multimodal retrieval handles content that text-only indexing may overlook. The selected approach must account for extraction quality and the evidence each query requires."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "How RAG Development Supports Industry-Specific Knowledge Workflows",
+      "subtitle": "AI for Healthcare",
+      "paragraphs": [],
+      "bullets": [
+        "Clinical guideline retrieval",
+        "Medical research discovery",
+        "Patient record search",
+        "Healthcare policy access"
+      ],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI for FinTech & Financial Services",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Regulatory compliance research",
+            "Risk framework retrieval",
+            "Financial document analysis",
+            "Audit evidence discovery",
+            "Transaction record search"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Education & EdTech",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Curriculum material retrieval",
+            "Academic research discovery",
+            "Institutional policy search",
+            "Learning resource access"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Legal & Professional Services",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Contract clause identification",
+            "Case law retrieval",
+            "Regulatory document comparison",
+            "Due diligence research",
+            "Legal evidence discovery"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for E-commerce & Retail",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Product catalog search",
+            "Return policy retrieval",
+            "Supplier documentation access"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Real Estate & PropTech",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Property record retrieval",
+            "Lease agreement analysis",
+            "Market research discovery",
+            "Transaction document search"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Manufacturing & Logistics",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Equipment manual retrieval",
+            "Maintenance record search",
+            "Safety procedure access",
+            "Supplier document retrieval",
+            "Quality inspection records"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "AI Engineering in Practice Across Different Platforms",
+      "subtitle": "",
+      "paragraphs": [
+        "Our AI engineering portfolio includes applications involving language models and document processing."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "What Clients Say About Working With Inceptives Digital",
+      "subtitle": "",
+      "paragraphs": [
+        "Client feedback provides insight into the development experience and collaboration behind completed software projects."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "How We Take RAG Development From Data Assessment to Production",
+      "subtitle": "",
+      "paragraphs": [
+        "Every RAG project begins with a defined retrieval problem. Development progresses through technical checkpoints that establish whether the application meets its intended requirements before moving into production."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Discovery & Retrieval Requirements",
+          "subtitle": "",
+          "paragraphs": [
+            "The initial assessment examines what users need to know and where that information resides. Findings establish source readiness and measurable retrieval expectations."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Retrieval Architecture & Technical Design",
+          "subtitle": "",
+          "paragraphs": [
+            "Architecture decisions follow the assessment of information sources. The technical design defines retrieval boundaries and integration dependencies for stakeholder approval."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Data Preparation & Index Validation",
+          "subtitle": "",
+          "paragraphs": [
+            "Source documents enter the indexing workflow after processing. Validation checks document coverage and confirms that updated information remains available for retrieval."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Application Engineering & Integration",
+          "subtitle": "",
+          "paragraphs": [
+            "The retrieval pipeline connects with the selected language model and application interfaces. Integration testing checks whether the resulting workflow functions within existing systems."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Evaluation & Acceptance Testing",
+          "subtitle": "",
+          "paragraphs": [
+            "Representative questions test retrieval behavior against agreed criteria. Access-control scenarios receive separate testing before stakeholders review the acceptance findings."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Production Deployment & Handover",
+          "subtitle": "",
+          "paragraphs": [
+            "The approved application moves into its production environment. Handover documentation establishes monitoring responsibilities and the support arrangements included in the engagement."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Technologies Behind Our RAG Development Services",
+      "subtitle": "",
+      "paragraphs": [
+        "Retrieval architecture depends on the information sources, model requirements, and infrastructure already in place. Our developers select technologies that support the intended retrieval workflow and fit your existing systems."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Technology category",
+          "subtitle": "Technologies",
+          "paragraphs": [
+            "LLMs & Embedding Models",
+            "OpenAI, Anthropic Claude, Google Gemini, Hugging Face",
+            "RAG Frameworks",
+            "LangChain, LlamaIndex",
+            "Vector & Search Systems",
+            "Pinecone, Weaviate, Milvus, FAISS, ChromaDB, Elasticsearch",
+            "Backend & Integration",
+            "Python, FastAPI, Node.js, REST APIs",
+            "Cloud & Deployment",
+            "AWS, Azure, Google Cloud, Docker, Kubernetes"
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "How We Evaluate RAG Accuracy and Protect Enterprise Knowledge",
+      "subtitle": "",
+      "paragraphs": [
+        "A RAG system may retrieve the correct document and still produce an unsupported answer. Security failures introduce another risk when retrieval crosses information access boundaries. Each problem requires its own tests."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Production Challenge",
+          "subtitle": "Engineering Response",
+          "paragraphs": [
+            "Missing relevant documents",
+            "Review indexing and retrieval",
+            "Incorrect source citations",
+            "Verify answer-evidence alignment",
+            "Unauthorized information access",
+            "Enforce retrieval-time permissions",
+            "Outdated source information",
+            "Validate synchronization and indexing",
+            "Unsupported AI responses",
+            "Test grounding and fallbacks",
+            "Prompt injection attempts",
+            "Test injection defenses",
+            "High response latency",
+            "Profile retrieval and inference",
+            "Measuring RAG Performance Against Real Business Questions",
+            "Recall@K and Precision@K help assess whether retrieval returns relevant evidence. Answer grounding requires a separate check against the retrieved passages.",
+            "Acceptance criteria depend on how the application will be used and the consequences of an incorrect response."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "RAG Development Engagement Options for Different Project Stages",
+      "subtitle": "",
+      "paragraphs": [
+        "A company assessing its first retrieval use case needs a different engagement from one improving an existing RAG system. Inceptives Digital supports both situations through defined engineering services."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "RAG Consulting & Proof of Concept",
+          "subtitle": "",
+          "paragraphs": [
+            "Test retrieval feasibility against representative business questions before committing to full development. The assessment identifies technical dependencies and establishes an initial implementation direction."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "End-to-End RAG Application Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Commission the complete application build, including retrieval engineering and enterprise integration. Quality testing precedes deployment, with handover responsibilities established during project planning."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "RAG System Modernization & Optimization",
+          "subtitle": "",
+          "paragraphs": [
+            "Address existing retrieval bottlenecks or indexing limitations. Engineering reviews identify improvements to search relevance and infrastructure performance based on observed system behavior."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Clutch Top Machine Learning Company in Markham 2026",
+      "subtitle": "Clutch Top Machine Learning Company in Richmond Hill 2026",
+      "paragraphs": [
+        "Clutch Top Artificial Intelligence Company in Markham 2026",
+        "Clutch Top Artificial Intelligence Company in Richmond Hill 2026",
+        "RightFirms Top Artificial Intelligence Company 2026"
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Why Choose Inceptives Digital for RAG Development?",
+      "subtitle": "",
+      "paragraphs": [
+        "We combine AI application engineering with experience delivering custom software products. Clients work with a multidisciplinary engineering team that evaluates technical feasibility before committing to implementation."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Product Engineering Under One Team",
+          "subtitle": "",
+          "paragraphs": [
+            "Product strategy and software engineering remain connected throughout delivery. The same engagement brings together application development and QA responsibilities."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Technical Decisions Before Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Discovery examines available data and existing infrastructure before architecture decisions become development commitments. Early technical findings help identify avoidable dependencies."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Experience Building Retrieval-Enabled AI Systems",
+          "subtitle": "",
+          "paragraphs": [
+            "Hands-on engineering experience covers RAG pipelines and language model integration. The team also evaluates retrieval quality and implements document-level access controls."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Clear Delivery Ownership & Communication",
+          "subtitle": "",
+          "paragraphs": [
+            "Project documentation identifies responsible teams and approval points. Regular reviews give stakeholders visibility into progress and unresolved technical issues."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Support Beyond Initial Deployment",
+          "subtitle": "",
+          "paragraphs": [
+            "Production deployment includes an agreed handover and support scope. Further enhancements can address changing operational needs after release."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Frequently Asked Questions",
+      "subtitle": "What are RAG development services?",
+      "paragraphs": [
+        "RAG development services involve building AI applications that retrieve information from external knowledge sources before generating responses. Engineering covers source ingestion and retrieval pipelines, along with model integration and evaluation. Businesses use RAG when applications need access to proprietary or frequently updated information."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": [
+        {
+          "q": "How much does custom RAG development cost?",
+          "a": "Development costs depend on the complexity of the knowledge sources and the retrieval architecture. Enterprise integration and access requirements also affect engineering effort. A limited proof of concept generally requires less investment than a multi-department application. Recurring costs may include model inference and knowledge index maintenance. Inceptives Digital provides estimates after reviewing the project scope."
+        },
+        {
+          "q": "How long does RAG application development take?",
+          "a": "The timeline depends on data readiness and the extent of system integration. Applications using prepared document collections may require less development than platforms connecting several restricted information sources. Implementation milestones follow the technical assessment and agreed scope."
+        },
+        {
+          "q": "What is the difference between RAG and fine-tuning?",
+          "a": "RAG retrieves external information when an application receives a query. Fine-tuning modifies a model's behavior through additional training. RAG suits changing business information, while fine-tuning can improve specialized output patterns. A combined approach may be appropriate when both needs exist."
+        },
+        {
+          "q": "Can RAG integrate with existing enterprise software?",
+          "a": "Yes. RAG applications can connect with CRMs and ERPs, along with document repositories that provide compatible access interfaces. Integration involves retrieving authorized information without disrupting the application's existing workflows. The required connectors depend on the source systems."
+        },
+        {
+          "q": "How do you protect sensitive information in enterprise RAG applications?",
+          "a": "Document-level authorization determines which source material a user can retrieve. The retrieval pipeline must enforce those permissions before supplying information to the model. Additional safeguards address prompt injection and unauthorized data exposure. Controls depend on the organization's security requirements."
+        },
+        {
+          "q": "Does RAG eliminate hallucinations?",
+          "a": "No. RAG supplies external evidence that can improve answer grounding, but it cannot guarantee factual correctness. Retrieval may miss relevant information, or the language model may misinterpret available evidence. Testing should assess both retrieval quality and answer support."
+        },
+        {
+          "q": "Which technologies support RAG development?",
+          "a": "RAG systems can use frameworks such as LangChain or LlamaIndex. Vector search options include Pinecone and Weaviate, as well as PostgreSQL with pgvector. Technology selection depends on the retrieval requirements and existing infrastructure. The appropriate stack is determined during technical planning."
+        },
+        {
+          "q": "Can an existing AI chatbot be upgraded with RAG?",
+          "a": "Yes, if its architecture supports external knowledge retrieval. An upgrade typically requires source connectors and a retrieval pipeline. Existing authentication controls may also need changes to ensure users access only authorized information."
+        },
+        {
+          "q": "What maintenance does an enterprise RAG system require?",
+          "a": "Knowledge indexes need updates when source information changes. Production monitoring can identify retrieval failures and performance degradation. Maintenance responsibilities depend on the application's usage and the support arrangement agreed upon during development."
+        }
+      ]
+    },
+    {
+      "eyebrow": "",
+      "title": "Build a RAG Application Around Your Enterprise Knowledge",
+      "subtitle": "",
+      "paragraphs": [
+        "Bring your existing knowledge sources into the discussion. The team can assess what your application needs to retrieve and outline an AI development scope based on those requirements."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [
+        {
+          "kind": "CTA Button",
+          "label": "Request Your RAG Development Proposal"
+        }
+      ],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    }
+  ]
+}

@@ -1,0 +1,887 @@
+{
+  "id": "ai-development-for-hr",
+  "title": "AI Solutions for HR & Custom Development | Inceptives Digital",
+  "description": "Build custom AI solutions for HR with Inceptives Digital. Develop recruitment AI, HR agents, employee assistants, and HRIS-integrated applications.",
+  "hero": {
+    "eyebrow": "",
+    "title": "Custom AI Development & Solutions for HR",
+    "subtitle": "Bring Intelligence Into the HR Processes You Already Run",
+    "paragraphs": [
+      "Inceptives Digital develops custom AI solutions for HR, including intelligent recruitment platforms, employee assistants, and workforce analytics applications. Our engineers build around your HR workflows, integrating AI functionality with existing HRIS and ATS platforms where supported."
+    ],
+    "bullets": [],
+    "notes": [],
+    "ctas": [
+      {
+        "kind": "CTA Button",
+        "label": "Discuss Your HR AI Project"
+      }
+    ],
+    "microcopy": ""
+  },
+  "sections": [
+    {
+      "eyebrow": "",
+      "title": "AI Development Services for HR Teams & HRTech Products",
+      "subtitle": "",
+      "paragraphs": [
+        "Recruitment systems and workforce applications often need capabilities beyond standard software. Our AI development services extend into HR through custom model integration and product engineering. For HRTech businesses, AI HR software development can involve building new products or adding intelligence to established platforms."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Custom HR AI Application Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Commission AI features built around your workforce requirements. Our engineers develop application logic and backend services that support your HR team's operational processes."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI-Powered Recruitment Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Recruitment teams need reliable candidate information throughout hiring. We engineer resume processing and job-related matching features that support recruiter assessments without removing human decision-making."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Agent Engineering for HR",
+          "subtitle": "",
+          "paragraphs": [
+            "Introduce AI agents into permitted administrative workflows. Our developers configure system access and approval checkpoints around the actions your HR team authorizes."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "HRIS & ATS AI Integration",
+          "subtitle": "",
+          "paragraphs": [
+            "Connect new AI functions with the recruitment and employee systems your business already uses. Available APIs determine data access and supported updates across platforms."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "HR Document Intelligence & NLP",
+          "subtitle": "",
+          "paragraphs": [
+            "Extract structured information from resumes and workforce documents through natural language processing. We develop classification and validation features that reduce repetitive document handling."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Workforce Predictive Analytics",
+          "subtitle": "",
+          "paragraphs": [
+            "Use historical staffing records to support workforce planning. Our engineers develop forecasting models and data pipelines that help HR teams assess future capacity requirements."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "HR AI Chatbot Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Make approved employee information accessible through conversational interfaces. We develop assistants that answer routine policy questions and direct sensitive requests to designated HR personnel."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "HR Software AI Modernization",
+          "subtitle": "",
+          "paragraphs": [
+            "Add AI functionality to existing HR software without rebuilding the entire platform. Development may include model integration or performance improvements based on its current architecture."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "AI Solutions for HR Across the Employee Lifecycle",
+      "subtitle": "",
+      "paragraphs": [
+        "Different workforce processes require different application capabilities. Inceptives Digital develops software that supports recruitment, employee administration, and ongoing workforce planning."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Intelligent Recruitment Management Systems",
+          "subtitle": "",
+          "paragraphs": [
+            "Organize job applications and provide recruiters with structured candidate information. Custom workflows help hiring teams coordinate reviews while retaining control over employment decisions."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI-Powered Employee Onboarding",
+          "subtitle": "",
+          "paragraphs": [
+            "Provide new employees with role-specific guidance and assigned onboarding activities. HR teams can monitor completion and intervene when additional assistance is required."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Employee Self-Service & AI Assistants",
+          "subtitle": "",
+          "paragraphs": [
+            "Give employees access to approved workplace policies through an AI-powered support interface. The application routes sensitive or unresolved requests to the appropriate HR representative."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Workforce Forecasting & Analytics Software",
+          "subtitle": "",
+          "paragraphs": [
+            "Bring staffing records into dashboards designed around your organization's planning requirements. Authorized HR leaders can evaluate workforce trends and forecast future capacity needs."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Personalized Learning & Skills Platforms",
+          "subtitle": "",
+          "paragraphs": [
+            "Recommend training resources using documented employee skills and development objectives. HR teams can review suggested learning activities before incorporating them into established programs."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Intelligent HR Document Management",
+          "subtitle": "",
+          "paragraphs": [
+            "Organize employee documentation and extract relevant information for administrative review. Access restrictions help control who can view and update confidential workforce records."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [
+            {
+              "kind": "CTA Button",
+              "label": "Discuss Your HR AI Project"
+            }
+          ],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Custom HR AI or Off-the-Shelf Software: Which Fits Your Business?",
+      "subtitle": "",
+      "paragraphs": [
+        "Existing HR software often meets standard administrative requirements. The decision between custom AI development and off-the-shelf solutions becomes important when available products cannot support specialized recruitment processes or necessary integrations."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Decision Factor",
+          "subtitle": "Off-the-Shelf HR Software",
+          "paragraphs": [
+            "Custom HR AI Development",
+            "Workflows",
+            "Vendor-defined functionality",
+            "Business-specific features",
+            "Integrations",
+            "Available connectors",
+            "Custom API engineering",
+            "AI Features",
+            "Vendor-controlled capabilities",
+            "Use-case-specific functionality",
+            "Data Access",
+            "Vendor-supported options",
+            "Controls based on architecture",
+            "Investment",
+            "Licensing and implementation costs",
+            "Development and operating costs",
+            "Businesses with standard requirements may benefit more from an established platform. When existing products cannot meet the need, custom software development can provide an alternative for specialized HR workflows."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Make HR AI Work With Your Existing HRIS & ATS",
+      "subtitle": "",
+      "paragraphs": [
+        "Candidate statuses and employee records must remain consistent across connected applications. Our developers establish integrations around the interfaces and permissions available within each HR platform."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Connecting Recruitment & Employee Records",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "ATS Connectivity: Retrieve candidate profiles and application records for authorized recruitment activities.",
+            "HRIS Connectivity: Provide permitted AI features with access to relevant employee information."
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Keeping Workforce Data in Sync",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Candidate Status Updates: Maintain consistent application stages between connected recruitment systems.",
+            "Employee Record Synchronization: Exchange approved updates while preserving the authoritative source record."
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Permissions, Monitoring & Failed Updates",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Role-Based Access: Restrict information and system actions according to assigned permissions.",
+            "Integration Monitoring: Identify failed requests and direct exceptions to authorized personnel."
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Safeguards for AI-Assisted Hiring & Employment Decisions",
+      "subtitle": "",
+      "paragraphs": [
+        "Employment-related AI introduces risks that require more scrutiny than routine administrative automation. Our engineering approach considers potential errors and the controls needed for each application's intended use."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Employment AI Risk",
+          "subtitle": "Engineering Control",
+          "paragraphs": [
+            "Unfair candidate screening outcomes",
+            "Adverse-impact evaluation",
+            "Incorrect candidate information",
+            "Validation and correction workflows",
+            "Disability-related screening barriers",
+            "Accessibility and accommodation considerations",
+            "Unauthorized employee data access",
+            "Role-based permissions",
+            "Unapproved employment actions",
+            "Human approval checkpoints",
+            "Untraceable AI recommendations",
+            "Reviewable logs and audit records"
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Our Portfolio of AI Builds for HR and Workforce Products",
+      "subtitle": "",
+      "paragraphs": [
+        "AI applications for HR depend on reliable workforce information and interfaces suited to different operational roles. Inceptives Digital has experience engineering these foundations through custom workforce management software."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "DPS Airem: Managing Distributed Field Operations",
+          "subtitle": "The Challenge",
+          "paragraphs": [
+            "DPS Airem needed better visibility into security personnel working across multiple client locations. Paper attendance records and manual shift coordination made daily operations difficult to monitor."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "What We Developed",
+          "subtitle": "",
+          "paragraphs": [
+            "Inceptives Digital built a mobile and web workforce management platform covering geofenced attendance, shift scheduling, incident reporting, and offline synchronization.",
+            "The application provides dedicated interfaces for guards, supervisors, managers, and administrators."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Reported Results",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "90% reduction in manual paperwork",
+            "Real-time workforce visibility across 1,000+ field operatives",
+            "Four role-specific interfaces"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Engineering Focus: Workforce Management | GPS Geofencing | Offline Synchronization | Role-Based Access",
+          "subtitle": "Case Study: Explore DPS Airem",
+          "paragraphs": [],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "What Our Clients Say About Building With Us",
+      "subtitle": "",
+      "paragraphs": [
+        "Our clients work with Inceptives Digital on software products that require careful planning and reliable execution. Their feedback reflects the broader engineering and delivery experience behind our projects."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "From HR Workflow Discovery to Production Deployment",
+      "subtitle": "",
+      "paragraphs": [
+        "Before development begins, we assess the intended HR workflow, examine available workforce data, and review HR system compatibility. These findings establish the technical requirements and identify actions that need human approval.",
+        "Our six-stage process takes the project from planning through application engineering and production handover."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Map the HR Workflow",
+          "subtitle": "",
+          "paragraphs": [
+            "We examine the current process and define what the proposed application should accomplish. Discovery identifies operational constraints and decisions that need human authorization."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Deliverables: Workflow assessment, functional requirements, project scope.",
+          "subtitle": "Assess Data & Design the Architecture",
+          "paragraphs": [
+            "Engineers review the quality of relevant records and investigate available HR system interfaces. Those findings guide infrastructure decisions and the integration architecture."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Deliverables: Data assessment, system architecture, integration plan.",
+          "subtitle": "Develop and Evaluate AI Models",
+          "paragraphs": [
+            "The team develops or integrates appropriate AI models, applying AI MVP validation principles to test performance against representative tasks. Evaluation criteria reflect the intended application and relevant employment risks."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Deliverables: AI prototype, evaluation results, performance baseline.",
+          "subtitle": "Engineer the Application & Integrations",
+          "paragraphs": [
+            "Developers implement the user interface and backend functions. Supported APIs connect the application with recruitment or employee information required for the agreed workflow."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Deliverables: Functional application, system integrations, technical documentation.",
+          "subtitle": "Validate With HR Stakeholders",
+          "paragraphs": [
+            "HR representatives test the application against agreed acceptance criteria. Evaluation covers output accuracy, integration reliability, and access restrictions before the team prepares a release."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Deliverables: Test results, issue resolution, acceptance review.",
+          "subtitle": "Launch, Monitor & Handover",
+          "paragraphs": [
+            "The application moves into its approved production environment. Handover establishes monitoring responsibilities and the support arrangements agreed for continued operation."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Deliverables: Production release, handover documentation, support arrangements.",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "HR AI Technology Stack & Engineering Frameworks",
+      "subtitle": "",
+      "paragraphs": [
+        "The technology stack depends on the application's workload and existing infrastructure. Recruitment software may require document intelligence, while employee assistants rely on information retrieval and conversational AI."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Technology Area",
+          "subtitle": "Engineering Capabilities",
+          "paragraphs": [
+            "AI & Machine Learning",
+            "Language models, predictive models, evaluation",
+            "Document Intelligence",
+            "NLP, text extraction, document classification",
+            "AI Agents",
+            "Workflow orchestration, tool integration, action controls",
+            "HRIS & ATS Connectivity",
+            "REST APIs, webhooks, OAuth 2.0",
+            "Application Development",
+            "React, React Native, Node.js, PostgreSQL",
+            "Cloud Infrastructure",
+            "Application hosting, data storage, monitoring",
+            "Specific models and third-party platforms are selected during technical assessment according to the application's requirements."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "HR AI Development Costs: What Shapes Your Investment?",
+      "subtitle": "",
+      "paragraphs": [
+        "Custom HR AI development typically starts with a focused use case and grows in cost as the application requires more integrations and operational controls. Inceptives Digital scopes each engagement according to its functionality and technical requirements."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "HR AI Proof of Concept",
+          "subtitle": "Estimated Investment: $15,000-$35,000",
+          "paragraphs": [
+            "Validate a defined AI use case before committing to full development. This engagement focuses on technical feasibility and initial performance using an agreed dataset."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Typical Deliverables:",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "One AI workflow prototype",
+            "Limited data processing and model integration",
+            "Initial performance evaluation",
+            "Feasibility findings and technical recommendations"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Custom HR AI Application",
+          "subtitle": "Estimated Investment: $45,000-$110,000",
+          "paragraphs": [
+            "Develop a production-focused HR application with a dedicated interface and backend functionality. The scope can include one supported HRIS or ATS integration."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Typical Deliverables:",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Custom application interface and backend",
+            "AI model integration",
+            "One scoped HR system connection",
+            "Role-based access controls",
+            "Functional testing and deployment"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Multi-Workflow HR AI Platform",
+          "subtitle": "Estimated Investment: $130,000-$300,000+",
+          "paragraphs": [
+            "Engineer a connected platform supporting multiple recruitment or workforce operations. Complex integrations and employment-related controls determine the final scope."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Typical Deliverables:",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Multiple AI-enabled HR workflows",
+            "Connected application modules",
+            "HRIS and ATS integrations",
+            "Advanced user permissions and audit logging",
+            "Model evaluation and production deployment"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Choose the Right Engagement Model for Your HR AI Project",
+      "subtitle": "",
+      "paragraphs": [
+        "Whether you're commissioning a new HR application or extending an existing product, the engagement structure should match your development requirements. Inceptives Digital offers three ways to organize engineering delivery."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Fixed-Scope Project Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Move forward with defined functionality, deliverables, and acceptance criteria. This arrangement suits HR AI projects with established requirements and an agreed implementation scope."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Dedicated HR AI Engineering Team",
+          "subtitle": "",
+          "paragraphs": [
+            "Extend your product team with dedicated developers working on AI-enabled HR software. Your organization retains product direction while the engineering team handles agreed development responsibilities."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Discovery-Led Development Engagement",
+          "subtitle": "",
+          "paragraphs": [
+            "Start with technical discovery when the full implementation scope remains uncertain. Our team assesses feasibility and integration requirements before defining the larger development engagement."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Why Choose Inceptives Digital for HR AI Development?",
+      "subtitle": "",
+      "paragraphs": [
+        "Choosing an engineering partner involves assessing software delivery experience and understanding how project responsibilities will be managed. Inceptives Digital brings AI application engineering capabilities and relevant workforce software experience."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI and Application Engineering Under One Team",
+          "subtitle": "",
+          "paragraphs": [
+            "Our developers connect AI functionality with the interfaces and backend services needed to operate the application. One team manages the agreed engineering responsibilities."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Architecture Decisions Grounded in Discovery",
+          "subtitle": "",
+          "paragraphs": [
+            "Technical assessment establishes the application's requirements and infrastructure limitations before engineering begins. Architecture decisions reflect the proposed functionality and available systems."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Workforce Software Delivery Experience",
+          "subtitle": "",
+          "paragraphs": [
+            "DPS Airem demonstrates experience developing operational software for distributed teams, including attendance management and coordinated shift operations."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Defined Ownership Throughout Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Project responsibilities and acceptance criteria give stakeholders a consistent basis for reviewing completed work and addressing requirements throughout delivery."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Post-Launch Support & Maintenance",
+          "subtitle": "",
+          "paragraphs": [
+            "Support arrangements cover agreed application issues following deployment. Ongoing maintenance can address future enhancements and changes to connected systems."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Clutch Top Artificial Intelligence Company in Markham 2026",
+      "subtitle": "Clutch Top Artificial Intelligence Company in Richmond Hill 2026",
+      "paragraphs": [
+        "Clutch Top Machine Learning Company in Markham 2026",
+        "Clutch Top Machine Learning Company in Richmond Hill 2026",
+        "RightFirms Top Artificial Intelligence Company 2026"
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "HR AI Development: Frequently Asked Questions",
+      "subtitle": "What are AI solutions for HR?",
+      "paragraphs": [
+        "AI solutions for HR are applications that use machine learning or language models to support recruitment and workforce operations. They help HR teams process information and manage routine administrative activities."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": [
+        {
+          "q": "How much does custom HR AI development cost?",
+          "a": "Custom HR AI development may range from approximately $15,000 for a focused proof of concept to $300,000 or more for a complex multi-workflow platform. Final costs depend on functionality, integrations, and evaluation requirements."
+        },
+        {
+          "q": "How long does it take to develop an AI-powered HR application?",
+          "a": "Timelines depend on data readiness and application complexity. A limited prototype may take several weeks, while production HR software typically requires several months of engineering and testing."
+        },
+        {
+          "q": "Can AI integrate with our existing HRIS or ATS?",
+          "a": "Yes, custom AI applications can integrate with existing HR platforms when appropriate interfaces are available. Vendor APIs and assigned permissions determine which records the application can retrieve or update."
+        },
+        {
+          "q": "Can AI help automate recruitment and candidate screening?",
+          "a": "AI can extract information from resumes and organize applications against job-related requirements. Candidate screening tools require appropriate testing and human oversight when their outputs influence employment opportunities."
+        },
+        {
+          "q": "How do you protect employee data in HR AI applications?",
+          "a": "Employee information can be protected through access restrictions and controlled AI processing. Specific safeguards depend on the data involved, the application's hosting environment, and applicable privacy obligations."
+        },
+        {
+          "q": "Should we build custom HR AI or use existing HR software?",
+          "a": "Existing HR platforms often meet standard administrative requirements. Custom development becomes more appropriate when specialized features or integrations are unavailable in software that otherwise meets the organization's needs."
+        },
+        {
+          "q": "Can HR AI agents automate employee support workflows?",
+          "a": "Yes, HR AI agents can retrieve approved policy information and assist with permitted administrative requests. Sensitive employee issues and consequential changes should follow defined authorization and escalation procedures."
+        },
+        {
+          "q": "What do you need before starting an HR AI development project?",
+          "a": "An initial assessment requires the intended workflow, information about workforce data, and details of existing HR systems. These inputs help determine technical feasibility and an appropriate development scope."
+        },
+        {
+          "q": "Can you add AI functionality to an existing HR platform?",
+          "a": "Yes, Inceptives Digital can assess an existing HR application for AI integration. Suitable enhancements depend on its architecture and interfaces, alongside the organization's operational requirements."
+        }
+      ]
+    },
+    {
+      "eyebrow": "",
+      "title": "Define the Scope of Your HR AI Application",
+      "subtitle": "",
+      "paragraphs": [
+        "Inceptives Digital can review your application requirements and establish the development scope around your existing HR environment."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [
+        {
+          "kind": "CTA Button",
+          "label": "Discuss Your HR AI Project"
+        }
+      ],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    }
+  ]
+}

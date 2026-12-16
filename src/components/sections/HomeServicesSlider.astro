@@ -4,35 +4,43 @@ import EmblaSlider from '@components/sliders/EmblaSlider.astro';
 const SERVICES = [
   {
     icon: '/icons/services/ai-data.webp',
-    title: 'Artificial Intelligence & Data',
+    title: 'Artificial Intelligence & Data Engineering',
     description:
-      'Transform enterprise operations through generative AI, autonomous agents, machine learning, and scalable data architectures.',
-    cta: 'Explore AI & Data',
+      'Intelligence at the architectural core of enterprise systems, extending the potential of business data through advanced AI capabilities.',
+    cta: 'Explore AI & Data Engineering',
     href: '/artificial-intelligence',
   },
   {
     icon: '/icons/services/digital-engineering.webp',
-    title: 'Digital Product & Software Engineering',
+    title: 'Digital Product Engineering',
     description:
-      'Engineer high-performance digital products, enterprise applications, and connected software ecosystems through modern development architectures.',
+      'Bringing sophisticated digital products to market with architectural precision, technical ingenuity and a deep understanding of product evolution.',
     cta: 'Explore Digital Engineering',
-    href: '/services#digital-product-development',
+    href: '/services/digital-product-development',
+  },
+  {
+    icon: '/icons/services/stage-03.webp',
+    title: 'Enterprise Modernization',
+    description:
+      'Re-engineering established technology ecosystems to unlock new enterprise capabilities while preserving the integrity of business-critical operations.',
+    cta: 'Explore Enterprise Modernization',
+    href: '/services/legacy-modernization',
   },
   {
     icon: '/icons/services/cloud-infrastructure.webp',
     title: 'Cloud Computing & Infrastructure',
     description:
-      'Build secure, scalable, and resilient technology foundations through cloud-native architectures and infrastructure automation.',
-    cta: 'Explore Cloud Computing',
-    href: '/platforms#aws',
+      'High-performance cloud environments built to accommodate computationally intensive workloads and the evolving infrastructure demands of modern enterprises.',
+    cta: 'Explore Cloud Engineering',
+    href: '/platforms/aws',
   },
   {
-    icon: '/icons/services/digital-engineering.webp',
-    title: 'Enterprise Modernization & Integration',
+    icon: '/icons/services/governed-chart.webp',
+    title: 'Technology Strategy & Consulting',
     description:
-      'Reengineer legacy platforms into composable, API-driven enterprise architectures built for speed, reliability, and scale.',
-    cta: 'Explore Modernization',
-    href: '/services#legacy-modernization',
+      'An engineering-led perspective on consequential technology decisions, bringing architectural foresight to enterprise investments and transformation initiatives.',
+    cta: 'Explore Technology Consulting',
+    href: '/services/technology-strategy',
   },
 ];
 ---
@@ -42,12 +50,13 @@ const SERVICES = [
     <!-- Header (Exact Figma — no top-right arrows) -->
     <div class="max-w-[960px] mb-12 lg:mb-14">
       <h2 class="figma-h2">
-        Integrated AI, Engineering, And
-        <br class="hidden sm:inline" /> Technology Services.
+        Advanced Engineering Capabilities We Offer
+        <br class="hidden sm:inline" /> Across the Digital Ecosystem
       </h2>
       <p class="figma-subtitle mt-4">
-        From strategic technology advisory to production-grade engineering, we deliver end-to-end
-        capabilities that enable organizations to innovate, modernize, and scale.
+        Our multidisciplinary engineering practice brings together specialized technology expertise
+        to address complex enterprise requirements, from digital product innovation to large-scale
+        technology transformation.
       </p>
     </div>
 
@@ -56,7 +65,7 @@ const SERVICES = [
       <EmblaSlider id="home-services-slider" loop={false} align="start">
         {SERVICES.map((item) => (
           <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
-            <article class="relative flex h-full min-h-[340px] flex-col justify-between bg-white p-8 xl:p-9">
+            <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
               <!-- Continuous 1px Chamfered Corner Border SVG (Exact Figma 5-sided card) -->
               <svg
                 class="pointer-events-none absolute inset-0 h-full w-full"
@@ -121,7 +130,7 @@ const SERVICES = [
         data-embla-prev="home-services-slider"
         data-auto-hide="true"
         aria-label="Previous service"
-        class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
       >
         <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
           <path d="M20 3L3 16L20 29V3Z" />
@@ -139,7 +148,7 @@ const SERVICES = [
         data-embla-next="home-services-slider"
         data-auto-hide="true"
         aria-label="Next service"
-        class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
       >
         <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
           <path d="M4 3L21 16L4 29V3Z" />

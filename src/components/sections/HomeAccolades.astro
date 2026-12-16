@@ -33,18 +33,28 @@ const ACCOLADES = [
 
 <section class="bg-[#f4f5f6] py-16 lg:py-24 overflow-hidden" data-reveal>
   <div class="site-container">
-    <h2 class="figma-h2 mx-auto max-w-[820px] text-center mb-12 lg:mb-16">
-      Pushing Boundaries. Earning
-      <br />
-      Accolades
-    </h2>
+    <div class="mx-auto max-w-[820px] text-center mb-12 lg:mb-16">
+      <h2 class="figma-h2">
+        Pushing Boundaries. Earning Distinction.
+      </h2>
+      <p class="figma-subtitle mt-4">
+        Recognition from established technology industry platforms and business publications reflects
+        the caliber of our engineering practice and commitment to client delivery.
+      </p>
+      <a
+        href="/company"
+        class="mt-8 inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
+      >
+        Explore Our Recognition
+      </a>
+    </div>
   </div>
 
   <!-- Exact Figma Full-Bleed Horizontal Carousel -->
-  <div class="w-full">
+  <div class="relative w-full">
     <EmblaSlider id="home-accolades-slider" loop={true} align="center">
       {ACCOLADES.map((item) => (
-        <div class="flex-[0_0_82%] sm:flex-[0_0_46%] md:flex-[0_0_32%] lg:flex-[0_0_23%] px-3">
+        <div class="flex-[0_0_82%] sm:flex-[0_0_48%] md:flex-[0_0_36%] lg:flex-[0_0_28%] px-3">
           <div class="flex h-[270px] lg:h-[290px] flex-col justify-between rounded-[18px] bg-white p-8">
             <div class="h-[68px] flex items-center">
               {assetExists(item.logo) ? (
@@ -70,5 +80,25 @@ const ACCOLADES = [
         </div>
       ))}
     </EmblaSlider>
+    <button
+      type="button"
+      data-embla-prev="home-accolades-slider"
+      aria-label="Previous recognition"
+      class="absolute left-3 sm:left-6 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/15 bg-white text-black cursor-pointer"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      data-embla-next="home-accolades-slider"
+      aria-label="Next recognition"
+      class="absolute right-3 sm:right-6 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/15 bg-white text-black cursor-pointer"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
   </div>
 </section>

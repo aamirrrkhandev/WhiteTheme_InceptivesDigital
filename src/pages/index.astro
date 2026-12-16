@@ -18,26 +18,26 @@ import HomeCapabilitiesBento from '@components/sections/HomeCapabilitiesBento.as
 import GetInTouch from '@components/layout/GetInTouch.astro';
 
 const HERO_SERVICES = [
-  { label: 'AI Transformation & Strategic Advisory', href: '/artificial-intelligence#ai-transformation-consulting' },
-  { label: 'Intelligent Process Orchestration', href: '/artificial-intelligence#agentic-workflow-orchestration' },
-  { label: 'Multi-Agent Systems', href: '/artificial-intelligence#multi-agent-systems' },
-  { label: 'Delivery Accelerators', href: '/services#digital-product-development' },
-  { label: 'LLMOps & Model Orchestration', href: '/artificial-intelligence#mlops-llmops' },
+  'AI Transformation & Strategic Advisory',
+  'Intelligent Process Orchestration',
+  'Multi-Agent Systems',
+  'Delivery Accelerators',
+  'LLMOps & Model Orchestration',
 ];
 
 const homeSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: 'Inceptives Digital — Engineering Intelligence Into The Future Of Enterprise',
+  name: 'Inceptives Digital — AI-Enabled Digital Engineering for the Evolving Enterprises',
   description:
-    'Accelerate business transformation through applied AI, digital product engineering, cloud computing, and enterprise technology consulting.',
+    'Deep technical expertise and AI-first engineering drives digital product innovation and the modernization of complex enterprise systems.',
   url: 'https://inceptivesdigital.com/',
 };
 ---
 
 <BaseLayout
-  title="Inceptives Digital | Engineering Intelligence Into The Future Of Enterprise"
-  description="Accelerate business transformation through applied AI, digital product engineering, cloud computing, and enterprise technology consulting."
+  title="Inceptives Digital | AI-Enabled Digital Engineering for the Evolving Enterprises"
+  description="Deep technical expertise and AI-first engineering drives digital product innovation and the modernization of complex enterprise systems."
   lcpImage="/images/home/hero-bg.webp"
   lcpSrcset="/images/home/hero-bg-640.webp 640w, /images/home/hero-bg-1280.webp 1280w, /images/home/hero-bg.webp 1920w"
   lcpSizes="100vw"
@@ -77,18 +77,16 @@ const homeSchema = {
     </div>
 
     <div class="site-container relative z-10 py-14 lg:py-20">
-      <div class="max-w-[900px]">
-        <h1 class="text-[38px] sm:text-[50px] lg:text-[66px] 2xl:text-[74px] font-bold leading-[1.08] tracking-[0.01em] text-white">
-          Engineering
-          <br />
-          Intelligence Into The
-          <br />
-          Future <span class="hero-accent-gradient">Of Enterprise</span>
+      <div class="max-w-[1100px] xl:max-w-[1240px]">
+        <h1 class="text-[32px] min-[400px]:text-[38px] sm:text-[44px] lg:text-[52px] xl:text-[62px] 2xl:text-[70px] font-bold leading-[1.08] tracking-[0.01em] text-white">
+          <span class="block lg:whitespace-nowrap">AI-Enabled Digital Engineering</span>
+          <span class="block lg:whitespace-nowrap">for the Evolving</span>
+          <span class="hero-accent-gradient block lg:whitespace-nowrap">Enterprises</span>
         </h1>
 
         <p class="mt-6 max-w-[780px] text-[16px] lg:text-[19px] 2xl:text-[20px] leading-[1.5] text-white/90">
-          Accelerate Business Transformation Through Applied AI, Digital Product Engineering,
-          Cloud Computing, And Enterprise Technology Consulting.
+          Deep technical expertise and AI-first engineering drives digital product innovation
+          and the modernization of complex enterprise systems.
         </p>
 
         <div class="mt-12 lg:mt-16">
@@ -98,12 +96,9 @@ const homeSchema = {
 
           <div class="flex flex-wrap gap-3 sm:gap-3.5 max-w-[920px]">
             {HERO_SERVICES.map((service) => (
-              <a
-                href={service.href}
-                class="inline-flex h-[48px] sm:h-[54px] items-center rounded-full border border-white/25 bg-black/35 px-6 sm:px-7 text-[14px] sm:text-[15px] font-normal text-white backdrop-blur-md"
-              >
-                {service.label}
-              </a>
+              <span class="inline-flex h-[48px] sm:h-[54px] items-center rounded-full border border-white/25 bg-black/35 px-6 sm:px-7 text-[14px] sm:text-[15px] font-normal text-white backdrop-blur-md">
+                {service}
+              </span>
             ))}
           </div>
         </div>
@@ -154,5 +149,17 @@ const homeSchema = {
   <HomeCapabilitiesBento />
 
   <!-- 16. Reusable Get In Touch CTA & Lead Form -->
-  <GetInTouch formId="home-get-in-touch" formName="Home Page Contact Form" />
+  <GetInTouch
+    formId="home-get-in-touch"
+    formName="Home Page Contact Form"
+    intro="Tell us what your business is working towards. Our engineering specialists will bring an informed technical perspective to the conversation."
+    heading="Let's Discuss Your Next Technology Initiative"
+    formLead="Connect With Our Consulting & Engineering Team"
+    nameLabel="Full Name"
+    emailLabel="Business Email"
+    phoneLabel="Contact Number"
+    subjectLabel="Subject"
+    messageLabel="Tell Us About Your Requirements"
+    submitLabel="Discuss Your Project"
+  />
 </BaseLayout>

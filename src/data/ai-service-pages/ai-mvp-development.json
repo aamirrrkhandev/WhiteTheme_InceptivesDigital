@@ -1,0 +1,772 @@
+{
+  "id": "ai-mvp-development",
+  "title": "AI MVP Development Services | Validate Your AI Idea",
+  "description": "Validate your AI idea with rapid MVP development. Test feasibility, data, architecture, and user value before committing to a full-scale AI build.",
+  "hero": {
+    "eyebrow": "",
+    "title": "Validate, Verify, and De-Risk Your AI Investment",
+    "subtitle": "",
+    "paragraphs": [
+      "Rapid AI MVP development helps startups and growing businesses validate the direction before committing to full-scale AI development. Scope defined, risks identified, proof delivered."
+    ],
+    "bullets": [],
+    "notes": [],
+    "ctas": [
+      {
+        "kind": "Primary CTA",
+        "label": "Discuss Your Idea"
+      }
+    ],
+    "microcopy": "Bring the idea. Know if it’s feasible."
+  },
+  "sections": [
+    {
+      "eyebrow": "",
+      "title": "AI MVP Development Services Scoped Around Your Idea and Your Timeline",
+      "subtitle": "",
+      "paragraphs": [
+        "Eight focused engagement types. Each one is built to validate a specific AI concept before the full investment begins."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Custom AI MVP Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Our AI app development approach starts with a bespoke MVP designed around your specific use case, data sources, and operational requirements. Built from the architecture up for your problem rather than relying on generic AI app builders or adapting a previous engagement."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Web MVP",
+          "subtitle": "",
+          "paragraphs": [
+            "Focused web app development creates a minimal AI product that can validate the core concept with real users. React or Next.js frontend, FastAPI or Node.js backend, AI model integrated and tested under real conditions."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Mobile MVP",
+          "subtitle": "",
+          "paragraphs": [
+            "A focused iOS or Android AI application built to prove the concept on mobile. Flutter or React Native for cross-platform delivery. This mobile app MVP development approach validates the core AI capability before full native development begins."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI SaaS MVP",
+          "subtitle": "",
+          "paragraphs": [
+            "A minimal multi-tenant AI platform built to validate the product concept before full SaaS architecture investment. Core AI feature, basic dashboard, and user access built for early customer validation."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Generative AI MVP",
+          "subtitle": "",
+          "paragraphs": [
+            "A focused generative AI development MVP validates content generation, document intelligence, or knowledge retrieval before a full platform build. RAG architecture, prompt engineering, and retrieval pipeline tested before full platform build."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Automation MVP",
+          "subtitle": "",
+          "paragraphs": [
+            "An AI automation MVP proves whether a specific operational workflow can be automated reliably before full system investment. One business process automation workflow is tested end-to-end, including exception handling, before full system investment."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Startup AI MVP",
+          "subtitle": "",
+          "paragraphs": [
+            "Our startup product development approach keeps the AI MVP lean and focused for early-stage companies with limited runway. Core AI concept validated, architecture confirmed, and investor-ready proof of concept delivered without over-engineering."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Enterprise AI MVP",
+          "subtitle": "",
+          "paragraphs": [
+            "A focused pilot build scoped for established businesses testing AI before organisation-wide deployment. System integration and API automation with existing platforms, along with compliance and security architecture, are validated before full rollout."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "What Goes Into Custom AI MVP Development?",
+      "subtitle": "",
+      "paragraphs": [
+        "Custom AI MVP development services begin with a defined product use case and the technical requirements needed to test it. Early decisions determine what belongs in the first release."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Core AI Functionality",
+          "subtitle": "",
+          "paragraphs": [
+            "Identify the model-driven capability the MVP must deliver and the minimum functionality users need to test it."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Data Readiness",
+          "subtitle": "",
+          "paragraphs": [
+            "Review available datasets and access requirements to establish whether the AI feature can perform on representative inputs."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Application Integrations",
+          "subtitle": "",
+          "paragraphs": [
+            "Determine which APIs, backend services, or external systems the MVP needs to support its primary user journey."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "First-Release Scope",
+          "subtitle": "",
+          "paragraphs": [
+            "Prioritize essential features and define acceptance criteria before allocating development effort to secondary functionality."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Industries Where Our AI MVP Development Company Delivers Validated Concepts",
+      "subtitle": "",
+      "paragraphs": [
+        "Every industry has different validation requirements, compliance considerations, and data constraints. We scope the MVP around the specific context."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI for Fintech",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Fraud detection model validation on real transaction data",
+            "Credit scoring MVP using structured and alternative data",
+            "Automated compliance workflow proof of concept"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Healthcare",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Clinical decision support MVP using machine learning development for predictive models",
+            "AI chatbot development for patient assistance using RAG architecture",
+            "Medical document processing and summarisation proof"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Ecommerce",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Recommendation engine MVP trained on behavioural data",
+            "AI-powered mobile apps for search and personalisation proof of concept",
+            "Customer sentiment analysis and segmentation MVP"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for SaaS and Technology",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Embedded copilots and AI agent development MVPs for existing SaaS products",
+            "Generative AI feature validation before platform build",
+            "Predictive analytics MVP for in-product intelligence"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Legal and Professional Services",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Contract analysis and clause extraction proof of concept",
+            "Legal document summarisation MVP using natural language processing and LLMs",
+            "Knowledge retrieval MVP built on RAG architecture"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Education",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Intelligent tutoring MVP powered by LLM-based models",
+            "Automated assessment and grading proof of concept",
+            "Personalised learning path MVP using ML algorithms"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "AI MVPs Built to Test What Matters First",
+      "subtitle": "",
+      "paragraphs": [
+        "Explore focused AI MVPs created to validate demand, technical feasibility, and product value before committing to full-scale development."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "What Clients Learned From Launching an AI MVP",
+      "subtitle": "",
+      "paragraphs": [
+        "Hear how clients reduced uncertainty, tested core assumptions, and gained clearer direction before expanding their AI products."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "AI Proof of Concept vs. Prototype vs. MVP: Which Should You Build?",
+      "subtitle": "",
+      "paragraphs": [
+        "Each stage answers a different question about technical feasibility, user experience, or product value."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Factor",
+          "subtitle": "AI Proof of Concept",
+          "paragraphs": [
+            "AI Prototype",
+            "AI MVP",
+            "Primary purpose",
+            "Test technical feasibility",
+            "Test the proposed user experience",
+            "Validate a usable product",
+            "Main focus",
+            "Model capability and data",
+            "Interaction design and user flows",
+            "Core functionality and user adoption",
+            "Typical audience",
+            "Internal technical stakeholders",
+            "Prospective users and product teams",
+            "Early customers or target users",
+            "Deliverable",
+            "Technical demonstration",
+            "Interactive representation",
+            "Functional first-release product",
+            "Decision supported",
+            "Is the AI capability feasible?",
+            "Does the experience make sense?",
+            "Is further product investment justified?"
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "How Our AI MVP Development Company Delivers From Concept to Validated Proof",
+      "subtitle": "Subheading",
+      "paragraphs": [
+        "Six stages. Each one exists because skipping it produces a proof of concept that proves nothing."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Discovery Sprint",
+          "subtitle": "",
+          "paragraphs": [
+            "Product strategy consulting defines the business problem, success criteria, and MVP boundaries before development begins. We leave this stage with one clearly scoped AI use case, not three, not five. One. The one worth proving."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Data Audit",
+          "subtitle": "",
+          "paragraphs": [
+            "Data sources identified, quality assessed, and feasibility confirmed against the scoped use case. This is where most AI concepts either get validated or get redirected. Either outcome saves money."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Architecture Blueprint",
+          "subtitle": "",
+          "paragraphs": [
+            "Model selection, data pipeline design, integration requirements, and deployment environment are defined before development begins. The decisions made here determine whether the full build is a continuation or a rebuild."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Prototype Sprint",
+          "subtitle": "",
+          "paragraphs": [
+            "Through interactive prototyping, the core AI capability is integrated into a minimal product interface and tested against real data. Eight to twelve weeks. One working system that processes real inputs and produces real outputs."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Validation Gate",
+          "subtitle": "",
+          "paragraphs": [
+            "Model accuracy, edge case performance, and integration reliability were tested against the success criteria defined in Concept Lock. Risks documented. Limitations surfaced. No surprises after the gate closes."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Roadmap Handover",
+          "subtitle": "",
+          "paragraphs": [
+            "The MVP learnings become the foundation for digital product development and the full build plan that follows. Architecture blueprint, data requirements, team structure, timeline, and investment are defined. The full build starts here, not from scratch."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "What Should Your AI MVP Validate Before You Scale?",
+      "subtitle": "",
+      "paragraphs": [
+        "An AI MVP should give businesses evidence to guide their next investment decision. Before expanding the product, teams need to assess how users respond, whether the AI performs reliably, and what it costs to operate."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "User Adoption and Product Fit",
+          "subtitle": "",
+          "paragraphs": [
+            "Early users reveal whether the product solves a meaningful problem. Track feature adoption, task completion, and recurring feedback to identify which capabilities deserve further development."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Model Performance",
+          "subtitle": "",
+          "paragraphs": [
+            "Evaluate AI outputs against representative use cases and defined acceptance criteria. Accuracy, response consistency, and failure patterns help determine whether the model can support broader usage."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Technical Feasibility",
+          "subtitle": "",
+          "paragraphs": [
+            "Test whether available data and backend integrations support the MVP's core functionality. Early technical findings expose limitations that could affect subsequent development."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Operating Costs and Scalability",
+          "subtitle": "",
+          "paragraphs": [
+            "Measure inference costs, response latency, and infrastructure usage under realistic conditions. These findings help estimate the resources required as product demand increases."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "AI MVP Development Services Built on Scalable Technology",
+      "subtitle": "Subheading",
+      "paragraphs": [
+        "Fast, focused, and production-ready from day one. Every tool is selected for speed of validation without sacrificing architecture quality."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI Frameworks and Models",
+          "subtitle": "The intelligence layer for every AI capability is validated in the MVP.",
+          "paragraphs": [],
+          "bullets": [
+            "PyTorch",
+            "TensorFlow",
+            "HuggingFace Transformers",
+            "LangChain",
+            "LlamaIndex",
+            "GPT-4o",
+            "Claude",
+            "Gemini",
+            "LLaMA 3"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Frontend and Mobile",
+          "subtitle": "The interface layer that puts the AI capability in front of real users.",
+          "paragraphs": [],
+          "bullets": [
+            "React",
+            "Next.js",
+            "Flutter",
+            "React Native"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Backend and API",
+          "subtitle": "",
+          "paragraphs": [
+            "Backend API development provides the server-side infrastructure that connects AI models to the product interface."
+          ],
+          "bullets": [
+            "Node.js",
+            "FastAPI",
+            "Python",
+            "REST APIs",
+            "GraphQL"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Data and Vector Infrastructure",
+          "subtitle": "The data layer that grounds AI outputs in real business data.",
+          "paragraphs": [],
+          "bullets": [
+            "Pinecone",
+            "Weaviate",
+            "FAISS",
+            "PostgreSQL",
+            "MongoDB"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Cloud and Deployment",
+          "subtitle": "",
+          "paragraphs": [
+            "The infrastructure that takes the MVP from a local build to a testable production environment."
+          ],
+          "bullets": [
+            "AWS",
+            "Google Cloud",
+            "Azure",
+            "Docker",
+            "Kubernetes"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Why Choose Inceptives Digital as Your AI MVP Development Partner?",
+      "subtitle": "",
+      "paragraphs": [
+        "Selecting an AI MVP development company requires confidence in its ability to assess technical feasibility and deliver a usable first release. Inceptives Digital combines AI engineering with established digital product development experience."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI Feasibility and Model Evaluation",
+          "subtitle": "",
+          "paragraphs": [
+            "Before development, the team assesses available data and tests model capabilities against the product's core use case. The findings guide architecture and feature decisions."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Cross-Industry Product Experience",
+          "subtitle": "",
+          "paragraphs": [
+            "Different markets bring specific operational constraints. Inceptives Digital draws on experience across 20+ industries to account for user requirements and data access during MVP planning."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Established Software Engineering Background",
+          "subtitle": "",
+          "paragraphs": [
+            "With 8+ years of experience and 70+ projects, Inceptives Digital brings custom application engineering capabilities to AI-powered MVP development, including backend architecture and API integration."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Validation Before Product Expansion",
+          "subtitle": "",
+          "paragraphs": [
+            "Development focuses on the smallest usable release that can test the product's central assumption. Defined acceptance criteria help teams evaluate results before approving additional features."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Clutch Top Artificial Intelligence Company in Markham 2026",
+      "subtitle": "Clutch Top Artificial Intelligence Company in Richmond Hill 2026",
+      "paragraphs": [
+        "Clutch Top Machine Learning Company in Markham 2026",
+        "Clutch Top Chatbot Company in Markham 2026",
+        "RightFirms Top Artificial Intelligence Company 2026"
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Questions About AI MVP Development Worth Asking Before You Start",
+      "subtitle": "What is an AI MVP?",
+      "paragraphs": [
+        "A focused, time-boxed build that validates a single AI concept before full investment begins. The goal of MVP development is not a finished product; it is proof that the concept is technically feasible, the data supports the model, and the architecture can scale without being rebuilt."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": [
+        {
+          "q": "How much does AI MVP development cost?",
+          "a": "MVP development cost for a focused AI product typically ranges from $15K to $60K, depending on AI complexity, data readiness, and the interface required for real-user testing. Defined precisely in the Discovery Sprint."
+        },
+        {
+          "q": "How long does it take to build an AI MVP?",
+          "a": "Eight to twelve weeks for a focused AI MVP development. Timeline depends on data readiness, model complexity, and the scope confirmed in the Concept Lock stage."
+        },
+        {
+          "q": "What is the difference between an AI MVP and a proof of concept?",
+          "a": "A proof of concept tests whether something is technically possible. An AI MVP tests whether it works with real data, real users, and real operational conditions. An MVP is a proof of concept built to production-quality standards with a clear path to a full build."
+        },
+        {
+          "q": "How do I know if my idea is ready for an AI MVP?",
+          "a": "If the use case is defined, some relevant data exists, and the business problem is clear enough to set measurable success criteria, it is ready. The AI Readiness Assessment evaluates your specific situation before the first conversation."
+        },
+        {
+          "q": "What data do I need to start an AI MVP?",
+          "a": "It depends on the use case. Some MVPs need labelled datasets. Others need documents, transaction records, or API access to existing systems. Data readiness is evaluated in the Data Audit stage before model development begins."
+        },
+        {
+          "q": "Can an AI MVP be built on a startup budget?",
+          "a": "Yes. The Startup AI MVP engagement is scoped specifically for early-stage companies with limited runway. Core concept validated, architecture confirmed, and proof delivered without over-engineering. Starting from $15K."
+        },
+        {
+          "q": "How do you choose the right AI MVP development partner?",
+          "a": "Look for a studio that starts with Discovery before development, has shipped production AI systems, not just proofs of concept, and will tell you honestly if the concept is not ready to build. The Discovery Sprint is where that conversation happens."
+        }
+      ]
+    },
+    {
+      "eyebrow": "",
+      "title": "Test Your AI Idea Before Investing a Single Line of Code",
+      "subtitle": "",
+      "paragraphs": [
+        "Rapid MVP development for startups and growth teams, with risks identified, scope defined, and proof delivered before committing."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Start Your MVP",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    }
+  ]
+}

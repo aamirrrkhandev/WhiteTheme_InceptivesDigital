@@ -6,21 +6,22 @@ const PLATFORM_TABS = [
     id: 'cloud',
     label: 'Cloud Computing',
     logos: [
+      { name: 'Amazon Web Services (AWS)', file: 'aws.webp' },
       { name: 'Microsoft Azure', file: 'azure.webp' },
       { name: 'Google Cloud', file: 'google-cloud.webp' },
-      { name: 'Oracle Cloud Platform', file: 'oracle-cloud.webp' },
-      { name: 'AWS', file: 'aws.webp' },
+      { name: 'Oracle Cloud Infrastructure', file: 'oracle-cloud.webp' },
       { name: 'IBM Cloud', file: 'ibm-cloud.webp' },
+      { name: 'DigitalOcean', file: 'digitalocean.webp' },
     ],
   },
   {
     id: 'enterprise',
     label: 'Enterprise Applications',
     logos: [
-      { name: 'Salesforce', file: 'salesforce.svg' },
       { name: 'SAP', file: 'sap.svg' },
+      { name: 'Salesforce', file: 'salesforce.svg' },
       { name: 'Microsoft Dynamics 365', file: 'dynamics365.svg' },
-      { name: 'Oracle', file: 'oracle.svg' },
+      { name: 'Oracle NetSuite', file: 'oracle.svg' },
       { name: 'ServiceNow', file: 'servicenow.svg' },
     ],
   },
@@ -31,8 +32,10 @@ const PLATFORM_TABS = [
       { name: 'Snowflake', file: 'snowflake.webp' },
       { name: 'Databricks', file: 'databricks.webp' },
       { name: 'Microsoft Fabric', file: 'fabric.webp' },
-      { name: 'Google Cloud', file: 'google-cloud.webp' },
-      { name: 'Power BI', file: 'powerbi.webp' },
+      { name: 'Apache Spark', file: 'spark.webp' },
+      { name: 'Tableau', file: 'tableau.webp' },
+      { name: 'Microsoft Power BI', file: 'powerbi.webp' },
+      { name: 'Google BigQuery', file: 'bigquery.webp' },
     ],
   },
   {
@@ -41,20 +44,23 @@ const PLATFORM_TABS = [
     logos: [
       { name: 'OpenAI', file: 'openai.webp' },
       { name: 'Anthropic', file: 'anthropic.webp' },
-      { name: 'Google Cloud', file: 'google-cloud.webp' },
-      { name: 'AWS', file: 'aws.webp' },
-      { name: 'IBM Cloud', file: 'ibm-cloud.webp' },
+      { name: 'Google Gemini', file: 'gemini.webp' },
+      { name: 'Hugging Face', file: 'huggingface.webp' },
+      { name: 'Meta Llama', file: 'llama.webp' },
+      { name: 'TensorFlow', file: 'tensorflow.webp' },
+      { name: 'PyTorch', file: 'pytorch.webp' },
     ],
   },
   {
     id: 'automation',
     label: 'Business Automation',
     logos: [
+      { name: 'Microsoft Power Automate', file: 'power-automate.webp' },
       { name: 'UiPath', file: 'uipath.webp' },
-      { name: 'Appian', file: 'appian.webp' },
-      { name: 'Microsoft Azure', file: 'azure.webp' },
-      { name: 'AWS', file: 'aws.webp' },
-      { name: 'IBM Cloud', file: 'ibm-cloud.webp' },
+      { name: 'Automation Anywhere', file: 'automation-anywhere.webp' },
+      { name: 'n8n', file: 'n8n.webp' },
+      { name: 'Make', file: 'make.webp' },
+      { name: 'Zapier', file: 'zapier.webp' },
     ],
   },
 ];
@@ -64,12 +70,12 @@ const PLATFORM_TABS = [
   <div class="site-container">
     <div class="mx-auto max-w-[1040px] text-center mb-10">
       <h2 class="figma-h2">
-        Enterprise Platforms Engineered For
-        <br class="hidden sm:inline" />
-        Interoperability And Scale
+        Precision Across the Modern Enterprise Stack
       </h2>
       <p class="figma-subtitle mt-4">
-        Build Connected Digital Environments Through Cloud Platforms, Enterprise Applications.
+        Technology selection is integral to our engineering practice. Deep expertise across
+        established and emerging platforms enables us to architect interoperable systems around
+        complex business requirements.
       </p>
     </div>
 

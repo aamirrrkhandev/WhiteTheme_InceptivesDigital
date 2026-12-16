@@ -125,6 +125,23 @@ const allSchemas = [globalOrganizationSchema, globalWebsiteSchema, ...pageSchema
     {allSchemas.map((item) => (
       <script type="application/ld+json" set:html={JSON.stringify(item)} />
     ))}
+
+    <!-- Always reset scroll to first section on page reload -->
+    <script is:inline>
+      (function () {
+        if ('scrollRestoration' in history) {
+          history.scrollRestoration = 'manual';
+        }
+        var navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var isReload = navEntry && navEntry.type === 'reload';
+        if (isReload && window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+        if (isReload || !window.location.hash) {
+          window.scrollTo(0, 0);
+        }
+      })();
+    </script>
   </head>
 
   <body class="min-h-screen flex flex-col bg-white text-black">
@@ -150,6 +167,16 @@ const allSchemas = [globalOrganizationSchema, globalWebsiteSchema, ...pageSchema
       import { initDelayedTracking } from '@scripts/tracking';
 
       function bootPage() {
+        const navEntry = performance.getEntriesByType('navigation')[0] as
+          | PerformanceNavigationTiming
+          | undefined;
+        if (navEntry?.type === 'reload' || !window.location.hash) {
+          window.scrollTo(0, 0);
+        }
+        window.addEventListener('beforeunload', () => {
+          window.scrollTo(0, 0);
+        });
+
         document.addEventListener(
           'error',
           (e) => {

@@ -3,35 +3,35 @@ import EmblaSlider from '@components/sliders/EmblaSlider.astro';
 
 const STUDIES = [
   {
-    category: 'Enterprise AI & Automation',
-    title: 'Intelligent Workflow Orchestration Through Agentic AI.',
-    tags: ['AI Agents', 'LLM Engineering', 'Enterprise Automation'],
+    category: 'Enterprise Software Engineering',
+    title: 'Digitizing Security Operations for Over 1,000 Field Operatives',
+    tags: ['Workforce Management', 'Real-Time Dispatch', 'Geofencing'],
     logo: '/icons/case-studies/feg.webp',
+    logoAlt: 'DPS Airem',
+    href: '/insights#case-studies',
+  },
+  {
+    category: 'Applied Artificial Intelligence',
+    title: 'Bringing Financial Transparency to Veterinary Care Through AI',
+    tags: ['Medical Bill Analysis', 'Applied AI', 'Veterinary Technology'],
+    logo: '/icons/case-studies/slideme.webp',
+    logoAlt: 'Pets B4 Profit',
+    href: '/insights#case-studies',
+  },
+  {
+    category: 'IoT & Connected Systems',
+    title: 'Transforming Guest Experiences Through Automated Video Production',
+    tags: ['IoT Integration', 'Video Automation', 'Connected Devices'],
+    logo: '/icons/case-studies/bandnix.webp',
     logoAlt: 'Family Entertainment Group',
     href: '/insights#case-studies',
   },
   {
-    category: 'Healthcare Technology',
-    title: 'Connected Healthcare Platforms Through Interoperable Digital Architecture.',
-    tags: ['Digital Health', 'Software Engineering', 'Data Integration'],
-    logo: '/icons/case-studies/slideme.webp',
-    logoAlt: 'SlideMe Money App',
-    href: '/insights#case-studies',
-  },
-  {
-    category: 'Cloud Transformation',
-    title: 'Modernizing Enterprise Infrastructure Through Cloud-Native Architecture.',
-    tags: ['Cloud Computing', 'DevOps', 'Infrastructure Engineering'],
-    logo: '/icons/case-studies/bandnix.webp',
-    logoAlt: 'BandNix',
-    href: '/insights#case-studies',
-  },
-  {
-    category: 'Financial Technology',
-    title: 'Engineering Secure And Scalable Digital Financial Ecosystems.',
-    tags: ['FinTech', 'Enterprise Data', 'API Architecture'],
+    category: 'Digital Healthcare Engineering',
+    title: 'Unifying Patient Care and Clinical Operations Within a Connected Healthcare Ecosystem',
+    tags: ['Telehealth', 'Digital Payments', 'Practice Management'],
     logo: '/icons/case-studies/goryde.webp',
-    logoAlt: 'GoRyde',
+    logoAlt: 'State of the Art Chiropractic',
     href: '/insights#case-studies',
   },
 ];
@@ -43,21 +43,24 @@ const STUDIES = [
     <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-12 lg:mb-14">
       <div class="max-w-[820px]">
         <h2 class="figma-h2">
-          Engineering Solutions For Complex
-          <br class="hidden sm:inline" /> Business Challenges
+          Global Ventures We’ve Brought to Life
+          <br class="hidden sm:inline" /> Through Distinctive Engineering
         </h2>
         <p class="figma-subtitle mt-4">
-          Explore how artificial intelligence, enterprise technology, and modern software
-          engineering can address operational challenges across diverse industries.
+          Behind every engagement lies a distinct business ambition and the specialized engineering
+          expertise to realize it. Explore them.
         </p>
       </div>
 
       <div class="flex flex-row lg:flex-col items-center lg:items-end gap-4 shrink-0">
         <a
           href="/insights#case-studies"
-          class="inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
+          class="inline-flex h-[48px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
         >
-          See All Studies
+          Explore Our Portfolio
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
         </a>
         <!-- Exact Figma Circular Shaft Arrows (← →) -->
         <div class="flex items-center gap-3">
@@ -90,7 +93,7 @@ const STUDIES = [
   <div class="studies-bleed-wrap w-full">
     <EmblaSlider id="home-studies-slider" loop={false} align="start">
       {STUDIES.map((study) => (
-        <div class="flex-[0_0_84%] sm:flex-[0_0_52%] md:flex-[0_0_38%] lg:flex-[0_0_28.5%] pr-6">
+        <div class="flex-[0_0_86%] sm:flex-[0_0_56%] md:flex-[0_0_42%] lg:flex-[0_0_34%] pr-6">
           <article class="flex h-full min-h-[450px] flex-col justify-between rounded-[18px] bg-white overflow-hidden">
             <div class="p-7 xl:p-8 flex-1 flex flex-col">
               <span class="text-[14px] font-medium text-[#1ec760]">
@@ -110,17 +113,7 @@ const STUDIES = [
               </div>
 
               <div class="mt-auto pt-8">
-                <img
-                  src={study.logo}
-                  alt={study.logoAlt}
-                  width="150"
-                  height="52"
-                  loading="lazy"
-                  decoding="async"
-                  class="h-[52px] w-auto object-contain"
-                  onerror="this.style.display='none';this.nextElementSibling.style.display='inline';"
-                />
-                <span style="display:none" class="text-[16px] font-semibold text-black/70">
+                <span class="text-[16px] font-semibold tracking-tight text-black/75">
                   {study.logoAlt}
                 </span>
               </div>
@@ -130,7 +123,7 @@ const STUDIES = [
               href={study.href}
               class="flex items-center gap-2 border-t border-black/[0.06] px-7 xl:px-8 py-5 text-[15px] font-semibold text-black"
             >
-              <span>Explore Solution</span>
+              <span>Explore Case Study</span>
               <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>

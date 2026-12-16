@@ -3,47 +3,44 @@ const BLOG_POSTS = [
   {
     category: 'Artificial Intelligence',
     title: 'Is Your Business Ready for Artificial Intelligence?',
-    excerpt: 'Assess AI readiness across data, workflows, governance, systems, and teams.',
+    excerpt: 'Practical guidance on whether an organization is ready to adopt artificial intelligence.',
     image: '/images/home/blog-default.webp',
-    href: '/blog',
+    href: '/insights',
   },
   {
     category: 'Digital Product',
     title: 'Digital Product Development: From Concept to Launch',
-    excerpt:
-      'Digital product development typically takes 3–5 months for a focused MVP and 5–8 months for a mid-complexity product.',
+    excerpt: 'How a digital product moves from the first concept through a market-ready launch.',
     image: '/images/home/blog-default.webp',
-    href: '/blog',
-  },
-  {
-    category: 'Artificial Intelligence',
-    title: 'Mobile App Development Cost in Austin (2027 Pricing)',
-    excerpt:
-      'Key takeaways on mobile app development pricing in Austin from basic prototypes to enterprise scale.',
-    image: '/images/home/blog-default.webp',
-    href: '/blog',
+    href: '/insights',
   },
   {
     category: 'Software Development',
-    title: 'UK Software Development Costs',
-    excerpt: 'A clear breakdown of custom software engineering investment, timelines, and team models.',
+    title: 'How Much Does Custom Software Development Cost?',
+    excerpt: 'What shapes the investment behind custom software, from scope to delivery model.',
     image: '/images/home/blog-default.webp',
-    href: '/blog',
+    href: '/insights',
   },
   {
-    category: 'Digital Products',
-    title: 'What Is Digital Product Development?',
-    excerpt:
-      'Learn digital product development from ideation to post-launch iteration, stages, and architecture.',
+    category: 'Artificial Intelligence',
+    title: 'How to Integrate AI Into an Existing Application',
+    excerpt: 'Where applied AI fits inside systems that are already in production.',
     image: '/images/home/blog-default.webp',
-    href: '/blog',
+    href: '/insights',
   },
   {
-    category: 'App Development',
-    title: 'How Singapore Businesses Benefit from Mobile Apps',
-    excerpt: 'Discover how Singapore businesses enhance UX with mobile apps and applied AI.',
+    category: 'Software Development',
+    title: 'Hidden Costs in Custom Software Development',
+    excerpt: 'The costs that sit outside the first build and shape the real investment.',
     image: '/images/home/blog-default.webp',
-    href: '/blog',
+    href: '/insights',
+  },
+  {
+    category: 'Digital Product',
+    title: 'Web Apps vs. Mobile Apps: Which Should You Build?',
+    excerpt: 'How to choose between a web application and a mobile application for the product.',
+    image: '/images/home/blog-default.webp',
+    href: '/insights',
   },
 ];
 ---
@@ -52,11 +49,11 @@ const BLOG_POSTS = [
   <div class="site-container">
     <div class="mx-auto max-w-[960px] text-center mb-12 lg:mb-16">
       <h2 class="figma-h2">
-        Your Go-To Business Growth Blog!
+        Insights for Informed Business Decisions
       </h2>
       <p class="figma-subtitle mt-4">
-        Explore expert tips, tools, and stories to help your business grow—whether you’re just
-        starting out, scaling up, or managing a large team.
+        Practical guidance on artificial intelligence, software investment and digital product
+        engineering, written for the people making technology decisions.
       </p>
     </div>
 
@@ -97,7 +94,7 @@ const BLOG_POSTS = [
               href={post.href}
               class="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-black"
             >
-              <span>Read More<span class="sr-only"> about {post.title}</span></span>
+              <span>Read Article<span class="sr-only">: {post.title}</span></span>
               <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>

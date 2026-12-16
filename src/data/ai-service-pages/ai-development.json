@@ -1,0 +1,1191 @@
+{
+  "id": "ai-development",
+  "title": "Custom AI Development Services | AI Development Company",
+  "description": "Explore custom AI development services by Inceptives Digital, covering AI agents, machine learning, automation, and enterprise integration.",
+  "hero": {
+    "eyebrow": "",
+    "title": "AI Development Services",
+    "subtitle": "Custom AI Systems for Defined Business Requirements",
+    "paragraphs": [
+      "Inceptives Digital delivers custom AI development services for organizations planning a specific product or operational capability. Our engineers develop applications, agents, and decision systems that work with existing software and governed data. Each engagement accounts for integration requirements, model evaluation, and the responsibilities involved in operating the finished system."
+    ],
+    "bullets": [],
+    "notes": [],
+    "ctas": [
+      {
+        "kind": "Primary CTA",
+        "label": "Plan Your AI Project"
+      },
+      {
+        "kind": "Secondary CTA",
+        "label": "Calculate Your AI Budget"
+      }
+    ],
+    "microcopy": "Tell us what the system needs to accomplish."
+  },
+  "sections": [
+    {
+      "eyebrow": "",
+      "title": "AI Development Services and Business Automation Solutions",
+      "subtitle": "",
+      "paragraphs": [
+        "A knowledge assistant needs accurate retrieval from authorized sources. A forecasting product depends on historical records and a credible baseline. Our AI software development services account for these differences during scoping, including the application architecture and the work required to operate it."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI Development Services",
+          "subtitle": "AI App Development",
+          "paragraphs": [
+            "An AI application is still a software product with users, permissions, and consequences for incorrect results. AI application development covers the surrounding product: interfaces for reviewing outputs, backend logic that records decisions, and integrations that keep information current."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Chatbot Development",
+          "subtitle": "",
+          "paragraphs": [
+            "A support assistant must distinguish an answer in the knowledge base from a case requiring staff intervention. We connect the conversation to approved policies and ticket records, then establish when the assistant should draft a response, ask for clarification, or hand over the case."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Agent Development",
+          "subtitle": "",
+          "paragraphs": [
+            "AI agent development adds controlled execution to language-model applications. An agent may retrieve records, prepare an update, or call a business API; we set the permitted actions and approval points in advance. The engineering also accounts for interrupted tasks, duplicate requests, and transactions that fail halfway through."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Generative AI Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Put large language models to work across applications and internal processes. Our engineers integrate large language models (LLMs) with structured outputs and source references, giving users a practical way to inspect and revise generated material before it enters a business process."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Machine Learning Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Business data holds patterns that conventional software cannot always identify. Custom machine learning models address forecasting, classification, and recommendation requirements, with model training and evaluation shaped by data quality and business objectives."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "NLP Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Contracts, support tickets, transcripts, and operational records contain information that conventional forms cannot capture consistently. Natural language processing can classify text, identify entities, extract fields, and surface relevant passages. Validation rules and review paths remain important wherever language is ambiguous."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI MVP Development",
+          "subtitle": "",
+          "paragraphs": [
+            "An AI MVP should answer a product question that cannot be resolved on paper. We build a constrained version around the essential workflow, then examine data access, response quality, and how users handle the result. The findings inform the next release scope."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Automation Services",
+          "subtitle": "AI Automation",
+          "paragraphs": [
+            "Some workflows require judgment beyond fixed rules. AI workflow automation combines model-driven interpretation with business logic to process incoming information, classify requests, and coordinate actions across connected systems."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "System Integration & API Automation",
+          "subtitle": "",
+          "paragraphs": [
+            "AI outputs often need to move directly into an existing system of record. We connect applications and approved data sources through APIs, event triggers, and governed access. Enterprise AI integration also requires careful treatment of identity, error handling, and system ownership."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Business Process Automation",
+          "subtitle": "",
+          "paragraphs": [
+            "Manual handoffs can slow otherwise well-defined operations. Business process automation connects tasks, approval stages, and business rules into coordinated workflows that reduce repetitive work and improve process visibility."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "RPA Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Legacy systems don't always provide the APIs needed for direct automation. Robotic process automation handles structured data entry, record updates, and repetitive interface-based tasks without requiring a complete system replacement."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Custom AI Solutions for Real Business Challenges",
+      "subtitle": "",
+      "paragraphs": [
+        "Business applications introduce different requirements for data access, system integration, and decision-making. Our custom AI development services address customer interactions, document processing, enterprise knowledge, and operational workflows through solutions designed for the work involved."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI-Powered Customer Support",
+          "subtitle": "",
+          "paragraphs": [
+            "Your support team may spend too much time searching policy documents before answering a routine request. A knowledge-based assistant can surface the relevant passage, draft a response, and preserve the source. Disputes and account changes move to an authorized staff member."
+          ],
+          "bullets": [],
+          "notes": [
+            "Applications: AI Customer service chatbots, Automated ticket classification, Contextual support assistants."
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Intelligent Document Processing",
+          "subtitle": "",
+          "paragraphs": [
+            "Intelligent document processing turns scanned invoices, contracts, and irregular forms into structured records. OCR reads the file, extraction identifies relevant fields, and validation checks amounts or identifiers against source material. A reviewer can resolve exceptions before data reaches the accounting or operations platform."
+          ],
+          "bullets": [],
+          "notes": [
+            "Applications: Invoice extraction, Contract metadata, Document routing."
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Predictive Analytics & Forecasting",
+          "subtitle": "",
+          "paragraphs": [
+            "Predictive analytics offers a more disciplined view of future demand, churn, or revenue. The model is tested against historical periods that were not used for training, with attention to seasonality and missing records. Stakeholders receive error ranges alongside the forecast so they can judge its usefulness."
+          ],
+          "bullets": [],
+          "notes": [
+            "Applications: Demand forecasting, Customer churn prediction, financial forecasting."
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Intelligent Workflow Automation",
+          "subtitle": "",
+          "paragraphs": [
+            "Business processes rarely operate within a single application. Intelligent automation connects AI-driven interpretation with existing software, allowing approved actions to move across systems without repeated manual intervention."
+          ],
+          "bullets": [],
+          "notes": [
+            "Applications: AI workflow automation, Approval routing, Automated data reconciliation."
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI-Powered Personalization",
+          "subtitle": "",
+          "paragraphs": [
+            "Different customers rarely need the same recommendations or product experience. Product interactions, preferences, and consented behavioral data can inform ranking and content choices. We assess the available signals before assuming a complex model will outperform a simpler approach."
+          ],
+          "bullets": [],
+          "notes": [
+            "Applications: Recommendation engines, Personalized content delivery, Adaptive user experiences."
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Enterprise Knowledge Management",
+          "subtitle": "",
+          "paragraphs": [
+            "Company knowledge often sits across shared drives, policies, and internal applications. Retrieval-augmented generation (RAG) can make that material available through natural-language search, with citations and the same access restrictions used by the source system. Your staff can inspect the passage behind an answer."
+          ],
+          "bullets": [],
+          "notes": [
+            "Applications: Enterprise AI search, Internal knowledge assistants, Document-based question answering."
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Fraud Detection & Risk Intelligence",
+          "subtitle": "",
+          "paragraphs": [
+            "Suspicious activity is difficult to identify when transactions and user behavior must be reviewed at scale. Machine learning models can flag unusual patterns and assign risk indicators for further investigation."
+          ],
+          "bullets": [],
+          "notes": [
+            "Applications: Transaction anomaly detection, Fraud risk scoring, Suspicious activity monitoring."
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Computer Vision & Quality Inspection",
+          "subtitle": "",
+          "paragraphs": [
+            "Computer vision can examine production-line images for defects, identify objects, or categorize visual records. Camera placement, lighting, and image resolution are tested against representative samples. The application routes uncertain findings to an operator for inspection."
+          ],
+          "bullets": [],
+          "notes": [
+            "Applications: Automated quality inspection, Object detection, Image classification."
+          ],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Turn Your Business Challenge Into a Defined AI Solution",
+      "subtitle": "",
+      "paragraphs": [
+        "Customer support bottlenecks, disconnected information, and manual processes call for different technical approaches. Our engineers examine the underlying problem and identify where custom AI can deliver practical value within your existing operations."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [
+        {
+          "kind": "CTA Button",
+          "label": "Explore Your AI Solution"
+        }
+      ],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "AI Development for Startups and SMBs",
+      "subtitle": "",
+      "paragraphs": [
+        "Your product stage changes the questions worth resolving first. A startup may need proof that a proposed AI interaction is useful to customers; an established business may need to understand how it will affect current operations."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [
+        {
+          "kind": "Text Link",
+          "label": "Discuss Your AI Requirements"
+        }
+      ],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI Solutions for Startups",
+          "subtitle": "Validate the core product interaction",
+          "paragraphs": [],
+          "bullets": [
+            "Test the intended user journey through a focused prototype or MVP.",
+            "Complete a data readiness review covering available records, rights, and quality.",
+            "Record the acceptance criteria for the first release and defer unsupported features."
+          ],
+          "notes": [],
+          "ctas": [
+            {
+              "kind": "CTA",
+              "label": "Validate Your AI Product Idea"
+            }
+          ],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Solutions for SMBs",
+          "subtitle": "Extend an established operating environment",
+          "paragraphs": [],
+          "bullets": [
+            "Identify the handoffs, information gaps, or manual checks affecting daily operations.",
+            "Connect new capabilities to existing applications without duplicating their records.",
+            "Establish permissions, ownership, and post-release responsibilities in the project scope."
+          ],
+          "notes": [],
+          "ctas": [
+            {
+              "kind": "CTA",
+              "label": "Assess Your Existing Systems"
+            }
+          ],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "AI Development in Practice. Real Products, Defined Use Cases.",
+      "subtitle": "",
+      "paragraphs": [
+        "Our AI development work begins with a specific product requirement. These projects show how language models, document intelligence, and application architecture address different challenges in live software products."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "WordSmith Pro",
+          "subtitle": "AI Writing & Language Intelligence",
+          "paragraphs": [
+            "Writing Feedback That Goes Beyond Grammar Correction.",
+            "WordSmith Pro combines OpenAI models with LanguageTool to analyze grammar, tone, clarity, and writing structure. Streaming AI feedback keeps suggestions within the writing experience, while progress tracking helps users identify recurring mistakes and measure improvement over time."
+          ],
+          "bullets": [],
+          "notes": [
+            "Capabilities: LLM Integration | Real-Time AI Feedback | Writing Analytics"
+          ],
+          "ctas": [
+            {
+              "kind": "CTA",
+              "label": "Read Full Case Study"
+            }
+          ],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Pets B4 Profit",
+          "subtitle": "AI-Powered Veterinary Invoice Intelligence",
+          "paragraphs": [
+            "Making Complex Veterinary Bills Easier to Understand.",
+            "Pets B4 Profit combines OCR invoice scanning with AI-assisted cost analysis to explain veterinary charges and compare treatment prices. Administrative review provides oversight of generated cost reports, keeping the analysis separate from professional veterinary judgment."
+          ],
+          "bullets": [],
+          "notes": [
+            "Capabilities: OCR & Document Processing | AI Cost Analysis | Human-in-the-Loop Review"
+          ],
+          "ctas": [
+            {
+              "kind": "CTA",
+              "label": "Read Full Case Study"
+            }
+          ],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "What Clients Say About Building AI With Us",
+      "subtitle": "",
+      "paragraphs": [],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "How We Take Custom AI Development From Concept to Production",
+      "subtitle": "",
+      "paragraphs": [
+        "Our AI consulting services begin with a review of the proposed workflow, available data, and technical dependencies. Custom AI development services then progress through defined engineering stages, with acceptance criteria established before production deployment."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI Discovery & Feasibility",
+          "subtitle": "Identify Where AI Creates Business Value",
+          "paragraphs": [
+            "During the discovery sprint, we review the current process with the people who operate it. The output is a defined problem statement, feasibility findings, and a list of assumptions the project needs to test. Conventional software is considered alongside model-based approaches."
+          ],
+          "bullets": [],
+          "notes": [
+            "Use-Case Assessment · Feasibility · Project Scope"
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Data Assessment & Architecture",
+          "subtitle": "Give the AI System a Reliable Foundation",
+          "paragraphs": [
+            "Data quality, accessibility, and integration requirements shape the architecture before model development begins. We map those findings to source applications and their access rules, then prepare an initial AI system architecture showing the proposed data movement and integration boundaries."
+          ],
+          "bullets": [],
+          "notes": [
+            "Data Readiness · Architecture · Integration Plan"
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Model Selection & Prototyping",
+          "subtitle": "Test the Model Against Real Requirements",
+          "paragraphs": [
+            "A prototype tests candidate models against the same representative cases. AI model evaluation records answer quality, output structure, response times, and failed scenarios. The team reviews the results with stakeholders before agreeing on the production approach."
+          ],
+          "bullets": [],
+          "notes": [
+            "Model Evaluation · Prototype · Performance Benchmarks"
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Engineering & Integration",
+          "subtitle": "Bring Intelligence Into the Product",
+          "paragraphs": [
+            "Engineering translates the approved prototype into a usable product. Interfaces, backend logic, model connections, and operational permissions are developed together. Review and correction features appear in the working application, rather than only in test reports."
+          ],
+          "bullets": [],
+          "notes": [
+            "AI APIs · System Integration · Workflow Logic"
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Testing & Deployment",
+          "subtitle": "Validate Performance Before Production",
+          "paragraphs": [
+            "Release testing covers the complete application, including model outputs, authentication, connected systems, and failure recovery. The team documents unresolved findings and confirms the agreed acceptance measures. Deployment procedures and operating responsibilities are part of the handover."
+          ],
+          "bullets": [],
+          "notes": [
+            "Acceptance Testing · Deployment · Monitoring Setup"
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Monitoring & Continuous Improvement",
+          "subtitle": "Keep AI Performance Under Review",
+          "paragraphs": [
+            "Production behavior provides evidence that development testing cannot fully capture. We monitor relevant performance indicators, investigate output quality issues, and refine models or workflows as business requirements change."
+          ],
+          "bullets": [],
+          "notes": [
+            "Performance Tracking · Model Updates · Optimization"
+          ],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "SCOPE & INVESTMENT",
+      "subtitle": "Know What You're Committing To Before Development Begins.",
+      "paragraphs": [
+        "AI development costs depend on more than the number of features. Data preparation, model usage, infrastructure, and ongoing operating expenses all influence the investment. We establish these dependencies during scoping so budget decisions reflect the actual engineering requirements."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [
+        {
+          "kind": "CTA",
+          "label": "Build Your Cost Estimate"
+        }
+      ],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "DELIVERY ACCOUNTABILITY",
+          "subtitle": "Define What a Successful Release Must Prove.",
+          "paragraphs": [
+            "An AI system needs acceptance criteria beyond completing its feature list. Accuracy thresholds, response times, integration reliability, and human review requirements should be agreed before release. These measures give stakeholders a practical basis for evaluating delivery."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [
+            {
+              "kind": "CTA",
+              "label": "Define Your Release Criteria"
+            }
+          ],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "AI Models and Platforms Used in Application Development",
+      "subtitle": "",
+      "paragraphs": [
+        "The model provider is a commercial as well as a technical choice. We compare capabilities, data terms, hosting options, and expected usage charges."
+      ],
+      "bullets": [
+        "OpenAI",
+        "Anthropic",
+        "LangChain",
+        "Hugging Face",
+        "Meta Llama"
+      ],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "The Engineering Stack Behind Our AI Development Services",
+      "subtitle": "",
+      "paragraphs": [
+        "The engineering stack covers model development, data pipelines, retrieval systems, and application deployment. Frameworks and infrastructure are selected according to the system architecture and the responsibilities involved in maintaining it."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI Frameworks",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "PyTorch",
+            "TensorFlow",
+            "Hugging Face Transformers",
+            "LangChain",
+            "LlamaIndex"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Vector Databases & Retrieval Systems",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Pinecone",
+            "Weaviate",
+            "FAISS",
+            "Milvus",
+            "ChromaDB",
+            "Elasticsearch (for hybrid search systems)"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "MLOps & Model Lifecycle Management",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "MLflow",
+            "Kubeflow",
+            "Airflow",
+            "DVC (Data Version Control)",
+            "Model monitoring & drift detection pipelines"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Cloud & Infrastructure",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "AWS (SageMaker, Lambda, EC2)",
+            "Google Cloud Platform (Vertex AI, GKE)",
+            "Microsoft Azure (Azure ML, AKS)",
+            "Kubernetes",
+            "Docker",
+            "Serverless architectures"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Programming & Backend Engineering",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Python",
+            "Node.js",
+            "FastAPI",
+            "Flask",
+            "Java",
+            "REST APIs",
+            "GraphQL"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Data Engineering & Pipelines",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Apache Spark",
+            "Kafka",
+            "ETL/ELT pipelines",
+            "Data warehouses (BigQuery, Snowflake, Redshift)",
+            "Real-time streaming architectures"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Custom AI Solutions for Industries With Different Demands",
+      "subtitle": "",
+      "paragraphs": [
+        "Healthcare applications operate under different constraints than financial platforms or retail systems. We develop industry-specific AI solutions around the data, workflows, and regulatory considerations that shape how each business operates."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI for Healthcare",
+          "subtitle": "",
+          "paragraphs": [
+            "AI applications can assist with clinical documentation, patient communication, and administrative workflows. Healthcare AI development requires careful handling of sensitive records, access permissions, and human oversight wherever clinical decisions are involved."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for FinTech",
+          "subtitle": "",
+          "paragraphs": [
+            "Fraud detection, transaction monitoring, and credit risk analysis depend on accurate data and explainable outcomes. Our AI development approach considers financial system integrations, model evaluation, and the regulatory requirements applicable to each product."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for eCommerce",
+          "subtitle": "",
+          "paragraphs": [
+            "Product discovery, demand forecasting, and personalized recommendations create different opportunities for AI in commerce. Models can draw on customer behavior and transaction data to make shopping experiences more relevant and inventory decisions better informed."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Real Estate",
+          "subtitle": "",
+          "paragraphs": [
+            "Property search, valuation assistance, and document analysis can reduce manual work across real estate operations. AI capabilities help organize property information, interpret documents, and provide relevant insights for agents, buyers, and platform administrators."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Education",
+          "subtitle": "",
+          "paragraphs": [
+            "Learning applications can use AI for personalized feedback, content recommendations, and academic assistance. Student progress data and instructional requirements shape how these features are designed, evaluated, and introduced into learning environments."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Travel & Hospitality",
+          "subtitle": "",
+          "paragraphs": [
+            "Travel platforms handle changing availability, booking information, and customer requests across multiple systems. AI-powered assistants and recommendation features can improve information retrieval and help travelers navigate options using current, reliable data."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Legal Technology",
+          "subtitle": "",
+          "paragraphs": [
+            "Contract review, document classification, and legal information retrieval demand accurate handling of complex language. AI systems can assist with identifying clauses, comparing documents, and organizing research while leaving legal interpretation to qualified professionals."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for HR & Workforce",
+          "subtitle": "",
+          "paragraphs": [
+            "Recruitment workflows, employee support, and workforce reporting involve sensitive information and consequential decisions. AI can assist with administrative tasks and knowledge retrieval while keeping appropriate review controls around employment-related recommendations."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Develop AI Around Your Industry's Requirements",
+      "subtitle": "",
+      "paragraphs": [
+        "Healthcare, financial services, and other regulated industries introduce distinct expectations for data handling and system design. Bring your industry requirements into the development scope before critical architecture decisions are made."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [
+        {
+          "kind": "CTA Button",
+          "label": "Scope Your Industry-Specific AI Project"
+        }
+      ],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "How We Design AI Application Architecture",
+      "subtitle": "",
+      "paragraphs": [
+        "An AI system's architecture determines how it accesses data, makes decisions, and operates within existing software. Our AI engineers assess model capabilities, infrastructure requirements, and integration constraints before selecting technologies that fit the application."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Models & AI Providers",
+          "subtitle": "",
+          "paragraphs": [
+            "A consistent test set reveals differences in accuracy, formatting, latency, and operational expense. Deployment restrictions and licensing are reviewed with the evaluation findings. The selected provider must satisfy the system's functional and commercial requirements."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Retrieval & Orchestration",
+          "subtitle": "",
+          "paragraphs": [
+            "RAG pipelines combine document indexing, retrieval, and response generation. Tests examine missed passages, incorrect citations, and access-filter behavior. Search quality is measured separately from the model's ability to compose an answer."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Training & Model Evaluation",
+          "subtitle": "",
+          "paragraphs": [
+            "Model training requires suitable examples, a reserved test set, and metrics related to the intended task. The evaluation report records precision, recall, or other measures appropriate to the application. It also identifies errors that require changes to data or system design."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "API & Application Engineering",
+          "subtitle": "",
+          "paragraphs": [
+            "Enterprise connections implement identity checks, service limits, transaction handling, and audit records. We restrict model-driven actions to approved interfaces and specify how incomplete updates are reconciled."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Infrastructure & Deployment",
+          "subtitle": "",
+          "paragraphs": [
+            "AWS, Microsoft Azure, Google Cloud, and containerized environments provide deployment options. Infrastructure decisions include data transfer, expected traffic, response targets, and the client's ability to operate the chosen environment."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Data & Model Operations",
+          "subtitle": "",
+          "paragraphs": [
+            "Model versioning, drift checks where relevant, feedback review, and operational logs provide a history of system changes. The monitoring plan identifies the measures that affect the product and the owner responsible for each response."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": [
+        {
+          "q": "RAG or Fine-Tuning?",
+          "a": "Retrieval-augmented generation (RAG) brings relevant business information into model responses without retraining. AI model fine-tuning modifies model behavior using training examples. We evaluate both approaches against data requirements, response quality, maintenance, and operating costs."
+        },
+        {
+          "q": "Workflow Automation or AI Agents?",
+          "a": "Predictable processes often work best with defined rules and API-driven automation. AI agents become relevant when tasks require contextual interpretation, tool selection, or multi-step execution. Access permissions and human approval remain part of the architecture."
+        }
+      ]
+    },
+    {
+      "eyebrow": "",
+      "title": "AI Development Built Around Regulatory Requirements",
+      "subtitle": "",
+      "paragraphs": [
+        "AI governance starts with the product's role, the people affected by its outputs, and the jurisdictions involved. Data protection, documentation, oversight, and security obligations differ across applications. We assess the relevant requirements before making architecture or deployment commitments."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "EU AI Act & Risk Classification",
+          "subtitle": "",
+          "paragraphs": [
+            "The EU AI Act establishes different obligations for covered systems according to use, risk classification, provider role, and implementation dates. High-risk use cases can require documented risk management, data governance, oversight, and technical records. The release plan must reflect whichever provisions apply at the time of deployment."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "GDPR & US Privacy Laws",
+          "subtitle": "",
+          "paragraphs": [
+            "Processing personal data may trigger GDPR or applicable US state privacy laws, including California's CCPA/CPRA. The architecture must address lawful processing, retention, data subject rights, vendor access, and international transfers as required by the relevant framework."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "HIPAA & Healthcare AI Compliance",
+          "subtitle": "",
+          "paragraphs": [
+            "US healthcare applications involving protected health information may fall under HIPAA when covered entities or business associates are involved. We assess permitted data use, access controls, audit records, and vendor agreements as part of the system's design and operating responsibilities."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Financial Services & Payment Security",
+          "subtitle": "",
+          "paragraphs": [
+            "Financial applications may face sector-specific obligations, anti-money-laundering requirements, and PCI DSS responsibilities for payment-card environments. The implementation identifies who may review risk outputs, approve transactions, and access sensitive financial records."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "AI Engagement Models and Delivery Responsibilities",
+      "subtitle": "",
+      "paragraphs": [
+        "AI projects differ in scope, technical uncertainty, and internal engineering capacity. Our AI development services use four commercial arrangements, each with a clear approach to billing, priorities, and responsibility for delivery."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Fixed-Price Development",
+          "subtitle": "",
+          "paragraphs": [
+            "A validated scope, fixed deliverables, and agreed acceptance criteria establish the commercial commitment. Milestones document progress and payment obligations. Material scope changes are assessed separately rather than absorbed into an undefined release promise."
+          ],
+          "bullets": [],
+          "notes": [
+            "Best for: Bounded implementations with investigated requirements."
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Time & Materials",
+          "subtitle": "",
+          "paragraphs": [
+            "Development progresses against an evolving backlog, with billing based on actual engineering effort. Priorities can change between iterations as model evaluations, user feedback, or technical findings influence the roadmap."
+          ],
+          "bullets": [],
+          "notes": [
+            "Best for: Iterative products and uncertain technical scope."
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Dedicated Development Team",
+          "subtitle": "",
+          "paragraphs": [
+            "A committed team of AI engineers and relevant technical specialists works against an ongoing product roadmap. Team composition and capacity are agreed upfront, providing consistent development resources across successive releases."
+          ],
+          "bullets": [],
+          "notes": [
+            "Best for: Long-term AI development and expanding product roadmaps."
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Staff Augmentation",
+          "subtitle": "",
+          "paragraphs": [
+            "Add individual AI engineers, machine learning specialists, or LLM developers to an existing delivery team. Your internal leadership retains project ownership while the additional specialists work within established tools, workflows, and development priorities."
+          ],
+          "bullets": [],
+          "notes": [
+            "Best for: Internal teams requiring specific AI expertise."
+          ],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "How Much Will Your AI Development Project Cost?",
+      "subtitle": "",
+      "paragraphs": [
+        "Calculate AI development cost estimate for your AI application, chatbot, or agent before committing to development. The calculator provides an indicative investment range based on your selected solution, while data preparation, system integrations, and model requirements influence the final scope.",
+        "Use the estimate to establish a starting budget. Our engineering team can then review the technical requirements and prepare a proposal based on your project."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [
+        {
+          "kind": "Text Link",
+          "label": "Get a Scoped Project Quote"
+        }
+      ],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Frequently Asked Questions About AI Development Services",
+      "subtitle": "",
+      "paragraphs": [
+        "AI projects involve decisions about feasibility, technical architecture, investment, and long-term ownership. These answers address the questions businesses should resolve before committing to development."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": [
+        {
+          "q": "What are AI development services, and what do they include?",
+          "a": "AI development covers the design and implementation of software that uses machine learning, language models, or other artificial intelligence techniques. The work can include AI consulting, data preparation, model integration, application engineering, system testing, and deployment. The exact scope follows the business problem and the capabilities the finished software needs."
+        },
+        {
+          "q": "How much does it cost to develop a custom AI solution?",
+          "a": "Our AI development cost ranges are $8,000-$50,000+ for AI chatbots, $30,000-$180,000+ for AI agents, and $25,000-$150,000+ for AI applications (USD). Costs reflect the product's functionality, data preparation, integrations, and evaluation requirements. Hosting, model usage, and ongoing maintenance require separate consideration."
+        },
+        {
+          "q": "How long does custom AI software development take?",
+          "a": "A focused proof of concept can take several weeks. Production applications generally require a longer schedule to accommodate data preparation, engineering, testing, and integration. We establish the delivery timeline after reviewing the proposed functionality, available systems, and technical dependencies."
+        },
+        {
+          "q": "How do I choose an AI development company for my business?",
+          "a": "Review the company's relevant engineering experience, completed projects, and ability to explain its technical recommendations. Ask how it evaluates models, handles sensitive data, defines acceptance criteria, and manages post-launch responsibilities. A credible development partner should distinguish established requirements from assumptions that still need testing."
+        },
+        {
+          "q": "Can AI be integrated into our existing software and business systems?",
+          "a": "Yes. AI functionality can be introduced into existing applications through APIs, backend services, or approved platform connectors. Typical integrations involve CRMs, ERPs, customer support platforms, and internal databases. The initial assessment identifies available interfaces, data permissions, and any legacy-system limitations that may affect implementation."
+        },
+        {
+          "q": "Should our business use an existing AI model or develop a custom model?",
+          "a": "Many business applications can use existing foundation models with tailored instructions, retrieval systems, and application logic. Custom machine learning models become relevant for specialized prediction, classification, or other requirements that available models cannot adequately address. We compare both approaches before recommending additional model development or training."
+        },
+        {
+          "q": "What is the difference between generative AI and traditional machine learning?",
+          "a": "Generative AI creates content or responses using learned patterns, commonly through large language models. Traditional machine learning frequently addresses prediction, classification, recommendation, and anomaly detection. A single business product may use both, depending on the information it processes and the decisions users need to make."
+        },
+        {
+          "q": "Can AI agents automate tasks across multiple business applications?",
+          "a": "AI agents can retrieve information, interact with authorized tools, and carry out defined sequences of tasks. For example, an agent might examine a support request, retrieve account information, and prepare an update in a CRM. Sensitive actions require permission boundaries, approval rules, and failure handling appropriate to the workflow."
+        },
+        {
+          "q": "What data does a business need before starting an AI development project?",
+          "a": "The required data depends on the intended application. A knowledge assistant needs accessible, maintained documents; a forecasting model needs representative historical records. During discovery, we examine data quality, access permissions, format, coverage, and gaps that could affect technical feasibility."
+        },
+        {
+          "q": "How can businesses measure the success of an AI implementation?",
+          "a": "Success criteria should reflect the intended business function. Customer support systems may be assessed through resolution quality and escalation rates. Document-processing systems can be measured through extraction accuracy and exception handling. Financial performance should be evaluated alongside model quality, operating costs, and user adoption."
+        },
+        {
+          "q": "How do you protect confidential business data during AI development?",
+          "a": "Data protection begins with identifying which information the application processes and where that information travels. Security measures may include encryption, role-based access, data minimization, audit logging, and restrictions on third-party processing. Applicable privacy and industry regulations are assessed as part of the technical scope."
+        },
+        {
+          "q": "Can AI systems produce inaccurate results, and how are those risks managed?",
+          "a": "Yes. Generative models can produce incorrect or unsupported information. Evaluation datasets, retrieval from approved sources, output validation, and human review can reduce risk. High-impact workflows may also require confirmation before an AI-generated action changes records or initiates transactions."
+        },
+        {
+          "q": "Who owns the AI application, source code, and business data?",
+          "a": "Ownership is defined in the development agreement. Clients can retain contractual rights to commissioned application code, proprietary business data, and agreed project deliverables. Foundation models, licensed software, and third-party APIs remain subject to their providers' terms, so those dependencies should be documented before development."
+        },
+        {
+          "q": "Do you offer maintenance and support after AI deployment?",
+          "a": "Yes. Post-launch arrangements can cover application maintenance, model performance reviews, monitoring, integration failures, security updates, and changes to business workflows. The support period, service levels, and operational responsibilities are established in the engagement agreement."
+        }
+      ]
+    },
+    {
+      "eyebrow": "LET'S DISCUSS YOUR AI PROJECT",
+      "title": "Your Next AI Product Starts With a Clear Engineering Plan",
+      "subtitle": "",
+      "paragraphs": [
+        "Bring us your project requirements, and we'll work toward a defined plan for delivery."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [
+        {
+          "kind": "Primary CTA",
+          "label": "Submit Your AI Project Brief"
+        },
+        {
+          "kind": "Secondary CTA",
+          "label": "Schedule a Technical Consultation"
+        }
+      ],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    }
+  ]
+}

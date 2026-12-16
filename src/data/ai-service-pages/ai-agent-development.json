@@ -1,0 +1,1033 @@
+{
+  "id": "ai-agent-development",
+  "title": "AI Agent Development Services | Inceptives Digital",
+  "description": "Custom AI agent development services for startups and SMBs. Build agents that automate business workflows and integrate with existing CRM and ERP systems.",
+  "hero": {
+    "eyebrow": "",
+    "title": "AI Agent Development Services",
+    "subtitle": "Custom AI Agents Smoothing Out Business Workflows",
+    "paragraphs": [
+      "Inceptives Digital is a custom AI agent development company building agents for business processes that require more than conventional AI automation. We design and develop AI agents tailored to your operational requirements, integrating them with existing applications, databases, and APIs. Our approach combines agent orchestration, intelligent task execution, and defined approval controls to support reliable operations as your business grows."
+    ],
+    "bullets": [],
+    "notes": [],
+    "ctas": [
+      {
+        "kind": "CTA",
+        "label": "Discuss Your AI Agent Project"
+      }
+    ],
+    "microcopy": ""
+  },
+  "sections": [
+    {
+      "eyebrow": "",
+      "title": "AI Agents Built for Business Workflows",
+      "subtitle": "",
+      "paragraphs": [
+        "AI agents bring decision-making capabilities into business processes that traditional automation struggles to manage. Custom AI agent development makes this possible within existing business software, where agents operate under defined rules and permissions."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Where AI Agents Create Operational Value",
+          "subtitle": "",
+          "paragraphs": [
+            "Much of the time spent on routine operations goes into finding information or moving work between systems. AI agents can take on parts of this process, particularly in customer support, sales administration, and document handling. Teams retain control over exceptions while routine requests move through the workflow with less manual effort."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Why AI Agent Architecture Matters",
+          "subtitle": "",
+          "paragraphs": [
+            "An agent's reliability depends on decisions made before development begins. Its architecture determines which tools it can access, how it maintains progress during a task, and what happens when an operation fails. Poorly defined execution rules can create problems that become expensive to correct after deployment."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What Makes an AI Agent Different?",
+          "a": "Traditional automation follows a predefined sequence. An AI agent can assess the information available and choose an appropriate next step. For example, a support agent might review a customer's request, check the relevant account details, and prepare a resolution. Sensitive actions still require appropriate approval."
+        }
+      ]
+    },
+    {
+      "eyebrow": "",
+      "title": "Custom AI Agent Development Services",
+      "subtitle": "",
+      "paragraphs": [
+        "We offer AI agent development services for startups and growing businesses seeking practical automation beyond conventional software workflows. Development begins with an assessment of the business process to establish the appropriate agent architecture."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI Agent Consulting and Strategy",
+          "subtitle": "",
+          "paragraphs": [
+            "Before development, the proposed workflow needs a clear purpose and realistic scope. AI agent consulting examines where autonomous task execution makes sense, which decisions require human input, and whether existing systems can support the intended functionality."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Custom AI Agent Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Custom AI agents are developed around specific business responsibilities rather than generic automation templates. The implementation defines how an agent interprets requests and carries out approved actions, with task boundaries shaped by the application's operational requirements."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Multi-Agent Systems Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Multi-agent systems divide complex tasks between specialized agents, each responsible for a particular part of the process. An orchestration layer coordinates task handoffs and shared context, allowing the system to manage workflows that require distinct capabilities working together."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Agent Integration Services",
+          "subtitle": "",
+          "paragraphs": [
+            "CRM platforms and internal applications often hold the information agents need to complete business tasks. AI agent integration services establish authorized connections with these systems, allowing agents to retrieve records and perform actions through existing software interfaces."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Agentic AI Workflow Orchestration",
+          "subtitle": "",
+          "paragraphs": [
+            "Agentic AI development services include workflow orchestration for tasks that extend across multiple steps or systems. The orchestration layer tracks execution progress and manages interruptions, allowing operations to resume from the appropriate stage."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Agent Testing and Evaluation",
+          "subtitle": "",
+          "paragraphs": [
+            "Agent testing measures whether the intended task was completed correctly, beyond the accuracy of the generated response. Evaluation covers tool execution and unexpected scenarios to identify reliability issues before production deployment."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Agent Deployment and Maintenance",
+          "subtitle": "",
+          "paragraphs": [
+            "Production deployment requires an environment suited to the agent's workload and integration requirements. Ongoing maintenance addresses changes in connected applications, operational behavior, and model performance, with updates reviewed before they reach production."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "AI Agent Development Solutions for Business Operations",
+      "subtitle": "",
+      "paragraphs": [
+        "Different business functions call for different levels of automation. AI agent development solutions can support customer interactions, internal requests, and routine operational work where employees currently spend time navigating multiple systems."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Workflow Automation Agents",
+          "subtitle": "",
+          "paragraphs": [
+            "AI agents manage multi-step processes that involve different applications and approval requirements. They can move tasks forward based on available information while escalating exceptions that need human attention."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Customer Support AI Agents",
+          "subtitle": "",
+          "paragraphs": [
+            "Customer support agents help manage incoming requests by accessing relevant business information and determining the next appropriate action. They can handle routine inquiries while directing complex issues to support representatives."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Sales and CRM Agents",
+          "subtitle": "",
+          "paragraphs": [
+            "AI sales agents support lead management by reviewing incoming inquiries against qualification criteria. Connected CRM workflows help maintain accurate prospect information and coordinate follow-ups with the sales team."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Knowledge Retrieval and RAG Agents",
+          "subtitle": "",
+          "paragraphs": [
+            "RAG-enabled agents provide access to information stored across company documents and knowledge bases. They retrieve relevant material from authorized sources, helping employees find answers without manually searching multiple repositories."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Voice and Conversational AI Agents",
+          "subtitle": "",
+          "paragraphs": [
+            "Voice-enabled agents manage spoken interactions for appointment requests, service inquiries, and call screening. Integration with business applications allows conversations to trigger approved actions when the request falls within defined limits."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Internal Operations and Document Processing Agents",
+          "subtitle": "",
+          "paragraphs": [
+            "Internal operations agents support administrative workflows involving business records and recurring requests. Document processing capabilities help extract information from incoming files before routing it to the appropriate application or reviewer."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Single-Agent vs. Multi-Agent Development Architecture",
+      "subtitle": "",
+      "paragraphs": [
+        "Choosing an AI agent architecture starts with understanding the workflow, not selecting the most advanced framework. A single agent may handle a focused business process effectively, while complex operations can require several specialized agents working together."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Single-Agent Development",
+          "subtitle": "",
+          "paragraphs": [
+            "A single AI agent handles a defined set of responsibilities using connected tools and approved data sources. This architecture suits focused workflows where one agent can manage the required decisions without additional coordination layers."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Multi-Agent Systems Development",
+          "subtitle": "",
+          "paragraphs": [
+            "Multi-agent systems assign specialized responsibilities to separate agents working toward a shared objective. An orchestration layer manages how tasks are delegated and how results move between agents."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Hybrid Agentic AI Architecture",
+          "subtitle": "",
+          "paragraphs": [
+            "Some operations combine predictable business rules with tasks that require AI-based interpretation. A hybrid architecture keeps deterministic actions within conventional software while using AI agents where contextual decisions add value."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Which AI Agent Architecture Fits Your Business?",
+      "subtitle": "Architecture",
+      "paragraphs": [
+        "Suitable for",
+        "Key consideration",
+        "Single-agent",
+        "Focused tasks and straightforward integrations",
+        "Lower coordination complexity",
+        "Multi-agent",
+        "Workflows requiring distinct specialized responsibilities",
+        "Greater orchestration and testing requirements",
+        "Hybrid",
+        "Processes combining fixed rules with contextual decisions",
+        "Clear boundaries between automation and agent execution",
+        "The simpler architecture is usually preferable when it can meet the workflow requirements. Introduce additional agents only when their specialized responsibilities justify the added engineering and operating costs."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Enterprise AI Agent Integration and Orchestration",
+      "subtitle": "",
+      "paragraphs": [
+        "Enterprise AI agent development services involve connecting agents to existing applications while defining how tasks move between them. The integration architecture determines which actions an agent can perform and how operations continue when a connected system fails."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI Agent Tool Calling and API Integration",
+          "subtitle": "",
+          "paragraphs": [
+            "Tool calling allows AI agents to interact with business applications through defined functions and APIs. Each request passes through application-level controls that validate permissions before the action is executed."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Model Context Protocol (MCP) Integration",
+          "subtitle": "",
+          "paragraphs": [
+            "Model Context Protocol provides a standardized interface for compatible AI applications to access external tools and resources. MCP integration can simplify connectivity, while authentication and access policies remain essential for controlling tool usage."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "RAG and Enterprise Knowledge Integration",
+          "subtitle": "",
+          "paragraphs": [
+            "Retrieval-augmented generation allows agents to reference information held in business documents or knowledge repositories. Relevant content is retrieved when needed, reducing dependence on the model's general knowledge."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Agent State Management and Execution Recovery",
+          "subtitle": "",
+          "paragraphs": [
+            "Multi-step workflows may be interrupted by delayed responses or unavailable services. State management records execution progress so an agent can resume appropriately without repeating completed actions."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "AI Agent Development Solutions Across Industries",
+      "subtitle": "",
+      "paragraphs": [
+        "AI agent applications vary across industries because each sector handles information and business decisions differently. Healthcare providers may prioritize controlled access to patient records, while retailers need agents connected to order management systems."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "AI for Healthcare",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Patient scheduling and appointment coordination",
+            "Medical record retrieval and summarization",
+            "Administrative workflow and referral management"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Fintech",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Transaction monitoring and exception routing",
+            "Account support and document verification",
+            "Financial reporting and compliance review assistance"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for eCommerce and Retail",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Order tracking and fulfillment assistance",
+            "Returns and refund request processing",
+            "Product information and inventory inquiries"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Education",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Course material and knowledge retrieval",
+            "Student enrollment and scheduling assistance",
+            "Assignment administration and learning support"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for Travel and Hospitality",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Reservation management and booking inquiries",
+            "Itinerary updates and travel notifications",
+            "Guest support and service request routing"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI for HR and Workforce Management",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Employee onboarding and document coordination",
+            "Leave requests and HR policy assistance",
+            "Recruitment scheduling and candidate communication"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Compliance and Security Standards for AI Agent Development",
+      "subtitle": "",
+      "paragraphs": [
+        "AI agent development requires careful consideration of data privacy, system security, and responsible AI governance. Inceptives Digital incorporates applicable regulatory requirements and recognized security frameworks into project planning, with attention to data access, agent permissions, and human oversight."
+      ],
+      "bullets": [
+        "ISO/IEC 27001",
+        "HIPAA",
+        "CCPA / CPRA",
+        "GDPR",
+        "ISO/IEC 23894",
+        "ISO/IEC 42001",
+        "NIST AI RMF",
+        "OECD AI Principles",
+        "EU AI Act",
+        "OWASP Top 10 for LLM Applications"
+      ],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "AI Agent Development Case Studies and Results",
+      "subtitle": "",
+      "paragraphs": [
+        "Explore real AI agent projects that automated multi-step workflows, connected business systems, and reduced repetitive operational work."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "What Clients Say About Our AI Agent Development",
+      "subtitle": "",
+      "paragraphs": [
+        "Hear directly from clients about the delivery experience, operational improvements, and business value created by their AI agent solutions."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Inceptives Digital’s AI Agent Development Process",
+      "subtitle": "",
+      "paragraphs": [
+        "Our AI agent development follows a structured process that begins with understanding the business requirements and defining the agent's responsibilities. Technical planning informs implementation, followed by testing against realistic scenarios before deployment into the production environment."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Discovery and Use Case Assessment",
+          "subtitle": "",
+          "paragraphs": [
+            "The discovery sprint examines existing business processes to identify opportunities for agent-based automation. Workflow requirements, system dependencies, and expected outcomes are documented to establish a practical development scope with measurable acceptance criteria."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Agent Architecture and Planning",
+          "subtitle": "",
+          "paragraphs": [
+            "Technical planning establishes the agent's execution model based on workflow complexity. The architecture defines how the agent will interact with connected applications and manage task execution throughout the process."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "AI Agent Development and Integration",
+          "subtitle": "",
+          "paragraphs": [
+            "Development translates the approved architecture into functioning software. Suitable AI models are integrated with application logic, allowing agents to access business information and perform authorized tasks within the existing technology environment."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Testing and Agent Evaluation",
+          "subtitle": "",
+          "paragraphs": [
+            "Agent behavior is tested against representative business scenarios, including incomplete requests and unexpected system responses. Evaluation measures task completion and execution accuracy, with identified issues addressed before deployment."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Deployment and Continuous Optimization",
+          "subtitle": "",
+          "paragraphs": [
+            "The agent is deployed within the agreed infrastructure after acceptance testing. Production monitoring provides visibility into operational performance, while subsequent updates address changing business requirements and identified limitations."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "AI Agent Development Technologies and Frameworks",
+      "subtitle": "",
+      "paragraphs": [
+        "Subheading: Every tool below is selected for the specific requirements of the build. Not listed because we know the name. Listed because we have used it in production."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Frameworks & Libraries",
+          "subtitle": "The foundation layer for every autonomous capability is built into the agent.",
+          "paragraphs": [],
+          "bullets": [
+            "PyTorch",
+            "TensorFlow",
+            "Hugging Face Transformers",
+            "LangChain",
+            "LlamaIndex",
+            "AutoGen",
+            "CrewAI"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Vector and Retrieval Systems",
+          "subtitle": "The retrieval infrastructure that grounds agent responses and decisions in your company data.",
+          "paragraphs": [],
+          "bullets": [
+            "Pinecone",
+            "Weaviate",
+            "FAISS",
+            "ChromaDB",
+            "Elasticsearch"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Backend and API",
+          "subtitle": "",
+          "paragraphs": [
+            "Backend API development provides the server-side infrastructure that connects AI models to the agent application layer."
+          ],
+          "bullets": [
+            "Node.js",
+            "FastAPI",
+            "Python",
+            "Flask",
+            "REST APIs",
+            "GraphQL"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Cloud & MLOps",
+          "subtitle": "Deployment, scaling, and monitoring infrastructure for production AI agents.",
+          "paragraphs": [],
+          "bullets": [
+            "AWS SageMaker",
+            "Google Vertex AI",
+            "Azure ML",
+            "Docker",
+            "Kubernetes",
+            "MLflow"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Why Choose Inceptives Digital for AI Agent Development?",
+      "subtitle": "",
+      "paragraphs": [
+        "Our studio brings 8+ years of digital product engineering experience to custom AI agent development. The approach combines product strategy with practical software architecture, helping startups and growing businesses plan agent integrations around their existing systems."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Product Engineering Experience",
+          "subtitle": "",
+          "paragraphs": [
+            "AI agents depend on the software infrastructure supporting their actions. Experience in backend development and application engineering helps address integration requirements beyond the language model itself."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Business-Driven Agent Architecture",
+          "subtitle": "",
+          "paragraphs": [
+            "Agent architecture begins with a clearly defined operational responsibility. Development decisions account for workflow complexity and the level of autonomy required, avoiding unnecessary orchestration layers."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Custom Integration Capabilities",
+          "subtitle": "",
+          "paragraphs": [
+            "Existing applications often contain the business information agents need to operate. API and backend engineering experience supports connections with internal software and third-party platforms."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Structured Development and Testing",
+          "subtitle": "",
+          "paragraphs": [
+            "Agent behavior requires evaluation against actual business scenarios. A structured delivery process establishes acceptance criteria and examines execution failures before production deployment."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Security-Conscious Engineering",
+          "subtitle": "",
+          "paragraphs": [
+            "AI agents require defined permissions when interacting with business applications. Authentication, access restrictions, and approval requirements are considered during system design based on the sensitivity of each workflow."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Long-Term Product Maintainability",
+          "subtitle": "",
+          "paragraphs": [
+            "Agent functionality may need adjustment as software integrations and business requirements evolve. Maintainable architecture supports future changes without requiring the entire application workflow to be rebuilt."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "AI Agent Development Cost and Timelines",
+      "subtitle": "",
+      "paragraphs": [
+        "AI agent development costs depend on the workflow complexity and the systems the agent needs to access. Integration requirements and the level of operational autonomy can also influence AI development costs, particularly when agents must interact with existing enterprise systems."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Single-Task AI Agent or MVP",
+          "subtitle": "Estimated Investment: $30,000-$60,000",
+          "paragraphs": [
+            "Development focuses on one defined workflow, such as answering internal knowledge queries or preparing information for employee review. The initial implementation allows teams to evaluate the agent's performance before expanding its responsibilities."
+          ],
+          "bullets": [],
+          "notes": [
+            "Best For: Businesses evaluating a specific AI agent capability or developing an initial product with a limited operational scope."
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Typical Deliverables:",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "One functional AI agent",
+            "LLM integration and prompt configuration",
+            "Basic knowledge retrieval or tool access",
+            "Agent testing and performance evaluation",
+            "Functional MVP for initial validation"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Custom AI Agent With Multiple Integrations",
+          "subtitle": "Estimated Investment: $60,000-$120,000",
+          "paragraphs": [
+            "Development covers an AI agent capable of handling a defined business process through connected systems. The scope may involve CRM or ERP integration, with permissions determining which actions the agent can perform independently and which require human approval."
+          ],
+          "bullets": [],
+          "notes": [
+            "Best For: Organizations implementing AI agents within established business workflows that require access to multiple applications or data sources."
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Typical Deliverables:",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Custom AI agent development",
+            "Multiple business system integrations",
+            "Workflow orchestration and tool execution",
+            "Role-based permissions and approval controls",
+            "Agent evaluation and production deployment"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Advanced Multi-Agent System",
+          "subtitle": "Estimated Investment: $120,000-$200,000+",
+          "paragraphs": [
+            "Advanced implementations involve multiple specialized agents working within an orchestrated architecture. Development must account for how agents exchange information and coordinate tasks. Additional engineering is required to control execution failures and evaluate performance across the complete workflow."
+          ],
+          "bullets": [],
+          "notes": [
+            "Best For: Enterprises developing coordinated AI agents to support complex operations across departments or interconnected business systems."
+          ],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Typical Deliverables:",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [
+            "Multiple specialized AI agents",
+            "Multi-agent orchestration architecture",
+            "Enterprise application and data integrations",
+            "Agent coordination and execution controls",
+            "System-wide testing and performance monitoring",
+            "Production deployment and technical handover"
+          ],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Flexible AI Agent Development Engagement Models",
+      "subtitle": "",
+      "paragraphs": [
+        "AI agent development projects vary in scope and technical complexity. Choose from the engagement models designed around defined project requirements, evolving development needs, and ongoing engineering support. The engagement model determines how project scope, engineering capacity, and budgets are managed."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Fixed-Scope Development",
+          "subtitle": "",
+          "paragraphs": [
+            "A fixed-scope engagement suits AI agent projects with clearly documented requirements and established acceptance criteria. Development follows an agreed scope, budget, and delivery plan, with changes assessed separately."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Time and Materials",
+          "subtitle": "",
+          "paragraphs": [
+            "Time and Materials provides flexibility for projects where requirements evolve during implementation. Development progresses through prioritized work, with costs based on actual engineering effort and regular scope reviews."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        },
+        {
+          "eyebrow": "",
+          "title": "Dedicated AI Development Team",
+          "subtitle": "",
+          "paragraphs": [
+            "A dedicated engagement provides continued engineering capacity for businesses developing or expanding AI-powered products. The team works against an agreed roadmap, supporting feature development and ongoing technical improvements."
+          ],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Clutch Top Artificial Intelligence Company in Markham 2026",
+      "subtitle": "Clutch Top Artificial Intelligence Company in Richmond Hill 2026",
+      "paragraphs": [
+        "Clutch Top Machine Learning Company in Markham 2026",
+        "Clutch Top Chatbot Company in Markham 2026",
+        "RightFirms Top Artificial Intelligence Company 2026"
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": []
+    },
+    {
+      "eyebrow": "",
+      "title": "Questions Worth Asking About AI Agent Development",
+      "subtitle": "What is an AI agent?",
+      "paragraphs": [
+        "An AI agent is a software system that interprets instructions and uses connected tools to perform defined tasks. It can make contextual decisions during execution, with access permissions and human approvals controlling sensitive actions."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [],
+      "faqs": [
+        {
+          "q": "How does an AI agent differ from a chatbot?",
+          "a": "An AI chatbot primarily handles conversations and information requests. An AI agent extends those capabilities through tool-based task execution, such as retrieving customer records or updating a support ticket. Some modern chatbots also include agent functionality, so the distinction depends on the system's capabilities."
+        },
+        {
+          "q": "How much does AI agent development cost?",
+          "a": "AI agent development costs range from $30,000-$60,000 for a single-task agent or MVP. Custom agents with multiple integrations typically cost $60,000-$120,000, while advanced multi-agent systems range from $120,000-$200,000+. Final pricing depends on workflow complexity, integration requirements, and development scope."
+        },
+        {
+          "q": "How long does it take to build an AI agent?",
+          "a": "A single-task AI agent or MVP typically takes 8–12 weeks to develop. Agents requiring multiple integrations may take 12–20 weeks, while advanced multi-agent systems can require 20–36 weeks or longer. Timelines depend on technical complexity, data readiness, and testing requirements."
+        },
+        {
+          "q": "Can AI agents integrate with existing enterprise systems?",
+          "a": "Yes. We connect agents to CRM, ERP, databases, SaaS platforms, internal APIs, and existing web applications. Integration architecture is defined in Discovery before development begins."
+        },
+        {
+          "q": "What AI agent frameworks do you build with?",
+          "a": "LangChain, LlamaIndex, AutoGen, CrewAI, Hugging Face Transformers, PyTorch, and TensorFlow, among others. Framework selection is made in Discovery based on your specific agent requirements."
+        },
+        {
+          "q": "Can AI agents learn and adapt over time?",
+          "a": "Yes. AI agents can be improved using operational feedback and performance evaluations. Updates to their instructions, knowledge sources, or underlying models can improve task accuracy and help them adapt to changing business requirements. These improvements require controlled testing rather than automatic learning from every interaction."
+        },
+        {
+          "q": "How do you ensure AI agent reliability and security?",
+          "a": "AI agent reliability and security are addressed through access controls, human approval checkpoints, and testing against real workflow scenarios. Production monitoring tracks execution failures and performance changes, while applicable security and privacy requirements guide the implementation. Identified issues are reviewed before updates are deployed."
+        }
+      ]
+    },
+    {
+      "eyebrow": "",
+      "title": "Build AI Agents That Work While You Focus on Strategy",
+      "subtitle": "",
+      "paragraphs": [
+        "Discuss your business process and technical requirements with an AI development team before committing to an implementation approach."
+      ],
+      "bullets": [],
+      "notes": [],
+      "ctas": [],
+      "microcopy": "",
+      "cards": [
+        {
+          "eyebrow": "",
+          "title": "Discuss Your AI Agent Project →",
+          "subtitle": "",
+          "paragraphs": [],
+          "bullets": [],
+          "notes": [],
+          "ctas": [],
+          "microcopy": ""
+        }
+      ],
+      "faqs": []
+    }
+  ]
+}
