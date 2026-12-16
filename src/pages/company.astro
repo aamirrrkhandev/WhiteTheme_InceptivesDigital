@@ -3,15 +3,15 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import GetInTouch from '@components/layout/GetInTouch.astro';
 
 const COMPANY_CLIENT_LOGOS_TOP = [
-  { name: 'PsychMedX', src: '/icons/company/client-psychmedx.webp' },
-  { name: 'WordSmith', src: '/icons/company/client-wordsmith.webp' },
-  { name: 'SurveyCore', src: '/icons/company/client-surveycore.webp' },
-  { name: 'DRAICONNECT', src: '/icons/company/client-draiconnect.webp' },
+  { name: 'PsychMedX', src: '/icons/company/client-psychmedx.webp?v=2', cls: 'h-[48px] sm:h-[60px] xl:h-[72px]' },
+  { name: 'WordSmith', src: '/icons/company/client-wordsmith.webp?v=2', cls: 'h-[38px] sm:h-[48px] xl:h-[56px]' },
+  { name: 'SurveyCore', src: '/icons/company/client-surveycore.webp?v=2', cls: 'h-[46px] sm:h-[56px] xl:h-[66px]' },
+  { name: 'DRAICONNECT', src: '/icons/company/client-draiconnect.webp?v=2', cls: 'h-[44px] sm:h-[54px] xl:h-[62px]' },
 ];
 
 const COMPANY_CLIENT_LOGOS_BOTTOM = [
-  { name: 'GroomFair', src: '/icons/company/client-groomfair.webp' },
-  { name: 'Halwar Connect', src: '/icons/company/client-halwar.webp' },
+  { name: 'GroomFair', src: '/icons/company/client-groomfair.webp?v=2', cls: 'h-[62px] sm:h-[78px] xl:h-[92px]' },
+  { name: 'Halwar Connect', src: '/icons/company/client-halwar.webp?v=2', cls: 'h-[58px] sm:h-[74px] xl:h-[86px]' },
 ];
 
 const HEADLINE_CARDS = [
@@ -269,32 +269,32 @@ const companySchema = {
       </h2>
 
       <div class="w-full">
-        <!-- Row 1: 4 Logos across full container -->
+        <!-- Row 1: 4 Logos balanced across full container -->
         <div class="grid grid-cols-2 lg:grid-cols-4 items-center justify-items-center gap-x-8 lg:gap-x-12 gap-y-10">
           {COMPANY_CLIENT_LOGOS_TOP.map((logo) => (
             <img
               src={logo.src}
               alt={logo.name}
-              width="340"
-              height="72"
+              width="320"
+              height="64"
               loading="lazy"
               decoding="async"
-              class="max-h-[48px] sm:max-h-[56px] xl:max-h-[68px] w-auto max-w-full object-contain grayscale opacity-90"
+              class={`${logo.cls} w-auto max-w-full object-contain grayscale opacity-90`}
             />
           ))}
         </div>
 
-        <!-- Row 2: 2 Centered Logos proportional to full container -->
+        <!-- Row 2: 2 Centered Logos balanced optically with Row 1 -->
         <div class="mt-10 lg:mt-14 flex flex-wrap items-center justify-center gap-x-16 sm:gap-x-24 lg:gap-x-32 gap-y-8">
           {COMPANY_CLIENT_LOGOS_BOTTOM.map((logo) => (
             <img
               src={logo.src}
               alt={logo.name}
-              width="340"
-              height="80"
+              width="320"
+              height="72"
               loading="lazy"
               decoding="async"
-              class="max-h-[56px] sm:max-h-[64px] xl:max-h-[78px] w-auto max-w-full object-contain grayscale opacity-90"
+              class={`${logo.cls} w-auto max-w-full object-contain grayscale opacity-90`}
             />
           ))}
         </div>
