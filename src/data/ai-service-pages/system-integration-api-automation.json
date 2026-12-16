@@ -81,7 +81,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-green-icon"
     },
     {
       "eyebrow": "",
@@ -192,7 +193,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-image-grid"
     },
     {
       "eyebrow": "",
@@ -260,7 +262,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-image-grid"
     },
     {
       "eyebrow": "",
@@ -419,7 +422,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-3plus2-pills"
     },
     {
       "eyebrow": "",
@@ -487,7 +491,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "editorial-featured-split"
     },
     {
       "eyebrow": "",
@@ -574,7 +579,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "accordion-vertical-strip"
     },
     {
       "eyebrow": "",
@@ -647,7 +653,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-dark-mint-hover"
     },
     {
       "eyebrow": "",
@@ -801,7 +808,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "testimonials-bento"
     },
     {
       "eyebrow": "",
@@ -864,7 +872,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "bento-dark-2x3"
     },
     {
       "eyebrow": "",
@@ -880,7 +889,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "accolades-slider"
     },
     {
       "eyebrow": "",
@@ -931,7 +941,8 @@
           "q": "What support does a system integration need after launch?",
           "a": "An integration support agreement should assign responsibility for failed transfers and changes to connected APIs. It should also define response times and identify who maintains credentials."
         }
-      ]
+      ],
+      "layout": "faq-accordion"
     },
     {
       "eyebrow": "",
@@ -950,7 +961,9 @@
       ],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "editorial-band"
     }
-  ]
+  ],
+  "heroLayout": "hero-ai-centered"
 }

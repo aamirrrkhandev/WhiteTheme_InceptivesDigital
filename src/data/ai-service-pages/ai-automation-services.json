@@ -105,7 +105,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-green-icon"
     },
     {
       "eyebrow": "",
@@ -216,7 +217,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-image-grid"
     },
     {
       "eyebrow": "",
@@ -318,7 +320,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "editorial-featured-split"
     },
     {
       "eyebrow": "",
@@ -396,7 +399,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "custom-image4.png"
     },
     {
       "eyebrow": "",
@@ -483,7 +487,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "custom-image237.png"
     },
     {
       "eyebrow": "",
@@ -524,7 +529,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "table-bounded"
     },
     {
       "eyebrow": "",
@@ -638,7 +644,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-green-icon"
     },
     {
       "eyebrow": "",
@@ -701,7 +708,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-dark-mint-hover"
     },
     {
       "eyebrow": "",
@@ -715,7 +723,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "case-studies"
     },
     {
       "eyebrow": "",
@@ -747,7 +756,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-3plus2-pills"
     },
     {
       "eyebrow": "",
@@ -761,7 +771,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "testimonials-bento"
     },
     {
       "eyebrow": "",
@@ -836,7 +847,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "process-numbered-steps"
     },
     {
       "eyebrow": "",
@@ -904,7 +916,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "custom-image74.png"
     },
     {
       "eyebrow": "",
@@ -1011,7 +1024,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "platforms-stack"
     },
     {
       "eyebrow": "",
@@ -1098,7 +1112,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "bento-dark-2x3"
     },
     {
       "eyebrow": "",
@@ -1114,7 +1129,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "accolades-slider"
     },
     {
       "eyebrow": "",
@@ -1165,7 +1181,8 @@
           "q": "Can businesses hire AI automation developers for existing projects?",
           "a": "Yes. Inceptives Digital can support automation projects already in development. Legacy software may require RPA specialists, while API-based workflows call for backend integration expertise. Available roles and engagement arrangements depend on the project requirements."
         }
-      ]
+      ],
+      "layout": "faq-accordion"
     },
     {
       "eyebrow": "",
@@ -1188,7 +1205,9 @@
       ],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "editorial-band"
     }
-  ]
+  ],
+  "heroLayout": "hero-ai-centered"
 }

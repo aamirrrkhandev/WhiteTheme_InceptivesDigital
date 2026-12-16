@@ -129,7 +129,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-image-grid"
     },
     {
       "eyebrow": "",
@@ -240,7 +241,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-green-circle"
     },
     {
       "eyebrow": "",
@@ -303,7 +305,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-green-icon"
     },
     {
       "eyebrow": "",
@@ -345,7 +348,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "table-bounded"
     },
     {
       "eyebrow": "",
@@ -393,7 +397,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "table-bounded"
     },
     {
       "eyebrow": "",
@@ -432,7 +437,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "grid-numbered-bordered"
     },
     {
       "eyebrow": "",
@@ -446,7 +452,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "testimonials-bento"
     },
     {
       "eyebrow": "",
@@ -533,7 +540,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "process-numbered-steps"
     },
     {
       "eyebrow": "",
@@ -573,7 +581,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "platforms-stack"
     },
     {
       "eyebrow": "",
@@ -677,7 +686,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "tabs-numbered-expandable"
     },
     {
       "eyebrow": "",
@@ -728,7 +738,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-outline-icon"
     },
     {
       "eyebrow": "",
@@ -809,7 +820,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "bento-dark-2x3"
     },
     {
       "eyebrow": "",
@@ -860,7 +872,8 @@
           "q": "What support does a logistics AI application need after deployment?",
           "a": "Ongoing support may include model performance monitoring and maintenance of connected logistics systems. Operational changes can also require updated evaluation criteria. Responsibilities should be defined in the development and support agreement."
         }
-      ]
+      ],
+      "layout": "faq-accordion"
     },
     {
       "eyebrow": "",
@@ -879,7 +892,9 @@
       ],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "editorial-band"
     }
-  ]
+  ],
+  "heroLayout": "hero-industry-left"
 }

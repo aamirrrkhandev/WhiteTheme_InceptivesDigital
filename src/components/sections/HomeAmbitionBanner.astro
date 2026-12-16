@@ -2,7 +2,7 @@
 ---
 
 <section class="relative w-full overflow-hidden bg-white" data-reveal>
-  <div class="relative min-h-[360px] lg:aspect-[1920/573] flex items-center">
+  <div class="relative min-h-[420px] lg:min-h-0 lg:aspect-[1920/573] flex items-end lg:items-center">
     <!-- Right Background Building Photo -->
     <div class="absolute inset-0 z-0">
       <img
@@ -14,11 +14,17 @@
         height="573"
         loading="lazy"
         decoding="async"
-        class="h-full w-full object-cover object-right"
+        class="h-full w-full object-cover object-[70%_top] sm:object-[72%_center] lg:object-right"
+      />
+      <!-- Mobile white readability fade (keeps building logo visible at top, text crisp at bottom) -->
+      <div
+        class="lg:hidden absolute inset-0"
+        style="background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.45) 38%, rgba(255,255,255,0.88) 68%, rgba(255,255,255,0.96) 100%);"
+        aria-hidden="true"
       />
     </div>
 
-    <div class="site-container relative z-10 py-14 lg:py-16">
+    <div class="site-container relative z-10 pt-36 pb-10 sm:pt-40 lg:py-16">
       <div class="max-w-[540px] lg:max-w-[46%] xl:max-w-[45%]">
         <h2 class="text-[clamp(1.75rem,2.75vw,3.25rem)] font-bold leading-[1.14] tracking-[0.01em] text-[#1d2026]">
           Bring Architectural Foresight to Your Next Technology Investment

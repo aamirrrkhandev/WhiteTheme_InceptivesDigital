@@ -1,0 +1,182 @@
+---
+interface Props {
+  heading?: string;
+  subtitle?: string;
+  showSubtitle?: boolean;
+  padTop?: boolean;
+}
+
+const {
+  heading = 'How Do We Deliver Our Promise?',
+  subtitle,
+  showSubtitle = true,
+  padTop = false,
+} = Astro.props;
+
+const TRUST_AVATARS = [
+  '/images/about/trust-01.webp',
+  '/images/about/trust-02.webp',
+  '/images/about/trust-03.webp',
+  '/images/about/trust-04.webp',
+];
+
+const TESTIMONIALS = [
+  {
+    name: 'Collis Maddox',
+    role: 'Owner/Designer, MaddTech',
+    avatar: '/images/about/author-collis.webp',
+    authorPosition: 'top' as const,
+    quote:
+      'Inceptives Digital Excels At Translating Complex, Abstract Product Requirements Into High-Performance, Production-Ready Software. Their Execution Is Seamless.',
+  },
+  {
+    name: 'Kirk Flaming',
+    role: 'Owner, Pulse Check Timer',
+    avatar: '/images/about/author-kirk.webp',
+    authorPosition: 'bottom' as const,
+    quote:
+      'From Initial Product Strategy To Deployment, Inceptives Digital Demonstrated Exceptional Technical Discipline. They Delivered A Highly Scalable Mobile Product Ahead Of Schedule Without Compromising Architectural Integrity.',
+  },
+  {
+    name: 'Gary Dixon',
+    role: 'Founder, StakBread',
+    avatar: '/images/about/author-gary.webp',
+    authorPosition: 'top' as const,
+    quote:
+      'We Needed An Engineering Partner Capable Of Architecting A Highly Scalable, Complex Social Commerce Platform. Inceptives Digital Mapped Out A Precise Technical Strategy Demonstrating Deep Understanding Of Data Architecture, System Performance, And User-Centric Design.',
+  },
+];
+---
+
+<section class:list={['bg-[#f4f4f4] pb-16 lg:pb-24', padTop && 'pt-16 lg:pt-24']}>
+  <div class="site-container">
+    <div class="mx-auto max-w-[760px] text-center mb-12">
+      <h2 class="figma-h2">{heading}</h2>
+      {showSubtitle && (
+        <p class="mt-3 text-[14.5px] xl:text-[15.5px] leading-[1.55] text-[#2a2e36]">
+          {subtitle ? (
+            subtitle
+          ) : (
+            <>
+              Client-Written Testimonials On One Side, Client Video Testimonials
+              <br class="hidden sm:inline" />
+              On The Other Side.
+            </>
+          )}
+        </p>
+      )}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+      <!-- Col 1: 4.8 Rating Summary Card -->
+      <div class="flex min-h-[420px] lg:min-h-[470px] flex-col justify-between rounded-[16px] border border-black/[0.08] bg-[#eeeeee] p-6 xl:p-7">
+        <div class="flex items-start gap-3.5">
+          <p class="text-[38px] xl:text-[42px] font-bold leading-none text-black shrink-0">
+            4.8
+          </p>
+          <p class="text-[12.5px] xl:text-[13px] leading-[1.48] text-[#2a2e36]">
+            Our Team Has Delivered More Than 56 Projects, Driving Real Results For Our Clients.
+          </p>
+        </div>
+
+        <div class="mt-10">
+          <div class="flex items-center gap-3">
+            <div class="flex items-center -space-x-2.5 shrink-0">
+              {TRUST_AVATARS.map((src, i) => (
+                <img
+                  src={src}
+                  alt=""
+                  aria-hidden="true"
+                  width="42"
+                  height="42"
+                  loading="lazy"
+                  decoding="async"
+                  style={`z-index:${i + 1}`}
+                  class="relative h-[40px] w-[40px] rounded-[10px] border border-white/70 object-cover"
+                />
+              ))}
+              <span
+                style="z-index:5"
+                class="relative flex h-[40px] w-[40px] items-center justify-center rounded-[10px] bg-[#22252a] text-[11.5px] font-semibold text-white"
+              >
+                40+
+              </span>
+            </div>
+            <p class="text-[12px] xl:text-[12.5px] leading-[1.35] text-[#2a2e36]">
+              Trusted By
+              <br />
+              Brands Worldwide
+            </p>
+          </div>
+
+          <a
+            href="#get-in-touch"
+            class="mt-4 flex h-[46px] w-full items-center justify-center rounded-full bg-[#d6d6d6] text-[14.5px] font-bold text-[#141619]"
+          >
+            Leave A Review
+          </a>
+        </div>
+      </div>
+
+      <!-- Cols 2-4: Alternating Author + Quote Bento Columns -->
+      {TESTIMONIALS.map((t) => (
+        <div class="flex min-h-[420px] lg:min-h-[470px] flex-col gap-3.5">
+          {t.authorPosition === 'top' && (
+            <div class="flex items-center gap-3.5 rounded-[16px] border border-black/[0.08] bg-[#eeeeee] px-5 py-4">
+              <img
+                src={t.avatar}
+                alt={t.name}
+                width="54"
+                height="54"
+                loading="lazy"
+                decoding="async"
+                class="h-[54px] w-[54px] shrink-0 rounded-[10px] object-cover"
+              />
+              <div class="min-w-0">
+                <p class="text-[15px] font-bold leading-snug text-black">{t.name}</p>
+                <p class="text-[12.5px] leading-snug text-[#3a3f47] mt-0.5">{t.role}</p>
+              </div>
+            </div>
+          )}
+
+          <article class="flex flex-1 flex-col justify-between rounded-[16px] border border-black/[0.08] bg-[#eeeeee] p-6 xl:p-7">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5 text-[#22252a]" aria-label="5 out of 5 stars">
+                {Array.from({ length: 5 }).map(() => (
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.447a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.447a1 1 0 00-1.176 0l-3.368 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.059 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.29-3.957z" />
+                  </svg>
+                ))}
+              </div>
+              <span aria-hidden="true" class="text-[18px] font-light leading-none text-black/20 select-none">
+                +
+              </span>
+            </div>
+
+            <p class="mt-10 text-[13.5px] xl:text-[14px] leading-[1.65] text-[#6d7178]">
+              {t.quote}
+            </p>
+          </article>
+
+          {t.authorPosition === 'bottom' && (
+            <div class="flex items-center gap-3.5 rounded-[16px] border border-black/[0.08] bg-[#eeeeee] px-5 py-4">
+              <img
+                src={t.avatar}
+                alt={t.name}
+                width="54"
+                height="54"
+                loading="lazy"
+                decoding="async"
+                class="h-[54px] w-[54px] shrink-0 rounded-[10px] object-cover"
+              />
+              <div class="min-w-0">
+                <p class="text-[15px] font-bold leading-snug text-black">{t.name}</p>
+                <p class="text-[12.5px] leading-snug text-[#3a3f47] mt-0.5">{t.role}</p>
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

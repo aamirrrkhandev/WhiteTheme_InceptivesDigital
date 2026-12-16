@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import GetInTouch from '@components/layout/GetInTouch.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import HomeClientLogos from '@components/sections/HomeClientLogos.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import HomeAccolades from '@components/sections/HomeAccolades.astro';
 
 interface Cta {
   kind: string;
@@ -19,6 +22,7 @@ interface Block {
 }
 
 interface Section extends Block {
+  layout?: string;
   cards: Block[];
   faqs: { q: string; a: string }[];
 }
@@ -27,191 +31,413 @@ interface PageData {
   id: string;
   title: string;
   description: string;
+  heroLayout?: string;
   hero: Block;
   sections: Section[];
 }
 
 interface Props {
   page: PageData;
+  path?: string;
 }
 
-const { page } = Astro.props;
-const visible = page.sections.filter((section) => section.title && section.title.toLowerCase() !== 'abc');
-const last = visible.at(-1);
-const closing =
-  last && last.ctas.length > 0 && last.cards.length === 0 && last.faqs.length === 0 ? last : null;
-const sections = closing ? visible.slice(0, -1) : visible;
-const formId = `lead-${page.id.replace(/[^a-z0-9]+/gi, '-')}`;
-const primaryCta = closing?.ctas.find((cta) => /primary/i.test(cta.kind)) ?? closing?.ctas[0];
+const { page, path: pagePath = `/artificial-intelligence/${page.id}` } = Astro.props;
 
-function hideHeading(title: string) {
-  return /without a visible heading/i.test(title);
+const LIFECYCLE_IMGS = [
+  '/images/ai/lifecycle-01.webp',
+  '/images/ai/lifecycle-02.webp',
+  '/images/ai/lifecycle-03.webp',
+  '/images/ai/lifecycle-04.webp',
+  '/images/ai/lifecycle-05.webp',
+  '/images/ai/lifecycle-01.webp',
+];
+
+const ENV_ICONS = [
+  '/icons/ai/env-01.webp',
+  '/icons/ai/env-02.webp',
+  '/icons/ai/env-03.webp',
+  '/icons/ai/env-04.webp',
+  '/icons/ai/env-05.webp',
+];
+
+const EXPLORE_ICONS = [
+  '/icons/ai/explore-01.webp',
+  '/icons/ai/explore-02.webp',
+  '/icons/ai/explore-03.webp',
+  '/icons/ai/explore-04.webp',
+  '/icons/ai/explore-05.webp',
+  '/icons/ai/explore-06.webp',
+];
+
+function cleanTitle(t: string) {
+  return (t || '').replace(/\s*\(H[1-6]\)\s*/gi, '').trim();
 }
+
+function isUsableTitle(t: string) {
+  const s = cleanTitle(t);
+  return s.length > 0 && s.toLowerCase() !== 'abc' && !/without a visible heading/i.test(s);
+}
+
+function splitHeroTitle(title: string) {
+  const words = cleanTitle(title).split(/\s+/);
+  if (words.length < 3) return { main: cleanTitle(title), accent: '' };
+  return {
+    main: words.slice(0, -1).join(' '),
+    accent: words.at(-1) || '',
+  };
+}
+
+function cardSummary(card: Block) {
+  if (card.paragraphs.length > 0 && card.paragraphs[0]) return card.paragraphs[0];
+  if (card.subtitle) return card.subtitle;
+  if (card.bullets.length > 0) return card.bullets.slice(0, 2).join(' · ');
+  return '';
+}
+
+const visible = page.sections.filter((s) => isUsableTitle(s.title));
+const cardSections = visible.filter((s) => s.cards && s.cards.length >= 2);
+
+// Slot 2: Intro Split Card
+const introSection = visible[0] ?? null;
+const introTitle = introSection ? cleanTitle(introSection.title) : cleanTitle(page.hero.title);
+const introText =
+  introSection?.paragraphs[0] ||
+  page.hero.paragraphs[1] ||
+  page.hero.paragraphs[0] ||
+  page.description;
+
+// Slot 4: 3x2 Lifecycle Capabilities Cards (6 uniform photo-top cards)
+const capabilitiesSec =
+  cardSections.find((s) => s.cards.length >= 5 && s.layout !== 'process-numbered-steps') ||
+  cardSections[0] ||
+  null;
+const lifecycleCards = (capabilitiesSec?.cards || []).slice(0, 6).map((card, i) => ({
+  title: cleanTitle(card.title),
+  description: cardSummary(card),
+  image: LIFECYCLE_IMGS[i % LIFECYCLE_IMGS.length],
+}));
+
+// Slot 5: 4-Step Masked Number Reveal (01-04)
+const processSec =
+  visible.find((s) => s.layout === 'process-numbered-steps' && s.cards.length >= 3) ||
+  cardSections.find((s) => /process|how we|from .+ to|approach|roadmap|lifecycle|steps/i.test(s.title) && s.cards.length >= 3) ||
+  cardSections.find((s) => s !== capabilitiesSec && s.cards.length >= 4) ||
+  null;
+const rawSteps = (processSec?.cards || []).slice(0, 4);
+const architectureSteps =
+  rawSteps.length >= 4
+    ? rawSteps.map((c, i) => ({ num: String(i + 1).padStart(2, '0'), label: cleanTitle(c.title) }))
+    : [
+        { num: '01', label: 'Discovery & Feasibility' },
+        { num: '02', label: 'Data & Architecture' },
+        { num: '03', label: 'Model & Engineering' },
+        { num: '04', label: 'Deployment & Governance' },
+      ];
+
+// Slot 6: 3+2 Centered Icon Cards (5 items)
+const envSec =
+  cardSections.find(
+    (s) =>
+      s !== capabilitiesSec &&
+      s !== processSec &&
+      /engagement|model|industr|domain|compliance|environment|layer|why /i.test(s.title) &&
+      s.cards.length >= 3
+  ) ||
+  cardSections.find((s) => s !== capabilitiesSec && s !== processSec && s.cards.length >= 3) ||
+  null;
+const envItems = (envSec?.cards || []).slice(0, 5).map((c, i) => ({
+  title: cleanTitle(c.title),
+  icon: ENV_ICONS[i % ENV_ICONS.length],
+}));
+const finalEnvItems =
+  envItems.length >= 3
+    ? envItems
+    : [
+        { title: 'Fixed-Price Development', icon: '/icons/ai/env-01.webp' },
+        { title: 'Time & Materials', icon: '/icons/ai/env-02.webp' },
+        { title: 'Dedicated Development Team', icon: '/icons/ai/env-03.webp' },
+        { title: 'Staff Augmentation', icon: '/icons/ai/env-04.webp' },
+        { title: 'Managed Development Services', icon: '/icons/ai/env-05.webp' },
+      ];
+
+// Slot 7: Case Studies Heading/Subtitle
+const caseStudiesSec = visible.find((s) => s.layout === 'case-studies') || null;
+
+// Slot 9: 3x2 Continue Exploring Cards (6 white cards with explore icons)
+const exploreSec =
+  cardSections.find(
+    (s) =>
+      s !== capabilitiesSec &&
+      s !== processSec &&
+      s !== envSec &&
+      s.layout !== 'case-studies' &&
+      s.cards.length >= 4
+  ) ||
+  cardSections.find((s) => s !== capabilitiesSec && s !== processSec && s.layout !== 'case-studies') ||
+  capabilitiesSec;
+const exploreCards = (exploreSec?.cards || []).slice(0, 6).map((card, i) => ({
+  title: cleanTitle(card.title),
+  description: cardSummary(card),
+  icon: EXPLORE_ICONS[i % EXPLORE_ICONS.length],
+  href: '#get-in-touch',
+}));
+
+const heroParts = splitHeroTitle(page.hero.title);
+const primaryHeroCta = page.hero.ctas[0]?.label || 'Plan Your AI Project';
+
+const aiSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: page.title,
+  description: page.description,
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: `https://inceptivesdigital.com${pagePath}`,
+};
 ---
 
-<BaseLayout title={page.title} description={page.description} lcpImage="/images/ai/hero-bg.webp">
-  <section class="relative flex min-h-[620px] items-center overflow-hidden bg-[#16191f]" aria-label={page.hero.title}>
-    <div class="absolute inset-0">
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path={pagePath}
+  lcpImage="/images/ai/hero-bg.webp"
+  schema={aiSchema}
+>
+  <!-- 1. Centered Hero Banner (Exact ArtificialIntelligencePage Design) -->
+  <section class="relative flex min-h-[600px] lg:min-h-[690px] items-center justify-center overflow-hidden bg-[#16191f] text-white">
+    <div class="absolute inset-0 z-0">
       <img
         src="/images/ai/hero-bg.webp"
         alt=""
         width="1920"
-        height="1080"
+        height="700"
         loading="eager"
         decoding="sync"
         fetchpriority="high"
         class="h-full w-full object-cover object-center"
       />
-      <div class="absolute inset-0 bg-black/60" aria-hidden="true"></div>
+      <OptimizedVideo
+        mp4Src="/videos/ai/hero-bg.mp4"
+        posterSrc="/images/ai/hero-bg.webp"
+        alt={cleanTitle(page.hero.title)}
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-black/55" aria-hidden="true" />
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[280px] lg:h-[340px]"
+        style="background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 38%, rgba(255,255,255,0.52) 70%, rgba(255,255,255,0.82) 100%);"
+        aria-hidden="true"
+      />
     </div>
-    <div class="site-container relative z-10 py-20 lg:py-28">
-      <div class="max-w-[980px]">
-        {page.hero.eyebrow && (
-          <p class="font-mono-label mb-4 text-[13px] font-medium tracking-[0.08em] text-white/80">
-            {page.hero.eyebrow}
-          </p>
-        )}
-        <h1 class="text-[36px] sm:text-[48px] lg:text-[60px] font-bold leading-[1.08] tracking-[0.01em] text-white">
-          {page.hero.title}
+    <div class="site-container relative z-10 pt-16 pb-40 lg:pt-20 lg:pb-52 text-center">
+      <div class="mx-auto max-w-[1160px]">
+        <h1 class="text-[36px] sm:text-[50px] lg:text-[64px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          {heroParts.main}{' '}
+          {heroParts.accent && <span class="hero-accent-gradient">{heroParts.accent}</span>}
         </h1>
-        {page.hero.subtitle && (
-          <p class="mt-5 text-[20px] sm:text-[24px] font-medium leading-[1.35] text-white/90">
-            {page.hero.subtitle}
+        {page.hero.paragraphs[0] && (
+          <p class="mx-auto mt-6 max-w-[1000px] text-[16px] lg:text-[18px] leading-[1.55] text-white/90">
+            {page.hero.paragraphs[0]}
           </p>
         )}
-        {page.hero.paragraphs.map((paragraph) => (
-          <p class="mt-5 max-w-[820px] text-[16px] lg:text-[18px] leading-[1.6] text-white/85">
-            {paragraph}
-          </p>
-        ))}
-        {page.hero.ctas.length > 0 && (
-          <div class="mt-8 flex flex-wrap gap-3">
-            {page.hero.ctas.map((cta, index) => (
-              <a
-                href="#get-in-touch"
-                class:list={[
-                  'inline-flex h-[50px] items-center justify-center rounded-[8px] px-7 text-[15px] font-medium',
-                  index === 0
-                    ? 'bg-[#0047cc] text-white'
-                    : 'border border-white/40 text-white',
-                ]}
-              >
-                {cta.label}
-              </a>
-            ))}
-          </div>
-        )}
-        {page.hero.microcopy && (
-          <p class="mt-4 text-[14px] leading-[1.5] text-white/75">{page.hero.microcopy}</p>
-        )}
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            {primaryHeroCta}
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  {sections.map((section, index) => (
-    <section class:list={[index % 2 === 0 ? 'bg-white' : 'bg-[#f4f5f6]', 'py-16 lg:py-24']}>
+  <!-- 2. Overlapping Pure White Split Block (Exact ArtificialIntelligencePage Section 2) -->
+  <section class="bg-white pb-16 lg:pb-20">
+    <div class="site-container">
+      <div class="relative z-20 -mt-28 lg:-mt-40 grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center rounded-[28px] bg-white p-8 sm:p-12 lg:p-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">{introTitle}</h2>
+          <p class="figma-subtitle mt-5 max-w-[560px]">{introText}</p>
+          <a
+            href="/about-us"
+            class="mt-8 inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            Discover Inceptives Digital
+          </a>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[#e5e7eb]">
+            <img
+              src="/images/ai/ambition-split.webp"
+              alt={introTitle}
+              width="820"
+              height="512"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Client Logos (Exact Shared Section 3) -->
+  <HomeClientLogos />
+
+  <!-- 4. Capabilities 3x2 Grid (Exact Uniform Photo-Top Cards) -->
+  {lifecycleCards.length > 0 && (
+    <section class="bg-white py-20 lg:py-28">
       <div class="site-container">
-        {section.eyebrow && (
-          <p class="font-mono-label mb-3 text-[13px] font-medium tracking-[0.08em] text-[#0047cc]">
-            {section.eyebrow}
-          </p>
-        )}
-        {!hideHeading(section.title) && <h2 class="figma-h2 max-w-[980px]">{section.title}</h2>}
-        {section.subtitle && (
-          <p class="mt-4 max-w-[820px] text-[18px] lg:text-[20px] font-medium leading-[1.4] text-[#1d2026]">
-            {section.subtitle}
-          </p>
-        )}
-        {section.paragraphs.map((paragraph) => (
-          <p class="mt-4 max-w-[860px] text-[16px] leading-[1.65] text-[#2a2e36]">{paragraph}</p>
-        ))}
+        <h2 class="figma-h2 mx-auto max-w-[840px] text-center mb-14">
+          {capabilitiesSec ? cleanTitle(capabilitiesSec.title) : 'Specialized Capabilities Across The Delivery Lifecycle.'}
+        </h2>
 
-        {section.bullets.length > 0 && (
-          <ul class="mt-6 grid max-w-[980px] grid-cols-1 gap-3 sm:grid-cols-2">
-            {section.bullets.map((bullet) => (
-              <li class="text-[15px] leading-[1.55] text-[#1d2026]">{bullet}</li>
-            ))}
-          </ul>
-        )}
-
-        {section.cards.length > 0 && (
-          <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-            {section.cards.map((card) => (
-              <article class="flex h-full flex-col rounded-[18px] border border-black/[0.07] bg-[#f7f8f9] p-7">
-                <h3 class="text-[20px] font-bold leading-[1.3] text-black">{card.title}</h3>
-                {card.subtitle && (
-                  <p class="mt-2 text-[15px] font-medium leading-[1.45] text-[#1d2026]">{card.subtitle}</p>
-                )}
-                {card.paragraphs.map((paragraph) => (
-                  <p class="mt-3 text-[15px] leading-[1.6] text-[#2a2e36]">{paragraph}</p>
-                ))}
-                {card.bullets.length > 0 && (
-                  <ul class="mt-4 space-y-2">
-                    {card.bullets.map((bullet) => (
-                      <li class="text-[14px] leading-[1.55] text-[#1d2026]">{bullet}</li>
-                    ))}
-                  </ul>
-                )}
-                {card.notes.map((note) => (
-                  <p class="mt-4 text-[13px] leading-[1.5] text-[#3a4150]">{note}</p>
-                ))}
-                {card.ctas.length > 0 && (
-                  <div class="mt-5 flex flex-wrap gap-2">
-                    {card.ctas.map((cta) => (
-                      <a href="#get-in-touch" class="text-[14px] font-medium text-[#0047cc]">
-                        {cta.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </article>
-            ))}
-          </div>
-        )}
-
-        {section.faqs.length > 0 && (
-          <div class="mt-10 max-w-[900px] space-y-6">
-            {section.faqs.map((faq) => (
-              <div>
-                <h3 class="text-[18px] font-bold leading-[1.4] text-black">{faq.q}</h3>
-                <p class="mt-2 text-[15px] leading-[1.65] text-[#2a2e36]">{faq.a}</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+          {lifecycleCards.map((card) => (
+            <article class="flex flex-col overflow-hidden rounded-[20px] bg-[#f4f5f6]">
+              <div class="aspect-[16/10] w-full overflow-hidden bg-[#dfe2e6]">
+                <img
+                  src={card.image}
+                  alt={card.title}
+                  width="560"
+                  height="350"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                  onerror="this.style.display='none'"
+                />
               </div>
-            ))}
-          </div>
-        )}
-
-        {section.notes.map((note) => (
-          <p class="mt-4 max-w-[860px] text-[14px] leading-[1.55] text-[#3a4150]">{note}</p>
-        ))}
-
-        {section.ctas.length > 0 && (
-          <div class="mt-8 flex flex-wrap gap-3">
-            {section.ctas.map((cta, ctaIndex) => (
-              <a
-                href="#get-in-touch"
-                class:list={[
-                  'inline-flex h-[48px] items-center justify-center rounded-[8px] px-6 text-[15px] font-medium',
-                  ctaIndex === 0 ? 'bg-[#0047cc] text-white' : 'border border-black/15 text-black',
-                ]}
-              >
-                {cta.label}
-              </a>
-            ))}
-          </div>
-        )}
-        {section.microcopy && (
-          <p class="mt-3 text-[14px] leading-[1.5] text-[#3a4150]">{section.microcopy}</p>
-        )}
+              <div class="flex-1 p-7 xl:p-8">
+                <h3 class="figma-card-h3">{card.title}</h3>
+                {card.description && (
+                  <p class="mt-3 text-[16px] leading-[1.55] text-[#333842]">{card.description}</p>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
-  ))}
+  )}
 
-  <GetInTouch
-    formId={formId}
-    formName={`${page.hero.title} Form`}
-    intro={closing?.paragraphs[0] ?? 'Bring us the requirements, and we will map the engineering work before development begins.'}
-    heading={closing?.title ?? 'Discuss Your Project'}
-    formLead={closing?.microcopy || 'Connect With Our Consulting & Engineering Team'}
-    submitLabel={primaryCta?.label ?? 'Discuss Your Project'}
+  <!-- 5. Conceptual Architecture 4-Step Flow (Exact Figma Masked Number Reveal) -->
+  <section class="bg-white py-20 lg:py-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[680px]">
+            {processSec ? cleanTitle(processSec.title) : 'From Technical Requirements To Governed Implementation.'}
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            {processSec?.paragraphs[0] ||
+              'A structured engineering progression from scoping and data assessment through model validation, production integration, and ongoing governance.'}
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+        {architectureSteps.map((step) => (
+          <div class="group flex flex-col items-center text-center cursor-pointer select-none">
+            <div class="h-[72px] sm:h-[96px] lg:h-[108px] overflow-hidden flex items-end justify-center">
+              <span class="block text-[64px] sm:text-[96px] lg:text-[112px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0038cc]">
+                {step.num}
+              </span>
+            </div>
+            <p class="mt-3 text-[15px] sm:text-[16px] lg:text-[17px] font-medium text-[#1d2026]">
+              {step.label}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Applied Capabilities / Engagement Models (Exact Figma 3+2 Centered Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24">
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[760px] text-center mb-14">
+        {envSec ? cleanTitle(envSec.title) : 'AI Engagement Models and Delivery Responsibilities'}
+      </h2>
+
+      <div class="mx-auto max-w-[1220px] flex flex-wrap justify-center gap-6">
+        {finalEnvItems.map((env) => (
+          <div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex min-h-[175px] flex-col justify-between rounded-[16px] border border-black/10 bg-[#f6f7f8] p-7">
+            <p class="max-w-[230px] text-[18px] lg:text-[20px] font-medium leading-[1.35] text-[#1d2026]">
+              {env.title}
+            </p>
+            <div class="mt-4 flex justify-end">
+              <img
+                src={env.icon}
+                alt=""
+                width="54"
+                height="54"
+                loading="lazy"
+                decoding="async"
+                class="h-[52px] w-[52px] object-contain"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Case Studies (Exact Shared Section 7 with Homepage Logos) -->
+  <HomeCaseStudies
+    heading={caseStudiesSec ? cleanTitle(caseStudiesSec.title) : 'AI Development in Practice. Real Products, Defined Use Cases.'}
+    subtitle={caseStudiesSec?.paragraphs[0]}
   />
+
+  <!-- 8. Accolades (Exact Shared Section 8) -->
+  <HomeAccolades />
+
+  <!-- 9. Continue Exploring 3x2 Cards (Exact ArtificialIntelligencePage Section 9) -->
+  {exploreCards.length > 0 && (
+    <section class="bg-[#f4f5f6] py-20 lg:py-28">
+      <div class="site-container">
+        <h2 class="figma-h2 mx-auto max-w-[720px] text-center mb-14">
+          {exploreSec ? cleanTitle(exploreSec.title) : 'Continue Exploring Enterprise Intelligence'}
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+          {exploreCards.map((card) => (
+            <article class="flex min-h-[380px] flex-col justify-between rounded-[20px] bg-white p-8">
+              <div>
+                <div class="h-14 w-14 flex items-center justify-start mb-7">
+                  <img
+                    src={card.icon}
+                    alt=""
+                    width="52"
+                    height="52"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-[50px] w-[50px] object-contain"
+                  />
+                </div>
+                <h3 class="figma-card-h3">{card.title}</h3>
+                {card.description && (
+                  <p class="mt-4 text-[15px] leading-[1.6] text-[#333842]">{card.description}</p>
+                )}
+              </div>
+
+              <a
+                href={card.href}
+                class="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black"
+              >
+                <span>Explore More<span class="sr-only"> about {card.title}</span></span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 </BaseLayout>

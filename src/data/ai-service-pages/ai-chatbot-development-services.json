@@ -117,7 +117,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "hero-ai-centered"
     },
     {
       "eyebrow": "",
@@ -209,7 +210,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-green-icon"
     },
     {
       "eyebrow": "",
@@ -296,7 +298,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-outline-icon"
     },
     {
       "eyebrow": "",
@@ -409,7 +412,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-3plus2-pills"
     },
     {
       "eyebrow": "",
@@ -484,7 +488,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-outline-icon"
     },
     {
       "eyebrow": "",
@@ -547,7 +552,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "custom-image145.png"
     },
     {
       "eyebrow": "",
@@ -669,7 +675,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "accordion-vertical-strip"
     },
     {
       "eyebrow": "",
@@ -686,7 +693,8 @@
       ],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "cta-banner"
     },
     {
       "eyebrow": "",
@@ -700,7 +708,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "case-studies"
     },
     {
       "eyebrow": "",
@@ -714,7 +723,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "testimonials-bento"
     },
     {
       "eyebrow": "",
@@ -789,7 +799,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "process-numbered-steps"
     },
     {
       "eyebrow": "",
@@ -876,7 +887,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "platforms-stack"
     },
     {
       "eyebrow": "",
@@ -963,7 +975,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "bento-dark-2x3"
     },
     {
       "eyebrow": "",
@@ -979,7 +992,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "accolades-slider"
     },
     {
       "eyebrow": "",
@@ -1030,7 +1044,8 @@
           "q": "What happens after an AI chatbot is deployed?",
           "a": "Post-launch support can include monitoring conversation quality and maintaining integrations as business software changes. Knowledge sources may need updates when company information changes. The project agreement defines maintenance responsibilities and any continuing development work."
         }
-      ]
+      ],
+      "layout": "faq-accordion"
     },
     {
       "eyebrow": "",
@@ -1049,7 +1064,9 @@
       ],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "editorial-band"
     }
-  ]
+  ],
+  "heroLayout": "hero-ai-centered"
 }

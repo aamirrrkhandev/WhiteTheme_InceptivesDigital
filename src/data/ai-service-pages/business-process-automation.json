@@ -81,7 +81,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "custom-image234.png"
     },
     {
       "eyebrow": "",
@@ -197,7 +198,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-image-grid"
     },
     {
       "eyebrow": "",
@@ -272,7 +274,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-green-icon"
     },
     {
       "eyebrow": "",
@@ -347,7 +350,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "editorial-featured-split"
     },
     {
       "eyebrow": "",
@@ -460,7 +464,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "accordion-vertical-strip"
     },
     {
       "eyebrow": "",
@@ -523,7 +528,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-dark-mint-hover"
     },
     {
       "eyebrow": "",
@@ -537,7 +543,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "case-studies"
     },
     {
       "eyebrow": "",
@@ -562,7 +569,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "testimonials-bento"
     },
     {
       "eyebrow": "",
@@ -637,7 +645,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "process-numbered-steps"
     },
     {
       "eyebrow": "",
@@ -676,7 +685,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "platforms-stack"
     },
     {
       "eyebrow": "",
@@ -727,7 +737,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-outline-icon"
     },
     {
       "eyebrow": "",
@@ -790,7 +801,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "bento-dark-2x3"
     },
     {
       "eyebrow": "",
@@ -806,7 +818,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "accolades-slider"
     },
     {
       "eyebrow": "",
@@ -857,7 +870,8 @@
           "q": "Who maintains business process automation workflows after deployment?",
           "a": "Maintenance responsibilities depend on the agreed support arrangement. Your internal team may handle routine configuration changes, while development support may be necessary when application interfaces or workflow requirements change. The project agreement should establish responsibility for troubleshooting and future modifications."
         }
-      ]
+      ],
+      "layout": "faq-accordion"
     },
     {
       "eyebrow": "",
@@ -876,7 +890,9 @@
       ],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "editorial-band"
     }
-  ]
+  ],
+  "heroLayout": "hero-ai-centered"
 }

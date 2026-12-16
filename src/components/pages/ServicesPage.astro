@@ -2,7 +2,6 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import OptimizedVideo from '@components/common/OptimizedVideo.astro';
 import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
-import GetInTouch from '@components/layout/GetInTouch.astro';
 import { assetExists } from '@/utils/assetExists';
 
 const SUCCESS_CARDS = [
@@ -848,9 +847,6 @@ const servicesSchema = {
       </div>
     </div>
   </section>
-
-  <!-- 10. Get In Touch -->
-  <GetInTouch formId={formId} formName={formName} />
 </BaseLayout>
 
 <style>

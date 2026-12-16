@@ -69,7 +69,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-outline-icon"
     },
     {
       "eyebrow": "",
@@ -192,7 +193,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-image-grid"
     },
     {
       "eyebrow": "",
@@ -294,7 +296,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-green-icon"
     },
     {
       "eyebrow": "",
@@ -369,7 +372,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-3plus2-pills"
     },
     {
       "eyebrow": "",
@@ -480,7 +484,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-dark-mint-hover"
     },
     {
       "eyebrow": "",
@@ -579,7 +584,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "accordion-vertical-strip"
     },
     {
       "eyebrow": "",
@@ -593,7 +599,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "case-studies"
     },
     {
       "eyebrow": "",
@@ -607,7 +614,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "testimonials-bento"
     },
     {
       "eyebrow": "",
@@ -682,7 +690,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "process-numbered-steps"
     },
     {
       "eyebrow": "",
@@ -783,7 +792,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "platforms-stack"
     },
     {
       "eyebrow": "",
@@ -870,7 +880,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "bento-dark-2x3"
     },
     {
       "eyebrow": "",
@@ -886,7 +897,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "accolades-slider"
     },
     {
       "eyebrow": "",
@@ -905,7 +917,8 @@
       ],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "editorial-band"
     },
     {
       "eyebrow": "",
@@ -956,7 +969,8 @@
           "q": "How much does custom generative AI development cost?",
           "a": "A focused generative AI MVP may start around $20,000 in preliminary project estimates. Larger applications with complex integrations may range from $80,000 to $250,000. Infrastructure and model usage also influence ongoing operating costs."
         }
-      ]
+      ],
+      "layout": "faq-accordion"
     },
     {
       "eyebrow": "",
@@ -975,7 +989,9 @@
       ],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "editorial-band"
     }
-  ]
+  ],
+  "heroLayout": "hero-ai-centered"
 }

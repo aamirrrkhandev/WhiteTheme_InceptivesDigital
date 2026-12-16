@@ -1,0 +1,1224 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import HomeClientLogos from '@components/sections/HomeClientLogos.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomeIndustryAccordion from '@components/sections/HomeIndustryAccordion.astro';
+import HomeHeadlines from '@components/sections/HomeHeadlines.astro';
+import HomeApproachSlider from '@components/sections/HomeApproachSlider.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+
+const AI_MODELS = [
+  { name: 'OpenAI', logo: '/icons/platforms/openai.svg' },
+  { name: 'Anthropic', logo: '/icons/platforms/anthropic.svg' },
+  { name: 'Google Gemini', logo: '/icons/platforms/gemini.svg' },
+  { name: 'Meta Llama', logo: '/icons/platforms/llama.svg' },
+  { name: 'Mistral AI', logo: '/icons/platforms/mistral.svg' },
+  { name: 'Cohere', logo: '/icons/platforms/cohere.svg' },
+  { name: 'DeepSeek', logo: '/icons/platforms/deepseek.svg' },
+  { name: 'LangChain', logo: '/icons/platforms/langchain.svg' },
+  { name: 'Hugging Face', logo: '/icons/platforms/huggingface.svg' },
+  { name: 'PyTorch', logo: '/icons/platforms/pytorch.svg' },
+  { name: 'TensorFlow', logo: '/icons/platforms/tensorflow.svg' },
+  { name: 'LlamaIndex', logo: '/icons/platforms/llamaindex.svg' },
+  { name: 'Pinecone', logo: '/icons/platforms/pinecone.svg' },
+  { name: 'CrewAI', logo: '/icons/platforms/crewai.svg' },
+  { name: 'AWS', logo: '/icons/platforms/aws.webp' },
+  { name: 'Microsoft Azure', logo: '/icons/platforms/azure.webp' },
+  { name: 'Google Cloud', logo: '/icons/platforms/google-cloud.webp' },
+  { name: 'NVIDIA', logo: '/icons/platforms/nvidia.svg' },
+  { name: 'Databricks', logo: '/icons/platforms/databricks.webp' },
+  { name: 'Snowflake', logo: '/icons/platforms/snowflake.svg' },
+  { name: 'IBM watsonx', logo: '/icons/platforms/ibm-cloud.webp' },
+];
+
+const SERVICE_CARDS = [
+  {
+    title: 'AI App Development',
+    href: '/artificial-intelligence/ai-app-development-services',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'An AI application is still a software product with users, permissions, and consequences for incorrect results. AI application development covers the surrounding product: interfaces for reviewing outputs, backend logic that records decisions, and integrations that keep information current.',
+  },
+  {
+    title: 'AI Chatbot Development',
+    href: '/artificial-intelligence/ai-chatbot-development-services',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'A support assistant must distinguish an answer in the knowledge base from a case requiring staff intervention. We connect the conversation to approved policies and ticket records, then establish when the assistant should draft a response, ask for clarification, or hand over the case.',
+  },
+  {
+    title: 'AI Agent Development',
+    href: '/artificial-intelligence/ai-agent-development',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'AI agent development adds controlled execution to language-model applications. An agent may retrieve records, prepare an update, or call a business API; we set the permitted actions and approval points in advance. The engineering also accounts for interrupted tasks, duplicate requests, and transactions that fail halfway through.',
+  },
+  {
+    title: 'Generative AI Development',
+    href: '/artificial-intelligence/generative-ai-development-company',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Put large language models to work across applications and internal processes. Our engineers integrate large language models (LLMs) with structured outputs and source references, giving users a practical way to inspect and revise generated material before it enters a business process.',
+  },
+  {
+    title: 'Machine Learning Development',
+    href: '/artificial-intelligence/machine-learning-engineering',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Business data holds patterns that conventional software cannot always identify. Custom machine learning models address forecasting, classification, and recommendation requirements, with model training and evaluation shaped by data quality and business objectives.',
+  },
+  {
+    title: 'NLP Development',
+    href: '/artificial-intelligence/natural-language-processing',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Contracts, support tickets, transcripts, and operational records contain information that conventional forms cannot capture consistently. Natural language processing can classify text, identify entities, extract fields, and surface relevant passages. Validation rules and review paths remain important wherever language is ambiguous.',
+  },
+  {
+    title: 'AI MVP Development',
+    href: '/artificial-intelligence/ai-mvp-development',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'An AI MVP should answer a product question that cannot be resolved on paper. We build a constrained version around the essential workflow, then examine data access, response quality, and how users handle the result. The findings inform the next release scope.',
+  },
+  {
+    title: 'AI Automation',
+    href: '/artificial-intelligence/ai-automation-services',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Some workflows require judgment beyond fixed rules. AI workflow automation combines model-driven interpretation with business logic to process incoming information, classify requests, and coordinate actions across connected systems.',
+  },
+  {
+    title: 'System Integration & API Automation',
+    href: '/artificial-intelligence/system-integration-api-automation',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'AI outputs often need to move directly into an existing system of record. We connect applications and approved data sources through APIs, event triggers, and governed access. Enterprise AI integration also requires careful treatment of identity, error handling, and system ownership.',
+  },
+  {
+    title: 'Business Process Automation',
+    href: '/artificial-intelligence/business-process-automation',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Manual handoffs can slow otherwise well-defined operations. Business process automation connects tasks, approval stages, and business rules into coordinated workflows that reduce repetitive work and improve process visibility.',
+  },
+  {
+    title: 'RPA Development',
+    href: '/artificial-intelligence/rpa-development-services',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      "Legacy systems don't always provide the APIs needed for direct automation. Robotic process automation handles structured data entry, record updates, and repetitive interface-based tasks without requiring a complete system replacement.",
+  },
+];
+
+const CHALLENGE_CARDS = [
+  {
+    title: 'AI-Powered Customer Support',
+    icon: '/icons/ai/explore-01.webp',
+    description:
+      'Your support team may spend too much time searching policy documents before answering a routine request. A knowledge-based assistant can surface the relevant passage, draft a response, and preserve the source. Disputes and account changes move to an authorized staff member.',
+  },
+  {
+    title: 'Intelligent Document Processing',
+    icon: '/icons/ai/explore-02.webp',
+    description:
+      'Intelligent document processing turns scanned invoices, contracts, and irregular forms into structured records. OCR reads the file, extraction identifies relevant fields, and validation checks amounts or identifiers against source material. A reviewer can resolve exceptions before data reaches the accounting or operations platform.',
+  },
+  {
+    title: 'Predictive Analytics & Forecasting',
+    icon: '/icons/ai/explore-03.webp',
+    description:
+      'Predictive analytics offers a more disciplined view of future demand, churn, or revenue. The model is tested against historical periods that were not used for training, with attention to seasonality and missing records. Stakeholders receive error ranges alongside the forecast so they can judge its usefulness.',
+  },
+  {
+    title: 'Intelligent Workflow Automation',
+    icon: '/icons/ai/explore-04.webp',
+    description:
+      'Business processes rarely operate within a single application. Intelligent automation connects AI-driven interpretation with existing software, allowing approved actions to move across systems without repeated manual intervention.',
+  },
+  {
+    title: 'AI-Powered Personalization',
+    icon: '/icons/ai/explore-05.webp',
+    description:
+      'Different customers rarely need the same recommendations or product experience. Product interactions, preferences, and consented behavioral data can inform ranking and content choices. We assess the available signals before assuming a complex model will outperform a simpler approach.',
+  },
+  {
+    title: 'Enterprise Knowledge Management',
+    icon: '/icons/ai/explore-06.webp',
+    description:
+      'Company knowledge often sits across shared drives, policies, and internal applications. Retrieval-augmented generation (RAG) can make that material available through natural-language search, with citations and the same access restrictions used by the source system. Your staff can inspect the passage behind an answer.',
+  },
+  {
+    title: 'Fraud Detection & Risk Intelligence',
+    icon: '/icons/ai/explore-01.webp',
+    description:
+      'Suspicious activity is difficult to identify when transactions and user behavior must be reviewed at scale. Machine learning models can flag unusual patterns and assign risk indicators for further investigation.',
+  },
+  {
+    title: 'Computer Vision & Quality Inspection',
+    icon: '/icons/ai/explore-02.webp',
+    description:
+      'Computer vision can examine production-line images for defects, identify objects, or categorize visual records. Camera placement, lighting, and image resolution are tested against representative samples. The application routes uncertain findings to an operator for inspection.',
+  },
+];
+
+const PROCESS_STEPS = [
+  {
+    num: '01',
+    title: 'AI Discovery & Feasibility',
+    description:
+      'During the discovery sprint, we review the current process with the people who operate it. The output is a defined problem statement, feasibility findings, and a list of assumptions the project needs to test. Conventional software is considered alongside model-based approaches.',
+  },
+  {
+    num: '02',
+    title: 'Data Assessment & Architecture',
+    description:
+      'Data quality, accessibility, and integration requirements shape the architecture before model development begins. We map those findings to source applications and their access rules, then prepare an initial AI system architecture showing the proposed data movement and integration boundaries.',
+  },
+  {
+    num: '03',
+    title: 'Model Selection & Prototyping',
+    description:
+      'A prototype tests candidate models against the same representative cases. AI model evaluation records answer quality, output structure, response times, and failed scenarios. The team reviews the results with stakeholders before agreeing on the production approach.',
+  },
+  {
+    num: '04',
+    title: 'AI Engineering & Integration',
+    description:
+      'Engineering translates the approved prototype into a usable product. Interfaces, backend logic, model connections, and operational permissions are developed together. Review and correction features appear in the working application, rather than only in test reports.',
+  },
+  {
+    num: '05',
+    title: 'AI Testing & Deployment',
+    description:
+      'Release testing covers the complete application, including model outputs, authentication, connected systems, and failure recovery. The team documents unresolved findings and confirms the agreed acceptance measures. Deployment procedures and operating responsibilities are part of the handover.',
+  },
+  {
+    num: '06',
+    title: 'Monitoring & Continuous Improvement',
+    description:
+      'Production behavior provides evidence that development testing cannot fully capture. We monitor relevant performance indicators, investigate output quality issues, and refine models or workflows as business requirements change.',
+  },
+];
+
+const STACK_TABS = [
+  {
+    id: 'ai-frameworks',
+    label: 'AI Frameworks',
+    items: ['PyTorch', 'TensorFlow', 'Hugging Face Transformers', 'LangChain', 'LlamaIndex'],
+  },
+  {
+    id: 'vector-db',
+    label: 'Vector Databases & Retrieval Systems',
+    items: ['Pinecone', 'Weaviate', 'FAISS', 'Milvus', 'ChromaDB', 'Elasticsearch (for hybrid search systems)'],
+  },
+  {
+    id: 'mlops',
+    label: 'MLOps & Model Lifecycle Management',
+    items: ['MLflow', 'Kubeflow', 'Airflow', 'DVC (Data Version Control)', 'Model monitoring & drift detection pipelines'],
+  },
+  {
+    id: 'cloud',
+    label: 'Cloud & Infrastructure',
+    items: ['AWS (SageMaker, Lambda, EC2)', 'Google Cloud Platform (Vertex AI, GKE)', 'Microsoft Azure (Azure ML, AKS)', 'Kubernetes', 'Docker', 'Serverless architectures'],
+  },
+  {
+    id: 'backend',
+    label: 'Programming & Backend Engineering',
+    items: ['Python', 'Node.js', 'FastAPI', 'Flask', 'Java', 'REST APIs', 'GraphQL'],
+  },
+  {
+    id: 'data',
+    label: 'Data Engineering & Pipelines',
+    items: ['Apache Spark', 'Kafka', 'ETL/ELT pipelines', 'Data warehouses (BigQuery, Snowflake, Redshift)', 'Real-time streaming architectures'],
+  },
+];
+
+const INDUSTRIES = [
+  {
+    num: '01',
+    title: 'AI for Healthcare',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'AI applications can assist with clinical documentation, patient communication, and administrative workflows. Healthcare AI development requires careful handling of sensitive records, access permissions, and human oversight wherever clinical decisions are involved.',
+    href: '/artificial-intelligence/healthcare-ai-development-services',
+  },
+  {
+    num: '02',
+    title: 'AI for FinTech',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Fraud detection, transaction monitoring, and credit risk analysis depend on accurate data and explainable outcomes. Our AI development approach considers financial system integrations, model evaluation, and the regulatory requirements applicable to each product.',
+    href: '/artificial-intelligence/fintech-ai-development-services',
+  },
+  {
+    num: '03',
+    title: 'AI for eCommerce',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Product discovery, demand forecasting, and personalized recommendations create different opportunities for AI in commerce. Models can draw on customer behavior and transaction data to make shopping experiences more relevant and inventory decisions better informed.',
+    href: '/artificial-intelligence/ecommerce-ai-development-services',
+  },
+  {
+    num: '04',
+    title: 'AI for Real Estate',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Property search, valuation assistance, and document analysis can reduce manual work across real estate operations. AI capabilities help organize property information, interpret documents, and provide relevant insights for agents, buyers, and platform administrators.',
+    href: '/artificial-intelligence/real-estate-ai-solutions',
+    defaultActive: true,
+  },
+  {
+    num: '05',
+    title: 'AI for Education',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Learning applications can use AI for personalized feedback, content recommendations, and academic assistance. Student progress data and instructional requirements shape how these features are designed, evaluated, and introduced into learning environments.',
+    href: '/artificial-intelligence/education-ai-development-services',
+  },
+  {
+    num: '06',
+    title: 'AI for Travel & Hospitality',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Travel platforms handle changing availability, booking information, and customer requests across multiple systems. AI-powered assistants and recommendation features can improve information retrieval and help travelers navigate options using current, reliable data.',
+    href: '#get-in-touch',
+  },
+  {
+    num: '07',
+    title: 'AI for Legal Technology',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Contract review, document classification, and legal information retrieval demand accurate handling of complex language. AI systems can assist with identifying clauses, comparing documents, and organizing research while leaving legal interpretation to qualified professionals.',
+    href: '/artificial-intelligence/ai-in-legal-tech',
+  },
+  {
+    num: '08',
+    title: 'AI for HR & Workforce',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Recruitment workflows, employee support, and workforce reporting involve sensitive information and consequential decisions. AI can assist with administrative tasks and knowledge retrieval while keeping appropriate review controls around employment-related recommendations.',
+    href: '/artificial-intelligence/ai-development-for-hr',
+  },
+];
+
+const ARCH_LAYERS = [
+  {
+    category: 'Models & AI Providers',
+    title: 'Models & AI Providers',
+    description:
+      "A consistent test set reveals differences in accuracy, formatting, latency, and operational expense. Deployment restrictions and licensing are reviewed with the evaluation findings. The selected provider must satisfy the system's functional and commercial requirements.",
+  },
+  {
+    category: 'Retrieval & Orchestration',
+    title: 'Retrieval & Orchestration',
+    description:
+      "RAG pipelines combine document indexing, retrieval, and response generation. Tests examine missed passages, incorrect citations, and access-filter behavior. Search quality is measured separately from the model's ability to compose an answer.",
+  },
+  {
+    category: 'Training & Model Evaluation',
+    title: 'Training & Model Evaluation',
+    description:
+      'Model training requires suitable examples, a reserved test set, and metrics related to the intended task. The evaluation report records precision, recall, or other measures appropriate to the application. It also identifies errors that require changes to data or system design.',
+  },
+  {
+    category: 'API & Application Engineering',
+    title: 'API & Application Engineering',
+    description:
+      'Enterprise connections implement identity checks, service limits, transaction handling, and audit records. We restrict model-driven actions to approved interfaces and specify how incomplete updates are reconciled.',
+  },
+  {
+    category: 'Infrastructure & Deployment',
+    title: 'Infrastructure & Deployment',
+    description:
+      "AWS, Microsoft Azure, Google Cloud, and containerized environments provide deployment options. Infrastructure decisions include data transfer, expected traffic, response targets, and the client's ability to operate the chosen environment.",
+  },
+  {
+    category: 'AI Data & Model Operations',
+    title: 'AI Data & Model Operations',
+    description:
+      'Model versioning, drift checks where relevant, feedback review, and operational logs provide a history of system changes. The monitoring plan identifies the measures that affect the product and the owner responsible for each response.',
+  },
+];
+
+const REGULATORY_CARDS = [
+  {
+    title: 'EU AI Act & Risk Classification',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'The EU AI Act establishes different obligations for covered systems according to use, risk classification, provider role, and implementation dates. High-risk use cases can require documented risk management, data governance, oversight, and technical records. The release plan must reflect whichever provisions apply at the time of deployment.',
+  },
+  {
+    title: 'GDPR & US Privacy Laws',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      "Processing personal data may trigger GDPR or applicable US state privacy laws, including California's CCPA/CPRA. The architecture must address lawful processing, retention, data subject rights, vendor access, and international transfers as required by the relevant framework.",
+  },
+  {
+    title: 'HIPAA & Healthcare AI Compliance',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      "US healthcare applications involving protected health information may fall under HIPAA when covered entities or business associates are involved. We assess permitted data use, access controls, audit records, and vendor agreements as part of the system's design and operating responsibilities.",
+  },
+  {
+    title: 'Financial Services & Payment Security',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Financial applications may face sector-specific obligations, anti-money-laundering requirements, and PCI DSS responsibilities for payment-card environments. The implementation identifies who may review risk outputs, approve transactions, and access sensitive financial records.',
+  },
+];
+
+const COST_ENABLERS = [
+  { line1: 'Solution', line2: 'Scope & Type', posClass: 'sm:top-[18.6%] sm:left-[15%]', icon: '/icons/ai/env-01.webp' },
+  { line1: 'Data', line2: 'Preparation', posClass: 'sm:top-[40.2%] sm:left-[9.5%]', icon: '/icons/ai/env-02.webp' },
+  { line1: 'System', line2: 'Integrations', posClass: 'sm:top-[61.8%] sm:left-[10%]', icon: '/icons/ai/env-03.webp' },
+  { line1: 'Model', line2: 'Requirements', posClass: 'sm:top-[83.3%] sm:left-[16%]', icon: '/icons/ai/env-04.webp' },
+];
+
+const ENGAGEMENT_MODELS = [
+  { title: 'Fixed-Price Development', icon: '/icons/ai/env-01.webp' },
+  { title: 'Time & Materials', icon: '/icons/ai/env-02.webp' },
+  { title: 'Dedicated Development Team', icon: '/icons/ai/env-03.webp' },
+  { title: 'Staff Augmentation', icon: '/icons/ai/env-04.webp' },
+  { title: 'Managed Development Services', icon: '/icons/ai/env-05.webp' },
+];
+
+const TESTIMONIALS = [
+  {
+    name: 'Collis Maddox',
+    role: 'Owner / Designer, MediTech',
+    quote:
+      'From initial product strategy to deployment, Inceptives Digital demonstrated exceptional technical discipline. They delivered a highly scalable mobile product ahead of schedule without compromising architectural integrity.',
+  },
+  {
+    name: 'Kirk Fleming',
+    role: 'Owner, Pulse Check Timer',
+    quote:
+      'Inceptives Digital excels at translating complex, abstract product requirements into high-performance, production-ready software. Their execution is seamless.',
+  },
+  {
+    name: 'Gary Dixon',
+    role: 'Founder, StarBread',
+    quote:
+      'We needed an engineering partner capable of architecting a highly scalable, complex platform. Inceptives Digital mapped out a precise technical strategy demonstrating deep understanding of data architecture and system performance.',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What are AI development services, and what do they include?',
+    a: 'AI development covers the design and implementation of software that uses machine learning, language models, or other artificial intelligence techniques. The work can include AI consulting, data preparation, model integration, application engineering, system testing, and deployment. The exact scope follows the business problem and the capabilities the finished software needs.',
+  },
+  {
+    q: '2. How much does it cost to develop a custom AI solution?',
+    a: "Our AI development cost ranges are $8,000-$50,000+ for AI chatbots, $30,000-$180,000+ for AI agents, and $25,000-$150,000+ for AI applications (USD). Costs reflect the product's functionality, data preparation, integrations, and evaluation requirements. Hosting, model usage, and ongoing maintenance require separate consideration.",
+  },
+  {
+    q: '3. How long does custom AI software development take?',
+    a: 'A focused proof of concept can take several weeks. Production applications generally require a longer schedule to accommodate data preparation, engineering, testing, and integration. We establish the delivery timeline after reviewing the proposed functionality, available systems, and technical dependencies.',
+  },
+  {
+    q: '4. How do I choose an AI development company for my business?',
+    a: "Review the company's relevant engineering experience, completed projects, and ability to explain its technical recommendations. Ask how it evaluates models, handles sensitive data, defines acceptance criteria, and manages post-launch responsibilities. A credible development partner should distinguish established requirements from assumptions that still need testing.",
+  },
+  {
+    q: '5. Can AI be integrated into our existing software and business systems?',
+    a: 'Yes. AI functionality can be introduced into existing applications through APIs, backend services, or approved platform connectors. Typical integrations involve CRMs, ERPs, customer support platforms, and internal databases. The initial assessment identifies available interfaces, data permissions, and any legacy-system limitations that may affect implementation.',
+  },
+  {
+    q: '6. Should our business use an existing AI model or develop a custom model?',
+    a: 'Many business applications can use existing foundation models with tailored instructions, retrieval systems, and application logic. Custom machine learning models become relevant for specialized prediction, classification, or other requirements that available models cannot adequately address. We compare both approaches before recommending additional model development or training.',
+  },
+  {
+    q: '7. What is the difference between generative AI and traditional machine learning?',
+    a: 'Generative AI creates content or responses using learned patterns, commonly through large language models. Traditional machine learning frequently addresses prediction, classification, recommendation, and anomaly detection. A single business product may use both, depending on the information it processes and the decisions users need to make.',
+  },
+  {
+    q: '8. Can AI agents automate tasks across multiple business applications?',
+    a: 'AI agents can retrieve information, interact with authorized tools, and carry out defined sequences of tasks. For example, an agent might examine a support request, retrieve account information, and prepare an update in a CRM. Sensitive actions require permission boundaries, approval rules, and failure handling appropriate to the workflow.',
+  },
+  {
+    q: '9. What data does a business need before starting an AI development project?',
+    a: 'The required data depends on the intended application. A knowledge assistant needs accessible, maintained documents; a forecasting model needs representative historical records. During discovery, we examine data quality, access permissions, format, coverage, and gaps that could affect technical feasibility.',
+  },
+  {
+    q: '10. How can businesses measure the success of an AI implementation?',
+    a: 'Success criteria should reflect the intended business function. Customer support systems may be assessed through resolution quality and escalation rates. Document-processing systems can be measured through extraction accuracy and exception handling. Financial performance should be evaluated alongside model quality, operating costs, and user adoption.',
+  },
+  {
+    q: '11. How do you protect confidential business data during AI development?',
+    a: 'Data protection begins with identifying which information the application processes and where that information travels. Security measures may include encryption, role-based access, data minimization, audit logging, and restrictions on third-party processing. Applicable privacy and industry regulations are assessed as part of the technical scope.',
+  },
+  {
+    q: '12. Can AI systems produce inaccurate results, and how are those risks managed?',
+    a: 'Yes. Generative models can produce incorrect or unsupported information. Evaluation datasets, retrieval from approved sources, output validation, and human review can reduce risk. High-impact workflows may also require confirmation before an AI-generated action changes records or initiates transactions.',
+  },
+  {
+    q: '13. Who owns the AI application, source code, and business data?',
+    a: "Ownership is defined in the development agreement. Clients can retain contractual rights to commissioned application code, proprietary business data, and agreed project deliverables. Foundation models, licensed software, and third-party APIs remain subject to their providers' terms, so those dependencies should be documented before development.",
+  },
+  {
+    q: '14. Do you offer maintenance and support after AI deployment?',
+    a: 'Yes. Post-launch arrangements can cover application maintenance, model performance reviews, monitoring, integration failures, security updates, and changes to business workflows. The support period, service levels, and operational responsibilities are established in the engagement agreement.',
+  },
+];
+
+const aiSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Custom AI Development Services | AI Development Company',
+  description:
+    'Explore custom AI development services by Inceptives Digital, covering AI agents, machine learning, automation, and enterprise integration.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/ai-development',
+};
+---
+
+<BaseLayout
+  title="Custom AI Development Services | AI Development Company"
+  description="Explore custom AI development services by Inceptives Digital, covering AI agents, machine learning, automation, and enterprise integration."
+  path="/artificial-intelligence/ai-development"
+  lcpImage="/images/ai/hero-bg.webp"
+  schema={aiSchema}
+>
+  <!-- 1. Centered Hero Banner (Exact ArtificialIntelligencePage Video + White Bottom Shadow) -->
+  <section class="relative flex min-h-[600px] lg:min-h-[690px] items-center justify-center overflow-hidden bg-[#16191f] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/ai/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="700"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/ai/hero-bg.mp4"
+        posterSrc="/images/ai/hero-bg.webp"
+        alt="Custom AI Development Services background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-black/55" aria-hidden="true" />
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[280px] lg:h-[340px]"
+        style="background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 38%, rgba(255,255,255,0.52) 70%, rgba(255,255,255,0.82) 100%);"
+        aria-hidden="true"
+      />
+    </div>
+    <div class="site-container relative z-10 pt-16 pb-40 lg:pt-20 lg:pb-52 text-center">
+      <div class="mx-auto max-w-[1160px]">
+        <h1 class="text-[36px] sm:text-[50px] lg:text-[64px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          AI Development <span class="hero-accent-gradient">Services</span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-[1000px] text-[16px] lg:text-[18px] leading-[1.55] text-white/90">
+          Inceptives Digital delivers custom AI development services for organizations planning a
+          specific product or operational capability. Our engineers develop applications, agents,
+          and decision systems that work with existing software and governed data. Each engagement
+          accounts for integration requirements, model evaluation, and the responsibilities involved
+          in operating the finished system.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            Plan Your AI Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Overlapping Pure White Split Intro Card -->
+  <section class="bg-white pb-16 lg:pb-20">
+    <div class="site-container">
+      <div class="relative z-20 -mt-28 lg:-mt-40 grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center rounded-[28px] bg-white p-8 sm:p-12 lg:p-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">
+            Artificial Intelligence
+            <br class="hidden sm:inline" />
+            That Creates Enterprise
+            <br class="hidden sm:inline" />
+            Value
+          </h2>
+          <p class="figma-subtitle mt-5 max-w-[560px]">
+            The opportunity for AI extends beyond operational efficiency. It can reshape how
+            organizations interpret information, allocate resources, develop products, and make
+            commercial decisions. The priority is identifying applications where intelligence
+            delivers measurable returns against the cost of adoption.
+          </p>
+          <a
+            href="/about-us"
+            class="mt-8 inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            Discover Inceptives Digital
+          </a>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[#e5e7eb]">
+            <img
+              src="/images/ai/ambition-split.webp"
+              alt="Artificial Intelligence That Creates Enterprise Value"
+              width="820"
+              height="512"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. AI Models and Platforms Used in Application Development (Exact Homepage HomeClientLogos Component) -->
+  <HomeClientLogos
+    heading="AI Models and Platforms Used in Application Development"
+    subtitle="The model provider is a commercial as well as a technical choice. We compare capabilities, data terms, hosting options, and expected usage charges."
+    customLogos={AI_MODELS.map((m) => ({ name: m.name, src: m.logo }))}
+  />
+
+  <!-- 4. AI Development Services and Business Automation Solutions (All 11 Uniform Photo-Top Cards) -->
+  <section class="bg-white py-20 lg:py-28">
+    <div class="site-container">
+      <div class="mx-auto max-w-[880px] text-center mb-14">
+        <h2 class="figma-h2">AI Development Services and Business Automation Solutions</h2>
+        <p class="figma-subtitle mt-4">
+          A knowledge assistant needs accurate retrieval from authorized sources. A forecasting
+          product depends on historical records and a credible baseline. Our AI software development
+          services account for these differences during scoping, including the application
+          architecture and the work required to operate it.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+        {SERVICE_CARDS.map((card) => (
+          <article class="flex flex-col overflow-hidden rounded-[20px] bg-[#f4f5f6]">
+            <div class="aspect-[16/10] w-full overflow-hidden bg-[#dfe2e6]">
+              <img
+                src={card.image}
+                alt={card.title}
+                width="560"
+                height="350"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-7 xl:p-8">
+              <div>
+                <h3 class="figma-card-h3">
+                  <a href={card.href} class="hover:text-[#0047cc] transition-colors">
+                    {card.title}
+                  </a>
+                </h3>
+                <p class="mt-3 text-[15.5px] leading-[1.58] text-[#333842]">{card.description}</p>
+              </div>
+              <a
+                href={card.href}
+                class="mt-6 inline-flex items-center gap-2 text-[14.5px] font-semibold text-black hover:text-[#0047cc]"
+              >
+                <span>Explore More</span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Custom AI Solutions for Real Business Challenges (All 8 Explore Icon Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-28">
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[780px] text-center mb-14">
+        Custom AI Solutions for Real Business Challenges
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+        {CHALLENGE_CARDS.map((card) => (
+          <article class="flex min-h-[340px] flex-col justify-between rounded-[20px] bg-white p-8">
+            <div>
+              <div class="h-14 w-14 flex items-center justify-start mb-6">
+                <img
+                  src={card.icon}
+                  alt=""
+                  width="52"
+                  height="52"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-[50px] w-[50px] object-contain"
+                />
+              </div>
+              <h3 class="figma-card-h3">{card.title}</h3>
+              <p class="mt-4 text-[15px] leading-[1.6] text-[#333842]">{card.description}</p>
+            </div>
+
+            <a
+              href="#get-in-touch"
+              class="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc]"
+            >
+              <span>Explore More</span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CTA Banner #1 (Exact HomeAmbitionBanner Style) -->
+  <section class="relative w-full overflow-hidden bg-white">
+    <div class="relative min-h-[420px] lg:min-h-0 lg:aspect-[1920/573] flex items-end lg:items-center">
+      <div class="absolute inset-0 z-0">
+        <img
+          src="/images/home/ambition-building.webp"
+          srcset="/images/home/ambition-building-640.webp 1280w, /images/home/ambition-building-1280.webp 2560w, /images/home/ambition-building.webp 4096w"
+          sizes="100vw"
+          alt="Inceptives Digital Headquarters"
+          width="1920"
+          height="573"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover object-[70%_top] sm:object-[72%_center] lg:object-right"
+        />
+        <div
+          class="lg:hidden absolute inset-0"
+          style="background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.45) 38%, rgba(255,255,255,0.88) 68%, rgba(255,255,255,0.96) 100%);"
+          aria-hidden="true"
+        />
+      </div>
+      <div class="site-container relative z-10 pt-36 pb-10 sm:pt-40 lg:py-16">
+        <div class="max-w-[540px] lg:max-w-[46%] xl:max-w-[45%]">
+          <h2 class="text-[clamp(1.75rem,2.75vw,3.25rem)] font-bold leading-[1.14] tracking-[0.01em] text-[#1d2026]">
+            Turn Your Business Challenge Into a Defined AI Solution
+          </h2>
+          <a
+            href="#get-in-touch"
+            class="mt-8 lg:mt-10 inline-flex h-[50px] lg:h-[54px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
+          >
+            Explore Your AI Solution
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. AI Development in Practice (Exact Shared HomeCaseStudies with 4 Homepage Logos) -->
+  <HomeCaseStudies
+    heading="AI Development in Practice. Real Products, Defined Use Cases."
+    subtitle="Our AI development work begins with a specific product requirement. These projects show how language models, document intelligence, and application architecture address different challenges in live software products."
+  />
+
+  <!-- 8. What Clients Say About Building AI With Us (Exact About-Us Testimonials Component) -->
+  <AboutTestimonials
+    heading="What Clients Say About Building AI With Us"
+    showSubtitle={false}
+    padTop={true}
+  />
+
+  <!-- 9. How We Take Custom AI Development From Concept to Production (All 6 Masked Reveal Steps) -->
+  <section class="bg-white py-20 lg:py-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[680px]">
+            How We Take Custom AI Development From Concept to Production
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            Our AI consulting services begin with a review of the proposed workflow, available data,
+            and technical dependencies. Custom AI development services then progress through defined
+            engineering stages, with acceptance criteria established before production deployment.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+        {PROCESS_STEPS.map((step) => (
+          <div class="group flex flex-col items-start rounded-[20px] bg-[#f4f5f6] p-7 lg:p-8 cursor-pointer select-none">
+            <div class="h-[64px] sm:h-[82px] overflow-hidden flex items-end">
+              <span class="block text-[58px] sm:text-[76px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[26%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0038cc]">
+                {step.num}
+              </span>
+            </div>
+            <h3 class="figma-card-h3 mt-4">{step.title}</h3>
+            <p class="mt-3 text-[15px] leading-[1.6] text-[#333842]">{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. AI Development Investment and Delivery Accountability (2-Col Photo Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-12 lg:mb-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[640px]">
+            AI Development Investment and Delivery Accountability
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[640px]">
+            We establish clear investment expectations and measurable delivery criteria before
+            development begins, helping businesses make informed decisions and reduce uncertainty.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 xl:gap-8">
+        <article class="flex flex-col justify-between overflow-hidden rounded-[20px] bg-white p-6 sm:p-8">
+          <div>
+            <div class="aspect-[16/9] w-full overflow-hidden rounded-[14px] bg-[#e5e7eb] mb-6">
+              <img
+                src="/images/ai/lifecycle-01.webp"
+                alt="Scope and Investment"
+                width="760"
+                height="428"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <p class="text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#059669]">
+              SCOPE &amp; INVESTMENT
+            </p>
+            <p class="mt-3 text-[16px] leading-[1.65] text-[#333842]">
+              AI development costs depend on more than the number of features. Data preparation,
+              model usage, infrastructure, and ongoing operating expenses all influence the
+              investment. We establish these dependencies during scoping so budget decisions reflect
+              the actual engineering requirements.
+            </p>
+          </div>
+          <a
+            href="#get-in-touch"
+            class="mt-7 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc]"
+          >
+            <span>Build Your Cost Estimate</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+
+        <article class="flex flex-col justify-between overflow-hidden rounded-[20px] bg-white p-6 sm:p-8">
+          <div>
+            <div class="aspect-[16/9] w-full overflow-hidden rounded-[14px] bg-[#e5e7eb] mb-6">
+              <img
+                src="/images/ai/lifecycle-02.webp"
+                alt="Delivery Accountability"
+                width="760"
+                height="428"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <p class="text-[12.5px] font-semibold uppercase tracking-[0.08em] text-[#059669]">
+              DELIVERY ACCOUNTABILITY
+            </p>
+            <p class="mt-3 text-[16px] leading-[1.65] text-[#333842]">
+              An AI system needs acceptance criteria beyond completing its feature list. Accuracy
+              thresholds, response times, integration reliability, and human review requirements
+              should be agreed before release. These measures give stakeholders a practical basis
+              for evaluating delivery.
+            </p>
+          </div>
+          <a
+            href="#get-in-touch"
+            class="mt-7 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc]"
+          >
+            <span>Define Your Release Criteria</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. The Engineering Stack Behind Our AI Development Services (Exact Homepage HomePlatformsTabs Component) -->
+  <HomePlatformsTabs
+    heading="The Engineering Stack Behind Our AI Development Services"
+    subtitle="The engineering stack covers model development, data pipelines, retrieval systems, and application deployment. Frameworks and infrastructure are selected according to the system architecture and the responsibilities involved in maintaining it."
+    tabs={[
+      {
+        id: 'ai-frameworks',
+        label: 'AI Frameworks',
+        logos: [
+          { name: 'PyTorch', file: 'pytorch.svg' },
+          { name: 'TensorFlow', file: 'tensorflow.svg' },
+          { name: 'Hugging Face Transformers', file: 'huggingface.svg' },
+          { name: 'LangChain', file: 'langchain.svg' },
+          { name: 'LlamaIndex', file: 'llamaindex.svg' },
+        ],
+      },
+      {
+        id: 'vector-db',
+        label: 'Vector Databases',
+        logos: [
+          { name: 'Pinecone', file: 'pinecone.svg' },
+          { name: 'Weaviate', file: 'weaviate.svg' },
+          { name: 'Milvus', file: 'milvus.svg' },
+          { name: 'ChromaDB', file: 'chromadb.svg' },
+          { name: 'Elasticsearch', file: 'elasticsearch.svg' },
+        ],
+      },
+      {
+        id: 'mlops',
+        label: 'MLOps & Lifecycle',
+        logos: [
+          { name: 'MLflow', file: 'mlflow.svg' },
+          { name: 'Kubeflow', file: 'kubeflow.svg' },
+          { name: 'Apache Airflow', file: 'airflow.svg' },
+          { name: 'DVC', file: 'dvc.svg' },
+          { name: 'Model Monitoring', file: 'grafana.svg' },
+        ],
+      },
+      {
+        id: 'cloud',
+        label: 'Cloud & Infra',
+        logos: [
+          { name: 'AWS', file: 'aws.webp' },
+          { name: 'Google Cloud Platform', file: 'google-cloud.webp' },
+          { name: 'Microsoft Azure', file: 'azure.webp' },
+          { name: 'Kubernetes', file: 'kubernetes.svg' },
+          { name: 'Docker', file: 'docker.svg' },
+        ],
+      },
+      {
+        id: 'backend',
+        label: 'Backend Engineering',
+        logos: [
+          { name: 'Python', file: 'python.svg' },
+          { name: 'Node.js', file: 'nodejs.svg' },
+          { name: 'FastAPI', file: 'fastapi.svg' },
+          { name: 'Flask', file: 'flask.svg' },
+          { name: 'GraphQL', file: 'graphql.svg' },
+        ],
+      },
+      {
+        id: 'data',
+        label: 'Data Pipelines',
+        logos: [
+          { name: 'Apache Spark', file: 'spark.svg' },
+          { name: 'Apache Kafka', file: 'kafka.svg' },
+          { name: 'Google BigQuery', file: 'bigquery.svg' },
+          { name: 'Snowflake', file: 'snowflake.svg' },
+          { name: 'Amazon Redshift', file: 'redshift.svg' },
+        ],
+      },
+    ]}
+  />
+
+  <!-- 12. Custom AI Solutions for Industries With Different Demands (Exact Homepage Accordion Component) -->
+  <HomeIndustryAccordion
+    heading="Custom AI Solutions for Industries With Different Demands"
+    subtitle="Healthcare applications operate under different constraints than financial platforms or retail systems. We develop industry-specific AI solutions around the data, workflows, and regulatory considerations that shape how each business operates."
+    industries={INDUSTRIES}
+  />
+
+  <!-- 13. CTA Banner #2 (Exact HomeAmbitionBanner Style) -->
+  <section class="relative w-full overflow-hidden bg-white">
+    <div class="relative min-h-[420px] lg:min-h-0 lg:aspect-[1920/573] flex items-end lg:items-center">
+      <div class="absolute inset-0 z-0">
+        <img
+          src="/images/home/ambition-building.webp"
+          srcset="/images/home/ambition-building-640.webp 1280w, /images/home/ambition-building-1280.webp 2560w, /images/home/ambition-building.webp 4096w"
+          sizes="100vw"
+          alt="Inceptives Digital Industry Solutions"
+          width="1920"
+          height="573"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover object-[70%_top] sm:object-[72%_center] lg:object-right"
+        />
+        <div
+          class="lg:hidden absolute inset-0"
+          style="background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.45) 38%, rgba(255,255,255,0.88) 68%, rgba(255,255,255,0.96) 100%);"
+          aria-hidden="true"
+        />
+      </div>
+      <div class="site-container relative z-10 pt-36 pb-10 sm:pt-40 lg:py-16">
+        <div class="max-w-[540px] lg:max-w-[46%] xl:max-w-[45%]">
+          <h2 class="text-[clamp(1.75rem,2.75vw,3.25rem)] font-bold leading-[1.14] tracking-[0.01em] text-[#1d2026]">
+            Develop AI Around Your Industry's Requirements
+          </h2>
+          <a
+            href="#get-in-touch"
+            class="mt-8 lg:mt-10 inline-flex h-[50px] lg:h-[54px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
+          >
+            Scope Your Industry-Specific AI Project
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. How We Design AI Application Architecture (Exact Homepage HomeHeadlines Component) -->
+  <HomeHeadlines
+    heading="How We Design AI Application Architecture"
+    subtitle="An AI system's architecture determines how it accesses data, makes decisions, and operates within existing software. Our AI engineers assess model capabilities, infrastructure requirements, and integration constraints before selecting technologies that fit the application."
+    ctaLabel="Discuss Architecture"
+    featured={{
+      category: '',
+      title: 'RAG or Fine-Tuning?',
+      excerpt:
+        'Retrieval-augmented generation (RAG) brings relevant business information into model responses without retraining. AI model fine-tuning modifies model behavior using training examples. We evaluate both approaches against data requirements, response quality, maintenance, and operating costs.',
+      href: '#get-in-touch',
+    }}
+    secondaryFeatured={{
+      category: '',
+      title: 'Workflow Automation or AI Agents?',
+      excerpt:
+        'Predictable processes often work best with defined rules and API-driven automation. AI agents become relevant when tasks require contextual interpretation, tool selection, or multi-step execution. Access permissions and human approval remain part of the architecture.',
+      href: '#get-in-touch',
+    }}
+    stories={ARCH_LAYERS.map((layer, idx) => ({
+      id: `arch-layer-${idx + 1}`,
+      category: '',
+      title: layer.title,
+      excerpt: layer.description,
+      href: '#get-in-touch',
+    }))}
+  />
+
+  <!-- 15. AI Development Built Around Regulatory Requirements (Exact Homepage HomeApproachSlider Component) -->
+  <HomeApproachSlider
+    sliderId="ai-regulatory-slider"
+    heading="AI Development Built Around Regulatory Requirements"
+    subtitle="AI governance starts with the product's role, the people affected by its outputs, and the jurisdictions involved. Data protection, documentation, oversight, and security obligations differ across applications. We assess the relevant requirements before making architecture or deployment commitments."
+    cards={[
+      {
+        title: 'EU AI Act & Risk Classification',
+        description:
+          'The EU AI Act establishes different obligations for covered systems according to use, risk classification, provider role, and implementation dates. High-risk use cases can require documented risk management, data governance, oversight, and technical records. The release plan must reflect whichever provisions apply at the time of deployment.',
+        image: '/images/home/approach-02.webp',
+        href: '#get-in-touch',
+      },
+      {
+        title: 'GDPR & US Privacy Laws',
+        description:
+          "Processing personal data may trigger GDPR or applicable US state privacy laws, including California's CCPA/CPRA. The architecture must address lawful processing, retention, data subject rights, vendor access, and international transfers as required by the relevant framework.",
+        image: '/images/home/approach-03.webp',
+        href: '#get-in-touch',
+      },
+      {
+        title: 'HIPAA & Healthcare AI Compliance',
+        description:
+          "US healthcare applications involving protected health information may fall under HIPAA when covered entities or business associates are involved. We assess permitted data use, access controls, audit records, and vendor agreements as part of the system's design and operating responsibilities.",
+        image: '/images/home/approach-04.webp',
+        href: '#get-in-touch',
+      },
+      {
+        title: 'Financial Services & Payment Security',
+        description:
+          'Financial applications may face sector-specific obligations, anti-money-laundering requirements, and PCI DSS responsibilities for payment-card environments. The implementation identifies who may review risk outputs, approve transactions, and access sensitive financial records.',
+        image: '/images/home/approach-05.webp',
+        href: '#get-in-touch',
+      },
+    ]}
+  />
+
+  <!-- 16. AI Engagement Models and Delivery Responsibilities (Exact 3+2 Centered Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24">
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[780px] text-center mb-14">
+        AI Engagement Models and Delivery Responsibilities
+      </h2>
+
+      <div class="mx-auto max-w-[1220px] flex flex-wrap justify-center gap-6">
+        {ENGAGEMENT_MODELS.map((env) => (
+          <div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex min-h-[175px] flex-col justify-between rounded-[16px] border border-black/10 bg-[#f6f7f8] p-7">
+            <p class="max-w-[260px] text-[18px] lg:text-[20px] font-medium leading-[1.35] text-[#1d2026]">
+              {env.title}
+            </p>
+            <div class="mt-4 flex justify-end">
+              <img
+                src={env.icon}
+                alt=""
+                width="54"
+                height="54"
+                loading="lazy"
+                decoding="async"
+                class="h-[52px] w-[52px] object-contain"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. How Much Will Your AI Development Project Cost? (Exact Engineering Tools Orbital Screenshot Design) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24 overflow-x-clip">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div class="lg:col-span-5">
+          <h2 class="figma-h2">How Much Will Your AI Development Project Cost?</h2>
+          <p class="mt-5 max-w-[540px] text-[15px] xl:text-[16px] leading-[1.65] text-[#2a2e36]">
+            Calculate an AI development cost estimate for your AI application, chatbot, or agent
+            before committing to development. The calculator provides an indicative investment range
+            based on your selected solution, while data preparation, system integrations, and model
+            requirements influence the final scope.
+          </p>
+          <p class="mt-4 max-w-[540px] text-[15px] xl:text-[16px] leading-[1.65] text-[#2a2e36]">
+            Use the estimate to establish a starting budget. Our engineering team can then review
+            the technical requirements and prepare a proposal based on your project.
+          </p>
+          <a
+            href="#get-in-touch"
+            class="mt-7 inline-flex h-[48px] items-center justify-center rounded-[10px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+          >
+            Get a Scoped Project Quote
+          </a>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="relative mx-auto w-full max-w-[680px] lg:ml-auto lg:mr-0 sm:aspect-[680/510]">
+            <!-- Curved Office Photo (right-aligned) -->
+            <div class="ml-auto w-full sm:w-[82%] sm:h-full flex items-center justify-end">
+              <img
+                src="/images/services/governed-implementation.webp"
+                alt="AI Development Project Cost Estimation Team"
+                width="763"
+                height="685"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-auto max-h-full object-contain rounded-r-[20px]"
+              />
+            </div>
+
+            <!-- Thin Green Curved Arc + 4 Dots (Desktop/Tablet) -->
+            <svg
+              viewBox="0 0 680 510"
+              fill="none"
+              aria-hidden="true"
+              class="pointer-events-none hidden sm:block absolute inset-0 h-full w-full"
+            >
+              <defs>
+                <linearGradient id="aiCostArcGrad" x1="0" y1="15" x2="0" y2="495" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#00c853" stop-opacity="0" />
+                  <stop offset="16%" stop-color="#00c853" stop-opacity="0.55" />
+                  <stop offset="50%" stop-color="#00c853" stop-opacity="0.65" />
+                  <stop offset="84%" stop-color="#00c853" stop-opacity="0.55" />
+                  <stop offset="100%" stop-color="#00c853" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M 114.5 15 A 352 352 0 0 0 114.5 495"
+                stroke="url(#aiCostArcGrad)"
+                stroke-width="1.25"
+              />
+              <circle cx="58.5" cy="95" r="4.5" fill="#00c853" />
+              <circle cx="23.6" cy="205" r="4.5" fill="#00c853" />
+              <circle cx="25.2" cy="315" r="4.5" fill="#00c853" />
+              <circle cx="63.8" cy="425" r="4.5" fill="#00c853" />
+            </svg>
+
+            <!-- 4 Staggered White Floating Pill Cards -->
+            <div class="mt-6 grid grid-cols-1 gap-3 sm:mt-0 sm:block">
+              {COST_ENABLERS.map((enabler) => (
+                <div
+                  class:list={[
+                    'flex items-center gap-3.5 rounded-[14px] bg-white px-4 py-3 shadow-[0_12px_32px_rgba(15,23,42,0.10)] sm:absolute sm:z-10 sm:w-[240px] xl:w-[258px] sm:-translate-y-1/2',
+                    enabler.posClass,
+                  ]}
+                >
+                  <span class="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-[10px] bg-[#f2f3f5]">
+                    <img
+                      src={enabler.icon}
+                      alt=""
+                      width="24"
+                      height="24"
+                      loading="lazy"
+                      decoding="async"
+                      class="h-[22px] w-[22px] object-contain"
+                    />
+                  </span>
+                  <p class="text-[15px] xl:text-[16px] font-medium leading-[1.25] text-[#111318]">
+                    {enabler.line1}
+                    <br />
+                    {enabler.line2}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18. Frequently Asked Questions About AI Development Services (All 14 Exact FAQs) -->
+  <section class="bg-white py-20 lg:py-24 border-t border-black/[0.06]">
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2">Frequently Asked Questions About AI Development Services</h2>
+        <p class="figma-subtitle mt-4">
+          AI projects involve decisions about feasibility, technical architecture, investment, and
+          long-term ownership. These answers address the questions businesses should resolve before
+          committing to development.
+        </p>
+
+        <div class="mt-10 divide-y divide-black/10 border-t border-b border-black/10">
+          {FAQS.map((faq, idx) => (
+            <details class="group py-5" open={idx === 0}>
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[17.5px] font-semibold leading-[1.4] text-black hover:text-[#0047cc] transition-colors">
+                <span>{faq.q}</span>
+                <span class="shrink-0 text-[22px] font-normal text-[#059669] transition-transform group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p class="mt-3 pr-8 text-[15.5px] leading-[1.68] text-[#333842]">{faq.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ai-featured-card {
+    background: linear-gradient(135deg, #ffffff 0%, #9effbe 100%);
+  }
+</style>
+
+<script>
+  const section = document.querySelector('[data-ai-stack-section]');
+  if (section) {
+    const tabs = section.querySelectorAll<HTMLButtonElement>('[data-stack-tab]');
+    const panels = section.querySelectorAll<HTMLElement>('[data-stack-panel]');
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.stackTab;
+        tabs.forEach((t) => {
+          const active = t.dataset.stackTab === target;
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+          t.className = active
+            ? 'stack-tab-btn rounded-full px-5 py-2.5 text-[14px] font-medium transition-colors cursor-pointer bg-[#e6fbf1] text-[#059669] border border-[#059669]/25'
+            : 'stack-tab-btn rounded-full px-5 py-2.5 text-[14px] font-medium transition-colors cursor-pointer bg-[#f4f5f6] text-[#1d2026] border border-transparent hover:bg-[#e9ecef]';
+        });
+        panels.forEach((p) => {
+          p.classList.toggle('hidden', p.dataset.stackPanel !== target);
+        });
+      });
+    });
+  }
+</script>

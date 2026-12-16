@@ -86,7 +86,8 @@
           "q": "Is RPA the Right Investment?",
           "a": "A feasibility assessment should consider transaction volume, development effort, and ongoing maintenance costs. Where an application offers suitable APIs, direct integration may be preferable. Broader processes involving departmental coordination may be better suited to business process automation services."
         }
-      ]
+      ],
+      "layout": "cards-green-icon"
     },
     {
       "eyebrow": "",
@@ -197,7 +198,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-image-grid"
     },
     {
       "eyebrow": "",
@@ -248,7 +250,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "custom-image177.png"
     },
     {
       "eyebrow": "",
@@ -280,7 +283,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "table-bounded"
     },
     {
       "eyebrow": "",
@@ -355,7 +359,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "editorial-featured-split"
     },
     {
       "eyebrow": "",
@@ -454,7 +459,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "accordion-vertical-strip"
     },
     {
       "eyebrow": "",
@@ -541,7 +547,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-3plus2-pills"
     },
     {
       "eyebrow": "",
@@ -573,7 +580,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "platforms-stack"
     },
     {
       "eyebrow": "",
@@ -587,7 +595,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "case-studies"
     },
     {
       "eyebrow": "",
@@ -601,7 +610,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "testimonials-bento"
     },
     {
       "eyebrow": "",
@@ -676,7 +686,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "process-numbered-steps"
     },
     {
       "eyebrow": "",
@@ -739,7 +750,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "bento-dark-2x3"
     },
     {
       "eyebrow": "",
@@ -755,7 +767,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "accolades-slider"
     },
     {
       "eyebrow": "",
@@ -814,7 +827,8 @@
           "q": "How is RPA different from business process automation?",
           "a": "RPA automates specific software interactions, often through application user interfaces. Business process automation coordinates broader workflows that may involve several departments. An RPA bot can perform individual tasks within a larger automated business process."
         }
-      ]
+      ],
+      "layout": "faq-accordion"
     },
     {
       "eyebrow": "",
@@ -833,7 +847,9 @@
       ],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "editorial-band"
     }
-  ]
+  ],
+  "heroLayout": "hero-ai-centered"
 }

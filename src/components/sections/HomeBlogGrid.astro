@@ -59,25 +59,27 @@ const BLOG_POSTS = [
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 xl:gap-8">
       {BLOG_POSTS.map((post) => (
-        <article class="relative flex flex-col overflow-hidden rounded-[22px] border border-black/10 bg-white p-[10px]">
-          <!-- Top Masked Image (Exact Figma 218px height) -->
-          <a
-            href={post.href}
-            class="relative block h-[218px] w-full overflow-hidden rounded-[14px] bg-neutral-900"
-          >
-            <img
-              src={post.image}
-              alt={post.title}
-              width="469"
-              height="218"
-              loading="lazy"
-              decoding="async"
-              class="h-full w-full object-cover object-center"
-            />
-          </a>
+        <article class="relative flex flex-col overflow-hidden rounded-[22px] border border-black/10 bg-white">
+          <!-- Top Masked Image (inset 10px inside card like Figma x=169 inside x=158) -->
+          <div class="p-[10px] pb-0">
+            <a
+              href={post.href}
+              class="relative block h-[218px] w-full overflow-hidden rounded-[14px] bg-[#eef0f3]"
+            >
+              <img
+                src={post.image}
+                alt={post.title}
+                width="469"
+                height="218"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover object-center"
+              />
+            </a>
+          </div>
 
-          <!-- Figma Stepped Folder-Tab White Body overlapping bottom-right of image -->
-          <div class="blog-card-body relative z-10 -mt-[130px] flex flex-1 flex-col justify-between bg-white px-5 pt-[68px] pb-5">
+          <!-- Figma Stepped Folder-Tab White Body spanning full card width so 0px image edge bleeds -->
+          <div class="blog-card-body relative z-10 -mt-[114px] flex flex-1 flex-col justify-between bg-white px-7 pt-[72px] pb-7">
             <div>
               <span class="block text-[13px] font-medium text-[#1ec760]">
                 {post.category}

@@ -1,5 +1,21 @@
 ---
-const INDUSTRIES = [
+export interface IndustryItem {
+  num: string;
+  title: string;
+  subtitle?: string;
+  description: string;
+  image: string;
+  href: string;
+  defaultActive?: boolean;
+}
+
+interface Props {
+  heading?: string;
+  subtitle?: string;
+  industries?: IndustryItem[];
+}
+
+const DEFAULT_INDUSTRIES: IndustryItem[] = [
   {
     num: '01',
     title: 'Healthcare & Life Sciences',
@@ -56,6 +72,13 @@ const INDUSTRIES = [
     href: '/industries',
   },
 ];
+
+const {
+  heading = 'Domain Intelligence at the Core of Industry Transformation',
+  subtitle = 'Specialized industry knowledge shapes our engineering practice. We bring technological sophistication to the distinct operating environments and evolving priorities of global enterprises.',
+  industries = DEFAULT_INDUSTRIES,
+} = Astro.props;
+const INDUSTRIES = industries;
 ---
 
 <section class="bg-[#f4f5f6] py-20 lg:py-28" data-reveal>
@@ -63,12 +86,10 @@ const INDUSTRIES = [
     <!-- Centered Header -->
     <div class="mx-auto max-w-[892px] text-center mb-12 lg:mb-16">
       <h2 class="figma-h2">
-        Domain Intelligence at the Core of Industry Transformation
+        {heading}
       </h2>
       <p class="figma-subtitle mt-4">
-        Specialized industry knowledge shapes our engineering practice. We bring technological
-        sophistication to the distinct operating environments and evolving priorities of global
-        enterprises.
+        {subtitle}
       </p>
     </div>
 
@@ -115,9 +136,11 @@ const INDUSTRIES = [
               <h3 class="text-[clamp(1.65rem,2.4vw,2.5rem)] font-bold leading-[1.15] tracking-[0.01em]">
                 {ind.title}
               </h3>
-              <p class="mt-4 text-[17px] sm:text-[19px] font-medium leading-[1.4] text-white/95">
-                {ind.subtitle}
-              </p>
+              {ind.subtitle && (
+                <p class="mt-4 text-[17px] sm:text-[19px] font-medium leading-[1.4] text-white/95">
+                  {ind.subtitle}
+                </p>
+              )}
               <p class="mt-3.5 text-[15px] sm:text-[16px] leading-[1.6] text-white/80">
                 {ind.description}
               </p>

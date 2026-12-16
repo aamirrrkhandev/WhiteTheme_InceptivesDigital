@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import HomeOperationalAI from '@components/sections/HomeOperationalAI.astro';
-import GetInTouch from '@components/layout/GetInTouch.astro';
 import { assetExists } from '@/utils/assetExists';
 
 const OPERATING_PILLARS = [
@@ -541,9 +540,6 @@ const platformsSchema = {
 
   <!-- 8. Operationalizing AI Across The Enterprise (Shared) -->
   <HomeOperationalAI />
-
-  <!-- 9. Get In Touch (Shared) -->
-  <GetInTouch formId={formId} formName={formName} />
 </BaseLayout>
 
 <style>

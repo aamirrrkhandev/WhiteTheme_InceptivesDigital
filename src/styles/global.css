@@ -65,67 +65,175 @@
   text-transform: uppercase;
 }
 
-/* Exact Figma Typography Scale (Blauer Nue — fixed desktop px, responsive mobile) */
+/* Fluid type: headings, body copy, and buttons track the viewport width. */
+h1 {
+  font-size: clamp(32px, 4.84vw, 70px);
+  line-height: 1.08;
+}
+
+h2,
 .figma-h2 {
-  font-size: 30px;
+  font-size: clamp(28px, 3.125vw, 48px);
+  line-height: 1.16;
+}
+
+/* Default Get In Touch title stays at the desktop Figma scale. */
+@media (min-width: 1024px) {
+  .get-in-touch-title {
+    font-size: clamp(72px, 6.5vw, 112px);
+    line-height: 0.95;
+  }
+}
+
+.figma-h2 {
   font-weight: 700;
-  line-height: 1.18;
   letter-spacing: 0.01em;
   color: #1d2026;
 }
 
-@media (min-width: 768px) {
-  .figma-h2 {
-    font-size: 38px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .figma-h2 {
-    font-size: 44px;
-    line-height: 1.16;
-  }
-}
-
-@media (min-width: 1536px) {
-  .figma-h2 {
-    font-size: 48px;
-  }
-}
-
-.figma-subtitle {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.55;
-  color: #333842;
-}
-
-@media (min-width: 1024px) {
-  .figma-subtitle {
-    font-size: 18px;
-    line-height: 28px;
-  }
-}
-
-@media (min-width: 1536px) {
-  .figma-subtitle {
-    font-size: 20px;
-    line-height: 30px;
-  }
+h3,
+.figma-card-h3 {
+  font-size: clamp(16px, 1.25vw, 24px);
+  line-height: 1.3;
 }
 
 .figma-card-h3 {
-  font-size: 20px;
   font-weight: 700;
-  line-height: 28px;
   letter-spacing: 0.02em;
   color: #000000;
 }
 
-@media (min-width: 768px) {
-  .figma-card-h3 {
-    font-size: 24px;
-    line-height: 34px;
+p:not(.font-mono-label),
+.figma-subtitle {
+  font-size: clamp(15px, 1.25vw, 20px);
+  line-height: 1.55;
+}
+
+.figma-subtitle {
+  font-weight: 400;
+  color: #333842;
+}
+
+button,
+a.inline-flex,
+span.inline-flex {
+  font-size: clamp(14px, 1vw, 16px);
+}
+
+/* Form alerts, submit state, and errors stay at 16px. */
+[data-lead-form] [data-form-status],
+[data-lead-form] button[type='submit'] {
+  font-size: 16px;
+}
+
+/* Laptop height: whole mega menu fits the screen, no inner scroll. */
+@media (min-width: 1024px) and (max-height: 940px) {
+  .mega-panel {
+    max-height: calc(100dvh - var(--header-height));
+    overflow: hidden;
+  }
+
+  .mega-box {
+    max-height: calc(100dvh - var(--header-height) - 12px);
+    overflow: hidden;
+  }
+
+  .mega-box > .grid {
+    min-height: 0;
+    max-height: calc(100dvh - var(--header-height) - 12px);
+  }
+
+  .mega-links,
+  .mega-spotlights,
+  .mega-feature {
+    min-height: 0;
+    overflow: hidden;
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+  }
+
+  .mega-links {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .mega-links > .grid {
+    column-gap: 1.25rem;
+    row-gap: 0.7rem;
+  }
+
+  .mega-spotlights {
+    gap: 0.4rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .mega-spotlights > div {
+    gap: 0.45rem;
+  }
+
+  .mega-feature {
+    padding-left: 0.9rem;
+    padding-right: 0.9rem;
+  }
+
+  .mega-spotlight-card {
+    height: clamp(124px, calc((100dvh - var(--header-height) - 168px) / 2), 156px);
+  }
+
+  .mega-feature-photo {
+    height: clamp(112px, 16dvh, 148px);
+  }
+
+  .mega-spotlight-card img,
+  .mega-feature-photo img,
+  .mega-full-bleed > img {
+    object-fit: cover;
+    object-position: center;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+  }
+
+  .mega-box h3 {
+    font-size: 13px;
+    line-height: 1.2;
+    margin-bottom: 0.28rem;
+  }
+
+  .mega-box li + li {
+    margin-top: 0.18rem;
+  }
+
+  .mega-box li a {
+    font-size: 12.5px;
+    line-height: 1.25;
+  }
+
+  .mega-box p {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+
+  .mega-spotlight-card p,
+  .mega-feature-photo p,
+  .mega-full-bleed p {
+    font-size: 13px;
+    line-height: 1.28;
+  }
+
+  .mega-feature-photo p {
+    padding: 0.7rem 0.85rem;
+  }
+
+  .mega-feature .px-5 {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+
+  .mega-box .font-mono-label {
+    font-size: 11px;
+    margin-bottom: 0.35rem;
   }
 }
 

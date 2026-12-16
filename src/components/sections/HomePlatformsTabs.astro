@@ -1,7 +1,19 @@
 ---
 import { assetExists } from '@/utils/assetExists';
 
-const PLATFORM_TABS = [
+export interface PlatformTab {
+  id: string;
+  label: string;
+  logos: { name: string; file: string }[];
+}
+
+interface Props {
+  heading?: string;
+  subtitle?: string;
+  tabs?: PlatformTab[];
+}
+
+const DEFAULT_TABS: PlatformTab[] = [
   {
     id: 'cloud',
     label: 'Cloud Computing',
@@ -11,7 +23,6 @@ const PLATFORM_TABS = [
       { name: 'Google Cloud', file: 'google-cloud.webp' },
       { name: 'Oracle Cloud Infrastructure', file: 'oracle-cloud.webp' },
       { name: 'IBM Cloud', file: 'ibm-cloud.webp' },
-      { name: 'DigitalOcean', file: 'digitalocean.webp' },
     ],
   },
   {
@@ -29,53 +40,54 @@ const PLATFORM_TABS = [
     id: 'data',
     label: 'Data & Analytics',
     logos: [
-      { name: 'Snowflake', file: 'snowflake.webp' },
+      { name: 'Snowflake', file: 'snowflake.svg' },
       { name: 'Databricks', file: 'databricks.webp' },
-      { name: 'Microsoft Fabric', file: 'fabric.webp' },
-      { name: 'Apache Spark', file: 'spark.webp' },
+      { name: 'Microsoft Fabric', file: 'fabric.svg' },
       { name: 'Tableau', file: 'tableau.webp' },
-      { name: 'Microsoft Power BI', file: 'powerbi.webp' },
-      { name: 'Google BigQuery', file: 'bigquery.webp' },
+      { name: 'Microsoft Power BI', file: 'powerbi.svg?v=2' },
     ],
   },
   {
     id: 'ai',
     label: 'AI & Intelligence',
     logos: [
-      { name: 'OpenAI', file: 'openai.webp' },
-      { name: 'Anthropic', file: 'anthropic.webp' },
-      { name: 'Google Gemini', file: 'gemini.webp' },
-      { name: 'Hugging Face', file: 'huggingface.webp' },
-      { name: 'Meta Llama', file: 'llama.webp' },
-      { name: 'TensorFlow', file: 'tensorflow.webp' },
-      { name: 'PyTorch', file: 'pytorch.webp' },
+      { name: 'OpenAI', file: 'openai.svg' },
+      { name: 'Anthropic', file: 'anthropic.svg' },
+      { name: 'Google Gemini', file: 'gemini.svg' },
+      { name: 'TensorFlow', file: 'tensorflow.svg' },
+      { name: 'PyTorch', file: 'pytorch.svg' },
     ],
   },
   {
     id: 'automation',
     label: 'Business Automation',
     logos: [
-      { name: 'Microsoft Power Automate', file: 'power-automate.webp' },
-      { name: 'UiPath', file: 'uipath.webp' },
-      { name: 'Automation Anywhere', file: 'automation-anywhere.webp' },
-      { name: 'n8n', file: 'n8n.webp' },
-      { name: 'Make', file: 'make.webp' },
-      { name: 'Zapier', file: 'zapier.webp' },
+      { name: 'Microsoft Power Automate', file: 'power-automate.svg' },
+      { name: 'UiPath', file: 'uipath.svg?v=2' },
+      { name: 'Automation Anywhere', file: 'automation-anywhere.svg' },
+      { name: 'n8n', file: 'n8n.svg' },
+      { name: 'Zapier', file: 'zapier.svg' },
     ],
   },
 ];
+
+const {
+  heading = 'Precision Across the Modern Enterprise Stack',
+  subtitle = 'Technology selection is integral to our engineering practice. Deep expertise across established and emerging platforms enables us to architect interoperable systems around complex business requirements.',
+  tabs = DEFAULT_TABS,
+} = Astro.props;
+
+const PLATFORM_TABS = tabs;
 ---
 
 <section class="bg-white py-20 lg:py-24" data-reveal>
   <div class="site-container">
     <div class="mx-auto max-w-[1040px] text-center mb-10">
       <h2 class="figma-h2">
-        Precision Across the Modern Enterprise Stack
+        {heading}
       </h2>
       <p class="figma-subtitle mt-4">
-        Technology selection is integral to our engineering practice. Deep expertise across
-        established and emerging platforms enables us to architect interoperable systems around
-        complex business requirements.
+        {subtitle}
       </p>
     </div>
 

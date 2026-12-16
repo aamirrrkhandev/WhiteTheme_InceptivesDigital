@@ -5,7 +5,7 @@
   "hero": {
     "eyebrow": "",
     "title": "AI Development Services",
-    "subtitle": "Custom AI Systems for Defined Business Requirements",
+    "subtitle": "",
     "paragraphs": [
       "Inceptives Digital delivers custom AI development services for organizations planning a specific product or operational capability. Our engineers develop applications, agents, and decision systems that work with existing software and governed data. Each engagement accounts for integration requirements, model evaluation, and the responsibilities involved in operating the finished system."
     ],
@@ -21,7 +21,7 @@
         "label": "Calculate Your AI Budget"
       }
     ],
-    "microcopy": "Tell us what the system needs to accomplish."
+    "microcopy": ""
   },
   "sections": [
     {
@@ -169,7 +169,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-image-grid"
     },
     {
       "eyebrow": "",
@@ -296,7 +297,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-green-icon"
     },
     {
       "eyebrow": "",
@@ -315,7 +317,8 @@
       ],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "cta-banner"
     },
     {
       "eyebrow": "",
@@ -373,7 +376,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-green-icon"
     },
     {
       "eyebrow": "",
@@ -428,7 +432,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "case-studies"
     },
     {
       "eyebrow": "",
@@ -440,7 +445,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "testimonials-bento"
     },
     {
       "eyebrow": "",
@@ -539,7 +545,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "process-numbered-steps"
     },
     {
       "eyebrow": "",
@@ -576,7 +583,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-2col-photo"
     },
     {
       "eyebrow": "",
@@ -596,7 +604,8 @@
       "ctas": [],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "editorial-band"
     },
     {
       "eyebrow": "",
@@ -711,7 +720,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "platforms-stack"
     },
     {
       "eyebrow": "",
@@ -822,7 +832,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "accordion-vertical-strip"
     },
     {
       "eyebrow": "",
@@ -841,7 +852,8 @@
       ],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "cta-banner"
     },
     {
       "eyebrow": "",
@@ -937,7 +949,8 @@
           "q": "Workflow Automation or AI Agents?",
           "a": "Predictable processes often work best with defined rules and API-driven automation. AI agents become relevant when tasks require contextual interpretation, tool selection, or multi-step execution. Access permissions and human approval remain part of the architecture."
         }
-      ]
+      ],
+      "layout": "editorial-featured-split"
     },
     {
       "eyebrow": "",
@@ -1000,7 +1013,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "cards-dark-mint-hover"
     },
     {
       "eyebrow": "",
@@ -1071,7 +1085,8 @@
           "microcopy": ""
         }
       ],
-      "faqs": []
+      "faqs": [],
+      "layout": "custom-image197.png"
     },
     {
       "eyebrow": "",
@@ -1091,7 +1106,8 @@
       ],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "custom-image235.png"
     },
     {
       "eyebrow": "",
@@ -1162,7 +1178,8 @@
           "q": "Do you offer maintenance and support after AI deployment?",
           "a": "Yes. Post-launch arrangements can cover application maintenance, model performance reviews, monitoring, integration failures, security updates, and changes to business workflows. The support period, service levels, and operational responsibilities are established in the engagement agreement."
         }
-      ]
+      ],
+      "layout": "faq-accordion"
     },
     {
       "eyebrow": "LET'S DISCUSS YOUR AI PROJECT",
@@ -1185,7 +1202,9 @@
       ],
       "microcopy": "",
       "cards": [],
-      "faqs": []
+      "faqs": [],
+      "layout": "editorial-band"
     }
-  ]
+  ],
+  "heroLayout": "hero-ai-centered"
 }

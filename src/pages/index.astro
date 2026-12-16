@@ -15,7 +15,6 @@ import HomeApproachSlider from '@components/sections/HomeApproachSlider.astro';
 import HomeCareersBanner from '@components/sections/HomeCareersBanner.astro';
 import HomeBlogGrid from '@components/sections/HomeBlogGrid.astro';
 import HomeCapabilitiesBento from '@components/sections/HomeCapabilitiesBento.astro';
-import GetInTouch from '@components/layout/GetInTouch.astro';
 
 const HERO_SERVICES = [
   'AI Transformation & Strategic Advisory',
@@ -147,19 +146,4 @@ const homeSchema = {
 
   <!-- 15. Engineering Intelligence 7-Card Bento -->
   <HomeCapabilitiesBento />
-
-  <!-- 16. Reusable Get In Touch CTA & Lead Form -->
-  <GetInTouch
-    formId="home-get-in-touch"
-    formName="Home Page Contact Form"
-    intro="Tell us what your business is working towards. Our engineering specialists will bring an informed technical perspective to the conversation."
-    heading="Let's Discuss Your Next Technology Initiative"
-    formLead="Connect With Our Consulting & Engineering Team"
-    nameLabel="Full Name"
-    emailLabel="Business Email"
-    phoneLabel="Contact Number"
-    subjectLabel="Subject"
-    messageLabel="Tell Us About Your Requirements"
-    submitLabel="Discuss Your Project"
-  />
 </BaseLayout>

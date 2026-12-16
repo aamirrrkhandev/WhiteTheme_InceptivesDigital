@@ -16,15 +16,15 @@ interface Props {
 const {
   formId = 'get-in-touch-form',
   formName = 'Get In Touch Form',
-  intro = "We're Here To Discuss Your Project And Bring Your Ideas To Life With Premium Design & Development.",
-  heading,
-  formLead = 'Scalable Solutions From Teams Worldwide!',
-  nameLabel = 'Name:',
-  emailLabel = 'Email:',
-  phoneLabel = 'Phone:',
-  subjectLabel = 'Subject:',
-  messageLabel = 'Message:',
-  submitLabel = 'Submit!',
+  intro = 'Tell us what your business is working towards. Our engineering specialists will bring an informed technical perspective to the conversation.',
+  heading = "Let's Discuss Your Next Technology Initiative",
+  formLead = 'Connect With Our Consulting & Engineering Team',
+  nameLabel = 'Full Name',
+  emailLabel = 'Business Email',
+  phoneLabel = 'Contact Number',
+  subjectLabel = 'Subject',
+  messageLabel = 'Tell Us About Your Requirements',
+  submitLabel = 'Discuss Your Project',
 } = Astro.props;
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 ---
@@ -45,6 +45,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
             class="absolute inset-0 h-full w-full object-cover"
             onerror="this.style.display='none'"
           />
+          <div
+            class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(6,16,36,0.46)_0%,rgba(6,18,40,0.28)_40%,rgba(4,12,28,0.78)_100%)]"
+            aria-hidden="true"
+          />
 
           <p class="relative z-10 max-w-[430px] text-[15px] sm:text-[17px] leading-[1.55] text-white/90">
             {intro}
@@ -55,7 +59,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
               {heading}
             </h2>
           ) : (
-            <h2 class="relative z-10 mt-12 text-[clamp(3.5rem,6.5vw,7rem)] font-bold leading-[0.95] tracking-[-0.02em] text-white">
+            <h2 class="get-in-touch-title relative z-10 mt-12 font-bold tracking-[-0.02em] text-white">
               Get In
               <br />
               Touch!
@@ -160,7 +164,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
               >
                 {submitLabel}
               </button>
-              <p data-form-status role="status" aria-live="polite" class="mt-3 text-[14px] font-medium"></p>
+              <p data-form-status role="status" aria-live="polite" class="mt-3 text-[16px] font-medium"></p>
             </div>
           </form>
         </div>
@@ -171,6 +175,9 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
 <script>
   import { submitLeadForm } from '@scripts/submit-lead';
+
+  // Toggle to true when ready to go live and accept form submissions
+  const FORMS_SUBMISSION_ENABLED = false;
 
   declare global {
     interface Window {
@@ -239,6 +246,9 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (!FORMS_SUBMISSION_ENABLED) {
+          return;
+        }
         if (!form.checkValidity()) {
           form.reportValidity();
           return;
@@ -256,7 +266,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         }
         if (statusEl) {
           statusEl.textContent = '';
-          statusEl.className = 'text-[14px] font-medium text-[#333842]';
+          statusEl.className = 'mt-3 text-[16px] font-medium text-[#333842]';
         }
 
         const result = await submitLeadForm({
@@ -278,11 +288,11 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
           if (widgetId) window.turnstile?.reset(widgetId);
           if (statusEl) {
             statusEl.textContent = 'Thank you! Our team will reach out shortly.';
-            statusEl.className = 'text-[14px] font-medium text-[#00a846]';
+            statusEl.className = 'mt-3 text-[16px] font-medium text-[#00a846]';
           }
         } else if (statusEl) {
           statusEl.textContent = result.error ?? 'Something went wrong. Please try again.';
-          statusEl.className = 'text-[14px] font-medium text-red-600';
+          statusEl.className = 'mt-3 text-[16px] font-medium text-red-600';
         }
       });
     });

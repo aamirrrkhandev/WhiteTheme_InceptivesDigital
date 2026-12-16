@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import GetInTouch from '@components/layout/GetInTouch.astro';
 
 const STATS = [
   { value: '70+', label: 'Apps Shipped' },
@@ -288,7 +287,7 @@ const aboutSchema = {
         {CLIENT_LOGOS.map((logo) => (
           <div class="about-client-cell flex h-[112px] sm:h-[126px] lg:h-[136px] items-center justify-center px-6">
             <img
-              src={`/icons/clients/${logo.file}`}
+              src={`/icons/clients/${logo.file}?v=2`}
               alt={logo.name}
               width="130"
               height="42"
@@ -670,9 +669,6 @@ const aboutSchema = {
       </div>
     </div>
   </section>
-
-  <!-- 9. Get In Touch -->
-  <GetInTouch formId="about-get-in-touch" formName="About Us Page Form" />
 </BaseLayout>
 
 <style>

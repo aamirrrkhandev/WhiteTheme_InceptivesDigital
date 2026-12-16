@@ -2,7 +2,22 @@
 import EmblaSlider from '@components/sliders/EmblaSlider.astro';
 import { assetExists } from '@/utils/assetExists';
 
-const APPROACH_CARDS = [
+export interface ApproachCard {
+  title: string;
+  description: string;
+  image: string;
+  href: string;
+  featured?: boolean;
+}
+
+interface Props {
+  heading?: string;
+  subtitle?: string;
+  cards?: ApproachCard[];
+  sliderId?: string;
+}
+
+const DEFAULT_CARDS: ApproachCard[] = [
   {
     title: 'Architecture-First Approach',
     description:
@@ -36,24 +51,32 @@ const APPROACH_CARDS = [
     featured: false,
   },
 ];
+
+const {
+  heading = 'The Principles Behind Our Engineering Practice',
+  subtitle = 'Technical rigor and architectural foresight underpin every engagement, with engineering decisions grounded in the long-term ambitions of our clients.',
+  cards = DEFAULT_CARDS,
+  sliderId = 'home-approach-slider',
+} = Astro.props;
+
+const APPROACH_CARDS = cards;
 ---
 
 <section id="engineering-principles" class="bg-[#f4f5f6] py-20 lg:py-24 overflow-hidden" data-reveal>
   <div class="site-container">
     <div class="mx-auto max-w-[820px] text-center mb-10 lg:mb-12">
       <h2 class="figma-h2">
-        The Principles Behind Our Engineering Practice
+        {heading}
       </h2>
       <p class="figma-subtitle mt-4">
-        Technical rigor and architectural foresight underpin every engagement, with engineering
-        decisions grounded in the long-term ambitions of our clients.
+        {subtitle}
       </p>
     </div>
   </div>
 
   <!-- Full-Bleed Edge-to-Edge Card Strip -->
   <div class="relative w-full">
-    <EmblaSlider id="home-approach-slider" loop={true} align="center">
+    <EmblaSlider id={sliderId} loop={true} align="center">
       {APPROACH_CARDS.map((card) => (
         <div class="flex-[0_0_86%] sm:flex-[0_0_48%] lg:flex-[0_0_32%] px-2.5 flex items-center h-[420px] lg:h-[445px]">
           <article class="approach-card group relative flex w-full h-[350px] lg:h-[365px] hover:h-[405px] lg:hover:h-[430px] flex-col overflow-hidden rounded-[18px] bg-[#16191f] p-7 cursor-pointer transition-[height] duration-350 ease-out">
@@ -108,26 +131,6 @@ const APPROACH_CARDS = [
         </div>
       ))}
     </EmblaSlider>
-    <button
-      type="button"
-      data-embla-prev="home-approach-slider"
-      aria-label="Previous principle"
-      class="absolute left-3 sm:left-6 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/15 bg-white text-black cursor-pointer"
-    >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </button>
-    <button
-      type="button"
-      data-embla-next="home-approach-slider"
-      aria-label="Next principle"
-      class="absolute right-3 sm:right-6 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/15 bg-white text-black cursor-pointer"
-    >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </button>
   </div>
 </section>
 

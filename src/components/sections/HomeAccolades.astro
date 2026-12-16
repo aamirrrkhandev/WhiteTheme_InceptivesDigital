@@ -5,27 +5,27 @@ import { assetExists } from '@/utils/assetExists';
 const ACCOLADES = [
   {
     name: 'Exelon',
-    logo: '/icons/accolades/exelon.svg',
+    logo: '/icons/accolades/exelon.webp',
     caption: 'IT Honor Roll For Diversity, Equity & Inclusion 2024 & 2022',
   },
   {
     name: 'Inc. 5000',
-    logo: '/icons/accolades/inc5000.svg',
+    logo: '/icons/accolades/inc5000.webp',
     caption: 'IT Honor Roll For Diversity, Equity & Inclusion 2024 & 2022',
   },
   {
     name: 'Gartner',
-    logo: '/icons/accolades/gartner.svg',
+    logo: '/icons/accolades/gartner.webp',
     caption: 'IT Honor Roll For Diversity, Equity & Inclusion 2024 & 2022',
   },
   {
     name: 'EY Entrepreneur Of The Year',
-    logo: '/icons/accolades/ey.svg',
+    logo: '/icons/accolades/ey.webp',
     caption: 'IT Honor Roll For Diversity, Equity & Inclusion 2024 & 2022',
   },
   {
     name: 'Financial Times',
-    logo: '/icons/accolades/ft.svg',
+    logo: '/icons/accolades/ft.webp',
     caption: 'IT Honor Roll For Diversity, Equity & Inclusion 2024 & 2022',
   },
 ];
@@ -65,7 +65,7 @@ const ACCOLADES = [
                   height="62"
                   loading="lazy"
                   decoding="async"
-                  class="max-h-[60px] max-w-[200px] w-auto object-contain"
+                  class="max-h-[60px] max-w-[200px] w-auto object-contain grayscale"
                 />
               ) : (
                 <span class="text-[26px] font-bold tracking-tight text-[#1d2026]">
@@ -80,25 +80,5 @@ const ACCOLADES = [
         </div>
       ))}
     </EmblaSlider>
-    <button
-      type="button"
-      data-embla-prev="home-accolades-slider"
-      aria-label="Previous recognition"
-      class="absolute left-3 sm:left-6 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/15 bg-white text-black cursor-pointer"
-    >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M19 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </button>
-    <button
-      type="button"
-      data-embla-next="home-accolades-slider"
-      aria-label="Next recognition"
-      class="absolute right-3 sm:right-6 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-black/15 bg-white text-black cursor-pointer"
-    >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-        <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </button>
   </div>
 </section>

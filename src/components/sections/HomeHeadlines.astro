@@ -1,5 +1,22 @@
 ---
-const STORIES = [
+export interface HeadlineStory {
+  id: string;
+  category: string;
+  title: string;
+  excerpt: string;
+  href: string;
+}
+
+interface Props {
+  heading?: string;
+  subtitle?: string;
+  featured?: Omit<HeadlineStory, 'id'>;
+  secondaryFeatured?: Omit<HeadlineStory, 'id'>;
+  stories?: HeadlineStory[];
+  ctaLabel?: string;
+}
+
+const DEFAULT_STORIES: HeadlineStory[] = [
   {
     id: 'enterprise-tech',
     category: 'Enterprise Technology',
@@ -34,13 +51,25 @@ const STORIES = [
   },
 ];
 
-const INITIAL_FEATURED = {
+const DEFAULT_FEATURED = {
   category: 'Artificial Intelligence',
   title: 'The Emergence of the Agentic Enterprise',
   excerpt:
     'The strategic potential of agentic AI extends into the core of enterprise operations, where autonomous systems can assume increasingly complex business responsibilities.',
   href: '/insights',
 };
+
+const {
+  heading = 'Beyond the Established Technology Paradigm',
+  subtitle = 'An informed perspective on technological advancements and the architectural shifts influencing the direction of global enterprises.',
+  featured = DEFAULT_FEATURED,
+  secondaryFeatured,
+  stories = DEFAULT_STORIES,
+  ctaLabel = 'Read Full Story',
+} = Astro.props;
+
+const STORIES = stories;
+const INITIAL_FEATURED = featured;
 ---
 
 <section class="bg-[#f4f5f6] py-20 lg:py-28" data-reveal>
@@ -48,69 +77,98 @@ const INITIAL_FEATURED = {
     <!-- Section Header -->
     <div class="max-w-[994px] mb-12 lg:mb-14">
       <h2 class="figma-h2">
-        Beyond the Established Technology Paradigm
+        {heading}
       </h2>
       <p class="figma-subtitle mt-4">
-        An informed perspective on technological advancements and the architectural shifts
-        influencing the direction of global enterprises.
+        {subtitle}
       </p>
     </div>
 
     <!-- 2-Column Editorial Tabs Layout -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-stretch">
-      <!-- Left Featured Story Card (image stays constant, content transitions smoothly) -->
-      <article class="lg:col-span-6 flex flex-col rounded-[20px] bg-[#ebebed] overflow-hidden">
-        <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900 rounded-b-[20px]">
-          <img
-            id="headline-featured-img"
-            src="/images/home/featured-story.webp"
-            alt="Intelligence Behind The Headlines"
-            width="860"
-            height="538"
-            loading="lazy"
-            decoding="async"
-            class="h-full w-full object-cover transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
-            onerror="this.style.display='none'"
-          />
-        </div>
-
-        <div
-          id="headline-featured-body"
-          class="flex flex-1 min-h-[280px] h-auto sm:h-[350px] lg:h-[360px] flex-col justify-between p-6 sm:p-9 lg:p-10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-        >
-          <div>
-            <p
-              id="headline-featured-category"
-              class="font-mono-label text-[12px] sm:text-[13px] text-[#666d7a] tracking-[0.06em]"
-            >
-              FEATURED STORY &middot; {INITIAL_FEATURED.category.toUpperCase()}
-            </p>
-            <h3
-              id="headline-featured-title"
-              class="figma-card-h3 mt-3 lg:!text-[28px] lg:!leading-[38px] line-clamp-2"
-            >
-              {INITIAL_FEATURED.title}
-            </h3>
-            <p
-              id="headline-featured-excerpt"
-              class="mt-4 text-[15px] sm:text-[16px] leading-[1.6] text-[#333842] line-clamp-3"
-            >
-              {INITIAL_FEATURED.excerpt}
-            </p>
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-start">
+      <!-- Left Featured Story Column -->
+      <div class="lg:col-span-6 flex flex-col gap-6">
+        <article class="flex flex-col rounded-[20px] bg-[#ebebed] overflow-hidden">
+          <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900 rounded-b-[20px]">
+            <img
+              id="headline-featured-img"
+              src="/images/home/featured-story.webp"
+              alt="Intelligence Behind The Headlines"
+              width="860"
+              height="538"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+              onerror="this.style.display='none'"
+            />
           </div>
 
-          <a
-            id="headline-featured-link"
-            href={INITIAL_FEATURED.href}
-            class="mt-7 inline-flex items-center gap-2 text-[15px] font-semibold text-black self-start"
+          <div
+            id="headline-featured-body"
+            class="flex flex-col justify-between p-6 sm:p-9 lg:p-10 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
           >
-            <span>Read Full Story</span>
-            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
-        </div>
-      </article>
+            <div>
+              <p
+                id="headline-featured-category"
+                class:list={[
+                  'font-mono-label text-[12px] sm:text-[13px] text-[#666d7a] tracking-[0.06em]',
+                  !INITIAL_FEATURED.category && 'hidden',
+                ]}
+              >
+                {INITIAL_FEATURED.category.toUpperCase()}
+              </p>
+              <h3
+                id="headline-featured-title"
+                class:list={[
+                  'figma-card-h3 lg:!text-[28px] lg:!leading-[38px]',
+                  INITIAL_FEATURED.category && 'mt-3',
+                ]}
+              >
+                {INITIAL_FEATURED.title}
+              </h3>
+              <p
+                id="headline-featured-excerpt"
+                class="mt-4 text-[15px] sm:text-[16px] leading-[1.6] text-[#333842]"
+              >
+                {INITIAL_FEATURED.excerpt}
+              </p>
+            </div>
+
+            <a
+              id="headline-featured-link"
+              href={INITIAL_FEATURED.href}
+              class="mt-7 inline-flex items-center gap-2 text-[15px] font-semibold text-black self-start"
+            >
+              <span>{ctaLabel}</span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        {secondaryFeatured && (
+          <article class="flex flex-col justify-between rounded-[20px] bg-[#ebebed] p-6 sm:p-9 lg:p-10">
+            <div>
+              <h3 class="figma-card-h3 lg:!text-[26px] lg:!leading-[35px]">
+                {secondaryFeatured.title}
+              </h3>
+              <p class="mt-4 text-[15px] sm:text-[16px] leading-[1.6] text-[#333842]">
+                {secondaryFeatured.excerpt}
+              </p>
+            </div>
+            <a
+              href={secondaryFeatured.href}
+              class="mt-7 inline-flex items-center gap-2 text-[15px] font-semibold text-black self-start"
+            >
+              <span>{ctaLabel}</span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </article>
+        )}
+      </div>
 
       <!-- Right Interactive Story Tabs -->
       <div
@@ -131,9 +189,11 @@ const INITIAL_FEATURED = {
             data-href={story.href}
             class="headline-tab w-full text-left py-6 first:pt-2 last:pb-2 cursor-pointer"
           >
-            <span class="block text-[14px] font-medium text-[#525866] mb-2">
-              {story.category}
-            </span>
+            {story.category && (
+              <span class="block text-[14px] font-medium text-[#525866] mb-2">
+                {story.category}
+              </span>
+            )}
             <h3 class="figma-card-h3">
               {story.title}
             </h3>
@@ -186,7 +246,7 @@ const INITIAL_FEATURED = {
         body.style.transform = 'translate3d(0, 8px, 0)';
 
         swapTimer = window.setTimeout(() => {
-          catEl.textContent = `FEATURED STORY · ${nextCat.toUpperCase()}`;
+          catEl.textContent = nextCat.toUpperCase();
           titleEl.textContent = nextTitle;
           excerptEl.textContent = nextExcerpt;
           linkEl.href = nextHref;

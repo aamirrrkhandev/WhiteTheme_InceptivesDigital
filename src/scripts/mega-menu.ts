@@ -17,6 +17,29 @@ export function initMegaMenu(): void {
   let closeTimer: number | null = null;
   let hideDrawerTimer: number | null = null;
   let activeMenuId: string | null = null;
+  const desktopMenu = window.matchMedia('(min-width: 1024px)');
+
+  const syncMenuHeight = () => {
+    const grids = panels
+      .map((panel) => panel.querySelector<HTMLElement>(':scope > .mega-box > .grid'))
+      .filter((grid): grid is HTMLElement => grid !== null);
+
+    if (!desktopMenu.matches) {
+      grids.forEach((grid) => {
+        grid.style.minHeight = '';
+      });
+      return;
+    }
+
+    grids.forEach((grid) => {
+      grid.style.minHeight = '0px';
+    });
+    const tallest = grids.reduce((max, grid) => Math.max(max, grid.scrollHeight), 0);
+    if (tallest <= 0) return;
+    grids.forEach((grid) => {
+      grid.style.minHeight = `${tallest}px`;
+    });
+  };
 
   // Prime desktop mega-menu panels after initial paint so the very first hover glides smoothly without layout jerk
   if (window.innerWidth >= 1024 && panelsHost && panelsHost.dataset.primed !== 'true') {
@@ -24,6 +47,7 @@ export function initMegaMenu(): void {
       if (panelsHost.dataset.primed !== 'true') {
         panelsHost.dataset.primed = 'true';
       }
+      syncMenuHeight();
     };
     if ('requestIdleCallback' in window) {
       (window as Window & { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(prime);
@@ -236,4 +260,8 @@ export function initMegaMenu(): void {
       closeMobileDrawer();
     }
   });
+
+  window.addEventListener('resize', syncMenuHeight, { passive: true });
+  desktopMenu.addEventListener('change', syncMenuHeight);
+  if (window.innerWidth >= 1024) window.requestAnimationFrame(syncMenuHeight);
 }
