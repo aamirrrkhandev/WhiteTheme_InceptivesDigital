@@ -17,6 +17,8 @@
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     scroll-behavior: auto;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -51,12 +53,14 @@
   }
 }
 
-/* Reusable Figma Container */
+/* Reusable Figma Container (Safe-area aware for notched landscape phones & 4K TVs) */
 .site-container {
   width: 100%;
   max-width: calc(var(--container-max) + var(--container-px) * 2);
   margin-inline: auto;
   padding-inline: var(--container-px);
+  padding-left: max(var(--container-px), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--container-px), env(safe-area-inset-right, 0px));
 }
 
 .font-mono-label {
@@ -65,15 +69,23 @@
   text-transform: uppercase;
 }
 
-/* Fluid type: headings, body copy, and buttons track the viewport width. */
+/* Fluid type: headings, body copy, and buttons track the viewport width safely from 280px to 4K. */
+h1,
+h2,
+h3,
+h4,
+p {
+  overflow-wrap: break-word;
+}
+
 h1 {
-  font-size: clamp(32px, 4.84vw, 70px);
+  font-size: clamp(26px, 4.84vw, 70px);
   line-height: 1.08;
 }
 
 h2,
 .figma-h2 {
-  font-size: clamp(28px, 3.125vw, 48px);
+  font-size: clamp(23px, 3.125vw, 48px);
   line-height: 1.16;
 }
 

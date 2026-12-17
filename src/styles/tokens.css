@@ -61,7 +61,7 @@
   --header-height-mobile: 72px;
   --container-max: 1776px;
   --container-wide: 1760px;
-  --container-px: clamp(1.25rem, 4.16vw, 4.03rem);
+  --container-px: clamp(0.875rem, 4.16vw, 4.03rem);
 
   /* Motion */
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
@@ -79,5 +79,12 @@
 @media (max-width: 1023px) {
   :root {
     --header-height: var(--header-height-mobile);
+  }
+}
+
+/* Compact header for landscape phones and short viewports (320px-500px tall) */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --header-height: 58px;
   }
 }

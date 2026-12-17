@@ -378,7 +378,7 @@ export const MEGA_MENUS: MegaMenuConfig[] = [
       {
         heading: 'Connect With Us',
         items: [
-          { label: 'Contact Us', href: '/#get-in-touch' },
+          { label: 'Contact Us', href: '/contact-us' },
           { label: 'Media Inquiries', href: '/#get-in-touch' },
           { label: 'Business Inquiries', href: '/#get-in-touch' },
         ],

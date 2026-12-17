@@ -112,12 +112,12 @@ const PLATFORM_TABS = tabs.map((tab) => {
       </p>
     </div>
 
-    <!-- Tab Bar -->
+    <!-- Tab Bar (Horizontal swipeable single row on mobile, full justify-between row on desktop) -->
     <div
       id="platform-tabs"
       role="tablist"
       aria-label="Enterprise Platforms"
-      class="mx-auto max-w-[1320px] flex flex-wrap lg:flex-nowrap items-center justify-center lg:justify-between gap-3 sm:gap-5 lg:gap-4 rounded-[14px] border border-[#f0f1f3] bg-white px-5 sm:px-8 lg:px-8 xl:px-10 py-4"
+      class="platform-tabs-bar mx-auto max-w-[1320px] flex flex-nowrap items-center justify-start lg:justify-between gap-5 sm:gap-6 lg:gap-4 overflow-x-auto rounded-[14px] border border-[#f0f1f3] bg-white px-5 sm:px-8 lg:px-8 xl:px-10 py-4"
     >
       {PLATFORM_TABS.map((tab, idx) => (
         <button
@@ -126,7 +126,7 @@ const PLATFORM_TABS = tabs.map((tab) => {
           data-platform-tab={tab.id}
           aria-selected={idx === 0 ? 'true' : 'false'}
           class:list={[
-            'px-2 py-1.5 whitespace-nowrap text-[14px] sm:text-[15px] xl:text-[16px] font-medium transition-colors duration-200 cursor-pointer rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0047cc]/40',
+            'shrink-0 px-2 py-1.5 whitespace-nowrap text-[14px] sm:text-[15px] xl:text-[16px] font-medium transition-colors duration-200 cursor-pointer rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0047cc]/40',
             idx === 0 ? 'text-[#00d455]' : 'text-[#1d2026]',
           ]}
         >
@@ -136,44 +136,114 @@ const PLATFORM_TABS = tabs.map((tab) => {
     </div>
 
     <!-- Tab Panels -->
-    <div class="mx-auto max-w-[1240px] mt-14">
+    <div class="mx-auto max-w-[1240px] mt-10 lg:mt-14">
       {PLATFORM_TABS.map((tab, idx) => (
         <div
           role="tabpanel"
           data-platform-panel={tab.id}
-          data-display={wrapCentered ? 'flex' : 'grid'}
           class:list={[
-            tab.panelClass,
-            idx === 0 ? (wrapCentered ? 'flex opacity-100' : 'grid opacity-100') : 'hidden opacity-0',
+            'transition-opacity duration-300',
+            idx === 0 ? 'block opacity-100' : 'hidden opacity-0',
           ]}
         >
-          {tab.logos.map((logo) => {
-            const logoSrc = `/icons/platforms/${logo.file}`;
-            return (
-              <div class:list={['flex h-[64px] items-center justify-center px-3', tab.itemWidthClass]}>
-                {assetExists(logoSrc) ? (
-                  <img
-                    src={logoSrc}
-                    alt={logo.name}
-                    width="175"
-                    height="48"
-                    loading="lazy"
-                    decoding="async"
-                    class="max-h-[44px] max-w-[168px] w-auto object-contain grayscale"
-                  />
-                ) : (
-                  <span class="text-[18px] font-semibold tracking-tight text-black/65">
-                    {logo.name}
-                  </span>
-                )}
-              </div>
-            );
-          })}
+          <!-- Mobile/Tablet Smooth Infinite Marquee (< 1024px) -->
+          <div class="lg:hidden overflow-hidden platform-marquee-mask py-2">
+            <div class="platform-marquee-track flex w-max items-center">
+              {[0, 1].map((dup) => (
+                <div class="flex shrink-0 items-center gap-10 pr-10" aria-hidden={dup === 1 ? 'true' : undefined}>
+                  {tab.logos.map((logo) => {
+                    const logoSrc = `/icons/platforms/${logo.file}`;
+                    return (
+                      <div class="flex h-[56px] shrink-0 items-center justify-center px-2">
+                        {assetExists(logoSrc) ? (
+                          <img
+                            src={logoSrc}
+                            alt={dup === 0 ? logo.name : ''}
+                            width="150"
+                            height="44"
+                            loading="lazy"
+                            decoding="async"
+                            class="max-h-[38px] max-w-[140px] w-auto object-contain grayscale"
+                          />
+                        ) : (
+                          <span class="whitespace-nowrap text-[16px] font-semibold tracking-tight text-black/65">
+                            {logo.name}
+                          </span>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Desktop Layout (>= 1024px — 100% preserved) -->
+          <div class:list={['hidden', wrapCentered ? 'lg:flex' : 'lg:grid', tab.panelClass]}>
+            {tab.logos.map((logo) => {
+              const logoSrc = `/icons/platforms/${logo.file}`;
+              return (
+                <div class:list={['flex h-[64px] items-center justify-center px-3', tab.itemWidthClass]}>
+                  {assetExists(logoSrc) ? (
+                    <img
+                      src={logoSrc}
+                      alt={logo.name}
+                      width="175"
+                      height="48"
+                      loading="lazy"
+                      decoding="async"
+                      class="max-h-[44px] max-w-[168px] w-auto object-contain grayscale"
+                    />
+                  ) : (
+                    <span class="text-[18px] font-semibold tracking-tight text-black/65">
+                      {logo.name}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       ))}
     </div>
   </div>
 </section>
+
+<style>
+  .platform-tabs-bar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .platform-tabs-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .platform-marquee-mask {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+
+  .platform-marquee-track {
+    animation: platform-marquee 18s linear infinite;
+    will-change: transform;
+  }
+
+  .platform-marquee-mask:hover .platform-marquee-track,
+  .platform-marquee-mask:active .platform-marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes platform-marquee {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+</style>
 
 <script>
   function initPlatformTabs() {
@@ -187,6 +257,9 @@ const PLATFORM_TABS = tabs.map((tab) => {
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         const target = tab.dataset.platformTab;
+        if (window.matchMedia('(max-width: 1023px)').matches) {
+          tab.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
         tabs.forEach((t) => {
           const active = t.dataset.platformTab === target;
           t.setAttribute('aria-selected', active ? 'true' : 'false');
@@ -195,16 +268,15 @@ const PLATFORM_TABS = tabs.map((tab) => {
         });
         panels.forEach((p) => {
           const active = p.dataset.platformPanel === target;
-          const displayCls = p.dataset.display === 'flex' ? 'flex' : 'grid';
           if (active) {
             p.classList.remove('hidden');
-            p.classList.add(displayCls);
+            p.classList.add('block');
             requestAnimationFrame(() => {
               p.classList.remove('opacity-0');
               p.classList.add('opacity-100');
             });
           } else {
-            p.classList.remove('grid', 'flex', 'opacity-100');
+            p.classList.remove('block', 'opacity-100');
             p.classList.add('hidden', 'opacity-0');
           }
         });
