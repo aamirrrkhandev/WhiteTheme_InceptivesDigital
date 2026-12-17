@@ -75,8 +75,8 @@ const BENTO_BOTTOM = [
       ))}
     </div>
 
-    <!-- Bottom 3-Column Bento Grid -->
-    <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+    <!-- Bottom 3-Column Bento Grid (2-col on landscape phones/tablets, 3-col on desktop) -->
+    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {BENTO_BOTTOM.map((card) => (
         <div class="group relative flex min-h-[280px] lg:min-h-[320px] flex-col justify-end overflow-hidden rounded-[20px] bg-neutral-900 p-7 sm:p-8 text-white">
           <img

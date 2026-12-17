@@ -123,7 +123,7 @@ const INDUSTRIES = industries;
             class="industry-bg absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500"
             onerror="this.style.display='none'"
           />
-          <div class="industry-overlay absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/15 opacity-0 transition-opacity duration-500" />
+          <div class="industry-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/25 opacity-0 transition-opacity duration-500" />
 
           <!-- Inactive Vertical Label (Desktop) -->
           <div class="industry-collapsed relative z-10 flex lg:flex-col items-center justify-between h-full px-6 py-5 lg:py-8">
@@ -207,6 +207,16 @@ const INDUSTRIES = industries;
     .industry-panel[data-active='true'] {
       min-height: 400px;
       background-color: #111419;
+    }
+  }
+
+  /* Compact active height for landscape phones */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .industry-panel[data-active='true'] {
+      min-height: 285px;
+    }
+    .industry-panel[data-active='true'] .industry-expanded {
+      padding: 1.25rem 1.5rem;
     }
   }
 

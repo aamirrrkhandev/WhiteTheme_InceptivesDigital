@@ -69,7 +69,7 @@
   text-transform: uppercase;
 }
 
-/* Fluid type: headings, body copy, and buttons track the viewport width safely from 280px to 4K. */
+/* Fluid type: headings, body copy, and buttons track the viewport width safely from 184px to 4K. */
 h1,
 h2,
 h3,
@@ -87,6 +87,34 @@ h2,
 .figma-h2 {
   font-size: clamp(23px, 3.125vw, 48px);
   line-height: 1.16;
+}
+
+@media (max-width: 260px) {
+  #site-header .site-container {
+    gap: 0.5rem;
+  }
+  #site-header img {
+    height: 22px !important;
+  }
+  #mobile-menu-toggle {
+    height: 2rem;
+    width: 2rem;
+  }
+  h1 {
+    font-size: 18px !important;
+  }
+  h2,
+  .figma-h2 {
+    font-size: 16px !important;
+  }
+  h3,
+  .figma-card-h3 {
+    font-size: 14px !important;
+  }
+  p:not(.font-mono-label),
+  .figma-subtitle {
+    font-size: 12px !important;
+  }
 }
 
 /* Default Get In Touch title stays at the desktop Figma scale. */

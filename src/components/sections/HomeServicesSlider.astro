@@ -65,7 +65,7 @@ const SERVICES = [
       <EmblaSlider id="home-services-slider" loop={false} align="start">
         {SERVICES.map((item) => (
           <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
-            <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+            <article class="service-slider-card relative flex h-full min-h-[280px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
               <!-- Continuous 1px Chamfered Corner Border SVG (Exact Figma 5-sided card) -->
               <svg
                 class="pointer-events-none absolute inset-0 h-full w-full"
@@ -130,7 +130,7 @@ const SERVICES = [
         data-embla-prev="home-services-slider"
         data-auto-hide="true"
         aria-label="Previous service"
-        class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        class="hidden lg:flex absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
       >
         <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
           <path d="M20 3L3 16L20 29V3Z" />
@@ -148,7 +148,7 @@ const SERVICES = [
         data-embla-next="home-services-slider"
         data-auto-hide="true"
         aria-label="Next service"
-        class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        class="hidden lg:flex absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
       >
         <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
           <path d="M4 3L21 16L4 29V3Z" />
@@ -157,3 +157,12 @@ const SERVICES = [
     </div>
   </div>
 </section>
+
+<style>
+  @media (orientation: landscape) and (max-height: 500px) {
+    .service-slider-card {
+      min-height: 235px;
+      padding: 1.25rem;
+    }
+  }
+</style>

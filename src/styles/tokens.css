@@ -88,3 +88,11 @@
     --header-height: 58px;
   }
 }
+
+/* Ultra-compact wearables (Apple Watch ~184px-260px) */
+@media (max-width: 260px) {
+  :root {
+    --header-height: 46px;
+    --container-px: 0.5rem;
+  }
+}

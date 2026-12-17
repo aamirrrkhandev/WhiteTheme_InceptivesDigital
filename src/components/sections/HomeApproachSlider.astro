@@ -74,11 +74,11 @@ const APPROACH_CARDS = cards;
     </div>
   </div>
 
-  <!-- Full-Bleed Edge-to-Edge Card Strip -->
-  <div class="relative w-full">
+  <!-- Full-Bleed Edge-to-Edge Card Strip (Safe-area padded on mobile/landscape so notch never clips cards) -->
+  <div class="relative w-full px-[max(0.875rem,env(safe-area-inset-left))] lg:px-0">
     <EmblaSlider id={sliderId} loop={true} align="center">
       {APPROACH_CARDS.map((card) => (
-        <div class="flex-[0_0_86%] sm:flex-[0_0_48%] lg:flex-[0_0_32%] px-2.5 flex items-center h-[420px] lg:h-[445px]">
+        <div class="approach-slide flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_32%] px-2.5 flex items-center lg:h-[445px]">
           <article class="approach-card group relative flex w-full h-[350px] lg:h-[365px] hover:h-[405px] lg:hover:h-[430px] flex-col overflow-hidden rounded-[18px] bg-[#16191f] p-7 cursor-pointer transition-[height] duration-350 ease-out">
             <!-- Default Image Layer (fades out on hover; dark shade already baked in Figma export) -->
             {assetExists(card.image) && (
@@ -139,11 +139,19 @@ const APPROACH_CARDS = cards;
     background: linear-gradient(135deg, #ffffff 30%, #b8ffd0 100%);
   }
 
-  /* Phones and tablets have no hover, so the card copy stays readable. */
-  @media (hover: none) {
+  /* Phones, landscape mobile & tablets (< 1024px or touch): always show readable card copy with compact height. */
+  @media (hover: none), (max-width: 1023px) {
+    .approach-slide {
+      height: auto;
+      align-items: stretch;
+    }
     .approach-card {
       height: auto;
-      min-height: 300px;
+      min-height: 260px;
+      padding: 1.5rem;
+    }
+    .approach-card:hover {
+      height: auto;
     }
     .approach-card > img {
       opacity: 0;
@@ -157,9 +165,11 @@ const APPROACH_CARDS = cards;
     .approach-detail {
       position: relative;
       inset: auto;
+      padding: 0;
       opacity: 1;
       transform: none;
       pointer-events: auto;
+      gap: 1.25rem;
     }
   }
 </style>
