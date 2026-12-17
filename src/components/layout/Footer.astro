@@ -147,7 +147,7 @@ import { assetExists } from '@/utils/assetExists';
 
   <!-- Bottom Row: Copyright, DMCA, Legal Links -->
   <div class="site-container pt-[40px] pb-[60px]">
-    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div class="flex flex-col md:flex-row md:flex-wrap items-start md:items-center justify-between gap-x-6 gap-y-3">
       <div class="flex flex-wrap items-center gap-4">
         <p class="text-[14px] leading-[20px] text-black">
           © 2026 IT Core Solutions LLC DBA Inceptives Digital. All Rights Reserved.
@@ -165,7 +165,7 @@ import { assetExists } from '@/utils/assetExists';
         )}
       </div>
 
-      <nav aria-label="Legal Links" class="flex flex-wrap items-center gap-5">
+      <nav aria-label="Legal Links" class="flex min-w-0 max-w-full flex-wrap items-center gap-x-5 gap-y-2 md:justify-end">
         {FOOTER_LEGAL_LINKS.map((link) => (
           <a
             href={link.href}

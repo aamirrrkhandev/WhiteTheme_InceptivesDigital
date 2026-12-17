@@ -37,7 +37,7 @@ const homeSchema = {
   <!-- 1. Hero Section (Exact Figma 789px height — node 11400:1628) -->
   <section
     aria-label="Hero"
-    class="relative flex min-h-[620px] lg:h-[789px] w-full items-center overflow-hidden bg-[#16191f]"
+    class="home-hero relative flex min-h-[620px] lg:h-[789px] w-full items-center overflow-hidden bg-[#16191f]"
   >
     <div class="absolute inset-0 z-0">
       <img
@@ -67,7 +67,7 @@ const homeSchema = {
       />
     </div>
 
-    <div class="site-container relative z-10 py-14 lg:py-20">
+    <div class="home-hero-copy site-container relative z-10 py-14 lg:py-20">
       <div class="max-w-[1100px] xl:max-w-[1240px]">
         <h1 class="text-[32px] min-[400px]:text-[38px] sm:text-[44px] lg:text-[52px] xl:text-[62px] 2xl:text-[70px] font-bold leading-[1.08] tracking-[0.01em] text-white">
           <span class="block lg:whitespace-nowrap">AI-Enabled Digital Engineering</span>
@@ -125,3 +125,19 @@ const homeSchema = {
   <!-- 15. Engineering Intelligence 7-Card Bento -->
   <HomeCapabilitiesBento />
 </BaseLayout>
+
+<style>
+  /* Short landscape phones only. Portrait and desktop keep the 620 / 789 hero. */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .home-hero {
+      min-height: 100dvh;
+      height: auto;
+      padding-top: var(--header-height);
+    }
+
+    .home-hero-copy {
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
+    }
+  }
+</style>
