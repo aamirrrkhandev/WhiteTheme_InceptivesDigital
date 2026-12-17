@@ -188,6 +188,7 @@ button,
 a.inline-flex,
 span.inline-flex {
   font-size: clamp(14px, 1vw, 16px);
+  letter-spacing: 0.02em;
 }
 
 /* Form alerts, submit state, and errors stay at 16px. */

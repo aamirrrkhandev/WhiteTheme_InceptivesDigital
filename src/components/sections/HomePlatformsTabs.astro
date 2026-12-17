@@ -104,7 +104,12 @@ const PLATFORM_TABS = tabs.map((tab) => {
 <section class="bg-white py-20 lg:py-24" data-reveal>
   <div class="site-container">
     <div class="mx-auto max-w-[1040px] text-center mb-10">
-      <h2 class="figma-h2">
+      <h2
+        class:list={[
+          'figma-h2',
+          heading === 'Precision Across the Modern Enterprise Stack' && 'home-platforms-heading',
+        ]}
+      >
         {heading}
       </h2>
       <p class="figma-subtitle mt-4">
@@ -210,6 +215,10 @@ const PLATFORM_TABS = tabs.map((tab) => {
 </section>
 
 <style>
+  .home-platforms-heading {
+    font-size: 40px;
+  }
+
   .platform-tabs-bar {
     scrollbar-width: none;
     -ms-overflow-style: none;

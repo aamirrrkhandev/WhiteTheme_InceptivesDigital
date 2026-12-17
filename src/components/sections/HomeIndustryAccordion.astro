@@ -89,7 +89,13 @@ const INDUSTRIES = industries;
   <div class="site-container">
     <!-- Centered Header -->
     <div class="mx-auto max-w-[892px] text-center mb-12 lg:mb-16">
-      <h2 class="figma-h2">
+      <h2
+        class:list={[
+          'figma-h2',
+          heading === 'Domain Intelligence at the Core of Industry Transformation' &&
+            'home-industry-heading',
+        ]}
+      >
         {heading}
       </h2>
       <p class="figma-subtitle mt-4">
@@ -187,6 +193,10 @@ const INDUSTRIES = industries;
 </section>
 
 <style>
+  .home-industry-heading {
+    font-size: 40px;
+  }
+
   /* Desktop horizontal flex accordion */
   @media (min-width: 1024px) {
     .industry-panel {

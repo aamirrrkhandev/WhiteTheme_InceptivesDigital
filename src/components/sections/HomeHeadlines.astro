@@ -76,7 +76,12 @@ const INITIAL_FEATURED = featured;
   <div class="site-container">
     <!-- Section Header -->
     <div class="max-w-[994px] mb-12 lg:mb-14">
-      <h2 class="figma-h2">
+      <h2
+        class:list={[
+          'figma-h2',
+          heading === 'Beyond the Established Technology Paradigm' && 'home-paradigm-heading',
+        ]}
+      >
         {heading}
       </h2>
       <p class="figma-subtitle mt-4">
@@ -120,7 +125,7 @@ const INITIAL_FEATURED = featured;
               <h3
                 id="headline-featured-title"
                 class:list={[
-                  'figma-card-h3 whitespace-pre-line lg:!text-[28px] lg:!leading-[38px]',
+                  'figma-card-h3 home-featured-title whitespace-pre-line',
                   INITIAL_FEATURED.category && 'mt-3',
                 ]}
               >
@@ -206,6 +211,19 @@ const INITIAL_FEATURED = featured;
     </div>
   </div>
 </section>
+
+<style>
+  .home-paradigm-heading {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.16;
+  }
+
+  .home-featured-title {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+</style>
 
 <script>
   function initHeadlinesTabs() {

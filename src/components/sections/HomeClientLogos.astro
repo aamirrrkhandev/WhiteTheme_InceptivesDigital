@@ -43,7 +43,14 @@ const CLIENT_LOGOS = customLogos ?? DEFAULT_CLIENT_LOGOS;
     <!-- Split Header (Exact Figma 2-line layout) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center mb-14 lg:mb-16">
       <div class="lg:col-span-6">
-        <h2 class="text-[28px] sm:text-[32px] lg:text-[36px] font-bold leading-[1.18] tracking-[0.01em] text-[#282a2e]">
+        <h2
+          class:list={[
+            'font-bold leading-[1.18] tracking-[0.01em] text-[#282a2e]',
+            heading
+              ? 'text-[28px] sm:text-[32px] lg:text-[36px]'
+              : 'home-partnerships-heading',
+          ]}
+        >
           {heading ? (
             heading
           ) : (
@@ -55,7 +62,7 @@ const CLIENT_LOGOS = customLogos ?? DEFAULT_CLIENT_LOGOS;
         </h2>
       </div>
       <div class="lg:col-span-6">
-        <p class="text-[16px] lg:text-[18px] leading-[1.55] text-[#333842] max-w-[680px]">
+        <p class="w-full text-left text-[16px] lg:text-[18px] leading-[1.55] text-[#333842]">
           {subtitle ??
             'Strategic technology engagements with organizations at different stages of business evolution, from emerging ventures to established enterprises.'}
         </p>
@@ -86,6 +93,12 @@ const CLIENT_LOGOS = customLogos ?? DEFAULT_CLIENT_LOGOS;
 </section>
 
 <style>
+  .home-partnerships-heading {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.18;
+  }
+
   .client-logo-cell {
     border-right: 1px solid rgba(0, 0, 0, 0.08);
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);

@@ -3,28 +3,24 @@ const EPISODES = [
   {
     category: 'PRODUCT STRATEGY & TECHNICAL DISCOVERY',
     title: 'Establishing the Strategic Foundations of a Digital Venture',
-    description: 'Product Strategy & Technical Discovery',
     image: '/images/home/podcast-01.webp',
     href: '/services/technology-strategy',
   },
   {
     category: 'EXPERIENCE DESIGN & SYSTEM ARCHITECTURE',
     title: 'Translating Product Ambition into Architectural Direction',
-    description: 'Experience Design & System Architecture',
     image: '/images/home/podcast-02.webp',
     href: '/services/enterprise-architecture',
   },
   {
     category: 'PRODUCT ENGINEERING & DEPLOYMENT',
     title: 'From Technical Conception to Market-Ready Innovation',
-    description: 'Product Engineering & Deployment',
     image: '/images/home/podcast-03.webp',
     href: '/services/digital-product-development',
   },
   {
     category: 'CONTINUOUS MODERNIZATION & SCALE',
     title: 'Beyond Market Launch: The Next Phase of Product Evolution',
-    description: 'Continuous Modernization & Scale',
     image: '/images/home/podcast-04.webp',
     href: '/services/legacy-modernization',
   },
@@ -34,7 +30,7 @@ const EPISODES = [
 <section class="bg-[#f4f5f6] py-20 lg:py-28" data-reveal>
   <div class="site-container">
     <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-16">
-      <h2 class="figma-h2">
+      <h2 class="figma-h2 home-journey-heading">
         The Journey Behind Enduring Digital Products
       </h2>
       <p class="figma-subtitle mt-4">
@@ -77,9 +73,6 @@ const EPISODES = [
               <h3 class="mt-2 text-[clamp(1.3rem,1.8vw,1.85rem)] font-bold leading-[1.22] tracking-[0.01em]">
                 {ep.title}
               </h3>
-              <p class="mt-2.5 text-[14px] sm:text-[15px] leading-[1.5] text-white/80">
-                {ep.description}
-              </p>
               <span class="mt-5 inline-flex items-center gap-2 text-[14px] font-medium text-white">
                 Explore This Stage
                 <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -102,3 +95,9 @@ const EPISODES = [
     </div>
   </div>
 </section>
+
+<style>
+  .home-journey-heading {
+    font-size: 40px;
+  }
+</style>

@@ -55,7 +55,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
           </p>
 
           {heading ? (
-            <h2 class="relative z-10 mt-12 max-w-[520px] text-[clamp(2.1rem,3.6vw,3.4rem)] font-bold leading-[1.08] tracking-[-0.02em] text-white">
+            <h2
+              class:list={[
+                'relative z-10 mt-12 max-w-[520px] leading-[1.08] tracking-[-0.02em] text-white',
+                heading === "Let's Discuss Your Next Technology Initiative"
+                  ? 'home-discuss-heading'
+                  : 'text-[clamp(2.1rem,3.6vw,3.4rem)] font-bold',
+              ]}
+            >
               {heading}
             </h2>
           ) : (
@@ -300,3 +307,10 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 
   initLeadForms();
 </script>
+
+<style>
+  .home-discuss-heading {
+    font-size: 50px;
+    font-weight: 700;
+  }
+</style>

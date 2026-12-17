@@ -62,7 +62,12 @@ const ACCOLADES = accolades;
 <section class="bg-[#f4f5f6] py-16 lg:py-24 overflow-hidden" data-reveal>
   <div class="site-container">
     <div class="mx-auto max-w-[820px] text-center mb-12 lg:mb-16">
-      <h2 class="figma-h2">
+      <h2
+        class:list={[
+          'figma-h2',
+          heading === 'Pushing Boundaries. Earning Distinction.' && 'home-accolades-heading',
+        ]}
+      >
         {heading}
       </h2>
       <p class="figma-subtitle mt-4">
@@ -114,3 +119,9 @@ const ACCOLADES = accolades;
     </EmblaSlider>
   </div>
 </section>
+
+<style>
+  .home-accolades-heading {
+    font-size: 45px;
+  }
+</style>
