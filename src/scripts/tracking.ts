@@ -3,6 +3,7 @@
  * Loads GTM (GTM-5BV286F5) + GoHighLevel external tracking ONLY after first user interaction
  * or a 5-second idle timeout so initial Mobile/Desktop Lighthouse remains 98-100.
  */
+import { THIRD_PARTY_APIS_ENABLED } from '@/config/third-party';
 
 const GTM_ID = 'GTM-5BV286F5';
 const GHL_SCRIPT_URL = 'https://clients.inceptivesdigital.com/js/external-tracking.js';
@@ -44,6 +45,7 @@ function loadGtmAndGhl(): void {
 }
 
 export function initDelayedTracking(): void {
+  if (!THIRD_PARTY_APIS_ENABLED) return;
   if (typeof window === 'undefined') return;
 
   // Trigger CallRail swap on Astro View Transitions navigation if already loaded

@@ -1,3 +1,5 @@
+import { THIRD_PARTY_APIS_ENABLED } from '@/config/third-party';
+
 /**
  * End-to-End Lead Form Submission Client (migrated from submitFormToSeo.js)
  * 1. Frontend dedup + Turnstile token check
@@ -88,6 +90,8 @@ export async function submitLeadForm(payload: LeadSubmissionPayload): Promise<Le
 }
 
 function fireDownstreamIntegrations(payload: LeadSubmissionPayload, submissionId: string): void {
+  if (!THIRD_PARTY_APIS_ENABLED) return;
+
   // 1. FormSubmit AJAX email notification
   fetch('https://formsubmit.co/ajax/seo@inceptivesdigital.com', {
     method: 'POST',

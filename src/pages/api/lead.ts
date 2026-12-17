@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { THIRD_PARTY_APIS_ENABLED } from '@/config/third-party';
 
 export const prerender = false;
 
@@ -134,6 +135,14 @@ export const POST: APIRoute = async ({ request }) => {
   if (emailValue && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
     return new Response(JSON.stringify({ ok: false, error: 'Invalid email address' }), {
       status: 400,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
+
+  if (!THIRD_PARTY_APIS_ENABLED) {
+    acceptedSubmissions.set(submissionId, Date.now());
+    return new Response(JSON.stringify({ ok: true, forwarded: false, submissionId }), {
+      status: 200,
       headers: { 'Content-Type': 'application/json' },
     });
   }

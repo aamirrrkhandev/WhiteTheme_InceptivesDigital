@@ -1,4 +1,6 @@
 ---
+import { THIRD_PARTY_APIS_ENABLED } from '@/config/third-party';
+
 interface Props {
   formId?: string;
   formName?: string;
@@ -26,7 +28,9 @@ const {
   messageLabel = 'Tell Us About Your Requirements',
   submitLabel = 'Discuss Your Project',
 } = Astro.props;
-const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const turnstileSiteKey = THIRD_PARTY_APIS_ENABLED
+  ? (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '')
+  : '';
 ---
 
 <section id="get-in-touch" class="bg-[#f4f5f6] py-16 lg:py-24" data-reveal>
