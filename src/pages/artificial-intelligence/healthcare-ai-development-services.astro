@@ -1,0 +1,1570 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import HomeApproachSlider from '@components/sections/HomeApproachSlider.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+
+const HEALTHCARE_SERVICES = [
+  {
+    title: 'Custom Healthcare AI Development',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Clinical workflows shape each application. From model integration to backend development, the engineering supports the intended use and existing healthcare systems.',
+  },
+  {
+    title: 'Healthcare AI Integration Services',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'EHR platforms already hold much of the information AI applications need. Compatible interfaces provide authorized access. Integration keeps the functionality within established clinical workflows.',
+    href: '/artificial-intelligence/ai-integration-services',
+    linkText: 'Explore AI Integration',
+  },
+  {
+    title: 'Clinical NLP & Medical Document Intelligence',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Physician notes contain valuable information that traditional software struggles to interpret. Clinical NLP extracts relevant details and structures them for healthcare applications. This work draws on specialized NLP development techniques.',
+    linkPhrase: 'NLP development',
+    href: '/artificial-intelligence/nlp-development-services',
+  },
+  {
+    title: 'Predictive Analytics & Machine Learning',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Risk assessment requires dependable data. Healthcare machine learning development involves training predictive models and validating their performance against the intended use.',
+    linkPhrase: 'machine learning development',
+    href: '/artificial-intelligence/machine-learning-development-services',
+  },
+  {
+    title: 'Healthcare AI Agent Development',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Administrative work often moves between disconnected systems. AI agent development supports controlled task execution across those platforms, with staff approval where necessary.',
+    linkPhrase: 'AI agent development',
+    href: '/artificial-intelligence/ai-agent-development',
+  },
+  {
+    title: 'Patient-Facing AI Assistants & Chatbots',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Routine appointment questions can reach an AI assistant first. Patients receive information from approved sources. More sensitive inquiries go directly to healthcare staff.',
+    href: '/artificial-intelligence/ai-chatbot-development-services',
+    linkText: 'Explore AI Chatbots',
+  },
+  {
+    title: 'Generative AI & Healthcare Knowledge Systems',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Clinical knowledge changes. LLM-powered applications can retrieve updated information from approved sources and support document drafting. References allow professionals to examine the supporting material.',
+    href: '/artificial-intelligence/generative-ai-development-company',
+    linkText: 'Explore Generative AI',
+  },
+  {
+    title: 'Healthcare AI Modernization & Optimization',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Existing healthcare software can gain AI functionality without a complete rebuild. Modernization also addresses performance problems in deployed models.',
+  },
+];
+
+const HEALTHCARE_SOLUTIONS = [
+  {
+    title: 'AI Patient Engagement Platforms',
+    icon: '/icons/industries/journey-01.svg',
+    description:
+      'Patients can find approved healthcare information without contacting the front desk for every question. Appointment assistance handles routine requests. Staff remain available when needed.',
+  },
+  {
+    title: 'AI Clinical Documentation Assistants',
+    icon: '/icons/industries/journey-02.svg',
+    description:
+      'During a consultation, documentation can consume valuable clinical time. AI prepares draft notes from authorized information, allowing practitioners to review the content before saving it.',
+  },
+  {
+    title: 'Predictive Healthcare Analytics Platforms',
+    icon: '/icons/industries/journey-03.svg',
+    description:
+      'Healthcare data can reveal patterns that deserve closer attention. Predictive dashboards present validated forecasts and relevant risk indicators for authorized professional review.',
+  },
+  {
+    title: 'AI Healthcare Operations Platforms',
+    icon: '/icons/industries/journey-04.svg',
+    description:
+      'Referral queues require coordination across departments. AI-supported workflows organize incoming requests. Staff handle exceptions and retain control over sensitive actions.',
+  },
+  {
+    title: 'Clinical Knowledge & Research Assistants',
+    icon: '/icons/industries/journey-05.svg',
+    description:
+      'Medical literature rarely sits in one place. A knowledge assistant brings approved references into a searchable interface, making relevant evidence easier for clinicians to examine.',
+  },
+  {
+    title: 'AI Medical Document Processing Systems',
+    icon: '/icons/industries/journey-06.svg',
+    description:
+      'Incoming medical records often require manual extraction. Document intelligence processes the files and identifies relevant information. Staff verify the results before downstream use.',
+  },
+];
+
+const INTRODUCE_FIRST_ITEMS = [
+  { label: 'Defined Healthcare Workflows', icon: '/icons/industries/interop-01.svg' },
+  { label: 'Accessible Healthcare Data', icon: '/icons/industries/interop-02.svg' },
+  { label: 'Measurable Performance Targets', icon: '/icons/industries/interop-03.svg' },
+  { label: 'Human Review Responsibilities', icon: '/icons/industries/interop-04.svg' },
+];
+
+const CLINICAL_CONNECTIVITY = [
+  {
+    title: 'Clinical System Connectivity',
+    description:
+      'Connect AI applications with EHR, EMR, laboratory platforms, and clinical services through supported APIs.',
+    icon: '/icons/ai/explore-01.webp',
+  },
+  {
+    title: 'Healthcare Interoperability',
+    description:
+      'Enable consistent clinical data exchange through HL7, FHIR, record mapping, and synchronization.',
+    icon: '/icons/ai/explore-02.webp',
+  },
+  {
+    title: 'Secure Access & Validation',
+    description:
+      'Protect patient information through authorized access controls, identity management, and integration testing.',
+    icon: '/icons/ai/explore-03.webp',
+  },
+];
+
+const RISK_CONTROLS = [
+  {
+    risk: 'Incorrect model predictions',
+    control: 'Intended-use model validation',
+  },
+  {
+    risk: 'Unauthorized PHI access',
+    control: 'Role-based authorization and access auditing',
+  },
+  {
+    risk: 'Unreviewed clinical recommendations',
+    control: 'Practitioner review checkpoints',
+  },
+  {
+    risk: 'Uneven model performance',
+    control: 'Patient subgroup evaluation',
+  },
+  {
+    risk: 'Unexpected production outputs',
+    control: 'Monitoring and escalation',
+  },
+  {
+    risk: 'Untraceable system activity',
+    control: 'Audit logging and governance',
+  },
+];
+
+const REGULATORY_CARDS = [
+  {
+    title: 'HIPAA',
+    description: 'Privacy and security safeguards for protected health information.',
+    image: '/images/home/approach-02.webp',
+    href: '#get-in-touch',
+    featured: false,
+  },
+  {
+    title: 'HITECH Act',
+    description:
+      'Electronic health information security and applicable breach notification requirements.',
+    image: '/images/home/approach-03.webp',
+    href: '#get-in-touch',
+    featured: true,
+  },
+  {
+    title: 'FDA Requirements',
+    description:
+      'Regulatory considerations for AI-enabled medical software and clinical decision-support applications.',
+    image: '/images/home/approach-04.webp',
+    href: '#get-in-touch',
+    featured: false,
+  },
+  {
+    title: '42 CFR Part 2',
+    description:
+      'Additional confidentiality protections for qualifying substance use disorder treatment records.',
+    image: '/images/home/approach-05.webp',
+    href: '#get-in-touch',
+    featured: false,
+  },
+  {
+    title: 'FTC Health Breach Notification Rule',
+    description:
+      'Health data breach notification requirements for covered consumer health applications outside HIPAA.',
+    image: '/images/home/approach-02.webp',
+    href: '#get-in-touch',
+    featured: false,
+  },
+  {
+    title: 'HL7 & FHIR Standards',
+    description:
+      'Healthcare interoperability standards supporting data exchange between compatible clinical systems.',
+    image: '/images/home/approach-03.webp',
+    href: '#get-in-touch',
+    featured: false,
+  },
+];
+
+const HEALTHCARE_PROJECTS = [
+  {
+    name: 'Pets B4 Profit',
+    subtitle: 'AI-Powered Veterinary Cost Intelligence',
+    challenge:
+      'Pet owners struggled to understand veterinary invoices and compare treatment charges.',
+    solution:
+      'Inceptives Digital developed an application that scans veterinary bills using OCR. AI-assisted processing explains the charges, while administrative review provides oversight of generated reports.',
+    results: [
+      'AI-assisted invoice analysis',
+      'Veterinary cost benchmarking',
+      'Human-reviewed AI outputs',
+    ],
+    focus: ['OpenAI Integration', 'OCR', 'Document Intelligence', 'Human-in-the-Loop Review'],
+    cta: 'Explore the Pets B4 Profit Case Study',
+    href: '/case-studies',
+  },
+  {
+    name: 'State of the Art Chiropractic',
+    subtitle: 'Connected Healthcare & Patient Engagement Platform',
+    challenge:
+      'The practice needed one digital platform for patient interactions and clinical operations.',
+    solution:
+      'Inceptives Digital developed a patient application with a connected physician portal. The platform supports appointment scheduling and telehealth consultations, while administrators manage operations through a dedicated interface.',
+    results: [
+      'Connected patient scheduling',
+      'Telehealth consultation support',
+      'Centralized practice management',
+    ],
+    focus: [
+      'Healthcare Application Development',
+      'Patient Portals',
+      'Role-Based Access',
+      'Telehealth Integration',
+    ],
+    cta: 'Explore the State of the Art Chiropractic Case Study',
+    href: '/case-studies',
+  },
+];
+
+const DELIVERY_PROCESS = [
+  {
+    num: '01',
+    title: 'Healthcare AI Discovery & Feasibility',
+    description:
+      'The initial assessment focuses on the problem the application must solve. Discovery identifies its users and establishes the initial scope.',
+    deliverables: 'Feasibility Assessment | Intended-Use Definition | Project Scope',
+  },
+  {
+    num: '02',
+    title: 'Healthcare Data Assessment & Architecture',
+    description:
+      'Available healthcare records shape the system design. Engineers review source quality before choosing an architecture. Access requirements also influence how the application connects with existing platforms.',
+    deliverables: 'Data Readiness Report | System Architecture | Access Requirements',
+  },
+  {
+    num: '03',
+    title: 'AI Model Development & Evaluation',
+    description:
+      'Model development follows the approved technical direction. Representative healthcare data provides the first performance baseline. Results inform subsequent engineering decisions.',
+    deliverables: 'Model Prototype | Evaluation Results | Performance Baseline',
+  },
+  {
+    num: '04',
+    title: 'Application Engineering & Healthcare Integration',
+    description:
+      'The model becomes part of the working application. Integration connects it with existing healthcare software through supported interfaces.',
+    deliverables: 'Functional Application | System Integrations | Technical Documentation',
+  },
+  {
+    num: '05',
+    title: 'Clinical Review & Acceptance Testing',
+    description:
+      'Healthcare stakeholders examine the application against agreed acceptance criteria. Engineering addresses identified defects. The review also establishes whether further validation is necessary before release.',
+    deliverables: 'Validation Report | Security Test Results | Acceptance Findings',
+  },
+  {
+    num: '06',
+    title: 'Deployment, Monitoring & Handover',
+    description:
+      'Production deployment follows the necessary approvals. Monitoring responsibilities form part of the handover, alongside the support activities agreed with the client.',
+    deliverables: 'Production Deployment | Monitoring Setup | Support Handover',
+  },
+];
+
+const TECH_TABS = [
+  {
+    id: 'ai-models-ml',
+    label: 'AI Models & Machine Learning',
+    logos: [
+      { name: 'OpenAI GPT', file: 'openai.svg' },
+      { name: 'Claude', file: 'anthropic.svg' },
+      { name: 'Gemini', file: 'gemini.svg' },
+      { name: 'Llama', file: 'llama.svg' },
+      { name: 'PyTorch', file: 'pytorch.svg' },
+      { name: 'TensorFlow', file: 'tensorflow.svg' },
+      { name: 'Scikit-learn', file: 'scikit-learn.svg' },
+    ],
+  },
+  {
+    id: 'clinical-nlp',
+    label: 'Clinical NLP & Document Intelligence',
+    logos: [
+      { name: 'Hugging Face Transformers', file: 'huggingface.svg' },
+      { name: 'spaCy', file: 'spacy.svg' },
+      { name: 'scispaCy', file: 'scispacy.svg' },
+      { name: 'OCR', file: 'ocr.svg' },
+      { name: 'AWS Textract', file: 'aws-textract.svg' },
+    ],
+  },
+  {
+    id: 'genai-retrieval',
+    label: 'Generative AI & Retrieval',
+    logos: [
+      { name: 'LangChain', file: 'langchain.svg' },
+      { name: 'LlamaIndex', file: 'llamaindex.svg' },
+      { name: 'Pinecone', file: 'pinecone.svg' },
+      { name: 'Weaviate', file: 'weaviate.svg' },
+      { name: 'FAISS', file: 'faiss.svg' },
+    ],
+  },
+  {
+    id: 'healthcare-interop',
+    label: 'Healthcare Interoperability',
+    logos: [
+      { name: 'HL7 v2', file: 'hl7.svg' },
+      { name: 'FHIR', file: 'fhir.svg' },
+      { name: 'SMART on FHIR', file: 'smart-fhir.svg' },
+      { name: 'REST APIs', file: 'rest-api.svg' },
+    ],
+  },
+  {
+    id: 'backend-app',
+    label: 'Backend & Application Engineering',
+    logos: [
+      { name: 'Python', file: 'python.svg' },
+      { name: 'FastAPI', file: 'fastapi.svg' },
+      { name: 'Node.js', file: 'nodejs.svg' },
+      { name: 'React', file: 'react.svg' },
+      { name: 'React Native', file: 'react-native.svg' },
+    ],
+  },
+  {
+    id: 'cloud-deployment',
+    label: 'Cloud & Deployment',
+    logos: [
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'Azure', file: 'azure.webp' },
+      { name: 'Google Cloud', file: 'google-cloud.webp' },
+      { name: 'Docker', file: 'docker.svg' },
+      { name: 'Kubernetes', file: 'kubernetes.svg' },
+    ],
+  },
+];
+
+const COST_TIERS = [
+  {
+    num: '01',
+    title: 'Healthcare AI Proof of Concept',
+    cost: '$25,000-$50,000',
+    image: '/images/ai/lifecycle-01.webp',
+    defaultOpen: true,
+    bestFor:
+      'Healthcare startups and organizations testing an AI use case before full development.',
+    included: [
+      'One defined healthcare AI use case',
+      'Healthcare data readiness assessment',
+      'AI model selection and prototyping',
+      'Limited sample-data integration',
+      'Initial model performance evaluation',
+      'Technical feasibility report',
+    ],
+    cta: 'Discuss Your AI Proof of Concept',
+  },
+  {
+    num: '02',
+    title: 'Custom Healthcare AI Application',
+    cost: '$65,000-$150,000',
+    image: '/images/ai/lifecycle-02.webp',
+    defaultOpen: false,
+    bestFor:
+      'Clinics, healthcare providers, and digital health businesses developing a custom AI application or controlled pilot.',
+    included: [
+      'One core healthcare AI workflow',
+      'Custom frontend and backend development',
+      'AI model development or integration',
+      'One scoped healthcare system integration',
+      'Role-based access controls',
+      'Model testing and quality evaluation',
+      'Pilot deployment and technical handover',
+    ],
+    cta: 'Get an AI Development Estimate',
+  },
+  {
+    num: '03',
+    title: 'Enterprise Healthcare AI Platform',
+    cost: '$180,000-$450,000+',
+    image: '/images/ai/lifecycle-03.webp',
+    defaultOpen: false,
+    bestFor:
+      'Hospitals, healthcare networks, and established healthtech companies implementing AI across multiple connected systems.',
+    included: [
+      'Multiple healthcare AI workflows',
+      'Advanced model development and integration',
+      'Complex EHR/EMR system integrations',
+      'Granular access controls and audit logging',
+      'Clinical or operational model evaluation',
+      'Multi-role application interfaces',
+      'Infrastructure scaling and monitoring',
+      'Production deployment and handover',
+    ],
+    cta: 'Discuss Your Enterprise AI Project',
+  },
+];
+
+const ENGAGEMENT_MODELS = [
+  {
+    icon: '/icons/services/ai-data.webp',
+    title: 'Fixed-Scope Project Development',
+    description:
+      'Commission a healthcare AI project with agreed deliverables and acceptance criteria. The development scope establishes responsibilities and a defined commercial arrangement before engineering begins.',
+    cta: 'Discuss Fixed Scope',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/digital-engineering.webp',
+    title: 'Dedicated Healthcare AI Engineering Team',
+    description:
+      'Extend your internal development capacity with dedicated AI engineers. The team works within agreed delivery responsibilities while your organization retains product direction and priorities.',
+    cta: 'Build Dedicated Team',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/stage-03.webp',
+    title: 'Discovery-Led Development Engagement',
+    description:
+      'Begin with a focused technical assessment when project requirements need further definition. The findings establish a proposed development scope before a broader engineering commitment.',
+    cta: 'Start Discovery',
+    href: '#get-in-touch',
+  },
+];
+
+const WHY_CHOOSE = [
+  {
+    title: 'Experience Delivering Healthcare Software',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      "Patient-facing platforms form part of the company's portfolio. Previous work also includes practice management functionality, providing experience with healthcare operations.",
+  },
+  {
+    title: 'Hands-On Healthcare AI Engineering',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'The engineering team has worked with clinical NLP and EHR-connected AI. Predictive model development adds further experience with healthcare data and evaluation.',
+  },
+  {
+    title: 'Product Engineering Under One Team',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Architects work directly with developers throughout implementation. Design remains involved as the application takes shape. QA provides an additional review of product behavior.',
+  },
+  {
+    title: 'Defined Validation & Delivery Standards',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Every engagement establishes acceptance criteria before release. Stakeholders review the findings and identify anything requiring further attention.',
+  },
+  {
+    title: 'Support Beyond Initial Deployment',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      "The engagement doesn't necessarily end at launch. Maintenance follows the agreed support scope. Further development can address changing operational needs as the platform evolves.",
+  },
+];
+
+const AWARDS = [
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    image: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ai-richmond-hill-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ml-richmond-hill-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    image: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What are healthcare AI development services?',
+    a: 'Healthcare AI development services involve building software that uses AI within clinical or administrative workflows. Projects may involve clinical NLP, predictive modeling, or the integration of AI functionality with healthcare systems. Inceptives Digital develops applications for specific healthcare requirements, with engineering decisions guided by the information available and the intended use.',
+  },
+  {
+    q: '2. How much does healthcare AI development cost?',
+    a: 'The cost depends on the application and the engineering required to deliver it. A patient-service assistant has different development needs from a predictive model used in a clinical setting. EHR integration can also affect the budget, particularly when the source system requires custom connections. Model validation and data protection work must be included in the scope. Inceptives Digital estimates the investment after reviewing the project requirements.',
+  },
+  {
+    q: '3. How long does healthcare AI software development take?',
+    a: 'The schedule depends on what the application needs to do and how readily the necessary healthcare data is available. Existing model integrations may shorten development compared with projects requiring custom training. Complex EHR connections can extend implementation. Applications used in patient care may also need additional clinical evaluation or regulatory review. The project timeline is established during discovery.',
+  },
+  {
+    q: '4. Can AI integrate with existing EHR and EMR platforms?',
+    a: "Yes. Healthcare AI applications can connect with EHR and EMR platforms through supported interfaces. Depending on the system, integration may use FHIR APIs or HL7 messaging. The connection must respect patient-record access permissions and preserve the required clinical information during data exchange. Engineering assesses the EHR's available interfaces before defining the integration approach.",
+  },
+  {
+    q: '5. How does Inceptives Digital protect patient information?',
+    a: "Patient information receives protection through access controls established in the application's architecture. Encryption helps secure sensitive data during storage and transmission, while authorization limits who can access it. Audit logging supports the investigation of relevant system activity. The project also addresses applicable HIPAA obligations and other privacy requirements based on the healthcare organization's operating environment.",
+  },
+  {
+    q: '6. Can healthcare AI make clinical decisions independently?',
+    a: 'Some AI applications generate clinical predictions or recommendations, but their permitted use depends on the intended purpose and applicable regulatory requirements. Software that influences patient care needs appropriate validation before deployment. Human oversight remains important when professional judgment is required. Inceptives Digital develops review mechanisms that allow authorized healthcare professionals to assess relevant AI outputs.',
+  },
+  {
+    q: '7. How are healthcare AI models validated before deployment?',
+    a: 'Model validation begins with representative healthcare data and acceptance criteria appropriate to the intended task. Predictive models may require sensitivity or specificity testing, depending on their purpose. Performance must also be examined across relevant patient populations. Healthcare stakeholders review the findings before the application enters production. Higher-risk systems can require independent clinical evidence or regulatory authorization.',
+  },
+  {
+    q: '8. What is the difference between healthcare AI consulting and development?',
+    a: 'Healthcare AI consulting establishes whether the proposed application is feasible and identifies the work necessary to build it. The engagement examines data availability and integration constraints before the project scope is finalized. Development then turns the approved requirements into working software. Inceptives Digital provides both services, allowing healthcare organizations to begin with an assessment or proceed with an established project scope.',
+  },
+  {
+    q: '9. Can AI functionality be added to an existing healthcare application?',
+    a: 'Yes. Existing healthcare platforms can support new AI features when their architecture allows the required integrations. The work might involve connecting a model to an established application or introducing document intelligence into a current workflow. Some projects require backend changes to support the new functionality. An engineering assessment identifies those changes before implementation.',
+  },
+  {
+    q: '10. What maintenance does a healthcare AI application require?',
+    a: "Maintenance depends on the application's role and how its operating environment changes. Model performance needs monitoring after release, particularly when incoming data begins to differ from the information used during development. EHR integrations may need updates when connected systems change. Security controls also require ongoing attention. Inceptives Digital defines maintenance responsibilities through the agreed support arrangement.",
+  },
+];
+
+const healthcareAiSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Healthcare AI Development Services | Inceptives Digital',
+  description:
+    'Custom healthcare AI development services for EHR integration, clinical NLP, predictive analytics, AI agents, and healthcare software.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/healthcare-ai-development-services',
+};
+---
+
+<BaseLayout
+  title="Healthcare AI Development Services | Inceptives Digital"
+  description="Custom healthcare AI development services for EHR integration, clinical NLP, predictive analytics, AI agents, and healthcare software."
+  path="/artificial-intelligence/healthcare-ai-development-services"
+  lcpImage="/images/industries/hero-bg.webp"
+  schema={healthcareAiSchema}
+>
+  <!-- 1. Hero Banner (Healthcare industries layout) -->
+  <section class="relative flex min-h-[560px] lg:min-h-[680px] items-center overflow-hidden bg-[#121c24] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/industries/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="1080"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/industries/hero-bg.mp4"
+        posterSrc="/images/industries/hero-bg.webp"
+        alt="Healthcare AI Development Services background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-[#0b1620]/60" aria-hidden="true" />
+    </div>
+
+    <div class="site-container relative z-10 py-20">
+      <div class="max-w-[1120px]">
+        <h1 class="text-[36px] sm:text-[48px] lg:text-[60px] 2xl:text-[66px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          <span class="lg:block">Healthcare AI</span>
+          <span class="lg:block">Development <span class="hero-accent-gradient">Services</span></span>
+        </h1>
+        <p class="mt-5 max-w-[760px] text-[15px] lg:text-[17px] leading-[1.6] text-white/90">
+          Inceptives Digital provides healthcare AI development services for hospitals and medical
+          practices, as well as digital health companies building new products. Our healthcare AI
+          software development capabilities include clinical NLP and predictive applications
+          connected to existing EHR systems.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            <span>Discuss Your Healthcare AI Project</span>
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative overflow-hidden bg-white py-20 lg:py-28">
+    <img
+      src="/images/industries/care-delivery-bg.webp"
+      alt=""
+      width="1920"
+      height="900"
+      loading="lazy"
+      decoding="async"
+      class="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-right lg:block"
+    />
+    <div class="site-container relative">
+      <div class="max-w-[640px]">
+        <h2 class="figma-h2">Selecting the First Healthcare AI Use Case</h2>
+        <p class="mt-5 max-w-[560px]">
+          Administrative workflows often provide a practical starting point because teams can
+          review their results against existing procedures. Healthcare AI consulting helps
+          determine whether the proposed use case has sufficient data and an appropriate
+          validation approach. An early{' '}
+          <a
+            href="/blog/your-business-ready-for-ai-guide"
+            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            AI readiness assessment
+          </a>{' '}
+          can also reveal gaps that need attention before development begins.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#healthcare-solutions"
+            class="inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            Learn More
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Custom Healthcare AI Development Services (8 White Inset-Photo Lifecycle Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-14">
+        <h2 class="figma-h2">
+          Custom Healthcare AI Development Services For Hospitals and Digital Health Companies
+        </h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Healthcare AI development starts with the software and clinical processes already in use.
+          Inceptives Digital engineers AI capabilities that work within those systems, with
+          patient-data requirements influencing technical decisions from the beginning.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {HEALTHCARE_SERVICES.map((svc) => (
+          <article class="flex flex-col overflow-hidden rounded-[22px] border border-black/10 bg-white p-4 transition-shadow duration-300 hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)]">
+            <div class="overflow-hidden rounded-[16px] bg-[#16191f] aspect-[16/10] w-full">
+              <img
+                src={svc.image}
+                alt={svc.title}
+                width="480"
+                height="300"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-4 pt-6">
+              <div>
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{svc.description}</p>
+              </div>
+              <a
+                href={svc.href || '#get-in-touch'}
+                class="mt-7 inline-flex items-center gap-2 text-[15px] font-medium text-black hover:text-[#0047cc] transition-colors"
+              >
+                <span>{svc.linkText || 'Explore Service'}</span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path
+                    d="M2 12L12 2M12 2H4M12 2V10"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AI-Powered Healthcare Solutions We Build (Green-circle cards) -->
+  <section id="healthcare-solutions" class="bg-[#f4f4f4] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[860px] text-center">
+        AI-Powered Healthcare Solutions We Build
+      </h2>
+      <p class="mt-4 mx-auto max-w-[760px] text-center text-[15px] xl:text-[16px] leading-[1.6] text-[#2a2e36]">
+        From clinical documentation to patient communication, AI solutions for healthcare need to
+        fit the workflows providers already use. These applications address specific tasks
+        without replacing the professionals responsible for patient care.
+      </p>
+
+      <div class="mx-auto mt-12 lg:mt-14 max-w-[1280px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {HEALTHCARE_SOLUTIONS.map((card) => (
+          <article class="flex min-h-[215px] flex-col justify-start rounded-[18px] border border-black/[0.08] bg-[#f4f4f4] p-7 xl:p-8">
+            <div class="mb-6 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-[#00ce44]">
+              <img
+                src={card.icon}
+                alt=""
+                width="24"
+                height="24"
+                loading="lazy"
+                decoding="async"
+                class="h-[24px] w-[24px] object-contain"
+              />
+            </div>
+            <h3 class="icon-card-title text-black">{card.title}</h3>
+            <p class="icon-card-copy mt-2 text-[#2a2e36]">{card.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Where Should Healthcare Organizations Introduce AI First? (Interop tabs + collage) -->
+  <section class="bg-[#f4f4f4] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[560px]">Where Should Healthcare Organizations Introduce AI First?</h2>
+          <p class="mt-4 max-w-[560px] text-[15px] xl:text-[16px] leading-[1.6] text-[#2a2e36]">
+            Prioritize workflows where AI can reduce administrative effort or support defined
+            clinical tasks. Successful adoption requires accessible healthcare data, measurable
+            performance targets, and clear responsibilities for reviewing AI-generated outputs.
+          </p>
+
+          <div id="healthcare-intro-tabs" class="mt-8 flex flex-col items-start gap-2.5">
+            {INTRODUCE_FIRST_ITEMS.map((item, idx) => (
+              <button
+                type="button"
+                data-interop-btn
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'interop-tab-btn inline-flex min-w-[290px] items-center gap-3.5 rounded-[10px] px-4 py-3 text-left text-[16px] xl:text-[17px] transition-colors duration-200 cursor-pointer',
+                  idx === 0
+                    ? 'bg-[#e2e3e5] font-semibold text-black'
+                    : 'bg-transparent font-medium text-[#9ca3af]',
+                ]}
+              >
+                <span
+                  aria-hidden="true"
+                  class="interop-tab-icon h-[26px] w-[26px] shrink-0 transition-colors duration-200"
+                  style={`-webkit-mask: url('${item.icon}') center / contain no-repeat; mask: url('${item.icon}') center / contain no-repeat;`}
+                />
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="mx-auto grid max-w-[640px] aspect-[684/556] grid-cols-[41fr_59fr] gap-3 lg:ml-auto lg:mr-0">
+            <div class="grid grid-rows-2 gap-3 h-full">
+              <div class="h-full w-full overflow-hidden rounded-tl-[30px] rounded-tr-[160px] rounded-br-[30px] rounded-bl-[30px]">
+                <img
+                  src="/images/industries/interop-tl.webp"
+                  alt="Clinical workflow data interoperability"
+                  width="273"
+                  height="277"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <div class="h-full w-full overflow-hidden rounded-tl-[30px] rounded-tr-[30px] rounded-br-[160px] rounded-bl-[30px]">
+                <img
+                  src="/images/industries/interop-bl.webp"
+                  alt="Healthcare analytics dashboard"
+                  width="273"
+                  height="277"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+            <div class="h-full w-full overflow-hidden rounded-[36px]">
+              <img
+                src="/images/industries/interop-right.webp"
+                alt="Healthcare engineers reviewing clinical AI systems"
+                width="798"
+                height="1108"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Connect Healthcare AI With Existing Clinical Systems (Banner + 3 Pillar Cards) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12 items-center mb-12">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">Connect Healthcare AI With Existing Clinical Systems</h2>
+          <p class="figma-subtitle mt-4 max-w-[560px]">
+            Healthcare AI depends on reliable access to clinical information. We connect AI
+            applications with established healthcare platforms through secure interfaces,
+            standardized data exchange, and validated integrations without disrupting existing
+            clinical workflows.
+          </p>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-[22px] bg-[#16191f] aspect-[16/9] w-full">
+            <img
+              src="/images/industries/privacy-banner.webp"
+              alt="Clinicians working with connected healthcare AI systems"
+              width="720"
+              height="405"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {CLINICAL_CONNECTIVITY.map((item) => (
+          <article class="rounded-[20px] border border-[#0047cc]/12 bg-[#f0f5ff]/60 p-7 xl:p-8">
+            <img
+              src={item.icon}
+              alt=""
+              width="44"
+              height="44"
+              loading="lazy"
+              decoding="async"
+              class="h-11 w-11 object-contain"
+            />
+            <h3 class="mt-5 figma-card-h3">{item.title}</h3>
+            <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Working Within Your Existing Healthcare Infrastructure (Split Card) -->
+  <section class="bg-[#f4f5f6] py-16 lg:py-20" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center rounded-[28px] bg-white p-8 sm:p-12 lg:p-14 border border-black/[0.06]">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">Working Within Your Existing Healthcare Infrastructure</h2>
+          <p class="figma-subtitle mt-5 max-w-[560px]">
+            EHR vendors provide different integration capabilities. Some support standardized FHIR
+            APIs, while others require vendor-specific interfaces. Understanding HL7 and FHIR
+            interoperability helps establish how clinical information can move between existing
+            systems and the AI application.
+          </p>
+          <p class="mt-4 text-[16px] leading-[1.65] text-[#454a54] max-w-[560px]">
+            The technical assessment identifies the available connection methods and the changes
+            the existing environment requires.
+          </p>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-[22px] bg-[#16191f] aspect-[16/10] w-full">
+            <img
+              src="/images/ai/ambition-split.webp"
+              alt="Working within existing EHR and healthcare infrastructure"
+              width="760"
+              height="475"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Connect AI With Your Healthcare Systems (Homepage ambition banner) -->
+  <section class="relative w-full overflow-hidden bg-white" data-reveal>
+    <div class="relative min-h-[420px] lg:min-h-0 lg:aspect-[1920/573] flex items-end lg:items-center">
+      <div class="absolute inset-0 z-0">
+        <img
+          src="/images/home/ambition-building.webp"
+          srcset="/images/home/ambition-building-640.webp 1280w, /images/home/ambition-building-1280.webp 2560w, /images/home/ambition-building.webp 4096w"
+          sizes="100vw"
+          alt="Inceptives Digital headquarters"
+          width="1920"
+          height="573"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover object-[70%_top] sm:object-[72%_center] lg:object-right"
+        />
+        <div
+          class="lg:hidden absolute inset-0"
+          style="background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.45) 38%, rgba(255,255,255,0.88) 68%, rgba(255,255,255,0.96) 100%);"
+          aria-hidden="true"
+        />
+      </div>
+      <div class="site-container relative z-10 pt-36 pb-10 sm:pt-40 lg:py-16">
+        <div class="max-w-[540px] lg:max-w-[46%] xl:max-w-[45%]">
+          <h2 class="text-[clamp(1.75rem,2.75vw,3.25rem)] font-bold leading-[1.14] tracking-[0.01em] text-[#1d2026]">
+            Connect AI With Your Healthcare Systems
+          </h2>
+          <a
+            href="#get-in-touch"
+            class="mt-8 lg:mt-10 inline-flex h-[50px] lg:h-[54px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            Discuss Your Healthcare AI Integration
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. How We Validate Healthcare AI and Protect Patient Information (Bounded table) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mb-10 lg:mb-12">
+        <h2 class="figma-h2 max-w-[980px]">How We Validate Healthcare AI and Protect Patient Information</h2>
+      </div>
+
+      <div class="overflow-hidden rounded-[12px] border border-black/[0.08] bg-white">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[600px] border-collapse text-left">
+            <thead>
+              <tr class="bg-[#141e27] text-white/80">
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[45%]">
+                  Healthcare AI Risk
+                </th>
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em]">
+                  Engineering Control
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/[0.08]">
+              {RISK_CONTROLS.map((row) => (
+                <tr class="bg-white">
+                  <td class="px-6 sm:px-8 py-6 text-[16px] font-bold text-[#111318]">
+                    {row.risk}
+                  </td>
+                  <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                    {row.control}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-10">
+        <span class="shrink-0 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0047cc]">
+          Start bounded
+        </span>
+        <p class="max-w-[820px] text-[14.5px] sm:text-[15px] leading-[1.6] text-[#374151]">
+          Healthcare AI must perform reliably within its intended use. Clinical evaluation
+          addresses the quality of its outputs, while security controls protect patient
+          information throughout the application.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Healthcare AI Development Aligned With Regulatory Requirements (Homepage Approach Slider) -->
+  <HomeApproachSlider
+    heading="Healthcare AI Development Aligned With Regulatory Requirements"
+    subtitle="Healthcare AI projects must account for the rules governing patient information and the software's intended use. Inceptives Digital incorporates applicable regulatory requirements into technical planning and system architecture."
+    cards={REGULATORY_CARDS}
+    sliderId="healthcare-regulatory-slider"
+  />
+
+  <HomeCaseStudies
+    heading="Healthcare Software and AI Projects We've Delivered"
+    subtitle="Experience with healthcare software matters when applications must handle sensitive records and support professional workflows. These projects demonstrate relevant work in patient-facing systems and AI-assisted information processing."
+    ctaLabel="See All Studies"
+    studies={[
+      {
+        category: 'Applied Artificial Intelligence',
+        title: 'AI-Powered Veterinary Cost Intelligence',
+        tags: ['OpenAI Integration', 'OCR', 'Document Intelligence', 'Human-in-the-Loop Review'],
+        logo: '/icons/case-studies/pets-b4-profit.webp',
+        logoAlt: 'Pets B4 Profit',
+        href: '/portfolio/pets-b4-profit',
+      },
+      {
+        category: 'Digital Healthcare Engineering',
+        title: 'Connected Healthcare & Patient Engagement Platform',
+        tags: ['Healthcare Application Development', 'Patient Portals', 'Role-Based Access', 'Telehealth Integration'],
+        logo: '/icons/case-studies/state-of-the-art-chiropractic.webp',
+        logoAlt: 'State of the Art Chiropractic',
+        href: '/portfolio/state-of-the-art-chiropractic',
+      },
+    ]}
+  />
+
+  <AboutTestimonials
+    heading="What Clients Say About Working With Inceptives Digital"
+    padTop={true}
+  />
+
+  <!-- 13. From Healthcare AI Discovery to Production (Masked Giant 01-06 Reveal) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[660px]">From Healthcare AI Discovery to Production</h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            A healthcare AI project starts with an intended use. The development process then
+            establishes whether the available data can support it. Technical decisions undergo
+            review before the application advances. Each stage produces evidence that stakeholders
+            can evaluate.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+        {DELIVERY_PROCESS.map((step) => (
+          <div class="group flex flex-col items-start text-left justify-start cursor-pointer select-none">
+            <div class="h-[72px] sm:h-[92px] lg:h-[104px] overflow-hidden flex items-end justify-start">
+              <span class="block text-[64px] sm:text-[88px] lg:text-[104px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0047cc]">
+                {step.num}
+              </span>
+            </div>
+            <h3 class="mt-4 text-left text-[18px] lg:text-[20px] font-bold leading-[1.3] text-[#14171f]">
+              {step.title}
+            </h3>
+            <p class="mt-2.5 text-left text-[#454a54]">{step.description}</p>
+            <p class="mt-3 text-left text-[13px] font-medium text-[#0047cc]">
+              Deliverables: {step.deliverables}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Technologies Behind Our Healthcare AI Development Services (Homepage Tech Stack Tabs) -->
+  <HomePlatformsTabs
+    heading="Technologies Behind Our Healthcare AI Development Services"
+    subtitle="Healthcare AI technology choices depend on the existing software environment and the application's intended use. The stack may combine general-purpose AI frameworks with healthcare interoperability components where the project requires them."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+
+  <!-- 15. How Much Does Healthcare AI Development Cost? (Careers-Style Expandable Cost Tiers) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-12 lg:mb-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[620px]">How Much Does Healthcare AI Development Cost?</h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="max-w-[640px] text-[14px] xl:text-[15px] leading-[1.6] text-[#2a2e36]">
+            <a
+              href="/blog/healthcare-app-development-cost"
+              class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+            >
+              Healthcare AI development costs
+            </a>{' '}
+            depend on application complexity and integration requirements. A focused proof of
+            concept requires a different investment from an AI application connected to clinical
+            systems. Inceptives Digital offers project-based development estimates according to the
+            required engineering scope.
+          </p>
+        </div>
+      </div>
+
+      <div id="healthcare-cost-accordion" class="space-y-5">
+        {COST_TIERS.map((tier) => {
+          const isOpen = Boolean(tier.defaultOpen);
+          return (
+            <article
+              data-tier-card
+              data-open={isOpen ? 'true' : 'false'}
+              class="tier-card rounded-[24px] border border-black/[0.08] bg-white px-6 sm:px-10 lg:px-12 pt-8 lg:pt-10 overflow-hidden cursor-pointer"
+            >
+              <div
+                data-tier-toggle
+                role="button"
+                tabindex="0"
+                aria-expanded={isOpen ? 'true' : 'false'}
+                class="outline-none"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <div class="flex items-baseline gap-4 sm:gap-6">
+                    <span class="text-[18px] lg:text-[20px] font-bold leading-none text-black w-7 shrink-0">
+                      {tier.num}
+                    </span>
+                    <h3 class="text-[22px] sm:text-[28px] lg:text-[34px] font-bold leading-[1.2] tracking-[0.01em] text-black">
+                      {tier.title}
+                    </h3>
+                  </div>
+                  <a
+                    href="#get-in-touch"
+                    data-tier-cta
+                    class="inline-flex h-[42px] shrink-0 items-center gap-3 rounded-full bg-[#003cc5] pl-5 pr-1.5 text-[13.5px] font-medium text-white"
+                  >
+                    <span>Learn More<span class="sr-only"> about {tier.title}</span></span>
+                    <span aria-hidden="true" class="flex h-[32px] w-[32px] items-center justify-center rounded-full bg-white text-[#003cc5]">
+                      <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
+                        <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+                <div class="mt-5 pl-0 sm:pl-[52px] flex flex-wrap gap-2.5 sm:gap-3 max-w-[980px]">
+                  {tier.included.map((tag) => (
+                    <span class="rounded-full border border-black/[0.08] bg-[#f7f7f8] px-4 sm:px-5 py-2 text-[13px] sm:text-[14px] font-normal text-[#111318]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div class="tier-acc-body" data-tier-body data-open={isOpen ? 'true' : 'false'}>
+                <div class="tier-acc-inner pl-0 sm:pl-[52px] lg:pr-[52px]">
+                  <div class="tier-acc-desc pt-6 max-w-[760px] space-y-2.5">
+                    <p class="text-[14.5px] xl:text-[15.5px] leading-[1.6] text-[#0047cc] font-semibold">
+                      Estimated Cost: {tier.cost}
+                    </p>
+                    <p class="text-[14.5px] xl:text-[15.5px] leading-[1.6] text-[#111318]">
+                      <span class="font-semibold">Best For:</span> {tier.bestFor}
+                    </p>
+                  </div>
+                  <div class="tier-acc-img-wrap mt-7 overflow-hidden rounded-t-[20px]">
+                    <img
+                      src={tier.image}
+                      alt={tier.title}
+                      width="1353"
+                      height="378"
+                      loading={isOpen ? 'eager' : 'lazy'}
+                      decoding="async"
+                      class="tier-acc-img h-[200px] sm:h-[260px] lg:h-[310px] w-full object-cover grayscale"
+                    />
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+    </div>
+  </section>
+
+  <section class="bg-white py-16 lg:py-20" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[560px]">What Affects Your Healthcare AI Development Investment?</h2>
+          <p class="mt-5 max-w-[560px]">
+            These ranges cover the estimated initial development scope. Model usage, cloud
+            infrastructure, third-party licensing, and ongoing maintenance may introduce additional
+            expenses. Projects requiring extensive clinical validation or specialized regulatory
+            work need separate assessment.
+          </p>
+          <a
+            href="/about-us"
+            class="mt-8 inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            Discover Inceptives Digital
+          </a>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[#e5e7eb]">
+            <img
+              src="/images/ai/ambition-split.webp"
+              alt="Planning healthcare AI development scope and investment"
+              width="820"
+              height="512"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. Healthcare AI Development Engagement Models (Exact Homepage HomeServicesSlider 5-Sided Chamfered Slider) -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden" data-reveal>
+    <div class="site-container">
+      <div class="mb-12 lg:mb-14">
+        <h2 class="figma-h2 max-w-[1180px]">Healthcare AI Development Engagement Models</h2>
+        <p class="figma-subtitle mt-4 max-w-[960px]">
+          Different healthcare organizations need different levels of engineering involvement.
+          Inceptives Digital offers flexible engagement arrangements based on project scope and the
+          resources already available within your team.
+        </p>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="healthcare-engagement-slider" loop={false} align="start">
+          {ENGAGEMENT_MODELS.map((item) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={item.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{item.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {item.description}
+                  </p>
+                </div>
+
+                <a
+                  href={item.href}
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{item.cta}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="healthcare-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="healthcare-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Previous engagement model"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="healthcare-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="healthcare-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Next engagement model"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. Why Healthcare Organizations Choose Inceptives Digital (Dark Photo 2+3 Bento Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">Why Healthcare Organizations Choose Inceptives Digital</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          Healthcare AI projects bring software engineering into environments where established
+          clinical systems already control important information. We combine healthcare application
+          experience with AI development capabilities, keeping integration constraints visible
+          throughout delivery.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        {WHY_CHOOSE.map((card, idx) => (
+          <article
+            class={`group relative flex min-h-[340px] lg:min-h-[380px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-6 xl:p-7 text-white ${
+              idx === 0 ? 'md:col-span-7' : idx === 1 ? 'md:col-span-5' : 'md:col-span-4'
+            }`}
+          >
+            <img
+              src={card.image}
+              alt={card.title}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <h3 class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">
+                {card.title}
+              </h3>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{card.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 18. Recognition & Awards Strip (5 Official 2026 PNG Badges — No Card Bg, No Text Below) -->
+  <section class="bg-white py-16 lg:py-20" data-reveal>
+    <div class="site-container">
+      <div class="text-center mb-10">
+        <h2 class="figma-h2">
+          Pushing Boundaries.
+          <br />
+          Earning Distinction.
+        </h2>
+      </div>
+
+      <EmblaSlider id="healthcare-awards-slider" loop={false} align="start">
+        {AWARDS.map((award) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] min-w-0 px-3 flex items-center justify-center py-2">
+            <img
+              src={award.image}
+              alt={award.name}
+              title={award.name}
+              width="170"
+              height="170"
+              loading="lazy"
+              decoding="async"
+              class="h-[130px] sm:h-[148px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 19. Healthcare AI Development Services: Frequently Asked Questions (Smooth Exclusive Accordion — Blue Icons) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2 text-center mb-12 lg:mb-14">
+          Healthcare AI Development Services: Frequently Asked Questions
+        </h2>
+
+        <div class="divide-y divide-[#dfe2e6] border-y border-[#dfe2e6]" data-faq-group>
+          {FAQS.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-icon shrink-0 text-[#0047cc] transition-transform duration-300" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a pb-6 pr-8">{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-q {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14171f;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #454a54;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .interop-tab-btn .interop-tab-icon {
+    background-color: #b2b2b2;
+  }
+
+  .interop-tab-btn[aria-pressed='true'] .interop-tab-icon {
+    background-color: #023ac6;
+  }
+
+  .tier-acc-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tier-acc-body[data-open='true'] { grid-template-rows: 1fr; }
+  .tier-acc-inner { overflow: hidden; }
+  .tier-acc-desc { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity 360ms ease, transform 380ms ease; }
+  .tier-acc-body[data-open='true'] .tier-acc-desc { opacity: 1; transform: none; }
+  .tier-acc-img { opacity: 0; transform: translate3d(0, 64px, 0); transition: opacity 340ms ease, transform 380ms ease; }
+  .tier-acc-body[data-open='true'] .tier-acc-img { opacity: 1; transform: none; }
+</style>
+
+<script>
+  const healthcareCostRoot = document.getElementById('healthcare-cost-accordion');
+  if (healthcareCostRoot && healthcareCostRoot.dataset.bound !== 'true') {
+    healthcareCostRoot.dataset.bound = 'true';
+    const cards = Array.from(healthcareCostRoot.querySelectorAll<HTMLElement>('[data-tier-card]'));
+    const activateCard = (target: HTMLElement) => {
+      if (target.dataset.open === 'true') return;
+      cards.forEach((card) => {
+        const isMatch = card === target;
+        card.dataset.open = isMatch ? 'true' : 'false';
+        card.querySelector<HTMLElement>('[data-tier-toggle]')?.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
+        const body = card.querySelector<HTMLElement>('[data-tier-body]');
+        if (body) body.dataset.open = isMatch ? 'true' : 'false';
+      });
+    };
+    cards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement | null)?.closest('[data-tier-cta]')) return;
+        activateCard(card);
+      });
+    });
+  }
+
+  const healthcareIntroRoot = document.getElementById('healthcare-intro-tabs');
+  if (healthcareIntroRoot && healthcareIntroRoot.dataset.bound !== 'true') {
+    healthcareIntroRoot.dataset.bound = 'true';
+    const btns = Array.from(healthcareIntroRoot.querySelectorAll<HTMLButtonElement>('[data-interop-btn]'));
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-[#e2e3e5]', active);
+          b.classList.toggle('font-semibold', active);
+          b.classList.toggle('text-black', active);
+          b.classList.toggle('bg-transparent', !active);
+          b.classList.toggle('font-medium', !active);
+          b.classList.toggle('text-[#9ca3af]', !active);
+        });
+      });
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

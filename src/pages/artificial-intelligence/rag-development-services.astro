@@ -1,0 +1,1243 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeIndustryAccordion from '@components/sections/HomeIndustryAccordion.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+
+const RAG_SERVICES = [
+  {
+    title: 'Custom RAG Development',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Get a RAG system built around your proprietary knowledge and application workflows. The solution retrieves relevant source material to support context-grounded responses.',
+  },
+  {
+    title: 'RAG Architecture Design & Consulting',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Your data structure and search requirements determine the retrieval architecture. Technical planning establishes an implementation design that accounts for query patterns and infrastructure constraints.',
+  },
+  {
+    title: 'RAG Pipeline Development',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Document ingestion feeds the retrieval pipeline through content processing and indexing. The system then retrieves relevant evidence and assembles context for language model generation.',
+    linkPhrase: 'content processing',
+    href: '/artificial-intelligence/nlp-development-services',
+  },
+  {
+    title: 'Enterprise RAG Integration Services',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Bring RAG capabilities into existing CRMs, ERPs, and business applications. Integration work connects approved data sources without bypassing established access rules.',
+    href: '/artificial-intelligence/ai-integration-services',
+    linkText: 'Explore AI Integration',
+  },
+  {
+    title: 'Advanced RAG Implementation',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Complex retrieval tasks may require query transformation, reranking, or multi-stage evidence selection. The implementation addresses search limitations identified through technical evaluation.',
+  },
+  {
+    title: 'RAG Evaluation & Optimization',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Retrieval relevance and answer grounding receive separate assessments. Test results guide changes to indexing strategies and search configurations against agreed quality targets.',
+  },
+  {
+    title: 'RAG Security & Access Control',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Document permissions determine which information enters the retrieval context. Authorization checks prevent restricted source material from reaching users who lack access.',
+    linkPhrase: 'restricted source material',
+    href: '/blog/mobile-app-security-best-practices',
+  },
+  {
+    title: 'RAG Modernization & Scaling',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Existing RAG systems may need indexing improvements or infrastructure changes as usage increases. Engineering assessments identify bottlenecks and establish priorities for optimization.',
+  },
+];
+
+const RAG_APPLICATIONS = [
+  {
+    title: 'Enterprise Knowledge Assistants',
+    icon: '/icons/ai/explore-01.webp',
+    description:
+      'Give employees conversational access to company policies and internal documentation. Retrieved evidence supports answers without requiring users to navigate separate knowledge repositories.',
+    href: '/artificial-intelligence/ai-chatbot-development-services',
+    linkText: 'Explore AI Chatbots',
+  },
+  {
+    title: 'Intelligent Enterprise Search',
+    icon: '/icons/ai/explore-02.webp',
+    description:
+      'Find records and relevant passages across connected repositories. Contextual search helps users locate information even when their queries differ from the wording in source documents.',
+  },
+  {
+    title: 'AI Customer Support Assistants',
+    icon: '/icons/ai/explore-03.webp',
+    description:
+      'Customer questions can draw answers from approved support knowledge. The assistant retrieves relevant instructions and directs unresolved requests to a human support representative.',
+  },
+  {
+    title: 'Document Intelligence Applications',
+    icon: '/icons/ai/explore-04.webp',
+    description:
+      'Contracts and business reports become searchable through document-specific questions. Users can locate relevant clauses or supporting evidence without manually reviewing entire files.',
+  },
+  {
+    title: 'Research and Knowledge Discovery Platforms',
+    icon: '/icons/ai/explore-05.webp',
+    description:
+      'Research teams can investigate large document collections and compare findings across sources. References allow them to examine the original material behind generated summaries.',
+  },
+  {
+    title: 'RAG-Powered Business Copilots',
+    icon: '/icons/ai/explore-06.webp',
+    description:
+      'Bring knowledge retrieval directly into CRM and ERP workflows. Employees access relevant information while working in their existing business applications.',
+    href: '/artificial-intelligence/business-process-automation',
+    linkText: 'Explore Business Automation',
+  },
+  {
+    title: 'Multimodal RAG Applications',
+    icon: '/icons/ai/explore-01.webp',
+    description:
+      'Some business knowledge exists in diagrams or tables rather than written paragraphs. Multimodal retrieval makes compatible visual information available for context-grounded questions.',
+  },
+];
+
+const APPROACH_COMPARISON = [
+  {
+    requirement: 'Frequently updated knowledge',
+    approach: 'RAG: Retrieve maintained source information',
+    highlight: true,
+  },
+  {
+    requirement: 'Specialized model behavior',
+    approach: 'Fine-Tuning: Adapt model responses',
+    highlight: false,
+  },
+  {
+    requirement: 'Limited document collections',
+    approach: 'Long-Context Prompting: Supply documents directly',
+    highlight: false,
+  },
+  {
+    requirement: 'Structured data calculations',
+    approach: 'SQL: Query authoritative records',
+    highlight: false,
+  },
+  {
+    requirement: 'Basic document discovery',
+    approach: 'Conventional Search: Find matching records',
+    highlight: false,
+  },
+];
+
+const RAG_ARCHITECTURES = [
+  {
+    num: '01',
+    title: 'Standard RAG Architecture',
+    subtitle: 'Indexed Retrieval Pipeline.',
+    description:
+      'A conventional retrieval pipeline searches indexed sources and passes relevant material to the language model. Its suitability depends on document coverage and retrieval quality.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+  },
+  {
+    num: '02',
+    title: 'Hybrid RAG Architecture',
+    subtitle: 'Semantic + Keyword Search.',
+    description:
+      'Hybrid search combines semantic retrieval with keyword matching. This can improve results when users search for product codes or specialized technical terms.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+    defaultActive: true,
+  },
+  {
+    num: '03',
+    title: 'Graph-Based RAG Architecture',
+    subtitle: 'Structured Relationship Retrieval.',
+    description:
+      'Graph-based retrieval follows structured relationships to locate supporting evidence. Its effectiveness depends on how accurately the underlying graph represents the source information.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+  },
+  {
+    num: '04',
+    title: 'Agentic RAG Architecture',
+    subtitle: 'Multi-Step Query Reasoning.',
+    description:
+      'Agentic retrieval can break complex questions into smaller searches and request additional evidence. The added processing must justify its operational overhead.',
+    linkPhrase: 'Agentic retrieval',
+    linkHref: '/artificial-intelligence/ai-agent-development',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/ai-agent-development',
+  },
+  {
+    num: '05',
+    title: 'Multimodal RAG Architecture',
+    subtitle: 'Text, Tables & Visual Content.',
+    description:
+      'Multimodal retrieval handles content that text-only indexing may overlook. The selected approach must account for extraction quality and the evidence each query requires.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+  },
+];
+
+const INDUSTRY_WORKFLOWS = [
+  {
+    num: '01',
+    title: 'AI for Healthcare',
+    subtitle: 'Clinical & Policy Knowledge.',
+    description:
+      'Clinical guideline retrieval · Medical research discovery · Patient record search · Healthcare policy access.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+  },
+  {
+    num: '02',
+    title: 'AI for FinTech & Financial Services',
+    subtitle: 'Compliance, Risk & Audit.',
+    description:
+      'Regulatory compliance research · Risk framework retrieval · Financial document analysis · Audit evidence discovery · Transaction record search.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+  },
+  {
+    num: '03',
+    title: 'AI for Education & EdTech',
+    subtitle: 'Curriculum & Institutional Knowledge.',
+    description:
+      'Curriculum material retrieval · Academic research discovery · Institutional policy search · Learning resource access.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+  },
+  {
+    num: '04',
+    title: 'AI for Legal & Professional Services',
+    subtitle: 'Contracts, Case Law & Due Diligence.',
+    description:
+      'Contract clause identification · Case law retrieval · Regulatory document comparison · Due diligence research · Legal evidence discovery.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+    defaultActive: true,
+  },
+  {
+    num: '05',
+    title: 'AI for E-commerce & Retail',
+    subtitle: 'Catalogs, Policies & Suppliers.',
+    description:
+      'Product catalog search · Return policy retrieval · Supplier documentation access.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+  },
+  {
+    num: '06',
+    title: 'AI for Real Estate & PropTech',
+    subtitle: 'Properties, Leases & Transactions.',
+    description:
+      'Property record retrieval · Lease agreement analysis · Market research discovery · Transaction document search.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+  },
+  {
+    num: '07',
+    title: 'AI for Manufacturing & Logistics',
+    subtitle: 'Manuals, Safety & Quality Records.',
+    description:
+      'Equipment manual retrieval · Maintenance record search · Safety procedure access · Supplier document retrieval · Quality inspection records.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+  },
+];
+
+const DELIVERY_PROCESS = [
+  {
+    num: '01',
+    title: 'Discovery & Retrieval Requirements',
+    description:
+      'The initial assessment examines what users need to know and where that information resides. Findings establish source readiness and measurable retrieval expectations.',
+    linkPhrase: 'initial assessment',
+    href: '/discovery-sprint',
+  },
+  {
+    num: '02',
+    title: 'Retrieval Architecture & Technical Design',
+    description:
+      'Architecture decisions follow the assessment of information sources. The technical design defines retrieval boundaries and integration dependencies for stakeholder approval.',
+  },
+  {
+    num: '03',
+    title: 'Data Preparation & Index Validation',
+    description:
+      'Source documents enter the indexing workflow after processing. Validation checks document coverage and confirms that updated information remains available for retrieval.',
+  },
+  {
+    num: '04',
+    title: 'Application Engineering & Integration',
+    description:
+      'The retrieval pipeline connects with the selected language model and application interfaces. Integration testing checks whether the resulting workflow functions within existing systems.',
+  },
+  {
+    num: '05',
+    title: 'Evaluation & Acceptance Testing',
+    description:
+      'Representative questions test retrieval behavior against agreed criteria. Access-control scenarios receive separate testing before stakeholders review the acceptance findings.',
+  },
+  {
+    num: '06',
+    title: 'Production Deployment & Handover',
+    description:
+      'The approved application moves into its production environment. Handover documentation establishes monitoring responsibilities and the support arrangements included in the engagement.',
+  },
+];
+
+const TECH_TABS = [
+  {
+    id: 'llms-embeddings',
+    label: 'LLMs & Embedding Models',
+    logos: [
+      { name: 'OpenAI', file: 'openai.svg' },
+      { name: 'Anthropic Claude', file: 'anthropic.svg' },
+      { name: 'Google Gemini', file: 'gemini.svg' },
+      { name: 'Hugging Face', file: 'huggingface.svg' },
+    ],
+  },
+  {
+    id: 'rag-frameworks',
+    label: 'RAG Frameworks',
+    logos: [
+      { name: 'LangChain', file: 'langchain.svg' },
+      { name: 'LlamaIndex', file: 'llamaindex.svg' },
+    ],
+  },
+  {
+    id: 'vector-search',
+    label: 'Vector & Search Systems',
+    logos: [
+      { name: 'Pinecone', file: 'pinecone.svg' },
+      { name: 'Weaviate', file: 'weaviate.svg' },
+      { name: 'Milvus', file: 'milvus.svg' },
+      { name: 'FAISS', file: 'faiss.svg' },
+      { name: 'ChromaDB', file: 'chromadb.svg' },
+      { name: 'Elasticsearch', file: 'elasticsearch.svg' },
+    ],
+  },
+  {
+    id: 'backend-integration',
+    label: 'Backend & Integration',
+    logos: [
+      { name: 'Python', file: 'python.svg' },
+      { name: 'FastAPI', file: 'fastapi.svg' },
+      { name: 'Node.js', file: 'nodejs.svg' },
+      { name: 'REST APIs', file: 'rest-api.svg' },
+    ],
+  },
+  {
+    id: 'cloud-deployment',
+    label: 'Cloud & Deployment',
+    logos: [
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'Azure', file: 'azure.webp' },
+      { name: 'Google Cloud', file: 'google-cloud.webp' },
+      { name: 'Docker', file: 'docker.svg' },
+      { name: 'Kubernetes', file: 'kubernetes.svg' },
+    ],
+  },
+];
+
+const EVALUATION_TABLE = [
+  {
+    challenge: 'Missing relevant documents',
+    response: 'Review indexing and retrieval',
+  },
+  {
+    challenge: 'Incorrect source citations',
+    response: 'Verify answer-evidence alignment',
+  },
+  {
+    challenge: 'Unauthorized information access',
+    response: 'Enforce retrieval-time permissions',
+  },
+  {
+    challenge: 'Outdated source information',
+    response: 'Validate synchronization and indexing',
+  },
+  {
+    challenge: 'Unsupported AI responses',
+    response: 'Test grounding and fallbacks',
+  },
+  {
+    challenge: 'Prompt injection attempts',
+    response: 'Test injection defenses',
+  },
+  {
+    challenge: 'High response latency',
+    response: 'Profile retrieval and inference',
+  },
+];
+
+const ENGAGEMENT_OPTIONS = [
+  {
+    icon: '/icons/services/ai-data.webp',
+    title: 'RAG Consulting & Proof of Concept',
+    description:
+      'Test retrieval feasibility against representative business questions before committing to full development. The assessment identifies technical dependencies and establishes an initial implementation direction.',
+    linkPhrase: 'committing to full development',
+    linkHref: '/blog/ai-mvp-vs-full-ai-product-guide',
+    cta: 'Start a RAG PoC',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/digital-engineering.webp',
+    title: 'End-to-End RAG Application Development',
+    description:
+      'Commission the complete application build, including retrieval engineering and enterprise integration. Quality testing precedes deployment, with handover responsibilities established during project planning.',
+    cta: 'Plan Full RAG Build',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/stage-03.webp',
+    title: 'RAG System Modernization & Optimization',
+    description:
+      'Address existing retrieval bottlenecks or indexing limitations. Engineering reviews identify improvements to search relevance and infrastructure performance based on observed system behavior.',
+    cta: 'Optimize Your RAG System',
+    href: '#get-in-touch',
+  },
+];
+
+const AWARDS = [
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ml-richmond-hill-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    image: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ai-richmond-hill-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    image: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+];
+
+const WHY_CHOOSE = [
+  {
+    title: 'Product Engineering Under One Team',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Product strategy and software engineering remain connected throughout delivery. The same engagement brings together application development and QA responsibilities.',
+    linkPhrase: 'Product strategy',
+    href: '/product-strategy-consulting',
+  },
+  {
+    title: 'Technical Decisions Before Development',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Discovery examines available data and existing infrastructure before architecture decisions become development commitments. Early technical findings help identify avoidable dependencies.',
+  },
+  {
+    title: 'Experience Building Retrieval-Enabled AI Systems',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Hands-on engineering experience covers RAG pipelines and language model integration. The team also evaluates retrieval quality and implements document-level access controls.',
+  },
+  {
+    title: 'Clear Delivery Ownership & Communication',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Project documentation identifies responsible teams and approval points. Regular reviews give stakeholders visibility into progress and unresolved technical issues.',
+  },
+  {
+    title: 'Support Beyond Initial Deployment',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Production deployment includes an agreed handover and support scope. Further enhancements can address changing operational needs after release.',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What are RAG development services?',
+    a: 'RAG development services involve building AI applications that retrieve information from external knowledge sources before generating responses. Engineering covers source ingestion and retrieval pipelines, along with model integration and evaluation. Businesses use RAG when applications need access to proprietary or frequently updated information.',
+  },
+  {
+    q: '2. How much does custom RAG development cost?',
+    a: 'Development costs depend on the complexity of the knowledge sources and the retrieval architecture. Enterprise integration and access requirements also affect engineering effort. A limited proof of concept generally requires less investment than a multi-department application. Recurring costs may include model inference and knowledge index maintenance. Inceptives Digital provides estimates after reviewing the project scope.',
+  },
+  {
+    q: '3. How long does RAG application development take?',
+    a: 'The timeline depends on data readiness and the extent of system integration. Applications using prepared document collections may require less development than platforms connecting several restricted information sources. Implementation milestones follow the technical assessment and agreed scope.',
+  },
+  {
+    q: '4. What is the difference between RAG and fine-tuning?',
+    a: "RAG retrieves external information when an application receives a query. Fine-tuning modifies a model's behavior through additional training. RAG suits changing business information, while fine-tuning can improve specialized output patterns. A combined approach may be appropriate when both needs exist.",
+  },
+  {
+    q: '5. Can RAG integrate with existing enterprise software?',
+    a: "Yes. RAG applications can connect with CRMs and ERPs, along with document repositories that provide compatible access interfaces. Integration involves retrieving authorized information without disrupting the application's existing workflows. The required connectors depend on the source systems.",
+  },
+  {
+    q: '6. How do you protect sensitive information in enterprise RAG applications?',
+    a: "Document-level authorization determines which source material a user can retrieve. The retrieval pipeline must enforce those permissions before supplying information to the model. Additional safeguards address prompt injection and unauthorized data exposure. Controls depend on the organization's security requirements.",
+  },
+  {
+    q: '7. Does RAG eliminate hallucinations?',
+    a: 'No. RAG supplies external evidence that can improve answer grounding, but it cannot guarantee factual correctness. Retrieval may miss relevant information, or the language model may misinterpret available evidence. Testing should assess both retrieval quality and answer support.',
+  },
+  {
+    q: '8. Which technologies support RAG development?',
+    a: 'RAG systems can use frameworks such as LangChain or LlamaIndex. Vector search options include Pinecone and Weaviate, as well as PostgreSQL with pgvector. Technology selection depends on the retrieval requirements and existing infrastructure. The appropriate stack is determined during technical planning.',
+  },
+  {
+    q: '9. Can an existing AI chatbot be upgraded with RAG?',
+    a: 'Yes, if its architecture supports external knowledge retrieval. An upgrade typically requires source connectors and a retrieval pipeline. Existing authentication controls may also need changes to ensure users access only authorized information.',
+  },
+  {
+    q: '10. What maintenance does an enterprise RAG system require?',
+    a: "Knowledge indexes need updates when source information changes. Production monitoring can identify retrieval failures and performance degradation. Maintenance responsibilities depend on the application's usage and the support arrangement agreed upon during development.",
+  },
+];
+
+const ragSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'RAG Development Services | Inceptives Digital',
+  description:
+    'Build AI applications grounded in your enterprise knowledge. Explore custom RAG development services, retrieval pipelines, secure integrations, and optimization.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/rag-development-services',
+};
+---
+
+<BaseLayout
+  title="RAG Development Services | Inceptives Digital"
+  description="Build AI applications grounded in your enterprise knowledge. Explore custom RAG development services, retrieval pipelines, secure integrations, and optimization."
+  path="/artificial-intelligence/rag-development-services"
+  lcpImage="/images/ai/hero-bg.webp"
+  schema={ragSchema}
+>
+  <!-- 1. Centered Hero Banner (Exact ArtificialIntelligencePage Video + White Bottom Shadow) -->
+  <section class="relative flex min-h-[600px] lg:min-h-[690px] items-center justify-center overflow-hidden bg-[#16191f] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/ai/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="700"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/ai/hero-bg.mp4"
+        posterSrc="/images/ai/hero-bg.webp"
+        alt="RAG Development Services background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-black/55" aria-hidden="true" />
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[280px] lg:h-[340px]"
+        style="background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 38%, rgba(255,255,255,0.52) 70%, rgba(255,255,255,0.82) 100%);"
+        aria-hidden="true"
+      />
+    </div>
+    <div class="site-container relative z-10 pt-16 pb-40 lg:pt-20 lg:pb-52 text-center">
+      <div class="mx-auto max-w-[1160px]">
+        <h1 class="text-[36px] sm:text-[50px] lg:text-[64px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          RAG Development <span class="hero-accent-gradient">Services</span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-[1000px] text-[16px] lg:text-[18px] leading-[1.55] text-white/90">
+          Your business information changes, but{' '}
+          <a
+            href="/artificial-intelligence/generative-ai-development-company"
+            class="underline underline-offset-4 hover:text-white transition-colors"
+          >
+            language models
+          </a>{' '}
+          have no automatic access to it. Inceptives Digital provides custom RAG development
+          services that connect LLMs with enterprise documents and existing software. From
+          retrieval pipelines to production integration, the engineering focuses on getting relevant
+          source information into each response while respecting access permissions.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+          >
+            Explore Our RAG Solutions
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Overlapping Pure White Split Intro Card -->
+  <section class="bg-white pb-16 lg:pb-20">
+    <div class="site-container">
+      <div class="relative z-20 -mt-28 lg:-mt-40 grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center rounded-[28px] bg-white p-8 sm:p-12 lg:p-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">Make Enterprise Knowledge Accessible and Verifiable</h2>
+          <p class="figma-subtitle mt-5 max-w-[560px]">
+            Language models alone cannot reliably answer questions about proprietary or frequently
+            changing business information. Retrieval-augmented generation connects AI responses
+            with relevant organizational knowledge, allowing users to access contextual answers
+            supported by identifiable sources and existing information permissions.
+          </p>
+          <div class="mt-8">
+            <a
+              href="/about-us"
+              class="inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+            >
+              Discover Inceptives Digital
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-[22px] bg-[#16191f] aspect-[16/10] w-full">
+            <img
+              src="/images/ai/ambition-split.webp"
+              alt="Making enterprise knowledge accessible and verifiable with RAG architecture"
+              width="760"
+              height="475"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Our Retrieval-Augmented Generation Development Services (8 White Inset-Photo Lifecycle Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-14">
+        <h2 class="figma-h2">Our Retrieval-Augmented Generation Development Services</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Reliable RAG applications depend on how business information enters the retrieval system
+          and reaches the language model. Inceptives Digital handles the engineering behind that
+          connection, from source preparation through deployment and subsequent optimization.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {RAG_SERVICES.map((svc) => (
+          <article class="flex flex-col overflow-hidden rounded-[22px] border border-black/10 bg-white p-4 transition-shadow duration-300 hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)]">
+            <div class="overflow-hidden rounded-[16px] bg-[#16191f] aspect-[16/10] w-full">
+              <img
+                src={svc.image}
+                alt={svc.title}
+                width="480"
+                height="300"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-4 pt-6">
+              <div>
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{svc.description}</p>
+              </div>
+              <a
+                href={svc.href || '#get-in-touch'}
+                class="mt-7 inline-flex items-center gap-2 text-[15px] font-medium text-black hover:text-[#0047cc] transition-colors"
+              >
+                <span>{svc.linkText || 'Explore Service'}</span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path
+                    d="M2 12L12 2M12 2H4M12 2V10"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. RAG-Powered Applications Built Around Your Business Knowledge (7 Continue Exploring White Cards) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-16">
+        <h2 class="figma-h2">RAG-Powered Applications Built Around Your Business Knowledge</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Organizational knowledge becomes more useful when employees and customers can access it
+          within the software they already use. RAG application development services make that
+          possible through applications designed for specific information needs.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6">
+        {RAG_APPLICATIONS.map((card) => (
+          <article class="flex w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex-col justify-between rounded-[22px] border border-black/15 bg-white p-7 xl:p-8 transition-shadow duration-300 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)]">
+            <div>
+              <img
+                src={card.icon}
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+                class="h-[46px] w-[46px] object-contain"
+              />
+              <h3 class="mt-6 figma-card-h3">{card.title}</h3>
+              <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{card.description}</p>
+            </div>
+            <a
+              href={card.href || '#get-in-touch'}
+              class="mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-black hover:text-[#0047cc] transition-colors"
+            >
+              <span>{card.linkText || 'Explore More'}</span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path
+                  d="M2 12L12 2M12 2H4M12 2V10"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. When Should Your Business Choose RAG Over Other AI Approaches? (Theme Blue Comparison Table) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1040px]">
+        <div class="mb-10 lg:mb-12">
+          <h2 class="figma-h2">When Should Your Business Choose RAG Over Other AI Approaches?</h2>
+          <p class="figma-subtitle mt-4 max-w-[820px]">
+            RAG makes sense when AI responses depend on information outside the language model,
+            especially when that information changes frequently. Simpler approaches may be
+            sufficient for applications with limited or highly structured data.
+          </p>
+        </div>
+
+        <div class="overflow-hidden rounded-[12px] border border-black/[0.08] bg-white">
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[600px] border-collapse text-left">
+              <thead>
+                <tr class="bg-[#141e27] text-white/80">
+                  <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[42%]">
+                    Business Requirement
+                  </th>
+                  <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em]">
+                    Approach to Evaluate
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-black/[0.08]">
+                {APPROACH_COMPARISON.map((row) => (
+                  <tr class={row.highlight ? 'bg-[#f0f5ff]/70' : 'bg-white'}>
+                    <td class="px-6 sm:px-8 py-6 text-[16px] font-bold text-[#111318]">
+                      {row.requirement}
+                    </td>
+                    <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                      {row.highlight ? (
+                        <span class="font-semibold text-[#0047cc]">{row.approach}</span>
+                      ) : (
+                        row.approach
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Choosing the Right RAG Architecture for Your Data and Queries (Homepage Industry Accordion) -->
+  <HomeIndustryAccordion
+    accordionId="rag-architectures-accordion"
+    heading="Choosing the Right RAG Architecture for Your Data and Queries"
+    subtitle="Retrieval architecture should follow the questions users ask and the information needed to answer them. A more elaborate system adds little value if conventional retrieval already produces sufficient evidence."
+    industries={RAG_ARCHITECTURES}
+  />
+
+  <!-- 7. How RAG Development Supports Industry-Specific Knowledge Workflows (Homepage Industry Accordion) -->
+  <HomeIndustryAccordion
+    accordionId="rag-industries-accordion"
+    heading="How RAG Development Supports Industry-Specific Knowledge Workflows"
+    subtitle="Different sectors apply retrieval-augmented generation to specialized records, policies, and operational documents under distinct compliance and accuracy requirements."
+    industries={INDUSTRY_WORKFLOWS}
+  />
+
+  <!-- 8. AI Engineering in Practice Across Different Platforms (Homepage Case Studies — 4 Homepage Logos) -->
+  <HomeCaseStudies
+    heading="AI Engineering in Practice Across Different Platforms"
+    subtitle="Our AI engineering portfolio includes applications involving language models and document processing."
+    ctaLabel="See All Studies"
+  />
+
+  <!-- 9. What Clients Say About Working With Inceptives Digital (About-Us Testimonials) -->
+  <AboutTestimonials
+    heading="What Clients Say About Working With Inceptives Digital"
+    subtitle="Client feedback provides insight into the development experience and collaboration behind completed software projects."
+    padTop={true}
+  />
+
+  <!-- 10. How We Take RAG Development From Data Assessment to Production (Masked Giant 01-06 Reveal) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[660px]">
+            How We Take RAG Development From Data Assessment to Production
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            Every RAG project begins with a
+            <a href="/blog/questions-to-ask-before-starting-an-ai-project" class="font-semibold text-[#0047cc] underline underline-offset-4">defined retrieval problem</a>.
+            Development progresses through technical checkpoints that establish whether the application meets its intended requirements before moving into production.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+        {DELIVERY_PROCESS.map((step) => {
+          const phrase = step.linkPhrase;
+          const at = phrase ? step.description.indexOf(phrase) : -1;
+          return (
+            <div class="group flex flex-col items-start justify-start text-left cursor-pointer select-none">
+              <div class="h-[72px] sm:h-[92px] lg:h-[104px] overflow-hidden flex items-end">
+                <span class="block text-[64px] sm:text-[88px] lg:text-[104px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0047cc]">
+                  {step.num}
+                </span>
+              </div>
+              <h3 class="mt-4 text-[18px] lg:text-[20px] font-bold leading-[1.3] text-[#14171f]">
+                {step.title}
+              </h3>
+              <p class="mt-2.5 text-[15px] leading-[1.6] text-[#454a54] text-left">
+                {at < 0 ? step.description : (
+                  <>
+                    {step.description.slice(0, at)}
+                    <a href={step.href} class="font-semibold text-[#0047cc] underline underline-offset-4">{phrase}</a>
+                    {step.description.slice(at + phrase.length)}
+                  </>
+                )}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Technologies Behind Our RAG Development Services (Homepage Tech Stack Tabs) -->
+  <HomePlatformsTabs
+    heading="Technologies Behind Our RAG Development Services"
+    subtitle="Retrieval architecture depends on the information sources, model requirements, and infrastructure already in place. Our developers select technologies that support the intended retrieval workflow and fit your existing systems."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+
+  <!-- 12. How We Evaluate RAG Accuracy and Protect Enterprise Knowledge (Theme Blue Table + Metric Callout) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1040px]">
+        <div class="mb-10 lg:mb-12">
+          <h2 class="figma-h2">How We Evaluate RAG Accuracy and Protect Enterprise Knowledge</h2>
+          <p class="figma-subtitle mt-4 max-w-[820px]">
+            A RAG system may retrieve the correct document and still produce an unsupported answer.
+            Security failures introduce another risk when retrieval crosses information access
+            boundaries. Each problem requires its own tests.
+          </p>
+        </div>
+
+        <div class="overflow-hidden rounded-[12px] border border-black/[0.08] bg-white">
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[600px] border-collapse text-left">
+              <thead>
+                <tr class="bg-[#141e27] text-white/80">
+                  <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[44%]">
+                    Production Challenge
+                  </th>
+                  <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em]">
+                    Engineering Response
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-black/[0.08]">
+                {EVALUATION_TABLE.map((row) => (
+                  <tr class="bg-white">
+                    <td class="px-6 sm:px-8 py-6 text-[16px] font-bold text-[#111318]">
+                      {row.challenge}
+                    </td>
+                    <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                      {row.response}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mt-8 rounded-[16px] border border-[#0047cc]/15 bg-white p-6 sm:p-8">
+          <p class="text-[12px] font-bold uppercase tracking-[0.08em] text-[#0047cc]">
+            Measuring RAG Performance Against Real Business Questions
+          </p>
+          <p class="mt-3 text-[15.5px] leading-[1.65] text-[#3a404b]">
+            Recall@K and Precision@K help assess whether retrieval returns relevant evidence.
+            Answer grounding requires a separate check against the retrieved passages. Acceptance
+            criteria depend on how the application will be used and the consequences of an
+            incorrect response.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. RAG Development Engagement Options for Different Project Stages (Exact Homepage HomeServicesSlider 5-Sided Chamfered Slider) -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden" data-reveal>
+    <div class="site-container">
+      <div class="mb-12 lg:mb-14">
+        <h2 class="figma-h2 max-w-[1180px]">
+          RAG Development Engagement Options for Different Project Stages
+        </h2>
+        <p class="figma-subtitle mt-4 max-w-[960px]">
+          A company assessing its first retrieval use case needs a different engagement from one
+          improving an existing RAG system. Inceptives Digital supports both situations through
+          defined engineering services.
+        </p>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="rag-engagement-slider" loop={false} align="start">
+          {ENGAGEMENT_OPTIONS.map((item) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={item.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{item.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {item.linkPhrase && item.description.includes(item.linkPhrase) ? (
+                      <>
+                        {item.description.slice(0, item.description.indexOf(item.linkPhrase))}
+                        <a href={item.linkHref} class="font-semibold text-[#0047cc] underline underline-offset-4">{item.linkPhrase}</a>
+                        {item.description.slice(item.description.indexOf(item.linkPhrase) + item.linkPhrase.length)}
+                      </>
+                    ) : (
+                      item.description
+                    )}
+                  </p>
+                </div>
+
+                <a
+                  href={item.href}
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{item.cta}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="rag-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="rag-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Previous engagement option"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="rag-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="rag-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Next engagement option"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Recognition & Awards Strip (5 Official 2026 PNG Badges — No Card Bg, No Text Below) -->
+  <section class="bg-[#f4f5f6] py-16 lg:py-20" data-reveal>
+    <div class="site-container">
+      <div class="text-center mb-10">
+        <h2 class="figma-h2">
+          Pushing Boundaries.
+          <br />
+          Earning Distinction.
+        </h2>
+      </div>
+
+      <EmblaSlider id="rag-awards-slider" loop={false} align="start">
+        {AWARDS.map((award) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] min-w-0 px-3 flex items-center justify-center py-2">
+            <img
+              src={award.image}
+              alt={award.name}
+              title={award.name}
+              width="170"
+              height="170"
+              loading="lazy"
+              decoding="async"
+              class="h-[130px] sm:h-[148px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 15. Why Choose Inceptives Digital for RAG Development? (Dark Photo Bento Grid — 2+3 Layout) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">Why Choose Inceptives Digital for RAG Development?</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          We combine AI application engineering with experience delivering{' '}
+          <a
+            href="/services/custom-software-development"
+            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            custom software products
+          </a>
+          . Clients work with a multidisciplinary engineering team that evaluates technical
+          feasibility before committing to implementation.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        {WHY_CHOOSE.map((card, idx) => {
+          const phrase = card.linkPhrase;
+          const at = phrase ? card.description.indexOf(phrase) : -1;
+          return (
+          <article
+            class:list={[
+              'group relative flex min-h-[340px] lg:min-h-[380px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-6 xl:p-7 text-white',
+              idx === 0 && 'md:col-span-7',
+              idx === 1 && 'md:col-span-5',
+              idx > 1 && 'md:col-span-4',
+            ]}
+          >
+            <img
+              src={card.image}
+              alt={card.title}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <h3 class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">
+                {card.title}
+              </h3>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">
+                {at < 0 ? card.description : (
+                  <>
+                    {card.description.slice(0, at)}
+                    <a href={card.href} class="font-semibold text-white underline underline-offset-4">{phrase}</a>
+                    {card.description.slice(at + phrase.length)}
+                  </>
+                )}
+              </p>
+            </div>
+          </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. Frequently Asked Questions (Smooth Exclusive Accordion — Blue Icons) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2 text-center mb-12 lg:mb-14">Frequently Asked Questions</h2>
+
+        <div class="divide-y divide-[#dfe2e6] border-y border-[#dfe2e6]" data-faq-group>
+          {FAQS.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-icon shrink-0 text-[#0047cc] transition-transform duration-300" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a pb-6 pr-8">{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-q {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14171f;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #454a54;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

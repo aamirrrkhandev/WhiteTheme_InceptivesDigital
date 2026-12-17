@@ -1,0 +1,1298 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+import CostTierAccordion from '@components/sections/CostTierAccordion.astro';
+
+const REAL_ESTATE_SERVICES = [
+  {
+    title: 'Custom Real Estate AI Software Development',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Develop AI functionality within new or existing property applications. Engineering covers application architecture and backend implementation, with features built around the intended users and approved technical requirements.',
+  },
+  {
+    title: 'AI Model Development & Fine-Tuning',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Develop and adapt AI models for defined real estate use cases. Work includes dataset preparation and model evaluation, with the selected approach determined by the available information and required performance.',
+  },
+  {
+    title: 'Real Estate AI Agent Development',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Engineer AI agents that interact with authorized property systems. Our AI agent development services establish the tools available to each agent and the conditions under which actions require human approval.',
+    linkPhrase: 'AI agent development services',
+    href: '/artificial-intelligence/ai-agent-development',
+  },
+  {
+    title: 'Real Estate Document AI Development',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Build document-processing capabilities using OCR and language models. Engineering draws on NLP development services for information extraction and validation, with outputs prepared for use within the relevant application.',
+    linkPhrase: 'NLP development services',
+    href: '/artificial-intelligence/nlp-development-services',
+  },
+  {
+    title: 'Predictive Modeling & Machine Learning',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Develop predictive models using suitable property or transaction records. Machine learning development includes performance evaluation against the intended business use before models enter production.',
+    linkPhrase: 'Machine learning development',
+    href: '/artificial-intelligence/machine-learning-development-services',
+  },
+  {
+    title: 'AI Chatbot & Conversational AI Development',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Implement conversational AI functionality within property applications. Development covers approved knowledge retrieval and conversation handling, with escalation paths established for requests requiring staff involvement.',
+  },
+  {
+    title: 'Real Estate AI Integration Services',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Connect custom AI functionality with supported business systems through APIs and authorized data exchange. Engineering addresses the interfaces required while preserving existing application permissions.',
+  },
+  {
+    title: 'AI Modernization for Property Software',
+    description:
+      'Extend established property applications with new AI capabilities. Modernization focuses on the components requiring modification, avoiding unnecessary replacement of functional systems.',
+    featured: true,
+    href: '#get-in-touch',
+  },
+];
+
+const PROPERTY_SOLUTIONS = [
+  {
+    title: 'Intelligent Property Search Platforms',
+    icon: '/icons/industries/journey-01.svg',
+    description:
+      'Buyers can describe their preferred properties using natural language rather than relying entirely on preset filters. The application retrieves relevant listings and lets users refine results according to their requirements.',
+  },
+  {
+    title: 'AI Property Valuation Applications',
+    icon: '/icons/industries/journey-02.svg',
+    description:
+      'Property professionals can review model-generated valuations within a dedicated application. Supporting market information remains accessible, allowing users to examine the estimate before relying on it.',
+  },
+  {
+    title: 'Real Estate Lead Management Systems',
+    icon: '/icons/industries/journey-03.svg',
+    description:
+      'Incoming property inquiries enter a structured sales workflow. AI-assisted prioritization helps agents determine which records may need attention, while the existing CRM retains the customer history.',
+  },
+  {
+    title: 'AI Property Management Platforms',
+    icon: '/icons/industries/journey-04.svg',
+    description:
+      'Tenant requests can be organized within a connected management application. AI-assisted classification directs routine issues to the appropriate team, leaving exceptional cases available for property manager review.',
+  },
+  {
+    title: 'Lease & Contract Intelligence Systems',
+    icon: '/icons/industries/journey-05.svg',
+    description:
+      'Lease information becomes accessible through a structured review interface. Staff can inspect extracted terms against the original agreement before accepting changes to the authoritative record.',
+  },
+  {
+    title: 'AI Real Estate Assistant Applications',
+    icon: '/icons/industries/journey-06.svg',
+    description:
+      'Prospective buyers or tenants can request property information through a conversational interface. These applications may use AI chatbot development to retrieve approved listing details and support viewing inquiries where scheduling integration is available.',
+    linkPhrase: 'AI chatbot development',
+    href: '/artificial-intelligence/ai-chatbot-development-services',
+  },
+  {
+    title: 'Property Investment Analytics Platforms',
+    icon: '/icons/industries/journey-01.svg',
+    description:
+      'Investment teams can review portfolio information alongside model-generated forecasts. Dashboards distinguish recorded performance from estimates, allowing decision-makers to examine how projections relate to available market information.',
+  },
+];
+
+const INTEGRATION_LAYERS = [
+  {
+    num: '01',
+    line1: 'MLS & IDX',
+    line2: 'Data Integration',
+    title: 'MLS & IDX Data Integration',
+    description:
+      "MLS data access depends on the relevant provider's licensing conditions. Once authorization is established, the application can retrieve permitted listing information through available interfaces. Synchronization follows the source system's requirements.",
+  },
+  {
+    num: '02',
+    line1: 'Real Estate',
+    line2: 'CRM Integration',
+    title: 'Real Estate CRM Integration',
+    description:
+      'Property inquiries and customer interactions often remain inside existing CRM platforms. Supported integrations allow AI features to access relevant records without requiring teams to maintain another customer database.',
+  },
+  {
+    num: '03',
+    line1: 'Property Management',
+    line2: 'Software Integration',
+    title: 'Property Management Software Integration',
+    description:
+      "Tenant records may need to remain in the current management system. An integration can provide AI functionality with approved access while preserving the software's existing permissions and update procedures.",
+  },
+  {
+    num: '04',
+    line1: 'Mapping & Property',
+    line2: 'Data Integration',
+    title: 'Mapping & Property Data Integration',
+    description:
+      'Location-based property applications depend on suitable geographic information. Mapping services can support search and spatial analysis when the required data is available through compatible sources.',
+  },
+];
+
+const COMPARISON_ROWS = [
+  {
+    requirement: 'Property Workflows',
+    existing: 'Vendor-defined functionality',
+    custom: 'Business-specific workflows',
+  },
+  {
+    requirement: 'Listing Integrations',
+    existing: 'Supported connectors',
+    custom: 'Custom connections where permitted',
+  },
+  {
+    requirement: 'AI Functionality',
+    existing: 'Available product features',
+    custom: 'Application-specific capabilities',
+  },
+  {
+    requirement: 'Data Access',
+    existing: 'Vendor-supported controls',
+    custom: 'Controls based on architecture',
+  },
+  {
+    requirement: 'Investment',
+    existing: 'Licensing and configuration',
+    custom: 'Development and operating costs',
+  },
+];
+
+const EVALUATION_ROWS = [
+  {
+    capability: 'Property Search & Matching',
+    focus: 'Search relevance',
+    tests: 'Listing matches, filter accuracy, unavailable properties',
+  },
+  {
+    capability: 'Property Valuation',
+    focus: 'Estimate reliability',
+    tests: 'Prediction errors, comparable sales, regional coverage',
+  },
+  {
+    capability: 'Real Estate Lead Scoring',
+    focus: 'Prediction quality',
+    tests: 'Calibration, data quality, potential discriminatory outcomes',
+  },
+  {
+    capability: 'Lease Document Intelligence',
+    focus: 'Extraction accuracy',
+    tests: 'Required terms, missing information, document variations',
+  },
+  {
+    capability: 'AI Property Assistants',
+    focus: 'Response reliability',
+    tests: 'Listing-based answers, unsupported claims, escalation',
+  },
+  {
+    capability: 'Property Market Analytics',
+    focus: 'Forecast performance',
+    tests: 'Historical comparisons, prediction errors, market changes',
+  },
+];
+
+const DELIVERY_PROCESS = [
+  {
+    num: '01',
+    title: 'Defining the Real Estate AI Use Case',
+    description:
+      'The initial assessment examines what the application must accomplish. Existing software capabilities and AI readiness help establish whether the requirement calls for custom development. The findings inform the proposed scope.',
+    linkPhrase: 'AI readiness',
+    href: '/blog/your-business-ready-for-ai-guide',
+  },
+  {
+    num: '02',
+    title: 'Property Data Readiness & MLS Access',
+    description:
+      'Available property information determines which technical approaches are feasible. Engineers review source quality before finalizing the architecture. MLS permissions can also influence integration choices.',
+  },
+  {
+    num: '03',
+    title: 'AI Model Development & Performance Testing',
+    description:
+      'Model development follows the approved application requirements. Representative property records provide a basis for measuring performance. An AI MVP development approach can establish feasibility before full implementation when initial performance remains uncertain.',
+    linkPhrase: 'AI MVP development approach',
+    href: '/blog/ai-mvp-development-guide',
+  },
+  {
+    num: '04',
+    title: 'Connecting AI With the Property Application',
+    description:
+      'The AI capability becomes part of the working application. Development covers the necessary user interface and supporting backend functionality. Existing property systems connect through approved interfaces.',
+  },
+  {
+    num: '05',
+    title: 'Real Estate Workflow Acceptance Testing',
+    description:
+      'Business users examine the application against agreed requirements. Technical testing addresses model behavior and connected workflows. Identified issues return for correction before release approval.',
+  },
+  {
+    num: '06',
+    title: 'Production Deployment & Support Handover',
+    description:
+      'Production deployment follows the necessary approvals. Monitoring responsibilities are established during handover, alongside the support activities agreed for the project.',
+  },
+];
+
+const TECH_TABS = [
+  {
+    id: 'ai-ml',
+    label: 'AI & Machine Learning',
+    logos: [
+      { name: 'Python', file: 'python.svg' },
+      { name: 'PyTorch', file: 'pytorch.svg' },
+      { name: 'TensorFlow', file: 'tensorflow.svg' },
+      { name: 'Scikit-learn', file: 'scikit-learn.svg' },
+      { name: 'MLflow', file: 'mlflow.svg' },
+    ],
+  },
+  {
+    id: 'property-search',
+    label: 'Property Search & Matching',
+    logos: [
+      { name: 'Pinecone', file: 'pinecone.svg' },
+      { name: 'Weaviate', file: 'weaviate.svg' },
+      { name: 'Elasticsearch', file: 'elasticsearch.svg' },
+      { name: 'FAISS', file: 'faiss.svg' },
+    ],
+  },
+  {
+    id: 'doc-intelligence',
+    label: 'Document Intelligence',
+    logos: [
+      { name: 'AWS Textract', file: 'aws-textract.svg' },
+      { name: 'spaCy', file: 'spacy.svg' },
+      { name: 'OCR', file: 'ocr.svg' },
+      { name: 'NLP', file: 'nlp.svg' },
+    ],
+  },
+  {
+    id: 'property-data',
+    label: 'Property Data Integration',
+    logos: [
+      { name: 'REST APIs', file: 'rest-api.svg' },
+      { name: 'Webhooks', file: 'webhooks.svg' },
+      { name: 'RESO & MLS APIs', file: 'crm-erp.svg' },
+      { name: 'Custom Adapters', file: 'custom-adapters.svg' },
+    ],
+  },
+  {
+    id: 'app-engineering',
+    label: 'Application Engineering',
+    logos: [
+      { name: 'React', file: 'react.svg' },
+      { name: 'Next.js', file: 'nextjs.svg' },
+      { name: 'Node.js', file: 'nodejs.svg' },
+      { name: 'React Native', file: 'react-native.svg' },
+    ],
+  },
+  {
+    id: 'data-infra',
+    label: 'Data & Infrastructure',
+    logos: [
+      { name: 'PostgreSQL', file: 'postgresql.svg' },
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'Grafana', file: 'grafana.svg' },
+      { name: 'Docker', file: 'docker.svg' },
+    ],
+  },
+];
+
+const COST_TIERS = [
+  {
+    num: '01',
+    title: 'Real Estate AI Proof of Concept',
+    cost: '$15,000-$35,000',
+    bestFor:
+      'Businesses validating a specific AI capability before committing to full application development.',
+    summary:
+      'A focused proof of concept tests whether the proposed approach can perform against representative property data. Development remains limited to the agreed use case, with findings informing the next investment decision.',
+    deliverables: [
+      'One AI capability prototype',
+      'Initial property data preparation',
+      'Model integration and evaluation',
+      'Technical feasibility findings',
+    ],
+    cta: 'Discuss Real Estate PoC',
+  },
+  {
+    num: '02',
+    title: 'Custom Real Estate AI Application',
+    cost: '$45,000-$110,000',
+    bestFor:
+      'Brokerages or PropTech companies commissioning a production-focused AI application.',
+    summary:
+      'Development covers a defined AI capability within a working software product. The scope may include property search functionality or a valuation application, with one supported integration where required.',
+    deliverables: [
+      'Custom application interface and backend',
+      'AI model development or integration',
+      'One scoped property software connection',
+      'Access controls and functional testing',
+      'Production deployment',
+    ],
+    cta: 'Get an Estimate',
+  },
+  {
+    num: '03',
+    title: 'Advanced Real Estate AI Platform',
+    cost: '$130,000-$300,000+',
+    bestFor:
+      'Businesses developing connected AI functionality across multiple property operations.',
+    summary:
+      'Larger platforms may require several AI models operating within the same application. More extensive MLS connectivity can increase the engineering effort. Each capability also requires evaluation appropriate to its intended use.',
+    deliverables: [
+      'Multiple AI-enabled property workflows',
+      'Advanced property data processing',
+      'Multi-system integration architecture',
+      'Model evaluation and monitoring',
+      'Production deployment and technical handover',
+    ],
+    cta: 'Discuss Platform Scope',
+  },
+];
+
+const ENGAGEMENT_MODELS = [
+  {
+    icon: '/icons/services/ai-data.webp',
+    title: 'Fixed-Scope Real Estate AI Development',
+    description:
+      'Commission a project with agreed functionality and acceptance criteria. The development scope establishes deliverables before engineering begins. This arrangement suits applications with defined requirements.',
+    cta: 'Discuss Fixed Scope',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/digital-engineering.webp',
+    title: 'Dedicated AI Engineering Team',
+    description:
+      'Extend an existing product team with engineers assigned to continued development. The client retains product direction while dedicated resources work within the agreed responsibilities.',
+    cta: 'Build Dedicated Team',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/stage-03.webp',
+    title: 'Discovery-Led Development Engagement',
+    description:
+      'Begin with technical discovery when property data access or implementation feasibility remains uncertain. The assessment establishes a proposed architecture before the larger development commitment.',
+    cta: 'Start Discovery',
+    href: '#get-in-touch',
+  },
+];
+
+const WHY_CHOOSE = [
+  {
+    title: 'Experience Building Connected Applications',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      "The company's portfolio includes multi-interface marketplace software. These projects provide experience with applications in which different user roles depend on shared operational information.",
+  },
+  {
+    title: 'Technical Decisions Based on Feasibility',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Data availability can determine whether a proposed feature is practical. The engineering assessment examines those conditions before the implementation scope is finalized.',
+  },
+  {
+    title: 'Application Engineering Beyond AI Models',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      "An AI feature often requires supporting backend development. The company's broader AI app development capabilities can address those dependencies within the agreed project scope.",
+  },
+  {
+    title: 'Model Evaluation Before Production',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Initial model performance is assessed against representative data. Stakeholders review the evaluation findings before the application advances toward release.',
+  },
+  {
+    title: 'Defined Delivery & Ongoing Support',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Project milestones establish the basis for acceptance reviews. Maintenance follows the support agreement, with responsibilities defined before handover.',
+  },
+];
+
+const AWARDS = [
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    image: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ai-richmond-hill-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ml-richmond-hill-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    image: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What are real estate AI solutions?',
+    a: 'Real estate AI solutions are custom applications that use machine learning or language models within property-related software. They can support intelligent property search and valuation estimates. Development may involve a new product or additional functionality within an existing brokerage platform.',
+  },
+  {
+    q: '2. How much does custom real estate AI development cost?',
+    a: 'Indicative costs start at $15,000-$35,000 for a focused proof of concept. Production-focused applications are estimated at $45,000-$110,000, while advanced platforms may cost $130,000-$300,000 or more. Final investment depends on the development scope. MLS licensing and third-party data costs may apply separately.',
+  },
+  {
+    q: '3. How long does it take to develop a real estate AI application?',
+    a: 'A focused proof of concept may take several weeks. Production applications typically require several months, depending on their complexity. MLS access can influence the schedule when the application depends on external listing providers. Technical discovery establishes the proposed delivery timeline.',
+  },
+  {
+    q: '4. Can AI integrate with existing MLS and IDX property listings?',
+    a: 'Yes, when the relevant MLS or data provider permits integration through supported interfaces. Access usually requires appropriate authorization and may involve licensing conditions. Engineering first establishes which information the application is permitted to retrieve before defining the connection.',
+  },
+  {
+    q: '5. Can AI accurately predict property values?',
+    a: "AI can estimate property values using suitable transaction records and market information. However, accuracy depends on the quality of available data and the model's regional coverage. Representative testing is necessary before estimates are introduced into a business application.",
+  },
+  {
+    q: '6. Can AI help real estate companies manage incoming leads?',
+    a: 'AI can support lead management by organizing inquiries and identifying records that may require follow-up. The application can operate within an existing CRM when suitable interfaces are available. Agents retain responsibility for customer interactions and consequential decisions.',
+  },
+  {
+    q: '7. Can AI be added to existing property management software?',
+    a: "Yes. Existing property management applications may support AI through available APIs or targeted backend modifications. A complete rebuild is not always necessary. The development approach depends on the platform's architecture and the functionality being introduced.",
+  },
+  {
+    q: '8. Can AI process lease agreements and property documents?',
+    a: 'AI document-processing applications can extract specified information from lease agreements and related records. The extracted details become available for review within a structured interface. Validation rules identify uncertain information before it enters the destination system.',
+  },
+  {
+    q: '9. What data is required before real estate AI development begins?',
+    a: 'The required data depends on the intended application. Property search needs authorized listing information, while valuation models require suitable transaction records. Development begins with an assessment of data availability and whether the information can support the proposed functionality.',
+  },
+  {
+    q: '10. How do you maintain a real estate AI application after deployment?',
+    a: 'Maintenance may involve monitoring model performance or updating connections when property data providers change their systems. Support responsibilities depend on the project agreement. Applications that use changing market information may also require periodic evaluation to maintain performance.',
+  },
+];
+
+const realEstateAiSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Real Estate AI Solutions & Development | Inceptives Digital',
+  description:
+    'Custom real estate AI solutions for property search, valuation, leasing, document intelligence, and integration with existing property software.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/real-estate-ai-solutions',
+};
+---
+
+<BaseLayout
+  title="Real Estate AI Solutions & Development | Inceptives Digital"
+  description="Custom real estate AI solutions for property search, valuation, leasing, document intelligence, and integration with existing property software."
+  path="/artificial-intelligence/real-estate-ai-solutions"
+  lcpImage="/images/industries/hero-bg.webp"
+  schema={realEstateAiSchema}
+>
+  <!-- 1. Hero Banner (Healthcare industries layout) -->
+  <section class="relative flex min-h-[560px] lg:min-h-[680px] items-center overflow-hidden bg-[#121c24] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/industries/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="1080"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/industries/hero-bg.mp4"
+        posterSrc="/images/industries/hero-bg.webp"
+        alt="Real Estate AI Solutions & Development Services background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-[#0b1620]/60" aria-hidden="true" />
+    </div>
+
+    <div class="site-container relative z-10 py-20">
+      <div class="max-w-[1120px]">
+        <h1 class="text-[36px] sm:text-[48px] lg:text-[60px] 2xl:text-[66px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          <span class="lg:whitespace-nowrap">Real Estate AI</span>
+          <br />
+          <span class="lg:whitespace-nowrap">Solutions & <span class="hero-accent-gradient">Development</span></span>
+          <br />
+          <span class="lg:whitespace-nowrap"><span class="hero-accent-gradient">Services</span></span>
+        </h1>
+        <p class="mt-5 max-w-[760px] text-[15px] lg:text-[17px] leading-[1.6] text-white/90">
+          Inceptives Digital develops custom real estate AI solutions for brokerages and property
+          management companies, as well as PropTech businesses building new products. Our services
+          cover intelligent property search and valuation applications, with engineering support for
+          existing platforms. Each engagement begins with assessing the proposed functionality and
+          available property data.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            <span>Discuss Your Real Estate AI Project</span>
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Better Property Decisions (Care Delivery split) -->
+  <section class="relative overflow-hidden bg-white py-20 lg:py-28">
+    <img
+      src="/images/industries/care-delivery-bg.webp"
+      alt=""
+      width="1920"
+      height="525"
+      loading="lazy"
+      decoding="async"
+      aria-hidden="true"
+      class="pointer-events-none hidden lg:block absolute inset-0 h-full w-full object-cover object-right"
+    />
+    <div class="site-container relative z-10">
+      <div class="max-w-[720px]">
+        <h2 class="figma-h2">
+          Better Property Decisions Begin With Better Market Intelligence
+        </h2>
+        <p class="mt-5 text-[15px] xl:text-[16px] leading-[1.65] text-[#2a2e36]">
+          Real estate decisions depend on property information, market conditions, and investment
+          potential. We develop AI solutions that help real estate businesses interpret market
+          trends, evaluate property opportunities, and manage portfolios with greater visibility
+          into commercial risks and returns.
+        </p>
+        <a
+          href="#real-estate-solutions"
+          class="mt-7 inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+        >
+          Explore Real Estate AI Solutions
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Our Real Estate AI Development Services for Custom Property Applications (8 White Inset-Photo Lifecycle Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1160px] text-center mb-14">
+        <h2 class="figma-h2">
+          <span class="lg:block">Our Real Estate AI Development</span>
+          <span class="lg:block">Services for Custom Property Applications</span>
+        </h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[1060px]">
+          Real estate AI development requires engineering beyond selecting a model. The work may
+          involve custom application architecture, model development, or extending existing
+          property software. Inceptives Digital provides{' '}
+          <a
+            href="/artificial-intelligence/ai-development"
+            class="whitespace-nowrap font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            AI development services
+          </a>{' '}
+          according to the technical requirements of each project.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+        {REAL_ESTATE_SERVICES.map((svc) => {
+          const phrase = svc.linkPhrase;
+          const idx = phrase ? svc.description.indexOf(phrase) : -1;
+          const description = (
+            <p class="mt-3 text-[16px] leading-[1.55] text-[#333842]">
+              {idx < 0 ? (
+                svc.description
+              ) : (
+                <>
+                  {svc.description.slice(0, idx)}
+                  <a
+                    href={svc.href}
+                    class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+                  >
+                    {phrase}
+                  </a>
+                  {svc.description.slice(idx + phrase.length)}
+                </>
+              )}
+            </p>
+          );
+          return svc.featured ? (
+            <article class="ai-featured-card flex min-h-[420px] flex-col justify-between rounded-[20px] p-8 xl:p-10">
+              <div>
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                {description}
+              </div>
+              <a
+                href={svc.href}
+                class="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black"
+              >
+                <span>Read More<span class="sr-only"> about {svc.title}</span></span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </article>
+          ) : (
+            <article class="flex flex-col overflow-hidden rounded-[20px] bg-white">
+              <div class="aspect-[16/10] w-full overflow-hidden bg-[#dfe2e6]">
+                <img
+                  src={svc.image}
+                  alt={svc.title}
+                  width="560"
+                  height="350"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <div class="flex-1 p-7 xl:p-8">
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                {description}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AI Solutions We Build for Real Estate Companies (Patient journey green-circle cards) -->
+  <section id="real-estate-solutions" class="bg-[#f4f4f4] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1160px] text-center mb-14">
+        <h2 class="figma-h2">AI Solutions We Build for Real Estate Companies</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Property applications serve different commercial purposes. Some help buyers discover
+          suitable listings, while others support decisions made by agents or property managers.
+          The underlying AI functionality must reflect how each application will be used.
+        </p>
+      </div>
+
+      <div class="mx-auto max-w-[1280px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {PROPERTY_SOLUTIONS.map((card) => {
+          const phrase = card.linkPhrase;
+          const idx = phrase ? card.description.indexOf(phrase) : -1;
+          return (
+            <article class="flex min-h-[215px] flex-col justify-start rounded-[18px] border border-black/[0.08] bg-[#f4f4f4] p-7 xl:p-8">
+              <div class="mb-6 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-[#00ce44]">
+                <img
+                  src={card.icon}
+                  alt=""
+                  width="24"
+                  height="24"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-[24px] w-[24px] object-contain"
+                />
+              </div>
+              <h3 class="icon-card-title text-black">{card.title}</h3>
+              <p class="icon-card-copy mt-2 text-[#2a2e36]">
+                {idx < 0 ? (
+                  card.description
+                ) : (
+                  <>
+                    {card.description.slice(0, idx)}
+                    <a
+                      href={card.href}
+                      class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+                    >
+                      {phrase}
+                    </a>
+                    {card.description.slice(idx + phrase.length)}
+                  </>
+                )}
+              </p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Integrating Real Estate AI With Existing MLS, CRM & Property Management Systems (2x2 Numbered Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">
+          Integrating Real Estate AI With Existing MLS, CRM & Property Management Systems
+        </h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          A real estate AI application needs access to the information that supports its intended
+          function. Existing systems already manage much of that information, making integration a
+          central consideration during development.{' '}
+          <a
+            href="/artificial-intelligence/system-integration-api-automation"
+            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            System integration services
+          </a>{' '}
+          address the connections required to exchange information through supported interfaces.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 border border-black/10 rounded-[22px] overflow-hidden bg-white">
+        {INTEGRATION_LAYERS.map((layer, idx) => (
+          <div
+            class={`p-8 sm:p-10 ${idx % 2 === 0 ? 'md:border-r border-black/10' : ''} ${
+              idx < 2 ? 'border-b border-black/10' : ''
+            }`}
+          >
+            <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#f0f5ff] text-[13px] font-bold text-[#0047cc]">
+              {layer.num}
+            </span>
+            <h3 class="mt-5 text-[21px] sm:text-[23px] font-bold leading-[1.25] text-[#14171f]">
+              {layer.title}
+            </h3>
+            <p class="mt-3 text-[15.5px] leading-[1.65] text-[#454a54]">{layer.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. When Does Custom Real Estate AI Development Make More Sense (Bounded table) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mb-10 lg:mb-12">
+        <h2 class="figma-h2 max-w-[980px]">
+          When Does Custom Real Estate AI Development Make More Sense Than Existing Software?
+        </h2>
+      </div>
+
+      <div class="overflow-hidden rounded-[12px] border border-black/[0.08] bg-white">
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[640px] border-collapse text-left">
+              <thead>
+                <tr class="bg-[#141e27] text-white/80">
+                  <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[24%]">
+                    Business Requirement
+                  </th>
+                  <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[38%]">
+                    Existing Software
+                  </th>
+                  <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[38%]">
+                    Custom AI Development
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-black/[0.08]">
+                {COMPARISON_ROWS.map((row) => (
+                  <tr class="bg-white">
+                    <td class="px-6 sm:px-8 py-6 text-[16px] font-bold text-[#111318]">
+                      {row.requirement}
+                    </td>
+                    <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                      {row.existing}
+                    </td>
+                    <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                      {row.custom}
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-10">
+        <span class="shrink-0 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0047cc]">
+          Start bounded
+        </span>
+        <p class="max-w-[820px] text-[14.5px] sm:text-[15px] leading-[1.6] text-[#374151]">
+          Custom development is not always necessary. An established platform may already meet the
+          requirement through its available features. The{' '}
+          <a
+            href="/blog/custom-ai-development-vs-off-the-shelf-ai"
+            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            custom AI versus off-the-shelf software
+          </a>{' '}
+          decision becomes more relevant when the business needs functionality the existing product
+          cannot support.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. How We Test the Accuracy and Reliability of Real Estate AI Applications (Bounded table) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mb-10 lg:mb-12">
+        <h2 class="figma-h2 max-w-[980px]">
+          How We Test the Accuracy and Reliability of Real Estate AI Applications
+        </h2>
+      </div>
+
+        <div class="overflow-hidden rounded-[12px] border border-black/[0.08] bg-white">
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[640px] border-collapse text-left">
+              <thead>
+                <tr class="bg-[#141e27] text-white/80">
+                  <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[26%]">
+                    AI Capability
+                  </th>
+                  <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[24%]">
+                    Evaluation Focus
+                  </th>
+                  <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[50%]">
+                    What We Test
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-black/[0.08]">
+                {EVALUATION_ROWS.map((row) => (
+                  <tr class="bg-white">
+                    <td class="px-6 sm:px-8 py-6 text-[16px] font-bold text-[#111318]">
+                      {row.capability}
+                    </td>
+                    <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                      {row.focus}
+                    </td>
+                    <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                      {row.tests}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="mt-7 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-10">
+          <span class="shrink-0 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0047cc]">
+            Start bounded
+          </span>
+          <p class="max-w-[820px] text-[14.5px] sm:text-[15px] leading-[1.6] text-[#374151]">
+            A valuation estimate and a property search result cannot be evaluated using the same
+            criteria. Each AI capability requires measurements that reflect its intended use, with
+            performance assessed against representative property data.
+          </p>
+        </div>
+    </div>
+  </section>
+
+  <!-- 8. Software Engineering Projects Relevant to Real Estate AI Development (Homepage Case Studies — 4 Homepage Logos) -->
+  <HomeCaseStudies
+    heading="Software Engineering Projects Relevant to Real Estate AI Development"
+    subtitle="Developing connected applications requires experience managing information across multiple interfaces. The following projects demonstrate relevant engineering capabilities that can inform real estate AI development, although neither is a real estate implementation."
+  />
+
+  <!-- 9. What Clients Say About Our Software Development Work (About-Us Testimonials) -->
+  <AboutTestimonials
+    heading="What Clients Say About Our Software Development Work"
+    subtitle="Selecting a development partner involves understanding how projects are handled beyond the initial proposal. These client accounts provide insight into the engineering and delivery experience."
+  />
+
+  <!-- 10. How We Plan and Deliver Custom Real Estate AI Development Projects (Masked Giant 01-06 Reveal) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[660px]">
+            How We Plan and Deliver Custom Real Estate AI Development Projects
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            The feasibility of a real estate AI application often depends on information controlled
+            by external providers. Establishing those dependencies early helps prevent technical
+            assumptions from becoming expensive development problems.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+        {DELIVERY_PROCESS.map((step) => {
+          const phrase = step.linkPhrase;
+          const idx = phrase ? step.description.indexOf(phrase) : -1;
+          return (
+            <div class="group flex flex-col items-start text-left cursor-pointer select-none">
+              <div class="h-[72px] sm:h-[92px] lg:h-[104px] overflow-hidden flex items-end justify-start">
+                <span class="block text-[64px] sm:text-[88px] lg:text-[104px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0047cc]">
+                  {step.num}
+                </span>
+              </div>
+              <h3 class="mt-4 text-left text-[18px] lg:text-[20px] font-bold leading-[1.3] text-[#14171f]">
+                {step.title}
+              </h3>
+              <p class="mt-2.5 text-left text-[#454a54]">
+                {idx < 0 ? (
+                  step.description
+                ) : (
+                  <>
+                    {step.description.slice(0, idx)}
+                    <a
+                      href={step.href}
+                      class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+                    >
+                      {phrase}
+                    </a>
+                    {step.description.slice(idx + phrase.length)}
+                  </>
+                )}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Technology Stack for Building Real Estate AI Applications (Homepage Tech Stack Tabs) -->
+  <HomePlatformsTabs
+    heading="Technology Stack for Building Real Estate AI Applications"
+    subtitle="Production AI applications need an architecture that supports the intended workload and existing software environment. Technology choices should account for operational requirements, particularly when property information comes from external systems."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+
+  <!-- 12. Real Estate AI Development Cost: Project Scope and Estimated Investment (Cost Tiers) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-12 lg:mb-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[620px]">
+            Real Estate AI Development Cost: Project Scope and Estimated Investment
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            The investment depends on the application and the engineering required to deliver it. A
+            property search enhancement has different development needs from a valuation platform.
+            MLS integration can also influence AI development costs, particularly when additional
+            data preparation is necessary.
+          </p>
+        </div>
+      </div>
+
+      <CostTierAccordion tiers={COST_TIERS} />
+    </div>
+  </section>
+
+  <!-- 13. Choose an Engagement Model for Your Real Estate AI Project (Exact Homepage HomeServicesSlider 5-Sided Chamfered Slider) -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden" data-reveal>
+    <div class="site-container">
+      <div class="mb-12 lg:mb-14">
+        <h2 class="figma-h2 max-w-[1180px]">
+          Choose an Engagement Model for Your Real Estate AI Project
+        </h2>
+        <p class="figma-subtitle mt-4 max-w-[960px]">
+          A defined product specification allows development to be commissioned against agreed
+          deliverables. Projects with unresolved technical requirements may benefit from an
+          initial assessment, while established product teams may need continued engineering
+          capacity.
+        </p>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="real-estate-engagement-slider" loop={false} align="start">
+          {ENGAGEMENT_MODELS.map((item) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={item.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{item.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {item.description}
+                  </p>
+                </div>
+
+                <a
+                  href={item.href}
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{item.cta}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="real-estate-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="real-estate-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Previous engagement model"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="real-estate-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="real-estate-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Next engagement model"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Why Real Estate Businesses Choose Inceptives Digital for AI Development (Dark Photo 2+3 Bento Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">
+          Why Real Estate Businesses Choose Inceptives Digital for AI Development
+        </h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          Choosing an AI development partner requires evidence of software engineering competence
+          beyond model implementation. Relevant considerations include experience with connected
+          applications, technical evaluation practices, and clearly defined delivery
+          responsibilities.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+        {WHY_CHOOSE.map((card, idx) => (
+          <article
+            class={`group relative flex min-h-[340px] lg:min-h-[380px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-6 xl:p-7 text-white ${
+              idx < 2 ? 'md:col-span-3' : 'md:col-span-2'
+            }`}
+          >
+            <img
+              src={card.image}
+              alt={card.title}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <h3 class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">
+                {card.title}
+              </h3>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{card.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. Recognition & Awards Strip (5 Official 2026 PNG Badges — No Card Bg, No Text Below) -->
+  <section class="bg-white py-16 lg:py-20" data-reveal>
+    <div class="site-container">
+      <div class="text-center mb-10">
+        <h2 class="figma-h2">
+          Pushing Boundaries.
+          <br />
+          Earning Distinction.
+        </h2>
+      </div>
+
+      <EmblaSlider id="real-estate-awards-slider" loop={false} align="start">
+        {AWARDS.map((award) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] min-w-0 px-3 flex items-center justify-center py-2">
+            <img
+              src={award.image}
+              alt={award.name}
+              title={award.name}
+              width="170"
+              height="170"
+              loading="lazy"
+              decoding="async"
+              class="h-[130px] sm:h-[148px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 16. Real Estate AI Development Services: Frequently Asked Questions (Smooth Exclusive Accordion — Blue Icons) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2 text-center mb-12 lg:mb-14">
+          Real Estate AI Development Services: Frequently Asked Questions
+        </h2>
+
+        <div class="divide-y divide-[#dfe2e6] border-y border-[#dfe2e6]" data-faq-group>
+          {FAQS.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-icon shrink-0 text-[#0047cc] transition-transform duration-300" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a pb-6 pr-8">{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ai-featured-card {
+    background: linear-gradient(135deg, #ffffff 0%, #9effbe 100%);
+  }
+
+  .faq-q {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14171f;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #454a54;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

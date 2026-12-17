@@ -1,0 +1,245 @@
+---
+interface Tier {
+  num: string;
+  title: string;
+  cost?: string;
+  investment?: string;
+  bestFor?: string;
+  summary?: string;
+  description?: string;
+  deliverables?: string[];
+  included?: string[];
+  cta?: string;
+  image?: string;
+  defaultOpen?: boolean;
+}
+
+interface Props {
+  tiers: Tier[];
+}
+
+const { tiers } = Astro.props;
+
+const FALLBACK_IMAGES = [
+  '/images/ai/lifecycle-01.webp',
+  '/images/ai/lifecycle-02.webp',
+  '/images/ai/lifecycle-03.webp',
+];
+---
+
+<div data-cost-accordion class="space-y-5">
+  {
+    tiers.map((tier, index) => {
+      const isOpen = tier.defaultOpen ?? index === 0;
+      const price = tier.cost || tier.investment || '';
+      const tags = tier.deliverables || tier.included || [];
+      const detail = tier.summary || tier.description || '';
+      const image = tier.image || FALLBACK_IMAGES[index % FALLBACK_IMAGES.length];
+      return (
+        <article
+          data-tier-card
+          data-open={isOpen ? 'true' : 'false'}
+          class="tier-card rounded-[24px] border border-black/[0.08] bg-white px-6 sm:px-10 lg:px-12 pt-8 lg:pt-10 overflow-hidden cursor-pointer transition-[padding,border-color,background-color] duration-400"
+        >
+          <div
+            data-tier-toggle
+            role="button"
+            tabindex="0"
+            aria-expanded={isOpen ? 'true' : 'false'}
+            class="outline-none"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-baseline gap-4 sm:gap-6">
+                <span class="text-[18px] lg:text-[20px] font-bold leading-none text-black w-7 shrink-0">
+                  {tier.num}
+                </span>
+                <div>
+                  <h3 class="text-[22px] sm:text-[28px] lg:text-[32px] font-bold leading-[1.2] tracking-[0.01em] text-black">
+                    {tier.title}
+                  </h3>
+                  {
+                    price && (
+                      <p class="mt-1.5 text-[14px] sm:text-[15px] font-semibold text-[#0047cc]">
+                        Estimated Investment: {price}
+                      </p>
+                    )
+                  }
+                </div>
+              </div>
+
+              <a
+                href="#get-in-touch"
+                data-tier-cta
+                class="inline-flex h-[42px] shrink-0 items-center gap-3 rounded-full bg-[#003cc5] pl-5 pr-1.5 text-[13.5px] font-medium text-white"
+              >
+                <span>{tier.cta || 'Discuss Scope'}</span>
+                <span
+                  aria-hidden="true"
+                  class="flex h-[32px] w-[32px] items-center justify-center rounded-full bg-white text-[#003cc5]"
+                >
+                  <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </a>
+            </div>
+
+            <div class="mt-5 pl-0 sm:pl-[52px] flex flex-wrap gap-2.5 sm:gap-3 max-w-[980px]">
+              {tags.map((tag) => (
+                <span class="rounded-full border border-black/[0.08] bg-[#f7f7f8] px-4 sm:px-5 py-2 text-[13px] sm:text-[14px] font-normal text-[#111318]">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div class="tier-acc-body" data-tier-body data-open={isOpen ? 'true' : 'false'}>
+            <div class="tier-acc-inner pl-0 sm:pl-[52px] lg:pr-[52px]">
+              <div class="tier-acc-desc pt-6 max-w-[760px] space-y-2.5">
+                {
+                  tier.bestFor && (
+                    <p class="text-[14.5px] xl:text-[15.5px] leading-[1.6] text-[#111318]">
+                      <span class="font-semibold">Best For:</span> {tier.bestFor}
+                    </p>
+                  )
+                }
+                {
+                  detail && (
+                    <p class="text-[14px] xl:text-[15px] leading-[1.6] text-[#2a2e36]">{detail}</p>
+                  )
+                }
+              </div>
+
+              <div class="tier-acc-img-wrap mt-7 overflow-hidden rounded-t-[20px]">
+                <img
+                  src={image}
+                  alt={tier.title}
+                  width="1353"
+                  height="378"
+                  loading={isOpen ? 'eager' : 'lazy'}
+                  decoding="async"
+                  class="tier-acc-img h-[200px] sm:h-[260px] lg:h-[310px] w-full object-cover grayscale"
+                />
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })
+  }
+</div>
+
+<style>
+  .tier-card {
+    padding-bottom: 2.25rem;
+  }
+
+  .tier-card[data-open='true'] {
+    padding-bottom: 0;
+  }
+
+  .tier-acc-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tier-acc-body[data-open='true'] {
+    grid-template-rows: 1fr;
+  }
+
+  .tier-acc-inner {
+    overflow: hidden;
+  }
+
+  .tier-acc-desc {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition:
+      opacity 360ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 380ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .tier-acc-body[data-open='true'] .tier-acc-desc {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 440ms cubic-bezier(0.16, 1, 0.3, 1) 60ms,
+      transform 460ms cubic-bezier(0.16, 1, 0.3, 1) 60ms;
+  }
+
+  .tier-acc-img {
+    opacity: 0;
+    transform: translate3d(0, 64px, 0);
+    will-change: transform, opacity;
+    transition:
+      opacity 340ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 380ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .tier-acc-body[data-open='true'] .tier-acc-img {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 560ms cubic-bezier(0.16, 1, 0.3, 1) 80ms,
+      transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tier-acc-body,
+    .tier-acc-desc,
+    .tier-acc-img {
+      transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+  }
+</style>
+
+<script>
+  function initCostAccordions() {
+    document.querySelectorAll<HTMLElement>('[data-cost-accordion]').forEach((root) => {
+      if (root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+      const cards = Array.from(root.querySelectorAll<HTMLElement>('[data-tier-card]'));
+      const activateCard = (target: HTMLElement) => {
+        if (target.dataset.open === 'true') return;
+        const targetImg = target.querySelector<HTMLImageElement>('img.tier-acc-img');
+        if (targetImg) targetImg.loading = 'eager';
+        cards.forEach((card) => {
+          const isMatch = card === target;
+          card.dataset.open = isMatch ? 'true' : 'false';
+          const toggle = card.querySelector<HTMLElement>('[data-tier-toggle]');
+          const body = card.querySelector<HTMLElement>('[data-tier-body]');
+          toggle?.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
+          if (body) body.dataset.open = isMatch ? 'true' : 'false';
+        });
+      };
+      cards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+          const target = e.target as HTMLElement | null;
+          if (target?.closest('[data-tier-cta]')) return;
+          activateCard(card);
+        });
+        const toggle = card.querySelector<HTMLElement>('[data-tier-toggle]');
+        toggle?.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            const target = e.target as HTMLElement | null;
+            if (target?.closest('[data-tier-cta]')) return;
+            e.preventDefault();
+            activateCard(card);
+          }
+        });
+      });
+    });
+  }
+
+  initCostAccordions();
+  document.addEventListener('astro:page-load', initCostAccordions);
+</script>

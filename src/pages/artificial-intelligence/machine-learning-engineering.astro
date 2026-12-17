@@ -1,10 +1,6 @@
 ---
-import ArtificialIntelligencePage from '@components/pages/ArtificialIntelligencePage.astro';
+import AiServicePage from '@components/pages/AiServicePage.astro';
+import page from '@data/ai-service-pages/machine-learning-development-services.json';
 ---
 
-<ArtificialIntelligencePage
-  title="Machine Learning Engineering | Inceptives Digital"
-  path="/artificial-intelligence/machine-learning-engineering"
-  formId="machine-learning-engineering-form"
-  formName="Machine Learning Engineering Page Form"
-/>
+<AiServicePage page={page} path="/artificial-intelligence/machine-learning-engineering" />

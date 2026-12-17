@@ -1,0 +1,1249 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeApproachSlider from '@components/sections/HomeApproachSlider.astro';
+import HomeIndustryAccordion from '@components/sections/HomeIndustryAccordion.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+
+const CHATBOT_SERVICES = [
+  {
+    title: 'AI Chatbot Consulting and Strategy',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'AI chatbot consulting evaluates customer interactions to identify practical automation opportunities. Discovery defines conversational requirements and establishes a development scope aligned with business objectives.',
+  },
+  {
+    title: 'Custom AI Chatbot Development',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Custom AI chatbot development services create conversational applications tailored to business requirements, with authenticated data access and response logic that follows established processes.',
+  },
+  {
+    title: 'Conversational UX and Dialogue Design',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Conversation UI/UX design addresses how users navigate inquiries, change topics, and request clarification. Clear dialogue flows maintain context and provide access to human assistance.',
+  },
+  {
+    title: 'RAG Chatbot Development and Knowledge Integration',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'RAG chatbot development connects language models with company knowledge sources. Retrieval architecture supplies relevant context, supporting responses grounded in accessible business information.',
+  },
+  {
+    title: 'AI Chatbot Integration Services',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'AI chatbot integration services connect conversational applications with existing business software through authorized APIs. These connections support controlled information retrieval and application-specific interactions.',
+  },
+  {
+    title: 'AI Chatbot Testing and Evaluation',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Chatbot testing assesses response accuracy against realistic customer inquiries. Evaluation identifies retrieval failures and conversation issues that require correction before production deployment.',
+  },
+  {
+    title: 'AI Chatbot Deployment and Maintenance',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Chatbot deployment follows acceptance testing within the agreed environment. Ongoing maintenance addresses outdated knowledge, integration changes, and issues identified through conversation monitoring.',
+  },
+];
+
+const BUSINESS_SOLUTIONS = [
+  {
+    title: 'Customer Support Chatbots',
+    icon: '/icons/ai/explore-01.webp',
+    description:
+      'Customer support chatbots resolve routine inquiries using approved business information. Complex requests move to support representatives with relevant conversation context preserved.',
+  },
+  {
+    title: 'AI Sales and Lead Qualification Chatbots',
+    icon: '/icons/ai/explore-02.webp',
+    description:
+      "Sales chatbots address pre-purchase inquiries and collect the details needed for lead qualification. The conversation can follow the company's qualification criteria before passing the record into its CRM.",
+  },
+  {
+    title: 'Enterprise Knowledge Assistants',
+    icon: '/icons/ai/explore-03.webp',
+    description:
+      'Enterprise knowledge assistants give employees conversational access to company documentation. Permission-based retrieval and source references help users find and verify internal information.',
+  },
+  {
+    title: 'eCommerce and Shopping Assistants',
+    icon: '/icons/ai/explore-04.webp',
+    description:
+      'Shopping assistants answer product questions using current catalog data. Storefront integration extends conversations to order inquiries while respecting customer account permissions.',
+  },
+  {
+    title: 'Voice-Enabled Chatbots and IVR Systems',
+    icon: '/icons/ai/explore-05.webp',
+    description:
+      'Voice-enabled chatbots interpret spoken requests and guide callers through supported interactions. Telephony integration manages call routing and transfers to human representatives.',
+  },
+  {
+    title: 'Employee Support and Internal Helpdesk Chatbots',
+    icon: '/icons/ai/explore-06.webp',
+    description:
+      'An internal helpdesk chatbot can retrieve approved guidance and direct unresolved requests through the established helpdesk process.',
+  },
+];
+
+const CONVERSATIONAL_ARCHITECTURE = [
+  {
+    title: 'Natural Language Processing and Intent Recognition',
+    icon: '/icons/services/ai-data.webp',
+    description:
+      'Natural language processing helps chatbots understand customer messages and identify their intent. It also distinguishes between similar requests to guide conversations toward the appropriate response.',
+    cta: 'Explore NLP Architecture',
+  },
+  {
+    title: 'Large Language Models and Conversational AI',
+    icon: '/icons/services/digital-engineering.webp',
+    description:
+      "Large language models generate context-aware responses during customer conversations. Model selection considers response quality and latency to support the chatbot's intended functionality.",
+    cta: 'Explore LLM Integration',
+  },
+  {
+    title: 'Machine Learning and Model Customization',
+    icon: '/icons/services/stage-03.webp',
+    description:
+      'Machine learning supports specialized language understanding when general-purpose models struggle with industry terminology. Targeted customization addresses specific limitations identified during model evaluation.',
+    cta: 'Explore Model Customization',
+  },
+  {
+    title: 'RAG and Knowledge Retrieval Architecture',
+    icon: '/icons/services/cloud-infrastructure.webp',
+    description:
+      "Retrieval-augmented generation connects chatbots with company knowledge sources. Relevant documents provide context for responses, while retrieval evaluation helps assess the information's accuracy and relevance.",
+    cta: 'Explore RAG Architecture',
+  },
+  {
+    title: 'Conversation State and Context Management',
+    icon: '/icons/services/governed-chart.webp',
+    description:
+      'Conversation state maintains relevant information as an interaction progresses. Session management controls context updates and determines how long conversation details remain available.',
+    cta: 'Explore State Management',
+  },
+  {
+    title: 'Response Grounding and Evaluation',
+    icon: '/icons/services/ai-data.webp',
+    description:
+      'Response grounding connects chatbot answers with retrieved source material. Evaluation checks whether generated responses accurately reflect that information and identifies unsupported answers.',
+    cta: 'Explore Response Grounding',
+  },
+];
+
+const CORE_FEATURES = [
+  { title: 'Context-Aware Conversations', icon: '/icons/ai/env-01.webp' },
+  { title: 'Multilingual Chatbot Support', icon: '/icons/ai/env-02.webp' },
+  { title: 'Human Handoff and Escalation', icon: '/icons/ai/env-03.webp' },
+  { title: 'Personalized Chatbot Responses', icon: '/icons/ai/env-04.webp' },
+  { title: 'Conversation History and Continuity', icon: '/icons/ai/env-05.webp' },
+];
+
+const PLATFORM_INTEGRATIONS = [
+  {
+    title: 'Website and Web Application Integration',
+    icon: '/icons/services/digital-engineering.webp',
+    description:
+      'Website chatbot integration supports public inquiries and authenticated interactions within existing web applications. API connections provide access to relevant business information under established permissions.',
+    cta: 'Explore Web Integration',
+  },
+  {
+    title: 'Mobile App Chatbot Integration',
+    icon: '/icons/services/ai-data.webp',
+    description:
+      'AI chatbot app development services integrate conversational functionality into native iOS, Android, and cross-platform applications, maintaining session context and consistency with existing navigation.',
+    cta: 'Explore Mobile Integration',
+  },
+  {
+    title: 'Messaging and Communication Platform Integration',
+    icon: '/icons/services/cloud-infrastructure.webp',
+    description:
+      "Messaging platform integration connects chatbots with existing communication channels. Implementation accounts for message delivery, conversation continuity, and human handoffs within each platform's capabilities.",
+    cta: 'Explore Messaging Channels',
+  },
+  {
+    title: 'CRM and Helpdesk System Integration',
+    icon: '/icons/services/stage-03.webp',
+    description:
+      'CRM and helpdesk integration connects chatbots with platforms such as Salesforce, HubSpot, and Zendesk, supporting customer record retrieval and coordinated support workflows.',
+    cta: 'Explore CRM & Helpdesk',
+  },
+  {
+    title: 'Internal Software and Third-Party API Integration',
+    icon: '/icons/services/governed-chart.webp',
+    description:
+      'Custom API integration connects chatbots with internal databases and business applications. REST APIs and webhooks support authorized information exchange and application-specific requests.',
+    cta: 'Explore API Integration',
+  },
+];
+
+const SECURITY_RELIABILITY_CARDS = [
+  {
+    title: 'Data Privacy and Access Controls',
+    description:
+      "Authentication establishes the user's identity before protected information is retrieved. Application permissions determine which records are available during the exchange. Sensitive data handling follows the project's privacy obligations and security design.",
+    image: '/images/home/approach-01.webp',
+    href: '#get-in-touch',
+  },
+  {
+    title: 'Response Accuracy and Hallucination Evaluation',
+    description:
+      'Chatbot answers are tested against approved reference material. Evaluation includes questions with incomplete evidence and cases where documents contain conflicting information. The findings help identify retrieval errors or unsupported responses.',
+    image: '/images/home/approach-02.webp',
+    href: '#get-in-touch',
+  },
+  {
+    title: 'Fallback Responses and Human Escalation',
+    description:
+      "A customer requesting information outside the chatbot's supported scope needs a clear next step. The response may ask for clarification or direct the inquiry to a representative. Escalation behavior should reflect the service process the business already uses.",
+    image: '/images/home/approach-03.webp',
+    href: '#get-in-touch',
+  },
+  {
+    title: 'Conversation Monitoring and Improvement',
+    description:
+      "Unexpected questions will continue to appear after launch. Production monitoring helps identify recurring failures and conversations that end without resolution. Teams can investigate these cases before updating the chatbot's behavior or knowledge base.",
+    image: '/images/home/approach-04.webp',
+    href: '#get-in-touch',
+  },
+];
+
+const CHATBOT_INDUSTRIES = [
+  {
+    num: '01',
+    title: 'AI for Healthcare',
+    subtitle: 'Appointment Scheduling · Patient Assistance · Clinical Info',
+    description:
+      'Appointment scheduling and patient assistance • Approved healthcare information retrieval • Administrative inquiries and referral coordination.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/healthcare-ai-development-services',
+  },
+  {
+    num: '02',
+    title: 'AI for Fintech',
+    subtitle: 'Account Inquiries · Verification · Support Routing',
+    description:
+      'Account and transaction inquiries • Financial service information and guidance • Customer verification and support routing.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/fintech-ai-development-services',
+  },
+  {
+    num: '03',
+    title: 'AI for eCommerce and Retail',
+    subtitle: 'Shopping Assistance · Order Tracking · Returns Handling',
+    description:
+      'Product recommendations and shopping assistance • Order tracking and delivery support • Returns and exchange inquiry handling.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/ecommerce-ai-development-services',
+    defaultActive: true,
+  },
+  {
+    num: '04',
+    title: 'AI for Education',
+    subtitle: 'Course Info · Enrollment · Study Material Retrieval',
+    description:
+      'Course information and learning assistance • Student enrollment and scheduling inquiries • Study material retrieval and academic support.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/education-ai-development-services',
+  },
+  {
+    num: '05',
+    title: 'AI for Travel and Hospitality',
+    subtitle: 'Bookings · Itinerary Updates · Guest Support',
+    description:
+      'Booking and itinerary assistance • Travel updates and reservation inquiries • Guest support and service request routing.',
+    image: '/images/home/industry-default.webp',
+    href: '/industries',
+  },
+  {
+    num: '06',
+    title: 'AI for Enterprise Productivity',
+    subtitle: 'Company Knowledge · IT & HR Support · Onboarding',
+    description:
+      'Company knowledge and documentation assistance • Internal IT and HR support • Employee onboarding and policy inquiries.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/ai-development-for-hr',
+  },
+];
+
+const COMPLIANCE_BADGES = [
+  { code: 'ISO/IEC 27001', src: '/icons/accolades/clutch-ai-markham-2026.png' },
+  { code: 'HIPAA', src: '/icons/accolades/rightfirms-ai-2026.png' },
+  { code: 'CCPA / CPRA', src: '/icons/accolades/clutch-chatbot-markham-2026.png' },
+  { code: 'GDPR', src: '/icons/accolades/topdevelopers-2025.png' },
+  { code: 'ISO/IEC 23894', src: '/icons/accolades/clutch-ml-markham-2026.png' },
+  { code: 'ISO/IEC 42001', src: '/icons/accolades/rightfirms-mobile-2026.png' },
+  { code: 'NIST AI Risk Management Framework', src: '/icons/accolades/clutch-chatbot-richmond-hill-2026.png' },
+  { code: 'OECD AI Principles', src: '/icons/accolades/clutch-recsys-markham-2026.png' },
+  { code: 'EU AI Act', src: '/icons/accolades/clutch-appdev-toronto-2026.png' },
+  { code: 'OWASP Top 10 for LLM Applications', src: '/icons/accolades/clutch-ux-markham-2026.png' },
+];
+
+const PROCESS_STEPS = [
+  {
+    num: '01',
+    title: 'Discovery and Conversational Strategy',
+    description:
+      'The discovery sprint reviews customer inquiries and the process employees currently follow to resolve them. The findings establish which requests the chatbot should handle in its initial release. Required information sources are documented as part of the development scope.',
+  },
+  {
+    num: '02',
+    title: 'Conversation Design and Architecture Planning',
+    description:
+      'Conversation flows describe how the application should respond during common interactions. Design work also accounts for situations where customers change direction or need human assistance. Technical planning then establishes the architecture supporting those requirements.',
+  },
+  {
+    num: '03',
+    title: 'AI Model Selection and Development',
+    description:
+      'Candidate models are assessed against representative customer questions. Development may involve an existing language model supported by retrieval from company documentation. Additional language processing is introduced where the intended application requires it.',
+  },
+  {
+    num: '04',
+    title: 'Development, Integration, and Testing',
+    description:
+      'The chatbot interface is connected to the relevant business applications during implementation. Testing examines responses to realistic customer inquiries and identifies problems with retrieved information. The development team addresses these findings before deployment.',
+  },
+  {
+    num: '05',
+    title: 'Deployment, Monitoring, and Optimization',
+    description:
+      'Deployment follows acceptance testing in the agreed environment. Live conversations provide information about recurring questions and requests the chatbot struggles to resolve. Subsequent improvements are evaluated before they reach production.',
+  },
+];
+
+const TECH_TABS = [
+  {
+    id: 'frameworks',
+    label: 'Frameworks and Models',
+    logos: [
+      { name: 'PyTorch', file: 'pytorch.svg' },
+      { name: 'TensorFlow', file: 'tensorflow.svg' },
+      { name: 'Hugging Face Transformers', file: 'huggingface.svg' },
+      { name: 'LangChain', file: 'langchain.svg' },
+      { name: 'LlamaIndex', file: 'llamaindex.svg' },
+      { name: 'Rasa', file: 'rasa.svg' },
+      { name: 'Dialogflow', file: 'dialogflow.svg' },
+      { name: 'GPT-4o', file: 'openai.svg' },
+      { name: 'Claude', file: 'anthropic.svg' },
+      { name: 'Gemini', file: 'gemini.svg' },
+      { name: 'Llama 3', file: 'llama.svg' },
+    ],
+  },
+  {
+    id: 'vector',
+    label: 'Vector & Retrieval Systems',
+    logos: [
+      { name: 'Pinecone', file: 'pinecone.svg' },
+      { name: 'Weaviate', file: 'weaviate.svg' },
+      { name: 'FAISS', file: 'faiss.svg' },
+      { name: 'ChromaDB', file: 'chromadb.svg' },
+      { name: 'Elasticsearch', file: 'elasticsearch.svg' },
+    ],
+  },
+  {
+    id: 'backend',
+    label: 'Backend & API',
+    logos: [
+      { name: 'Node.js', file: 'nodejs.svg' },
+      { name: 'FastAPI', file: 'fastapi.svg' },
+      { name: 'Python', file: 'python.svg' },
+      { name: 'Flask', file: 'flask.svg' },
+      { name: 'REST APIs', file: 'rest-api.svg' },
+      { name: 'GraphQL', file: 'graphql.svg' },
+    ],
+  },
+  {
+    id: 'cloud',
+    label: 'Cloud & MLOps',
+    logos: [
+      { name: 'AWS SageMaker', file: 'aws.webp' },
+      { name: 'Google Vertex AI', file: 'google-cloud.webp' },
+      { name: 'Azure ML', file: 'azure.webp' },
+      { name: 'Docker', file: 'docker.svg' },
+      { name: 'Kubernetes', file: 'kubernetes.svg' },
+      { name: 'MLflow', file: 'mlflow.svg' },
+    ],
+  },
+];
+
+const WHY_CHOOSE_CARDS = [
+  {
+    lead: 'Product Engineering Experience',
+    body: 'Custom backend engineering supports chatbot development beyond standard platform configurations, particularly when applications require authenticated data access or integration with existing business software.',
+    image: '/images/home/bento-01.webp',
+  },
+  {
+    lead: 'Conversation-Led Development',
+    body: 'Conversation-led development maps real user journeys before implementation. This approach defines how chatbots handle changing requests, retain context, and transfer conversations when customers need human assistance.',
+    image: '/images/home/bento-02.webp',
+  },
+  {
+    lead: 'Custom Integration Capabilities',
+    body: 'Backend API engineering connects chatbots with existing business applications, enabling secure data retrieval and functionality that follows established workflows while respecting the permissions of connected systems.',
+    image: '/images/home/bento-03.webp',
+  },
+  {
+    lead: 'Structured Testing and Evaluation',
+    body: 'Chatbot testing examines realistic customer inquiries to identify inaccurate responses, retrieval failures, and conversation gaps. Evaluation findings guide improvements before deployment and help establish reliable escalation behavior.',
+    image: '/images/home/bento-04.webp',
+  },
+  {
+    lead: 'Security-Conscious Implementation',
+    body: 'Security planning establishes how chatbots authenticate users and access protected information. Application-level permissions control data retrieval, keeping sensitive customer records within the boundaries of authorized interactions.',
+    image: '/images/home/bento-05.webp',
+  },
+  {
+    lead: 'Long-Term Product Maintainability',
+    body: 'Maintainable chatbot architecture accommodates changing business policies and software requirements. Teams can update knowledge sources, refine conversation logic, and manage integrations without rebuilding the entire application.',
+    image: '/images/home/bento-06.webp',
+  },
+];
+
+const CHATBOT_ACCOLADES = [
+  {
+    name: 'Clutch Top Chatbot Company in Markham 2026',
+    logo: '/icons/accolades/clutch-chatbot-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Chatbot Company in Richmond Hill 2026',
+    logo: '/icons/accolades/clutch-chatbot-richmond-hill-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    logo: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    logo: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    logo: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What do AI chatbot development services include?',
+    a: "AI chatbot development services cover conversational design, custom chatbot engineering, business software integration, and deployment. Projects may also involve RAG-based knowledge retrieval or specialized language processing. The development scope reflects the chatbot's intended users and the information it needs to access.",
+  },
+  {
+    q: '2. How much does custom AI chatbot development cost?',
+    a: 'Custom AI chatbot development may start around $15,000 for a focused customer support chatbot. Enterprise knowledge assistants and RAG-based chatbots typically range from $40,000 to $150,000 in the current planning estimates. Integration complexity and knowledge preparation influence the final budget.',
+  },
+  {
+    q: '3. How long does it take to develop an AI chatbot?',
+    a: 'A focused AI chatbot MVP typically requires 6–10 weeks. More complex implementations involving RAG or multiple business integrations can take 3–6 months. Development timelines reflect the agreed functionality and the testing required before deployment.',
+  },
+  {
+    q: '4. Should a business choose a custom AI chatbot or an off-the-shelf solution?',
+    a: 'Off-the-shelf chatbot platforms suit businesses with straightforward conversational requirements and supported integrations. Custom AI chatbot development becomes relevant when the application requires specialized workflows or authenticated access to proprietary systems. The choice also affects implementation costs and long-term maintenance responsibilities.',
+  },
+  {
+    q: '5. Can AI chatbots integrate with existing CRM and business applications?',
+    a: 'Yes. AI chatbots can integrate with CRM platforms, helpdesk software, and internal applications through supported APIs. These connections allow the chatbot to retrieve authorized records or initiate permitted requests. Integration feasibility depends on the capabilities and access policies of the existing software.',
+  },
+  {
+    q: '6. What is a RAG-based chatbot, and when should businesses use one?',
+    a: 'A retrieval-augmented generation (RAG) chatbot searches connected knowledge sources before generating an answer. Businesses commonly use RAG when chatbots need to reference internal documentation or frequently updated information. Retrieval quality and response evaluation remain important because access to source material does not guarantee accuracy.',
+  },
+  {
+    q: '7. How is AI chatbot accuracy and reliability evaluated?',
+    a: "Chatbot evaluation compares generated answers with expected responses and approved reference material. Testing examines ambiguous questions, retrieval failures, and escalation behavior. After deployment, conversation monitoring helps identify recurring errors that require changes to the chatbot's knowledge or configuration.",
+  },
+  {
+    q: '8. Can AI chatbots support multiple languages and personalized conversations?',
+    a: 'Yes. Multilingual AI chatbots can interpret supported languages using appropriate language models. Personalization uses authorized customer information to make responses relevant to an individual account. Both capabilities require testing to assess response quality and maintain appropriate data access.',
+  },
+  {
+    q: '9. Can AI chatbots transfer conversations to human support agents?',
+    a: 'Yes. AI chatbots can transfer unresolved or sensitive inquiries to human representatives through configured escalation workflows. Where the connected helpdesk supports it, the handoff can include conversation history and relevant customer details. This allows representatives to continue an inquiry with the context already collected.',
+  },
+  {
+    q: '10. What happens after an AI chatbot is deployed?',
+    a: 'Post-launch support can include monitoring conversation quality and maintaining integrations as business software changes. Knowledge sources may need updates when company information changes. The project agreement defines maintenance responsibilities and any continuing development work.',
+  },
+];
+
+const chatbotSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'AI Chatbot Development Services | Inceptives Digital',
+  description:
+    'Custom AI chatbot development services for customer support and business applications. Build conversational AI with RAG and secure software integrations.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/ai-chatbot-development-services',
+};
+---
+
+<BaseLayout
+  title="AI Chatbot Development Services | Inceptives Digital"
+  description="Custom AI chatbot development services for customer support and business applications. Build conversational AI with RAG and secure software integrations."
+  path="/artificial-intelligence/ai-chatbot-development-services"
+  lcpImage="/images/ai/hero-bg.webp"
+  schema={chatbotSchema}
+>
+  <!-- 1. Centered Hero Banner (Exact ArtificialIntelligencePage Video + White Bottom Shadow) -->
+  <section class="relative flex min-h-[600px] lg:min-h-[690px] items-center justify-center overflow-hidden bg-[#16191f] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/ai/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="700"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/ai/hero-bg.mp4"
+        posterSrc="/images/ai/hero-bg.webp"
+        alt="AI Chatbot Development Services background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-black/55" aria-hidden="true" />
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[280px] lg:h-[340px]"
+        style="background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 38%, rgba(255,255,255,0.52) 70%, rgba(255,255,255,0.82) 100%);"
+        aria-hidden="true"
+      />
+    </div>
+    <div class="site-container relative z-10 pt-16 pb-40 lg:pt-20 lg:pb-52 text-center">
+      <div class="mx-auto max-w-[1160px]">
+        <h1 class="text-[36px] sm:text-[50px] lg:text-[64px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          AI Chatbot Development <span class="hero-accent-gradient">Services</span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-[1000px] text-[16px] lg:text-[18px] leading-[1.55] text-white/90">
+          Inceptives Digital is an AI chatbot development company that creates conversational
+          products for customer-facing platforms and internal business applications. Custom AI
+          chatbot development services bring business knowledge into conversations and give users
+          access to information relevant to their requests. We tailor each implementation to your
+          customers’ communication style and define exactly when a request escalates to human
+          support.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+          >
+            Discuss Your Chatbot Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Overlapping Pure White Split Intro Card -->
+  <section class="bg-white pb-16 lg:pb-20">
+    <div class="site-container">
+      <div class="relative z-20 -mt-28 lg:-mt-40 grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center rounded-[28px] bg-white p-8 sm:p-12 lg:p-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">
+            Better Conversations,
+            <br class="hidden sm:inline" />
+            Fewer Unresolved
+            <br class="hidden sm:inline" />
+            Interactions
+          </h2>
+          <p class="figma-subtitle mt-5 max-w-[560px]">
+            Customers expect accurate answers without navigating complicated menus or repeating
+            information. Intelligent conversational systems help organizations address inquiries at
+            scale, maintain consistency across communication channels, and reserve human expertise
+            for situations that require judgment or personalized assistance.
+          </p>
+          <a
+            href="/about-us"
+            class="mt-8 inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+          >
+            Discover Inceptives Digital
+          </a>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[#e5e7eb]">
+            <img
+              src="/images/ai/ambition-split.webp"
+              alt="Better Conversations, Fewer Unresolved Interactions"
+              width="820"
+              height="512"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Custom AI Chatbot Development Services (7 White Inset-Photo Lifecycle Cards on #f4f5f6) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-28">
+    <div class="site-container">
+      <div class="mx-auto max-w-[880px] text-center mb-14">
+        <h2 class="figma-h2">Custom AI Chatbot Development Services</h2>
+        <p class="figma-subtitle mt-4">
+          Inceptives Digital provides AI chatbot development services for startups and businesses
+          introducing conversational functionality into their digital products. The development
+          approach considers how users interact with the chatbot and which capabilities the existing
+          software can support.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+        {CHATBOT_SERVICES.map((card) => (
+          <article class="flex flex-col rounded-[20px] bg-white p-5 sm:p-6">
+            <div class="aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#dfe2e6]">
+              <img
+                src={card.image}
+                alt={card.title}
+                width="560"
+                height="350"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between pt-6 px-1.5 pb-2">
+              <div>
+                <h3 class="figma-card-h3">{card.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.58] text-[#333842]">{card.description}</p>
+              </div>
+              <a
+                href="#get-in-touch"
+                class="mt-6 inline-flex items-center gap-2 text-[14.5px] font-semibold text-black hover:text-[#0047cc]"
+              >
+                <span>Explore More</span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AI Chatbot Development Solutions for Businesses (6 Continue Exploring White Cards + CTA) -->
+  <section class="bg-[#f4f5f6] pb-20 lg:pb-28 pt-6 border-t border-black/[0.06]">
+    <div class="site-container pt-14 lg:pt-20">
+      <div class="mx-auto max-w-[880px] text-center mb-14">
+        <h2 class="figma-h2">AI Chatbot Development Solutions for Businesses</h2>
+        <p class="figma-subtitle mt-4">
+          AI chatbot development solutions vary with the business function they support.
+          Customer-facing chatbots depend on accurate service or product information, whereas
+          internal assistants draw on company knowledge under employee access rules. Their
+          conversational scope follows the responsibilities assigned to each system.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+        {BUSINESS_SOLUTIONS.map((card) => (
+          <article class="flex min-h-[340px] flex-col justify-between rounded-[20px] border border-black/[0.08] bg-white p-8">
+            <div>
+              <div class="h-14 w-14 flex items-center justify-start mb-6">
+                <img
+                  src={card.icon}
+                  alt=""
+                  width="52"
+                  height="52"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-[50px] w-[50px] object-contain"
+                />
+              </div>
+              <h3 class="figma-card-h3">{card.title}</h3>
+              <p class="mt-4 text-[15px] leading-[1.6] text-[#333842]">{card.description}</p>
+            </div>
+            <a
+              href="#get-in-touch"
+              class="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc]"
+            >
+              <span>Explore More</span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-12 text-center">
+        <a
+          href="#get-in-touch"
+          class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+        >
+          Discuss Your Chatbot Use Case
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Conversational AI Architecture and RAG Integration (Exact Homepage EmblaSlider with 5-Sided Chamfered Cards) -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden">
+    <div class="site-container">
+      <div class="mb-12 lg:mb-14">
+        <h2 class="figma-h2 max-w-[920px]">Conversational AI Architecture and RAG Integration</h2>
+        <p class="figma-subtitle mt-4 max-w-[960px]">
+          A conversational application needs a reliable way to interpret requests and access the
+          information behind its answers. Model selection is one part of that design. The
+          surrounding architecture governs retrieval behavior and maintains context as customers
+          move through an exchange.
+        </p>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="chatbot-architecture-slider" loop={false} align="start">
+          {CONVERSATIONAL_ARCHITECTURE.map((item) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={item.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{item.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {item.description}
+                  </p>
+                </div>
+
+                <a
+                  href="#get-in-touch"
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc]"
+                >
+                  <span>{item.cta}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="chatbot-architecture-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="chatbot-architecture-slider"
+          data-auto-hide="true"
+          aria-label="Previous architecture capability"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="chatbot-architecture-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="chatbot-architecture-slider"
+          data-auto-hide="true"
+          aria-label="Next architecture capability"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Core Features of Custom AI Chatbots for Businesses (3+2 Applied Capabilities Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24">
+    <div class="site-container">
+      <div class="mx-auto max-w-[820px] text-center mb-14">
+        <h2 class="figma-h2">Core Features of Custom AI Chatbots for Businesses</h2>
+        <p class="figma-subtitle mt-4">
+          Custom AI chatbots manage conversations through features that support context,
+          personalization, and human assistance. These capabilities shape how users interact with
+          the application.
+        </p>
+      </div>
+
+      <div class="mx-auto max-w-[1220px] flex flex-wrap justify-center gap-6">
+        {CORE_FEATURES.map((feat) => (
+          <div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex min-h-[175px] flex-col justify-between rounded-[16px] border border-black/10 bg-[#f6f7f8] p-7">
+            <p class="max-w-[260px] text-[18px] lg:text-[20px] font-medium leading-[1.35] text-[#1d2026]">
+              {feat.title}
+            </p>
+            <div class="mt-4 flex justify-end">
+              <img
+                src={feat.icon}
+                alt=""
+                width="54"
+                height="54"
+                loading="lazy"
+                decoding="async"
+                class="h-[52px] w-[52px] object-contain"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Integrating Chatbots Across Platforms and Business Systems (Exact Homepage EmblaSlider with 5-Sided Chamfered Cards) -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden">
+    <div class="site-container">
+      <div class="mb-12 lg:mb-14">
+        <h2 class="figma-h2 max-w-[960px]">
+          Integrating Chatbots Across Platforms and Business Systems
+        </h2>
+        <p class="figma-subtitle mt-4 max-w-[960px]">
+          A chatbot often operates in one application while the information needed to answer a
+          question lives elsewhere. AI chatbot development services include integration work that
+          allows those systems to communicate. The technical requirements vary across channels,
+          particularly where authentication or ongoing conversation history is involved.
+        </p>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="chatbot-integrations-slider" loop={false} align="start">
+          {PLATFORM_INTEGRATIONS.map((item) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={item.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{item.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {item.description}
+                  </p>
+                </div>
+
+                <a
+                  href="#get-in-touch"
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc]"
+                >
+                  <span>{item.cta}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="chatbot-integrations-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="chatbot-integrations-slider"
+          data-auto-hide="true"
+          aria-label="Previous integration"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="chatbot-integrations-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="chatbot-integrations-slider"
+          data-auto-hide="true"
+          aria-label="Next integration"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Security, Response Accuracy, and Chatbot Reliability (Exact Homepage Approach Slider) -->
+  <HomeApproachSlider
+    heading="Security, Response Accuracy, and Chatbot Reliability"
+    subtitle="Customer-facing chatbots may encounter personal information during authenticated conversations. Security design must account for that access before the chatbot reaches production. Response testing then examines how reliably the application represents available information, including situations where the answer is uncertain."
+    cards={SECURITY_RELIABILITY_CARDS}
+    sliderId="chatbot-security-slider"
+  />
+
+  <!-- 9. Industry-Specific Conversational AI Solutions (Exact Homepage Industry Accordion) -->
+  <HomeIndustryAccordion
+    heading="Industry-Specific Conversational AI Solutions"
+    subtitle="Customer inquiries reflect the services an organization provides. Healthcare practices receive questions about appointments, while online retailers handle purchasing inquiries. The chatbot's knowledge and access rules should reflect the industry in which it operates."
+    industries={CHATBOT_INDUSTRIES}
+  />
+
+  <!-- 10. Compliance and Security Standards for AI Chatbot Development (5-Visible PNG Badge Slider) -->
+  <section class="bg-[#fbfbfb] py-20 lg:py-24 border-y border-black/[0.06] overflow-hidden">
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-16">
+        <h2 class="figma-h2">Compliance and Security Standards for AI Chatbot Development</h2>
+        <p class="figma-subtitle mt-4">
+          Conversational AI applications may process personal information or operate in regulated
+          environments. The security approach should reflect the data involved and the obligations
+          applicable to the organization. Relevant standards and governance frameworks can inform
+          technical planning and risk assessment.
+        </p>
+      </div>
+
+      <EmblaSlider id="chatbot-compliance-slider" loop={true} align="start">
+        {COMPLIANCE_BADGES.map((std) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] px-4 flex items-center justify-center">
+            <img
+              src={std.src}
+              alt={std.code}
+              width="210"
+              height="210"
+              loading="lazy"
+              decoding="async"
+              class="h-[160px] sm:h-[185px] xl:h-[210px] w-auto object-contain"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 11. Industry CTA Banner (Exact HomeAmbitionBanner Style with Mobile Readability Overlay) -->
+  <section class="relative w-full overflow-hidden bg-white">
+    <div class="relative min-h-[420px] lg:min-h-0 lg:aspect-[1920/573] flex items-end lg:items-center">
+      <div class="absolute inset-0 z-0">
+        <img
+          src="/images/home/ambition-building.webp"
+          srcset="/images/home/ambition-building-640.webp 1280w, /images/home/ambition-building-1280.webp 2560w, /images/home/ambition-building.webp 4096w"
+          sizes="100vw"
+          alt="Inceptives Digital Headquarters"
+          width="1920"
+          height="573"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover object-[70%_top] sm:object-[72%_center] lg:object-right"
+        />
+        <div
+          class="lg:hidden absolute inset-0"
+          style="background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.45) 38%, rgba(255,255,255,0.88) 68%, rgba(255,255,255,0.96) 100%);"
+          aria-hidden="true"
+        />
+      </div>
+      <div class="site-container relative z-10 pt-36 pb-10 sm:pt-40 lg:py-16">
+        <div class="max-w-[540px] lg:max-w-[46%] xl:max-w-[45%]">
+          <h2 class="text-[clamp(1.6rem,2.45vw,2.75rem)] font-bold leading-[1.18] tracking-[0.01em] text-[#1d2026]">
+            Your industry may not be listed. Discuss the customer interactions your chatbot needs to
+            support and the systems involved.
+          </h2>
+          <a
+            href="#get-in-touch"
+            class="mt-8 lg:mt-10 inline-flex h-[50px] lg:h-[54px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
+          >
+            Discuss Your Industry Use Case
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Real Chatbot Projects That Reduced Support Pressure (Exact Homepage HomeCaseStudies) -->
+  <HomeCaseStudies
+    heading="Real Chatbot Projects That Reduced Support Pressure"
+    subtitle="Explore selected software projects involving conversational interfaces and AI-enabled functionality. These case studies examine the implementation and documented results."
+  />
+
+  <!-- 13. What Changed When the Chatbot Went Live (Exact About-Us Testimonials Component) -->
+  <AboutTestimonials
+    heading="What Changed When the Chatbot Went Live"
+    subtitle="Clients reflect on response speed, operational efficiency, user experience, and the practical impact their chatbot created after deployment."
+    showSubtitle={true}
+    padTop={true}
+  />
+
+  <!-- 14. Our AI Chatbot Development Process (Masked Giant 01-05 Reveal Steps) -->
+  <section class="bg-white py-20 lg:py-24">
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[680px]">Our AI Chatbot Development Process</h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            AI chatbot development begins with the conversations the product needs to support.
+            Discovery establishes the expected behavior before design and implementation begin.
+            Subsequent stages prepare the chatbot for use within its intended business environment.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+        {PROCESS_STEPS.map((step) => (
+          <div class="group flex flex-col items-start rounded-[20px] bg-[#f4f5f6] p-7 lg:p-8 cursor-pointer select-none">
+            <div class="h-[64px] sm:h-[82px] overflow-hidden flex items-end">
+              <span class="block text-[58px] sm:text-[76px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[26%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0038cc]">
+                {step.num}
+              </span>
+            </div>
+            <h3 class="figma-card-h3 mt-4">{step.title}</h3>
+            <p class="mt-3 text-[15px] leading-[1.6] text-[#333842]">{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. AI Chatbot Development Technologies and Frameworks (Exact Homepage HomePlatformsTabs — 6 per row, centered) -->
+  <HomePlatformsTabs
+    heading="AI Chatbot Development Technologies and Frameworks"
+    subtitle="The technology stack varies with the chatbot's deployment requirements and the business software it needs to support. The following categories cover the models, retrieval infrastructure, and application technologies relevant to implementation."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+
+  <!-- 16. Why Choose Inceptives Digital for AI Chatbot Development? (Exact HomeCapabilitiesBento Dark Photo Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-28">
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-16">
+        <h2 class="figma-h2">Why Choose Inceptives Digital for AI Chatbot Development?</h2>
+        <p class="figma-subtitle mt-4">
+          Inceptives Digital brings 8+ years of digital product engineering experience to custom
+          conversational software. As an AI chatbot development company, its broader application
+          engineering background is relevant to projects requiring integration with existing
+          products.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {WHY_CHOOSE_CARDS.map((card) => (
+          <div class="group relative flex min-h-[340px] lg:min-h-[380px] flex-col justify-end overflow-hidden rounded-[20px] bg-neutral-900 p-6 sm:p-7 text-white">
+            <img
+              src={card.image}
+              alt={card.lead}
+              width="600"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover"
+              onerror="this.style.display='none'"
+            />
+            <div
+              class="pointer-events-none absolute inset-0" style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <p class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">{card.lead}</p>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{card.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. Recognition & Accolades (5 Official Clutch & RightFirms 2026 Badges — No Card BG, No Text Below) -->
+  <section class="bg-[#fbfbfb] py-20 lg:py-24 overflow-hidden">
+    <div class="site-container">
+      <div class="mx-auto max-w-[820px] text-center mb-12 lg:mb-16">
+        <h2 class="figma-h2">Recognized for Conversational AI Excellence</h2>
+        <p class="figma-subtitle mt-4">
+          Independent industry recognition from Clutch and RightFirms reflecting our engineering
+          standards in AI chatbots, artificial intelligence, and machine learning.
+        </p>
+      </div>
+
+      <EmblaSlider id="chatbot-accolades-slider" loop={true} align="start">
+        {CHATBOT_ACCOLADES.map((item) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] px-4 flex items-center justify-center">
+            <img
+              src={item.logo}
+              alt={item.name}
+              width="210"
+              height="210"
+              loading="lazy"
+              decoding="async"
+              class="h-[160px] sm:h-[185px] xl:h-[210px] w-auto object-contain"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 18. Frequently Asked Questions About AI Chatbot Development (Smooth Exclusive Accordion — All 10 Exact FAQs) -->
+  <section class="bg-white py-20 lg:py-24 border-t border-black/[0.06]">
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2">Frequently Asked Questions About AI Chatbot Development</h2>
+
+        <div id="chatbot-faq-accordion" class="mt-10 divide-y divide-black/10 border-t border-b border-black/10">
+          {FAQS.map((faq, idx) => (
+            <div class="faq-item py-5" data-faq-item data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                data-faq-trigger
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+                class="faq-q flex w-full cursor-pointer items-center justify-between gap-4 text-left font-semibold leading-[1.4] text-black hover:text-[#0047cc] transition-colors"
+              >
+                <span>{faq.q}</span>
+                <span
+                  data-faq-icon
+                  class="faq-icon shrink-0 text-[24px] font-normal text-[#0047cc] transition-transform duration-300 ease-out"
+                >
+                  +
+                </span>
+              </button>
+              <div class="faq-panel" data-faq-panel>
+                <div class="faq-panel-inner">
+                  <p class="faq-a pt-3 pr-8 leading-[1.7] text-[#333842]">{faq.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-q {
+    font-size: 19px;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-panel,
+    .faq-icon {
+      transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+  }
+</style>
+
+<script>
+  function initChatbotFaq() {
+    const faqRoot = document.getElementById('chatbot-faq-accordion');
+    if (!faqRoot || faqRoot.dataset.bound === 'true') return;
+    faqRoot.dataset.bound = 'true';
+    const items = Array.from(faqRoot.querySelectorAll<HTMLElement>('[data-faq-item]'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+      btn?.addEventListener('click', () => {
+        const willOpen = item.dataset.open !== 'true';
+        items.forEach((other) => {
+          const isOpen = other === item ? willOpen : false;
+          other.dataset.open = isOpen ? 'true' : 'false';
+          other.querySelector('[data-faq-trigger]')?.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+    });
+  }
+
+  initChatbotFaq();
+</script>

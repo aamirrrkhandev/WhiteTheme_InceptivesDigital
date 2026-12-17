@@ -1,0 +1,1343 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeHeadlines from '@components/sections/HomeHeadlines.astro';
+import HomeIndustryAccordion from '@components/sections/HomeIndustryAccordion.astro';
+import HomeApproachSlider from '@components/sections/HomeApproachSlider.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+
+const WHAT_CHANGES = [
+  {
+    title: 'AI Functionality Changes the User Experience',
+    icon: '/icons/services/ai-data.webp',
+    description:
+      "Recommendations and generated responses become part of the user's journey through an application. The interface needs to make those results understandable and provide a clear next step when the output is incomplete.",
+    cta: 'Explore UX Design',
+  },
+  {
+    title: 'Application Architecture Needs to Support AI',
+    icon: '/icons/services/digital-engineering.webp',
+    description:
+      'Some features use hosted model APIs, while others require local or dedicated inference infrastructure. The engineering approach determines how the product handles requests without exposing protected application data.',
+    cta: 'Explore Architecture',
+  },
+  {
+    title: 'Model Performance Becomes a Product Responsibility',
+    icon: '/icons/services/cloud-infrastructure.webp',
+    description:
+      'A technically successful model request can still produce an unsuitable result. Product testing must assess what users actually receive, including errors and delayed responses that interrupt an important task.',
+    cta: 'Explore Quality Engineering',
+  },
+];
+
+const APP_SERVICES = [
+  {
+    title: 'Custom AI App Development',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'A custom AI product needs application logic that accommodates model behavior without compromising essential software functionality. Development covers the user experience and backend architecture supporting the complete product.',
+  },
+  {
+    title: 'AI Mobile App Development',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Mobile users expect an app to remain responsive while AI requests run. Development addresses loading states and device compatibility across native iOS, Android, Flutter, and React Native applications.',
+  },
+  {
+    title: 'AI Web Application Development',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Browser-based AI products must manage user sessions and longer-running requests within the web experience. Server-side services handle model access while the interface presents results and supports subsequent user actions.',
+  },
+  {
+    title: 'Machine Learning App Integration',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Predictive models become useful when their results influence a defined application feature. Integration connects predictions with product logic and accounts for uncertain results that require further handling.',
+  },
+  {
+    title: 'Generative AI Application Integration',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Introduce document summaries or content generation within the applications users already work with. Generated material can enter an editing or approval flow before the product saves or distributes it.',
+    linkText: 'Explore Generative AI',
+    href: '/artificial-intelligence/generative-ai-development-company',
+  },
+  {
+    title: 'Conversational AI App Integration',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      "An embedded assistant should recognize the user's place within the application. Conversational AI integration supports relevant screen context and authorized account information without requiring users to leave their current task.",
+    linkText: 'Explore AI Chatbots',
+    href: '/artificial-intelligence/ai-chatbot-development-services',
+  },
+  {
+    title: 'AI App Quality Engineering',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Model accuracy is only one part of application quality. Testing examines device behavior, response latency, and regression risks when model configurations or surrounding product features change.',
+  },
+  {
+    title: 'Computer Vision App Development',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      "Camera-based functionality introduces practical challenges involving image quality and device resources. Development prepares visual inputs for supported models and presents recognition results within the application's interface.",
+  },
+  {
+    title: 'AI Integration and Application Modernization',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Existing products may need architectural changes before adopting AI functionality. Modernization addresses technical dependencies and compatibility with established user journeys while retaining software that continues to serve its purpose.',
+  },
+];
+
+const APP_CATEGORIES = [
+  {
+    title: 'AI-Powered Consumer Applications',
+    icon: '/icons/ai/explore-01.webp',
+    description:
+      'Consumer products can adapt the experience to individual preferences and usage patterns. Personalization should remain understandable to users, with controls that allow them to influence what the application recommends.',
+  },
+  {
+    title: 'AI SaaS Platforms',
+    icon: '/icons/ai/explore-02.webp',
+    description:
+      "A commercial AI SaaS product must deliver useful functionality while managing subscription access and account usage. Multi-tenant design also determines how each customer's information remains separated.",
+  },
+  {
+    title: 'Enterprise AI Applications',
+    icon: '/icons/ai/explore-03.webp',
+    description:
+      'Employees need software that reflects their responsibilities and access to company information. Enterprise AI products operate within that environment, presenting approved data through tools suited to internal work.',
+  },
+  {
+    title: 'AI Decision-Support Applications',
+    icon: '/icons/ai/explore-04.webp',
+    description:
+      'Decision-support products place analytical findings alongside the information used to interpret them. Users can examine forecasts or risk indicators before making an informed operational decision.',
+  },
+  {
+    title: 'AI Visual and Recognition Applications',
+    icon: '/icons/ai/explore-05.webp',
+    description:
+      'Visual applications let users work with information captured through images or cameras. The product translates supported recognition results into actions or feedback appropriate to the user experience.',
+  },
+  {
+    title: 'AI-Enabled Commerce Platforms',
+    icon: '/icons/ai/explore-06.webp',
+    description:
+      "Commerce products can use catalog information and shopper preferences to make purchasing journeys easier to navigate. AI functionality supports product matching within the storefront's existing checkout experience.",
+  },
+];
+
+const APP_CAPABILITIES = [
+  { title: 'Personalized Recommendations', icon: '/icons/ai/env-01.webp' },
+  { title: 'Intelligent Search and Discovery', icon: '/icons/ai/env-02.webp' },
+  { title: 'Predictive Insights and Forecasting', icon: '/icons/ai/env-03.webp' },
+  { title: 'Embedded Conversational Assistance', icon: '/icons/ai/env-04.webp' },
+  { title: 'Visual Recognition and Analysis', icon: '/icons/ai/env-05.webp' },
+];
+
+const ARCHITECTURE_INTEGRATION = [
+  {
+    title: 'Application and AI Model Architecture',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Hosted inference APIs reduce the need to operate model infrastructure, while on-device or self-hosted models introduce different deployment responsibilities. The application architecture must reflect the selected approach.',
+  },
+  {
+    title: 'Data Pipelines and Retrieval Integration',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Models need access to the correct information at the time of a request. Data preparation and permission-aware retrieval determine which material reaches the inference layer.',
+  },
+  {
+    title: 'Managing AI Inference Requests',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Some AI requests return quickly; others require asynchronous execution. Backend services manage timeouts and retry behavior so the application can respond appropriately when inference takes longer or fails.',
+  },
+  {
+    title: 'Evaluating Model Performance in Production',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Public model benchmarks rarely capture every product-specific requirement. Evaluation uses representative application inputs to measure output quality, with latency targets informed by the intended interaction.',
+  },
+  {
+    title: 'Managing AI Model Releases',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Model updates can change outputs even when the application code remains unchanged. Version control and staged releases help teams evaluate those changes before exposing them to all users.',
+  },
+];
+
+const EXISTING_APP_FEATURED = {
+  category: '',
+  title: 'Application Readiness and Architecture Review',
+  excerpt:
+    'Legacy dependencies or limited backend capacity may constrain the proposed AI feature. An architecture review identifies those constraints and determines what needs to change before development.',
+  href: '#get-in-touch',
+};
+
+const EXISTING_APP_STORIES = [
+  {
+    id: 'embedding-ai',
+    category: '',
+    title: 'Embedding AI Into Existing Features',
+    excerpt:
+      "New functionality must fit the product's current navigation and backend contracts. Engineering connects the selected model services without disrupting the application functions users already rely on.",
+    href: '#get-in-touch',
+  },
+  {
+    id: 'data-access',
+    category: '',
+    title: 'Data Access and Compatibility',
+    excerpt:
+      'Information collected for existing features may need preparation before it supports AI. Access checks ensure model requests use only records permitted for the relevant user or application service.',
+    href: '#get-in-touch',
+  },
+  {
+    id: 'incremental-rollout',
+    category: '',
+    title: 'Incremental AI Rollout and Validation',
+    excerpt:
+      'Feature flags and staged releases allow teams to introduce AI to a limited audience. Feedback and production behavior can inform wider deployment without exposing every user to an untested change.',
+    href: '#get-in-touch',
+  },
+];
+
+const APP_INDUSTRIES = [
+  {
+    num: '01',
+    title: 'AI for Healthcare',
+    subtitle: 'Patient Engagement · Clinical Review · Healthcare Knowledge',
+    description:
+      'Patient engagement and appointment applications • Clinical record review features • Authorized healthcare knowledge access.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/healthcare-ai-development-services',
+  },
+  {
+    num: '02',
+    title: 'AI for Fintech',
+    subtitle: 'Transaction Monitoring · Risk Dashboards · Account Insights',
+    description:
+      'Transaction monitoring applications • Financial risk assessment dashboards • Personalized account insights.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/fintech-ai-development-services',
+  },
+  {
+    num: '03',
+    title: 'AI for eCommerce and Retail',
+    subtitle: 'Intelligent Shopping · Product Discovery · Recommendations',
+    description:
+      'Intelligent shopping applications • Catalog-based product discovery • In-app purchasing recommendations.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/ecommerce-ai-development-services',
+    defaultActive: true,
+  },
+  {
+    num: '04',
+    title: 'AI for Education',
+    subtitle: 'Adaptive Learning · Intelligent Tutoring · Progress Analysis',
+    description:
+      'Adaptive learning products • Intelligent tutoring interfaces • Student progress analysis.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/education-ai-development-services',
+  },
+  {
+    num: '05',
+    title: 'AI for Travel and Hospitality',
+    subtitle: 'Itinerary Planning · Destination Discovery · Guest Assistants',
+    description:
+      'Personalized itinerary planning apps • Destination discovery applications • Guest-facing itinerary assistants.',
+    image: '/images/home/industry-default.webp',
+    href: '/industries',
+  },
+  {
+    num: '06',
+    title: 'AI for Real Estate',
+    subtitle: 'Property Recommendations · Valuation Tools · NL Search',
+    description:
+      'Property recommendation platforms • AI-supported valuation tools • Natural-language property search.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/real-estate-ai-solutions',
+  },
+  {
+    num: '07',
+    title: 'AI for Fitness and Wellness',
+    subtitle: 'Workout Apps · Progression Tracking · AI Coaching',
+    description:
+      'Personalized workout applications • Workout progression tracking • AI-assisted coaching features.',
+    image: '/images/home/industry-default.webp',
+    href: '/industries',
+  },
+];
+
+const SECURITY_PILLARS = [
+  {
+    title: 'Data Privacy and Access Controls',
+    description:
+      'Backend authorization determines which records a model request may access. Sensitive information should remain subject to the same permission boundaries that govern the rest of the application.',
+    image: '/images/home/approach-01.webp',
+    href: '#get-in-touch',
+  },
+  {
+    title: 'Model Accuracy and Output Evaluation',
+    description:
+      'An AI result may look convincing despite containing an error. Application-level safeguards can flag unsupported outputs or require user confirmation before consequential actions proceed.',
+    image: '/images/home/approach-02.webp',
+    href: '#get-in-touch',
+  },
+  {
+    title: 'Inference Latency and Application Performance',
+    description:
+      'Users need feedback when an operation takes time. Loading states and asynchronous requests help preserve a responsive interface while longer inference tasks continue.',
+    image: '/images/home/approach-03.webp',
+    href: '#get-in-touch',
+  },
+  {
+    title: 'Production Monitoring and Model Updates',
+    description:
+      'Changes to model behavior can affect the product after launch. Operational monitoring and regression testing help teams investigate issues before releasing further updates.',
+    image: '/images/home/approach-04.webp',
+    href: '#get-in-touch',
+  },
+];
+
+const PROCESS_STEPS = [
+  {
+    num: '01',
+    title: 'Discovery and Product Strategy',
+    description:
+      'A discovery sprint defines the central product task and identifies where AI contributes to it. The team reviews available information and establishes what the initial release must deliver.',
+  },
+  {
+    num: '02',
+    title: 'Application Architecture and UI/UX Design',
+    description:
+      'Design work maps AI responses into user journeys, including loading states and unsuccessful requests. Engineers establish how frontend interactions connect with backend inference services.',
+  },
+  {
+    num: '03',
+    title: 'AI Model Selection and Application Development',
+    description:
+      "Our team evaluates candidate models against the product's intended functionality. Development then implements the selected features within the application, including the interfaces users need to act on model results.",
+  },
+  {
+    num: '04',
+    title: 'Validating the Complete Application',
+    description:
+      'The team tests complete user journeys across supported devices and browsers. Evaluation covers model outputs and service failures, with findings addressed before deployment approval.',
+  },
+  {
+    num: '05',
+    title: 'Launching and Improving the AI Product',
+    description:
+      'After release, monitoring reveals where users encounter delays or unexpected AI behavior. Subsequent updates follow the product roadmap and the responsibilities established in the project agreement.',
+  },
+];
+
+const TECH_TABS = [
+  {
+    id: 'ai-ml',
+    label: 'AI & ML Frameworks',
+    logos: [
+      { name: 'PyTorch', file: 'pytorch.svg' },
+      { name: 'TensorFlow', file: 'tensorflow.svg' },
+      { name: 'Hugging Face Transformers', file: 'huggingface.svg' },
+      { name: 'Scikit-learn', file: 'scikit-learn.svg' },
+      { name: 'LangChain', file: 'langchain.svg' },
+      { name: 'LlamaIndex', file: 'llamaindex.svg' },
+    ],
+  },
+  {
+    id: 'vector-retrieval',
+    label: 'Vector & Retrieval',
+    logos: [
+      { name: 'Pinecone', file: 'pinecone.svg' },
+      { name: 'Weaviate', file: 'weaviate.svg' },
+      { name: 'Milvus', file: 'milvus.svg' },
+      { name: 'ChromaDB', file: 'chromadb.svg' },
+      { name: 'Elasticsearch', file: 'elasticsearch.svg' },
+    ],
+  },
+  {
+    id: 'mlops',
+    label: 'MLOps & Lifecycle',
+    logos: [
+      { name: 'MLflow', file: 'mlflow.svg' },
+      { name: 'Kubeflow', file: 'kubeflow.svg' },
+      { name: 'Apache Airflow', file: 'airflow.svg' },
+      { name: 'DVC', file: 'dvc.svg' },
+    ],
+  },
+  {
+    id: 'cloud-infra',
+    label: 'Cloud & Infrastructure',
+    logos: [
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'Google Cloud', file: 'google-cloud.webp' },
+      { name: 'Microsoft Azure', file: 'azure.webp' },
+      { name: 'Docker', file: 'docker.svg' },
+      { name: 'Kubernetes', file: 'kubernetes.svg' },
+    ],
+  },
+  {
+    id: 'backend',
+    label: 'Backend Engineering',
+    logos: [
+      { name: 'Python', file: 'python.svg' },
+      { name: 'Node.js', file: 'nodejs.svg' },
+      { name: 'FastAPI', file: 'fastapi.svg' },
+      { name: 'Flask', file: 'flask.svg' },
+      { name: 'Java', file: 'java.svg' },
+      { name: 'REST APIs', file: 'rest-api.svg' },
+    ],
+  },
+  {
+    id: 'data-pipelines',
+    label: 'Data & Pipelines',
+    logos: [
+      { name: 'Apache Spark', file: 'spark.svg' },
+      { name: 'Apache Kafka', file: 'kafka.svg' },
+      { name: 'Data processing pipelines', file: 'doc-pipelines.svg' },
+      { name: 'Application databases', file: 'app-databases.svg' },
+    ],
+  },
+];
+
+const ENGAGEMENT_MODELS = [
+  {
+    title: 'Fixed-Price Development',
+    icon: '/icons/services/ai-data.webp',
+    description:
+      'A defined AI application scope calls for predictable delivery terms. Fixed-price engagements establish agreed features and milestones before development, with changes handled through a separate approval process.',
+    cta: 'Discuss Fixed-Price Scope',
+  },
+  {
+    title: 'Dedicated Development Team',
+    icon: '/icons/services/digital-engineering.webp',
+    description:
+      "Projects requiring ongoing engineering capacity can engage a dedicated team aligned with the product roadmap. Team composition reflects the application's technical requirements and evolving development priorities.",
+    cta: 'Build a Dedicated Team',
+  },
+  {
+    title: 'Time and Materials',
+    icon: '/icons/services/governed-chart.webp',
+    description:
+      'AI applications with evolving requirements benefit from flexible development scope. Time and materials engagements account for actual engineering effort as model evaluation and product decisions influence subsequent work.',
+    cta: 'Explore Flexible Delivery',
+  },
+];
+
+const WHY_CHOOSE = [
+  {
+    title: 'Digital Product Engineering Experience',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'With experience developing digital products across different application environments, Inceptives Digital can support AI projects requiring custom backend functionality and product-specific architecture.',
+  },
+  {
+    title: 'AI Integration Across Product Platforms',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Native mobile and cross-platform development experience is relevant when AI features need to work consistently across devices. Web engineering provides a similar foundation for browser-based products.',
+  },
+  {
+    title: 'Product-Focused Testing and Evaluation',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Development teams need to assess the complete application rather than model output in isolation. Testing considers the user journey and how the product behaves when an AI request fails.',
+  },
+  {
+    title: 'Long-Term Application Maintainability',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Applications must accommodate changes in user requirements and AI services. Modular engineering supports later updates without requiring teams to replace unrelated product functionality.',
+  },
+];
+
+const APP_AWARDS = [
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    image: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ai-richmond-hill-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Chatbot Company in Markham 2026',
+    image: '/icons/accolades/clutch-chatbot-markham-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    image: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What do AI app development services include?',
+    a: 'AI app development services cover the engineering of web and mobile products that use AI functionality. This includes application design, model integration, backend development, and testing. Projects may involve new software or upgrades to existing products.',
+  },
+  {
+    q: '2. How much does custom AI app development cost?',
+    a: 'A focused AI proof of concept may start around $15,000. More comprehensive AI web or mobile applications may range from $60,000 to $300,000 in preliminary project estimates. Model usage and hosting contribute to ongoing operating costs.',
+  },
+  {
+    q: '3. How long does AI application development take?',
+    a: 'A focused AI MVP may take approximately 8–12 weeks. More comprehensive applications can require 3–9 months. Data readiness and the complexity of model integration influence the schedule.',
+  },
+  {
+    q: '4. Can AI be integrated into an existing mobile or web application?',
+    a: 'Yes. Existing products can gain AI functionality through model APIs and backend changes. The integration may also require interface updates or additional data preparation, depending on the current architecture.',
+  },
+  {
+    q: '5. What is the difference between an AI-powered app and a traditional application?',
+    a: 'Traditional applications generally follow predefined logic. AI-powered applications add model-generated predictions or content to selected product features. Both rely on conventional software engineering for authentication and application behavior.',
+  },
+  {
+    q: '6. Which AI models and technologies can be used in an application?',
+    a: "AI applications can use hosted models or systems deployed within dedicated infrastructure. The appropriate technology depends on the product's task and operating constraints. Model evaluation helps establish whether an existing option meets the requirements.",
+  },
+  {
+    q: '7. Can you develop AI applications for both iOS and Android?',
+    a: 'Yes. AI-powered applications can be developed for iOS and Android using native or cross-platform frameworks. Flutter and React Native support shared development, with platform-specific engineering available when required.',
+  },
+  {
+    q: '8. How do you test AI model accuracy and application performance?',
+    a: 'Testing uses representative inputs to assess model behavior and response time. Application QA also checks device compatibility and how the product responds when AI services are unavailable.',
+  },
+  {
+    q: '9. Should businesses build custom AI models or use existing models?',
+    a: 'Existing models suit many application requirements. Custom model development or fine-tuning may be relevant for specialized tasks. Evaluation should establish whether that additional work offers a practical advantage.',
+  },
+  {
+    q: '10. Can I hire AI app developers for an existing project?',
+    a: "Yes. Inceptives Digital can discuss engineering support for an AI application already in development. The required roles depend on the product's current architecture and remaining scope.",
+  },
+];
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'AI App Development Services | Inceptives Digital',
+  description:
+    'Custom AI app development services for web, mobile, and SaaS products. Build AI-powered applications with model integration and software engineering.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/ai-app-development-services',
+};
+---
+
+<BaseLayout
+  title="AI App Development Services | Inceptives Digital"
+  description="Custom AI app development services for web, mobile, and SaaS products. Build AI-powered applications with model integration and software engineering."
+  path="/artificial-intelligence/ai-app-development-services"
+  lcpImage="/images/ai/hero-bg.webp"
+  schema={appSchema}
+>
+  <!-- 1. Centered Hero Banner (Exact ArtificialIntelligencePage Video + White Bottom Shadow) -->
+  <section class="relative flex min-h-[600px] lg:min-h-[690px] items-center justify-center overflow-hidden bg-[#16191f] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/ai/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="700"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/ai/hero-bg.mp4"
+        posterSrc="/images/ai/hero-bg.webp"
+        alt="AI App Development Services background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-black/55" aria-hidden="true" />
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[280px] lg:h-[340px]"
+        style="background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 38%, rgba(255,255,255,0.52) 70%, rgba(255,255,255,0.82) 100%);"
+        aria-hidden="true"
+      />
+    </div>
+    <div class="site-container relative z-10 pt-16 pb-40 lg:pt-20 lg:pb-52 text-center">
+      <div class="mx-auto max-w-[1160px]">
+        <h1 class="text-[36px] sm:text-[50px] lg:text-[64px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          AI App Development <span class="hero-accent-gradient">Services</span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-[1000px] text-[16px] lg:text-[18px] leading-[1.55] text-white/90">
+          Inceptives Digital is an AI app development company that builds custom software for
+          businesses introducing AI into their products. Our AI app development services cover new
+          web and mobile applications, AI-powered SaaS platforms, and upgrades to established
+          software. Product requirements guide how model-driven features work within the interface
+          and what happens when AI results need further review.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+          >
+            Discuss Your AI App Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Overlapping Pure White Split Intro Card -->
+  <section class="bg-white pb-16 lg:pb-20">
+    <div class="site-container">
+      <div class="relative z-20 -mt-28 lg:-mt-40 grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center rounded-[28px] bg-white p-8 sm:p-12 lg:p-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">
+            Building Applications That Go
+            <br class="hidden sm:inline" />
+            Beyond Static Functionality
+          </h2>
+          <p class="figma-subtitle mt-5 max-w-[560px]">
+            Intelligence changes how users interact with digital products. Applications can
+            interpret individual preferences, anticipate requirements, and adapt functionality to
+            different circumstances. These capabilities create opportunities for greater product
+            differentiation when they address genuine user needs rather than introduce unnecessary
+            features.
+          </p>
+          <div class="mt-8">
+            <a
+              href="/about-us"
+              class="inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+            >
+              Discover Inceptives Digital
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-[22px] bg-[#16191f] aspect-[16/10] w-full">
+            <img
+              src="/images/ai/ambition-split.webp"
+              alt="Building adaptive AI-powered web, mobile, and SaaS applications"
+              width="760"
+              height="475"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. What Changes When AI Becomes Part of Your Application? (Exact Homepage HomeServicesSlider 5-Sided Chamfered Slider) -->
+  <section class="bg-white py-16 lg:py-24 overflow-hidden" data-reveal>
+    <div class="site-container">
+      <div class="mb-12 lg:mb-14">
+        <h2 class="figma-h2 max-w-[1180px]">
+          What Changes When AI Becomes Part of Your Application?
+        </h2>
+        <p class="figma-subtitle mt-4 max-w-[960px]">
+          An AI feature introduces behavior that conventional application logic cannot always
+          predict. Users may receive different results for similar requests, and model responses can
+          arrive later than expected. These conditions influence product design and engineering
+          decisions.
+        </p>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="app-what-changes-slider" loop={false} align="start">
+          {WHAT_CHANGES.map((item) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={item.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{item.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {item.description}
+                  </p>
+                </div>
+
+                <a
+                  href="#get-in-touch"
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{item.cta}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="app-what-changes-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="app-what-changes-slider"
+          data-auto-hide="true"
+          aria-label="Previous item"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="app-what-changes-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="app-what-changes-slider"
+          data-auto-hide="true"
+          aria-label="Next item"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Custom AI App Development Services for Web, Mobile, and SaaS (9 White Inset-Photo Lifecycle Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-14">
+        <h2 class="figma-h2">Custom AI App Development Services for Web, Mobile, and SaaS</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Inceptives Digital provides custom AI app development services for businesses building new
+          products or enhancing established software. Engineering covers the application experience
+          and the model-driven functionality supporting it.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {APP_SERVICES.map((svc) => (
+          <article class="flex flex-col overflow-hidden rounded-[22px] bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)]">
+            <div class="aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#dfe2e6]">
+              <img
+                src={svc.image}
+                alt={svc.title}
+                width="560"
+                height="350"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between px-2 pt-6 pb-3">
+              <div>
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{svc.description}</p>
+              </div>
+              {svc.href && (
+                <a
+                  href={svc.href}
+                  class="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{svc.linkText}</span>
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AI Applications We Develop for Businesses and Consumers (6 Continue Exploring White Cards + Thin Border + Green Icons) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-16">
+        <h2 class="figma-h2">AI Applications We Develop for Businesses and Consumers</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          AI app development solutions vary by audience and how users interact with the product. The
+          following categories represent complete applications with distinct commercial purposes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {APP_CATEGORIES.map((card) => (
+          <article class="flex flex-col justify-between rounded-[22px] border border-black/15 bg-white p-7 xl:p-8 transition-shadow duration-300 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)]">
+            <div>
+              <img
+                src={card.icon}
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+                class="h-[46px] w-[46px] object-contain"
+              />
+              <h3 class="mt-6 figma-card-h3">{card.title}</h3>
+              <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{card.description}</p>
+            </div>
+            <a
+              href="#get-in-touch"
+              class="mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-black hover:text-[#0047cc] transition-colors"
+            >
+              <span>Explore More</span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path
+                  d="M2 12L12 2M12 2H4M12 2V10"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. AI Capabilities That Shape the App Experience (Applied Capabilities 3+2 Centered Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[760px] text-center mb-14">
+        AI Capabilities That Shape the App Experience
+      </h2>
+
+      <div class="mx-auto max-w-[1220px] flex flex-wrap justify-center gap-6">
+        {APP_CAPABILITIES.map((cap) => (
+          <div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex min-h-[175px] flex-col justify-between rounded-[16px] border border-black/10 bg-white p-7">
+            <p class="max-w-[240px] text-[18px] lg:text-[20px] font-medium leading-[1.35] text-[#1d2026]">
+              {cap.title}
+            </p>
+            <div class="mt-4 flex justify-end">
+              <img
+                src={cap.icon}
+                alt=""
+                width="54"
+                height="54"
+                loading="lazy"
+                decoding="async"
+                class="h-[52px] w-[52px] object-contain"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. AI Application Architecture and Model Integration (Operationalizing AI Photo Header + White Card Grid) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+        <div class="max-w-[820px]">
+          <h2 class="figma-h2">AI Application Architecture and Model Integration</h2>
+          <p class="figma-subtitle mt-4">
+            AI features depend on the same application infrastructure that manages user sessions and
+            business data. Architecture decisions establish where inference takes place and how the
+            product behaves when model services return unexpected results.
+          </p>
+        </div>
+        <a
+          href="#get-in-touch"
+          class="inline-flex h-[48px] shrink-0 items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+        >
+          Discuss Architecture
+        </a>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6">
+        {ARCHITECTURE_INTEGRATION.map((item) => (
+          <article class="group w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex flex-col overflow-hidden rounded-[20px] border border-black/10 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#16191f]">
+              <img
+                src={item.image}
+                alt={item.title}
+                width="560"
+                height="350"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0"
+                style="background: linear-gradient(180deg, rgba(16,19,26,0.08) 0%, rgba(16,19,26,0.72) 100%);"
+                aria-hidden="true"
+              />
+              <h3 class="absolute bottom-4 left-5 right-5 text-[20px] lg:text-[21px] font-bold leading-[1.25] text-white">
+                {item.title}
+              </h3>
+            </div>
+            <div class="flex-1 p-6">
+              <p class="text-[15px] leading-[1.6] text-[#454a54]">{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Integrating AI Into Existing Applications (Homepage Headlines Bento Layout) -->
+  <HomeHeadlines
+    heading="Integrating AI Into Existing Applications"
+    subtitle="Adding AI to an established product calls for a review of what the software already does well. The objective is to introduce useful functionality while keeping familiar user journeys and dependable features intact."
+    featured={EXISTING_APP_FEATURED}
+    stories={EXISTING_APP_STORIES}
+    ctaLabel="Discuss AI Integration"
+  />
+
+  <!-- 9. AI App Development Solutions Across Industries We Understand (Homepage Industry Accordion + HomeAmbitionBanner CTA) -->
+  <HomeIndustryAccordion
+    heading="AI App Development Solutions Across Industries We Understand"
+    subtitle="Industry requirements influence which features belong in an AI application and how users should interact with them. The following examples illustrate product functionality rather than standalone AI services."
+    industries={APP_INDUSTRIES}
+    id="ai-app-industries"
+  />
+  <section class="relative w-full overflow-hidden bg-white">
+    <div class="relative min-h-[420px] lg:min-h-0 lg:aspect-[1920/573] flex items-end lg:items-center">
+      <div class="absolute inset-0 z-0">
+        <img
+          src="/images/home/ambition-building.webp"
+          srcset="/images/home/ambition-building-640.webp 1280w, /images/home/ambition-building-1280.webp 2560w, /images/home/ambition-building.webp 4096w"
+          sizes="100vw"
+          alt="Inceptives Digital Headquarters"
+          width="1920"
+          height="573"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover object-[70%_top] sm:object-[72%_center] lg:object-right"
+        />
+        <div
+          class="lg:hidden absolute inset-0"
+          style="background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.45) 38%, rgba(255,255,255,0.88) 68%, rgba(255,255,255,0.96) 100%);"
+          aria-hidden="true"
+        />
+      </div>
+      <div class="site-container relative z-10 pt-36 pb-10 sm:pt-40 lg:py-16">
+        <div class="max-w-[540px] lg:max-w-[46%] xl:max-w-[45%]">
+          <h2 class="text-[clamp(1.6rem,2.45vw,2.75rem)] font-bold leading-[1.18] tracking-[0.01em] text-[#1d2026]">
+            Discuss your industry's requirements and the application functionality your users need.
+          </h2>
+          <a
+            href="#get-in-touch"
+            class="mt-8 lg:mt-10 inline-flex h-[50px] lg:h-[54px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
+          >
+            Discuss Your Industry Use Case
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Engineering AI Applications for Security and Reliable Performance (Homepage Approach Slider) -->
+  <HomeApproachSlider
+    heading="Engineering AI Applications for Security and Reliable Performance"
+    subtitle="AI features introduce security and performance questions beyond conventional application behavior. The product must manage authorized data access and respond appropriately when inference takes longer than expected or produces an unsuitable result."
+    cards={SECURITY_PILLARS}
+    sliderId="app-security-slider"
+  />
+
+  <!-- 11. Our Digital Product and AI Application Projects (Homepage Case Studies — 4 Homepage Logos) -->
+  <HomeCaseStudies
+    heading="Our Digital Product and AI Application Projects"
+    subtitle="Explore selected software projects involving AI-enabled functionality and custom application engineering. Each case study examines relevant implementation decisions and documented project outcomes."
+  />
+
+  <!-- 12. What Clients Say About Working With Inceptives Digital (About-Us Testimonials) -->
+  <AboutTestimonials
+    heading="What Clients Say About Working With Inceptives Digital"
+    subtitle="Client feedback offers insight into the development experience and collaboration behind completed digital products."
+  />
+
+  <!-- 13. How We Take AI Applications From Product Strategy to Deployment (Masked Giant 01-05 Reveal) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[660px]">
+            How We Take AI Applications From Product Strategy to Deployment
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            An AI application needs the same product discipline as any other software release, with
+            additional attention to model behavior. Each stage produces decisions or working
+            components needed for the next.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+        {PROCESS_STEPS.map((step) => (
+          <div class="group flex flex-col items-start text-left cursor-pointer select-none">
+            <div class="h-[72px] sm:h-[92px] lg:h-[104px] overflow-hidden flex items-end">
+              <span class="block text-[64px] sm:text-[88px] lg:text-[104px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0047cc]">
+                {step.num}
+              </span>
+            </div>
+            <h3 class="mt-4 text-[18px] lg:text-[19px] font-bold leading-[1.3] text-[#14171f]">
+              {step.title}
+            </h3>
+            <p class="mt-2.5 text-[14.5px] leading-[1.6] text-[#454a54]">{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. The Technology Stack Behind Our AI Applications (Homepage Tech Stack Tabs) -->
+  <HomePlatformsTabs
+    heading="The Technology Stack Behind Our AI Applications"
+    subtitle="Technology selection reflects the platform being developed and the AI capabilities it requires. The categories below cover tools relevant to application engineering and model integration."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+
+  <!-- 15. Flexible Engagement Models for AI App Development (Exact Homepage HomeServicesSlider 5-Sided Chamfered Slider) -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden" data-reveal>
+    <div class="site-container">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+        <div class="max-w-[900px]">
+          <h2 class="figma-h2">Flexible Engagement Models for AI App Development</h2>
+        </div>
+        <a
+          href="#get-in-touch"
+          class="inline-flex h-[48px] shrink-0 items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+        >
+          Discuss Your AI Development Requirements
+        </a>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="app-engagement-models-slider" loop={false} align="start">
+          {ENGAGEMENT_MODELS.map((model) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={model.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{model.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {model.description}
+                  </p>
+                </div>
+
+                <a
+                  href="#get-in-touch"
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{model.cta}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="app-engagement-models-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="app-engagement-models-slider"
+          data-auto-hide="true"
+          aria-label="Previous engagement model"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="app-engagement-models-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="app-engagement-models-slider"
+          data-auto-hide="true"
+          aria-label="Next engagement model"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. Why Choose Inceptives Digital for AI App Development? (Dark Photo Bento Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">Why Choose Inceptives Digital for AI App Development?</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          Inceptives Digital brings 8+ years of digital product engineering experience to custom
+          applications. As an AI application development company, its broader software development
+          background supports businesses building complete products that incorporate AI
+          functionality.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {WHY_CHOOSE.map((card) => (
+          <article class="group relative flex min-h-[300px] lg:min-h-[320px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-7 xl:p-9 text-white">
+            <img
+              src={card.image}
+              alt={card.title}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <h3 class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">
+                {card.title}
+              </h3>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{card.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. Recognition & Awards Strip (5 Official 2026 PNG Badges — No Card Bg, No Text Below) -->
+  <section class="bg-white py-16 lg:py-20" data-reveal>
+    <div class="site-container">
+      <div class="text-center mb-10">
+        <h2 class="figma-h2">
+          Recognition That Reflects
+          <br />
+          Our Standards
+        </h2>
+      </div>
+
+      <EmblaSlider id="app-awards-slider" loop={false} align="start">
+        {APP_AWARDS.map((award) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] min-w-0 px-3 flex items-center justify-center py-2">
+            <img
+              src={award.image}
+              alt={award.name}
+              title={award.name}
+              width="170"
+              height="170"
+              loading="lazy"
+              decoding="async"
+              class="h-[130px] sm:h-[148px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 18. Frequently Asked Questions About AI App Development (Smooth Exclusive Accordion — Blue Icons) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2 text-center mb-12 lg:mb-14">
+          Frequently Asked Questions About AI App Development
+        </h2>
+
+        <div class="divide-y divide-[#dfe2e6] border-y border-[#dfe2e6]" data-faq-group>
+          {FAQS.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-icon shrink-0 text-[#0047cc] transition-transform duration-300" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a pb-6 pr-8">{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-q {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14171f;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #454a54;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

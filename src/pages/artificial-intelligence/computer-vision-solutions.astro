@@ -1,10 +1,6 @@
 ---
-import ArtificialIntelligencePage from '@components/pages/ArtificialIntelligencePage.astro';
+import AiServicePage from '@components/pages/AiServicePage.astro';
+import page from '@data/ai-service-pages/computer-vision-development-services.json';
 ---
 
-<ArtificialIntelligencePage
-  title="Computer Vision Solutions | Inceptives Digital"
-  path="/artificial-intelligence/computer-vision-solutions"
-  formId="computer-vision-solutions-form"
-  formName="Computer Vision Solutions Page Form"
-/>
+<AiServicePage page={page} path="/artificial-intelligence/computer-vision-solutions" />

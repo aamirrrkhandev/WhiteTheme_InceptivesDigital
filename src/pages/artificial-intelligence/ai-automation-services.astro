@@ -1,0 +1,1416 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeHeadlines from '@components/sections/HomeHeadlines.astro';
+import HomeIndustryAccordion from '@components/sections/HomeIndustryAccordion.astro';
+import HomeApproachSlider from '@components/sections/HomeApproachSlider.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+
+const MANUAL_BOTTLENECKS = [
+  {
+    title: 'Repetitive Work That Consumes Team Capacity',
+    icon: '/icons/ai/explore-01.webp',
+    description:
+      'Employees repeatedly transfer records between applications or prepare the same reports each week. The work consumes valuable time even when the underlying process rarely changes.',
+  },
+  {
+    title: 'Delays in Review and Approval',
+    icon: '/icons/ai/explore-02.webp',
+    description:
+      'Requests can remain in an inbox long after the necessary information is available. Unclear responsibilities and approval queues extend turnaround times across otherwise straightforward processes.',
+  },
+  {
+    title: 'Inconsistent Data and Processing Errors',
+    icon: '/icons/ai/explore-03.webp',
+    description:
+      'Different document formats and manual data entry create gaps between business records. Employees then spend additional time identifying discrepancies before completing their original tasks.',
+  },
+  {
+    title: 'Rising Workload Across Operations',
+    icon: '/icons/ai/explore-04.webp',
+    description:
+      'A growing volume of requests places pressure on processes designed for smaller workloads. Teams may struggle to maintain turnaround times without adding more staff.',
+  },
+  {
+    title: 'Disconnected Business Systems',
+    icon: '/icons/ai/explore-05.webp',
+    description:
+      'When applications cannot exchange information directly, employees become the connection between them. Duplicate entry makes reconciliation more difficult and leaves room for inconsistent records.',
+  },
+  {
+    title: 'Exceptions That Remain Unresolved',
+    icon: '/icons/ai/explore-06.webp',
+    description:
+      'Some cases fall outside standard processing rules and need further investigation. Without clear ownership, these exceptions accumulate while employees try to determine the next step.',
+  },
+];
+
+const AUTOMATION_SERVICES = [
+  {
+    title: 'AI Automation Consulting and Feasibility',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'AI automation consulting reviews existing workflows and standard operating procedures (SOPs). The assessment identifies technical constraints and recommends where AI-assisted processing warrants further development.',
+  },
+  {
+    title: 'Custom AI Automation Development',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Standard automation platforms have limits when workflows depend on specialized business logic. Custom AI automation development addresses those requirements through application-specific processing and controlled system actions.',
+  },
+  {
+    title: 'AI Workflow Orchestration',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'A workflow may begin in one application and finish in another. AI workflow automation services coordinate those transitions through event triggers and routing logic, with approval points where required.',
+  },
+  {
+    title: 'Intelligent Document Processing',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Incoming documents rarely follow identical formats. Intelligent document processing combines optical character recognition (OCR), where needed, with AI extraction to prepare structured records for downstream systems.',
+  },
+  {
+    title: 'AI-Assisted Decision Automation',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Model-generated classifications can inform operational decisions when fixed rules cannot interpret the input alone. Thresholds and approval requirements govern which recommendations become automated actions.',
+  },
+  {
+    title: 'AI-Enhanced RPA Development',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Legacy software sometimes lacks the APIs needed for direct integration. AI-enhanced robotic process automation combines contextual interpretation with bots that perform structured interactions inside those applications.',
+    linkText: 'Explore RPA Development',
+    href: '/artificial-intelligence/rpa-development-services',
+  },
+  {
+    title: 'AI Automation Integration Services',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Existing business systems need reliable connections before automated work can move between them. AI automation integration services establish those connections through supported APIs while preserving application permissions.',
+    linkText: 'Explore System Integration',
+    href: '/artificial-intelligence/system-integration-api-automation',
+  },
+  {
+    title: 'Automation Exception Handling and Recovery',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      "A failed API call shouldn't trigger another payment or duplicate a record. Recovery logic tracks completed actions and sends unresolved cases to the responsible employee.",
+  },
+];
+
+const FEATURED_WORKFLOW = {
+  category: '',
+  title: 'Document Intake and Processing',
+  excerpt:
+    'Incoming documents may arrive as attachments, scans, or uploaded forms. Automation identifies the document type and captures required information before routing the record for validation.',
+  href: '#get-in-touch',
+};
+
+const WORKFLOW_STORIES = [
+  {
+    id: 'email-service-triage',
+    category: '',
+    title: 'Email and Service Request Triage',
+    excerpt:
+      'Shared inboxes contain requests with different priorities and responsible teams. AI-assisted triage identifies the subject of each message and assigns it according to established service procedures.',
+    href: '#get-in-touch',
+  },
+  {
+    id: 'sales-crm-ops',
+    category: '',
+    title: 'Sales and CRM Operations',
+    excerpt:
+      'Lead information often arrives through forms or messages that require manual qualification. Sales representatives often receive incomplete inquiries that need review before follow-up. A connected automation can prepare lead records in Salesforce or HubSpot for qualification.',
+    href: '#get-in-touch',
+  },
+  {
+    id: 'invoice-processing',
+    category: '',
+    title: 'Invoice Processing and Approval Workflows',
+    excerpt:
+      'Accounts-payable teams need to compare invoices with purchasing records before approving payments. Automation handles routine matching and sends discrepancies to the person authorized to resolve them.',
+    href: '#get-in-touch',
+  },
+  {
+    id: 'employee-onboarding',
+    category: '',
+    title: 'Employee Onboarding and HR Operations',
+    excerpt:
+      'New employees must complete documentation and receive access to the appropriate internal resources. Automated workflows track these requirements and notify responsible teams when information remains outstanding.',
+    href: '#get-in-touch',
+  },
+  {
+    id: 'operational-reporting',
+    category: '',
+    title: 'Operational Reporting and Data Reconciliation',
+    excerpt:
+      'Recurring reports often depend on records maintained in different applications. Automated reconciliation brings those records together and highlights inconsistencies before teams finalize operational reporting.',
+    href: '#get-in-touch',
+  },
+];
+
+const WORTH_AUTOMATING = [
+  {
+    title: 'Process Volume and Frequency',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'How often does the task occur, and how much employee time does it consume? Repeated activities offer more measurable opportunities for operational improvement.',
+  },
+  {
+    title: 'Input Variability and Complexity',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Structured inputs generally work well with predefined rules. AI becomes useful when documents or messages vary enough to require interpretation before processing can continue.',
+  },
+  {
+    title: 'Business Value and Automation Feasibility',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'The expected operational benefit must justify AI development costs. Technical discovery examines the potential value alongside maintenance requirements and the number of exceptions employees must still handle.',
+  },
+];
+
+const HOW_AUTOMATION_WORKS = [
+  {
+    title: '01. Receive the Input',
+    icon: '/icons/services/ai-data.webp',
+    description:
+      'A submitted invoice, incoming email, or application event starts the workflow. The system captures the information required for the next processing step.',
+  },
+  {
+    title: '02. Interpret the Information',
+    icon: '/icons/services/digital-engineering.webp',
+    description:
+      'AI models extract relevant fields or classify incoming content. Their output becomes structured information that the automation can examine against business requirements.',
+  },
+  {
+    title: '03. Apply Business Rules',
+    icon: '/icons/services/stage-03.webp',
+    description:
+      'The workflow checks required details against available records and predefined conditions. Missing information or conflicting data changes how the request proceeds.',
+  },
+  {
+    title: '04. Execute or Escalate',
+    icon: '/icons/services/cloud-infrastructure.webp',
+    description:
+      'Requests that satisfy the established conditions advance to authorized system actions. Uncertain results reach the appropriate employee for review.',
+  },
+  {
+    title: '05. Record the Outcome',
+    icon: '/icons/services/governed-chart.webp',
+    description:
+      'Connected applications retain the processing result and relevant history. Teams can investigate unsuccessful operations without reconstructing every earlier action.',
+  },
+];
+
+const APPROACH_COMPARISON = [
+  {
+    approach: 'Rule-Based Automation',
+    suitable: 'Structured inputs and predefined decisions',
+    consideration: 'Rules must cover expected conditions',
+  },
+  {
+    approach: 'Robotic Process Automation (RPA)',
+    suitable: 'Repetitive interactions with software interfaces',
+    consideration: 'Interface changes can disrupt processing',
+  },
+  {
+    approach: 'AI Automation',
+    suitable: 'Variable documents and language-based requests',
+    consideration: 'Model outputs need evaluation and controls',
+  },
+  {
+    approach: 'AI Agents',
+    suitable: 'Flexible tasks involving tool use and multi-step execution',
+    consideration: 'Autonomy requires defined permissions and oversight',
+  },
+];
+
+const AUTOMATION_INDUSTRIES = [
+  {
+    num: '01',
+    title: 'AI for Healthcare',
+    subtitle: 'Patient Intake · Clinical Routing · Appointments',
+    description:
+      'Patient intake and referral classification • Clinical documentation routing • Appointment request processing.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/healthcare-ai-development-services',
+  },
+  {
+    num: '02',
+    title: 'AI for Financial Services',
+    subtitle: 'Exception Review · Compliance Routing · Reconciliation',
+    description:
+      'Transaction exception review • Compliance documentation routing • Financial record reconciliation.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/fintech-ai-development-services',
+  },
+  {
+    num: '03',
+    title: 'AI for Retail and eCommerce',
+    subtitle: 'Order Exceptions · Returns · Inventory Data',
+    description:
+      'Order exception handling • Returns request classification • Inventory data reconciliation.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/ecommerce-ai-development-services',
+    defaultActive: true,
+  },
+  {
+    num: '04',
+    title: 'AI for Logistics and Supply Chain',
+    subtitle: 'Shipment Exceptions · Delivery Docs · Inventory',
+    description:
+      'Shipment exception routing • Delivery document processing • Inventory discrepancy review.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/logistics-ai-development-services',
+  },
+  {
+    num: '05',
+    title: 'AI for Professional Services',
+    subtitle: 'Client Onboarding · Review Queues · Reporting',
+    description:
+      'Client onboarding administration • Document review queues • Recurring project reporting.',
+    image: '/images/home/industry-default.webp',
+    href: '/industries',
+  },
+  {
+    num: '06',
+    title: 'AI for HR and Workforce Operations',
+    subtitle: 'Document Intake · Onboarding · Request Routing',
+    description:
+      'Employee document intake • Onboarding task routing • Internal request classification.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/ai-development-for-hr',
+  },
+];
+
+const SECURITY_PILLARS = [
+  {
+    title: 'Data Security and Access Controls',
+    description:
+      'Role-based access control (RBAC) restricts sensitive records and system actions to authorized users or services. Integration permissions follow the requirements of the connected applications.',
+    image: '/images/home/approach-01.webp',
+    href: '#get-in-touch',
+  },
+  {
+    title: 'Human Approval and Decision Boundaries',
+    description:
+      'Financial or operational decisions may require employee authorization. Approval thresholds follow documented standard operating procedures (SOPs), with designated personnel responsible for consequential actions.',
+    image: '/images/home/approach-02.webp',
+    href: '#get-in-touch',
+  },
+  {
+    title: 'Failure Recovery and Workflow Continuity',
+    description:
+      'An unsuccessful API request should not create duplicate transactions. Retry safeguards and exception queues support recovery while preserving the workflow’s processing history.',
+    image: '/images/home/approach-03.webp',
+    href: '#get-in-touch',
+  },
+  {
+    title: 'Audit Trails and Operational Monitoring',
+    description:
+      'Audit logs record workflow activity and relevant system actions. Monitoring helps teams investigate failures and review whether processing follows established operating controls.',
+    image: '/images/home/approach-04.webp',
+    href: '#get-in-touch',
+  },
+];
+
+const PERFORMANCE_METRICS = [
+  { title: 'Processing Time per Workflow', icon: '/icons/ai/env-01.webp' },
+  { title: 'Straight-Through Processing Rate', icon: '/icons/ai/env-02.webp' },
+  { title: 'Exception and Rework Rate', icon: '/icons/ai/env-03.webp' },
+  { title: 'Cost per Completed Transaction', icon: '/icons/ai/env-04.webp' },
+];
+
+const PROCESS_STEPS = [
+  {
+    num: '01',
+    title: 'Workflow Discovery and Feasibility',
+    description:
+      'A discovery sprint produces a documented process map and an initial assessment of automation opportunities. The team identifies system limitations and defines what the first release should handle.',
+  },
+  {
+    num: '02',
+    title: 'Process Mapping and Data Readiness',
+    description:
+      'Before development, the team traces how work moves between applications and reviews the SOPs governing each stage. Missing records or unclear approval requirements become part of the implementation plan.',
+  },
+  {
+    num: '03',
+    title: 'Automation Development and Integration',
+    description:
+      'Engineers introduce the required AI processing into the agreed workflow. Connected applications exchange information through available interfaces, while existing business rules control the permitted actions.',
+  },
+  {
+    num: '04',
+    title: 'Workflow Testing and Deployment',
+    description:
+      'Successful processing is only part of acceptance testing. The team also examines incomplete inputs and recovery after failed integrations. Deployment follows the agreed operational acceptance criteria.',
+  },
+  {
+    num: '05',
+    title: 'Monitoring and Continuous Improvement',
+    description:
+      'Changes in business software or incoming information can affect an automated process. Teams use post-launch analytics iteration, operational logs, and workflow measurements to identify adjustments that warrant further development.',
+  },
+];
+
+const HIRE_ROLES = [
+  {
+    title: 'AI Workflow Automation Developers',
+    icon: '/icons/services/ai-data.webp',
+    description:
+      'These developers implement the logic that moves work between applications. Their responsibilities include workflow orchestration and coordinating actions under established business rules.',
+  },
+  {
+    title: 'AI and Machine Learning Engineers',
+    icon: '/icons/services/digital-engineering.webp',
+    description:
+      'When incoming information requires model-based interpretation, AI engineers develop the processing components. They evaluate classification or extraction behavior against relevant business inputs.',
+  },
+  {
+    title: 'Backend and API Integration Developers',
+    icon: '/icons/services/cloud-infrastructure.webp',
+    description:
+      'Connecting automation to an existing software environment often requires custom backend work. API developers establish the authorized data exchange supporting those operations.',
+  },
+  {
+    title: 'Automation QA and Reliability Engineers',
+    icon: '/icons/services/governed-chart.webp',
+    description:
+      'Automated workflows need testing beyond successful requests. QA engineers investigate failure paths and verify that retries do not repeat completed operations.',
+  },
+];
+
+const TECH_TABS = [
+  {
+    id: 'ai-models',
+    label: 'AI Models & Processing',
+    logos: [
+      { name: 'Python', file: 'python.svg' },
+      { name: 'Scikit-learn', file: 'scikit-learn.svg' },
+      { name: 'PyTorch', file: 'pytorch.svg' },
+      { name: 'Hugging Face Transformers', file: 'huggingface.svg' },
+      { name: 'Natural language processing', file: 'nlp.svg' },
+      { name: 'Document understanding models', file: 'doc-understanding.svg' },
+    ],
+  },
+  {
+    id: 'orchestration-rpa',
+    label: 'Orchestration & RPA',
+    logos: [
+      { name: 'Workflow orchestration frameworks', file: 'orchestration.svg' },
+      { name: 'Event-driven processing', file: 'event-driven.svg' },
+      { name: 'Task queues', file: 'task-queues.svg' },
+      { name: 'Robotic process automation', file: 'rpa.svg' },
+      { name: 'Business rules engines', file: 'rules-engine.svg' },
+    ],
+  },
+  {
+    id: 'backend-integrations',
+    label: 'Backend & Integrations',
+    logos: [
+      { name: 'REST APIs', file: 'rest-api.svg' },
+      { name: 'Webhooks', file: 'webhooks.svg' },
+      { name: 'Node.js', file: 'nodejs.svg' },
+      { name: 'FastAPI', file: 'fastapi.svg' },
+      { name: 'GraphQL', file: 'graphql.svg' },
+      { name: 'CRM and ERP integrations', file: 'crm-erp.svg' },
+    ],
+  },
+  {
+    id: 'data-documents',
+    label: 'Data & Documents',
+    logos: [
+      { name: 'PostgreSQL', file: 'postgresql.svg' },
+      { name: 'MySQL', file: 'mysql.svg' },
+      { name: 'MongoDB', file: 'mongodb.svg' },
+      { name: 'Cloud object storage', file: 'object-storage.svg' },
+      { name: 'Document processing pipelines', file: 'doc-pipelines.svg' },
+      { name: 'Data validation services', file: 'data-validation.svg' },
+    ],
+  },
+  {
+    id: 'security-deployment',
+    label: 'Security & Deployment',
+    logos: [
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'Microsoft Azure', file: 'azure.webp' },
+      { name: 'Docker', file: 'docker.svg' },
+      { name: 'Logging and monitoring services', file: 'logging-monitoring.svg' },
+      { name: 'Role-based access control', file: 'rbac.svg' },
+      { name: 'CI/CD pipelines', file: 'cicd.svg' },
+    ],
+  },
+];
+
+const WHY_CHOOSE = [
+  {
+    title: 'Digital Product Engineering Experience',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      "Inceptives Digital's application development experience supports automation projects involving custom backend functionality and established software products. That background becomes useful when standard automation tools cannot support the required integration.",
+  },
+  {
+    title: 'Workflow Discovery and Technical Scoping',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Project discovery establishes which operations need engineering support and how they interact with existing software. The resulting scope gives development teams a defined starting point.',
+  },
+  {
+    title: 'Custom Integration Capabilities',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Custom backend engineering supports automation involving legacy software or applications with limited connectors. Backend API development provides controlled access to the relevant system functionality.',
+  },
+  {
+    title: 'Exception-Aware Automation Design',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Inceptives Digital approaches exceptions as part of the implementation scope. Recovery behavior and responsibility for unresolved cases receive consideration before the automation reaches production.',
+  },
+  {
+    title: 'Testing Against Operational Scenarios',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      "Testing follows the workflow's actual requirements, including incomplete records and unsuccessful application requests. These scenarios form part of the acceptance criteria before deployment.",
+  },
+  {
+    title: 'Post-Launch Maintenance and Support',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Existing product engineering capabilities support subsequent changes to automation logic or connected software. Project agreements establish the extent of ongoing maintenance responsibilities.',
+  },
+];
+
+const AUTOMATION_AWARDS = [
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    image: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ai-richmond-hill-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ml-richmond-hill-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    image: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What do AI automation services include?',
+    a: 'AI automation services cover the development of workflows that use AI to interpret information or support operational decisions. Projects include intelligent document processing and integration with existing business software.',
+  },
+  {
+    q: '2. How is AI automation different from traditional automation?',
+    a: 'Traditional automation follows predefined rules for structured tasks. AI automation introduces model-based interpretation when documents or requests contain variable information. Businesses often combine both approaches, using fixed rules to control actions after AI processing.',
+  },
+  {
+    q: '3. Which business processes are suitable for AI automation?',
+    a: 'Frequent processes involving variable documents or customer requests are common candidates. Feasibility also depends on the quality of available information and the integration capabilities of existing software. Workflows requiring extensive human judgment need a more cautious implementation approach.',
+  },
+  {
+    q: '4. Can AI automation integrate with existing CRM and ERP systems?',
+    a: 'Yes. AI automation can connect with CRM and ERP applications through supported APIs. Some older software requires custom connectors or RPA to perform interface-based tasks.',
+  },
+  {
+    q: '5. How much do AI automation services cost?',
+    a: 'A focused AI automation workflow may cost $8,000-$25,000, while complex implementations involving multiple business systems can range from $30,000-$100,000+. Integration requirements and exception-handling complexity influence the development budget. Ongoing model usage and maintenance add to operating costs.',
+  },
+  {
+    q: '6. How long does AI automation development take?',
+    a: 'A focused AI automation workflow typically takes 4–8 weeks to develop and deploy. Multi-system implementations involving complex integrations and approval processes may require 8–16 weeks or longer. Data readiness and testing requirements influence the delivery schedule.',
+  },
+  {
+    q: '7. Does AI automation require human oversight?',
+    a: 'Yes, when the workflow involves sensitive information or decisions with significant consequences. Approval requirements can prevent selected actions from proceeding automatically. Routine processing may continue without manual review when the defined conditions are satisfied.',
+  },
+  {
+    q: '8. Is AI automation better than RPA?',
+    a: 'The technologies solve different problems. RPA handles repetitive interactions with application interfaces, while AI helps interpret variable information. They can operate together when a workflow involves both unstructured inputs and legacy software.',
+  },
+  {
+    q: '9. How do you measure the success of AI automation?',
+    a: 'Compare the new workflow against its original processing baseline. Completion time and exception rates reveal whether operations have improved. Operating cost also matters, particularly when automation introduces new infrastructure or maintenance requirements.',
+  },
+  {
+    q: '10. Can businesses hire AI automation developers for existing projects?',
+    a: 'Yes. Inceptives Digital can support automation projects already in development. Legacy software may require RPA specialists, while API-based workflows call for backend integration expertise. Available roles and engagement arrangements depend on the project requirements.',
+  },
+];
+
+const automationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'AI Automation Services | Inceptives Digital',
+  description:
+    'Custom AI automation services for business workflows, document processing, and system integrations. Build automation around your existing software.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/ai-automation-services',
+};
+---
+
+<BaseLayout
+  title="AI Automation Services | Inceptives Digital"
+  description="Custom AI automation services for business workflows, document processing, and system integrations. Build automation around your existing software."
+  path="/artificial-intelligence/ai-automation-services"
+  lcpImage="/images/ai/hero-bg.webp"
+  schema={automationSchema}
+>
+  <!-- 1. Centered Hero Banner (Exact ArtificialIntelligencePage Video + White Bottom Shadow) -->
+  <section class="relative flex min-h-[600px] lg:min-h-[690px] items-center justify-center overflow-hidden bg-[#16191f] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/ai/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="700"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/ai/hero-bg.mp4"
+        posterSrc="/images/ai/hero-bg.webp"
+        alt="AI Automation Services background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-black/55" aria-hidden="true" />
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[280px] lg:h-[340px]"
+        style="background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 38%, rgba(255,255,255,0.52) 70%, rgba(255,255,255,0.82) 100%);"
+        aria-hidden="true"
+      />
+    </div>
+    <div class="site-container relative z-10 pt-16 pb-40 lg:pt-20 lg:pb-52 text-center">
+      <div class="mx-auto max-w-[1160px]">
+        <h1 class="text-[36px] sm:text-[50px] lg:text-[64px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          AI Automation <span class="hero-accent-gradient">Services</span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-[1000px] text-[16px] lg:text-[18px] leading-[1.55] text-white/90">
+          Inceptives Digital provides AI automation services for businesses dealing with repetitive
+          tasks and information-heavy operations. As an AI automation company, we develop software
+          that interprets variable inputs and moves requests through established business processes.
+          Employees retain control over decisions that require approval.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+          >
+            Discuss Your Automation Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Overlapping Pure White Split Intro Card -->
+  <section class="bg-white pb-16 lg:pb-20">
+    <div class="site-container">
+      <div class="relative z-20 -mt-28 lg:-mt-40 grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center rounded-[28px] bg-white p-8 sm:p-12 lg:p-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">
+            Automating Work That Requires
+            <br class="hidden sm:inline" />
+            Judgment
+          </h2>
+          <p class="figma-subtitle mt-5 max-w-[560px]">
+            Traditional automation struggles when information is unstructured or circumstances
+            change unexpectedly. AI extends automation into activities that require interpretation
+            and contextual decisions, allowing organizations to address operational bottlenecks that
+            predefined rules alone cannot resolve.
+          </p>
+          <div class="mt-8">
+            <a
+              href="/about-us"
+              class="inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+            >
+              Discover Inceptives Digital
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-[22px] bg-[#16191f] aspect-[16/10] w-full">
+            <img
+              src="/images/ai/ambition-split.webp"
+              alt="Automating work that requires contextual judgment and enterprise AI workflows"
+              width="760"
+              height="475"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Where Manual Work Slows Business Operations (6 Continue Exploring White Cards + Thin Border + Green Icons) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-16">
+        <h2 class="figma-h2">Where Manual Work Slows Business Operations</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Operational bottlenecks often emerge between the people handling requests and the systems
+          holding the required information. Some tasks take too long because employees repeat the
+          same steps. Others stall when nobody has a clear view of what should happen next.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {MANUAL_BOTTLENECKS.map((card) => (
+          <article class="flex flex-col justify-between rounded-[22px] border border-black/15 bg-white p-7 xl:p-8 transition-shadow duration-300 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)]">
+            <div>
+              <img
+                src={card.icon}
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+                class="h-[46px] w-[46px] object-contain"
+              />
+              <h3 class="mt-6 figma-card-h3">{card.title}</h3>
+              <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{card.description}</p>
+            </div>
+            <a
+              href="#get-in-touch"
+              class="mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-black hover:text-[#0047cc] transition-colors"
+            >
+              <span>Explore More</span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path
+                  d="M2 12L12 2M12 2H4M12 2V10"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Custom AI Automation Services for Business Workflows (8 White Inset-Photo Lifecycle Cards) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-14">
+        <h2 class="figma-h2">Custom AI Automation Services for Business Workflows</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          The engineering scope varies with the process being automated. Some projects require
+          document interpretation, while others involve custom integrations or workflow
+          orchestration across business applications.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {AUTOMATION_SERVICES.map((svc) => (
+          <article class="flex flex-col overflow-hidden rounded-[22px] bg-[#f4f5f6] p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)]">
+            <div class="aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#dfe2e6]">
+              <img
+                src={svc.image}
+                alt={svc.title}
+                width="560"
+                height="350"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between px-2 pt-6 pb-3">
+              <div>
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{svc.description}</p>
+              </div>
+              {svc.href && (
+                <a
+                  href={svc.href}
+                  class="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{svc.linkText}</span>
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Business Workflows We Automate With AI (Homepage Headlines Bento Layout) -->
+  <HomeHeadlines
+    heading="Business Workflows We Automate With AI"
+    subtitle="Order processing, document intake, and customer requests often involve manual decisions between software systems. AI automation solutions can handle selected processing steps while keeping exceptions visible to employees."
+    featured={FEATURED_WORKFLOW}
+    stories={WORKFLOW_STORIES}
+    ctaLabel="Discuss This Workflow"
+  />
+
+  <!-- 6. Which Business Processes Are Worth Automating? (3-Col Dark-Overlay Photo Cards) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">Which Business Processes Are Worth Automating?</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Automation feasibility starts with the work itself. Predictable tasks may only require
+          better software integration, while variable inputs can justify AI-assisted interpretation.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {WORTH_AUTOMATING.map((item) => (
+          <article class="group relative flex min-h-[360px] lg:min-h-[400px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-7 xl:p-8 text-white">
+            <img
+              src={item.image}
+              alt={item.title}
+              width="560"
+              height="400"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <h3 class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">
+                {item.title}
+              </h3>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. How AI Automation Works Across Your Business Systems (Exact Homepage HomeServicesSlider 5-Sided Chamfered Slider) -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden" data-reveal>
+    <div class="site-container">
+      <div class="mb-12 lg:mb-14">
+        <h2 class="figma-h2 max-w-[1180px]">
+          How AI Automation Works Across Your Business Systems
+        </h2>
+        <p class="figma-subtitle mt-4 max-w-[960px]">
+          Intelligent process automation introduces model-based interpretation into a controlled
+          workflow. The surrounding application determines when processing begins, how information
+          moves between systems, and whether an action needs approval.
+        </p>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="automation-workflow-steps-slider" loop={false} align="start">
+          {HOW_AUTOMATION_WORKS.map((step) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={step.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{step.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {step.description}
+                  </p>
+                </div>
+
+                <a
+                  href="#get-in-touch"
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>Discuss This Stage</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="automation-workflow-steps-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="automation-workflow-steps-slider"
+          data-auto-hide="true"
+          aria-label="Previous stage"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="automation-workflow-steps-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="automation-workflow-steps-slider"
+          data-auto-hide="true"
+          aria-label="Next stage"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Choosing Between AI Automation, RPA, and Rule-Based Workflows (Bounded Dark-Header Table + Theme Blue Note) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="max-w-[960px] mb-10">
+        <h2 class="figma-h2">Choosing Between AI Automation, RPA, and Rule-Based Workflows</h2>
+        <p class="figma-subtitle mt-4 max-w-[840px]">
+          The choice of automation technology starts with the type of work involved. AI adds value
+          when information requires interpretation, although predictable tasks often need simpler
+          solutions.
+        </p>
+      </div>
+
+      <div class="overflow-hidden rounded-[16px] border border-[#e5e7eb] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[680px] border-collapse text-left">
+            <thead>
+              <tr class="bg-[#161e29] text-white">
+                <th class="px-7 py-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/85 w-[28%]">
+                  Approach
+                </th>
+                <th class="px-7 py-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/85 w-[36%]">
+                  Suitable Applications
+                </th>
+                <th class="px-7 py-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/85 w-[36%]">
+                  Main Consideration
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#eceef2]">
+              {APPROACH_COMPARISON.map((row) => (
+                <tr class="bg-white transition-colors hover:bg-[#f8f9fb]">
+                  <td class="px-7 py-6 text-[16px] font-bold text-[#14171f]">{row.approach}</td>
+                  <td class="px-7 py-6 text-[15px] leading-[1.55] text-[#454a54]">{row.suitable}</td>
+                  <td class="px-7 py-6 text-[15px] leading-[1.55] text-[#454a54]">
+                    {row.consideration}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6 px-2">
+        <span class="shrink-0 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0047cc] pt-0.5">
+          START BOUNDED
+        </span>
+        <p class="text-[15px] leading-[1.6] text-[#333842]">
+          These approaches can work together. An AI model may extract information from an invoice
+          while a rule-based workflow checks the data and an RPA bot updates a legacy system. For
+          more flexible task execution across software tools, explore{' '}
+          <a
+            href="/artificial-intelligence/ai-agent-development"
+            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            AI agent development
+          </a>
+          .
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. AI Automation Solutions Across Industries (Homepage Industry Accordion + CTA Strip) -->
+  <HomeIndustryAccordion
+    heading="AI Automation Solutions Across Industries"
+    subtitle="Each industry handles operational information under different requirements. AI-driven automation can assist with document-heavy processes and request routing, provided the system respects the organization's established controls."
+    industries={AUTOMATION_INDUSTRIES}
+    id="ai-automation-industries"
+  />
+  <!-- 9b. Industry CTA Banner (Exact HomeAmbitionBanner Style with Mobile Readability Overlay) -->
+  <section class="relative w-full overflow-hidden bg-white">
+    <div class="relative min-h-[420px] lg:min-h-0 lg:aspect-[1920/573] flex items-end lg:items-center">
+      <div class="absolute inset-0 z-0">
+        <img
+          src="/images/home/ambition-building.webp"
+          srcset="/images/home/ambition-building-640.webp 1280w, /images/home/ambition-building-1280.webp 2560w, /images/home/ambition-building.webp 4096w"
+          sizes="100vw"
+          alt="Inceptives Digital Headquarters"
+          width="1920"
+          height="573"
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover object-[70%_top] sm:object-[72%_center] lg:object-right"
+        />
+        <div
+          class="lg:hidden absolute inset-0"
+          style="background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.45) 38%, rgba(255,255,255,0.88) 68%, rgba(255,255,255,0.96) 100%);"
+          aria-hidden="true"
+        />
+      </div>
+      <div class="site-container relative z-10 pt-36 pb-10 sm:pt-40 lg:py-16">
+        <div class="max-w-[540px] lg:max-w-[46%] xl:max-w-[45%]">
+          <h2 class="text-[clamp(1.6rem,2.45vw,2.75rem)] font-bold leading-[1.18] tracking-[0.01em] text-[#1d2026]">
+            Discuss the operational requirements behind your industry's processes.
+          </h2>
+          <a
+            href="#get-in-touch"
+            class="mt-8 lg:mt-10 inline-flex h-[50px] lg:h-[54px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
+          >
+            Discuss Your Industry Use Case
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Security, Oversight, and Reliability in AI Automation (Homepage Approach Slider) -->
+  <HomeApproachSlider
+    heading="Security, Oversight, and Reliability in AI Automation"
+    subtitle="Automated workflows may access sensitive records or initiate actions within business applications. Security planning establishes how those operations remain under appropriate organizational control."
+    cards={SECURITY_PILLARS}
+    sliderId="automation-security-slider"
+  />
+
+  <!-- 11. AI Automation Projects and the Results That Matter (Homepage Case Studies — 4 Homepage Logos) -->
+  <HomeCaseStudies
+    heading="AI Automation Projects and the Results That Matter"
+    subtitle="The value of automation becomes clearer when a business can compare how a process operated before and after implementation. Project evidence should show the original bottleneck and the outcome supported by actual measurements."
+  />
+
+  <!-- 12. How We Measure Automation Performance (Applied Capabilities 4-Card Centered Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[760px] text-center mb-14">
+        How We Measure Automation Performance
+      </h2>
+
+      <div class="mx-auto max-w-[1220px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {PERFORMANCE_METRICS.map((metric) => (
+          <div class="flex min-h-[180px] flex-col justify-between rounded-[16px] border border-black/10 bg-white p-7">
+            <p class="text-[18px] lg:text-[20px] font-medium leading-[1.35] text-[#1d2026]">
+              {metric.title}
+            </p>
+            <div class="mt-4 flex justify-end">
+              <img
+                src={metric.icon}
+                alt=""
+                width="52"
+                height="52"
+                loading="lazy"
+                decoding="async"
+                class="h-[50px] w-[50px] object-contain"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Client Feedback (About-Us Testimonials) -->
+  <AboutTestimonials
+    heading="Client Feedback"
+    subtitle="Client feedback can provide context about the implementation experience and the team's approach to technical collaboration."
+  />
+
+  <!-- 14. Our Approach to AI Automation Development (Masked Giant 01-05 Reveal Process Steps) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[640px]">Our Approach to AI Automation Development</h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            A dependable automation begins with understanding the process as employees actually
+            perform it. Development then follows the system dependencies and decision points
+            identified during discovery.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+        {PROCESS_STEPS.map((step) => (
+          <div class="group flex flex-col items-start text-left cursor-pointer select-none">
+            <div class="h-[72px] sm:h-[92px] lg:h-[104px] overflow-hidden flex items-end">
+              <span class="block text-[64px] sm:text-[88px] lg:text-[104px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0047cc]">
+                {step.num}
+              </span>
+            </div>
+            <h3 class="mt-4 text-[18px] lg:text-[19px] font-bold leading-[1.3] text-[#14171f]">
+              {step.title}
+            </h3>
+            <p class="mt-2.5 text-[14.5px] leading-[1.6] text-[#454a54]">{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. Hire AI Automation Developers for Your Business (Exact Homepage HomeServicesSlider 5-Sided Chamfered Slider) -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden" data-reveal>
+    <div class="site-container">
+      <div class="mb-12 lg:mb-14">
+        <h2 class="figma-h2 max-w-[1180px]">Hire AI Automation Developers for Your Business</h2>
+        <p class="figma-subtitle mt-4 max-w-[960px]">
+          Businesses with established software teams may need engineering support for selected parts
+          of an automation project. Inceptives Digital provides development capabilities across AI
+          processing and application integration, subject to the agreed engagement scope.
+        </p>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="automation-hire-roles-slider" loop={false} align="start">
+          {HIRE_ROLES.map((role) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={role.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{role.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {role.description}
+                  </p>
+                </div>
+
+                <a
+                  href="#get-in-touch"
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>Hire This Role</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="automation-hire-roles-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="automation-hire-roles-slider"
+          data-auto-hide="true"
+          aria-label="Previous role"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="automation-hire-roles-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="automation-hire-roles-slider"
+          data-auto-hide="true"
+          aria-label="Next role"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. Technologies Behind AI-Powered Workflow Automation (Homepage Tech Stack Tabs) -->
+  <HomePlatformsTabs
+    heading="Technologies Behind AI-Powered Workflow Automation"
+    subtitle="The technology stack should reflect the workflow being automated. Some projects require document understanding models, while others depend primarily on integration and orchestration infrastructure."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+
+  <!-- 17. Why Work With Inceptives Digital on AI Automation? (Dark Photo Bento Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">Why Work With Inceptives Digital on AI Automation?</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          Inceptives Digital brings 8+ years of digital product development experience to custom
+          software development. That background matters when automation must operate inside existing
+          applications whose workflows and business rules cannot simply be replaced.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {WHY_CHOOSE.map((card) => (
+          <article class="group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-7 xl:p-8 text-white">
+            <img
+              src={card.image}
+              alt={card.title}
+              width="560"
+              height="350"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <h3 class="text-[21px] lg:text-[22px] font-bold leading-[1.28] text-white">
+                {card.title}
+              </h3>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{card.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 18. Recognition & Awards Strip (5 Official 2026 PNG Badges — No Card Bg, No Text Below) -->
+  <section class="bg-white py-16 lg:py-20" data-reveal>
+    <div class="site-container">
+      <div class="text-center mb-10">
+        <h2 class="figma-h2">
+          Recognition That Reflects
+          <br />
+          Our Standards
+        </h2>
+      </div>
+
+      <EmblaSlider id="automation-awards-slider" loop={false} align="start">
+        {AUTOMATION_AWARDS.map((award) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] min-w-0 px-3 flex items-center justify-center py-2">
+            <img
+              src={award.image}
+              alt={award.name}
+              title={award.name}
+              width="170"
+              height="170"
+              loading="lazy"
+              decoding="async"
+              class="h-[130px] sm:h-[148px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 19. Frequently Asked Questions About AI Automation (Smooth Exclusive Accordion) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2 text-center mb-12 lg:mb-14">
+          Frequently Asked Questions About AI Automation
+        </h2>
+
+        <div class="divide-y divide-[#dfe2e6] border-y border-[#dfe2e6]" data-faq-group>
+          {FAQS.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-icon shrink-0 text-[#0047cc] transition-transform duration-300" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a pb-6 pr-8">{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-q {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14171f;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #454a54;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

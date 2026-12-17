@@ -1,0 +1,1249 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+import HomeApproachSlider from '@components/sections/HomeApproachSlider.astro';
+
+const LEGAL_SERVICES = [
+  {
+    title: 'Custom Legal AI Application Development',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Custom legal AI app development covers the engineering of complete software products. The application architecture must support the intended legal function, particularly where processing large document collections places additional demands on performance.',
+    href: '/artificial-intelligence/ai-app-development-services',
+    linkText: 'Explore AI App Development',
+  },
+  {
+    title: 'Legal AI Integration Services',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      "Legal AI integration may involve connecting an external language model through an API or deploying a dedicated processing service. The platform's authentication mechanisms continue to govern data access.",
+    href: '/artificial-intelligence/ai-integration-services',
+    linkText: 'Explore AI Integration',
+  },
+  {
+    title: 'AI Agent Development for Legal Workflows',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'An AI agent preparing a case summary may need to examine documents held across an entire matter. AI agent development involves configuring retrieval tools and defining how the agent handles incomplete evidence. Access permissions determine which actions can proceed without additional authorization.',
+    href: '/artificial-intelligence/ai-agent-development',
+    linkText: 'Explore AI Agents',
+  },
+  {
+    title: 'Legal Document Intelligence Development',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Contracts do not always follow consistent formats, which complicates automated information extraction. Legal document intelligence combines NLP development with AI models capable of identifying contractual provisions and converting extracted details into structured records.',
+  },
+  {
+    title: 'Legal Workflow Automation Development',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Legal workflow automation can initiate document reviews at a designated contract stage or assign follow-up work after a matter update. More complex AI automation services can incorporate document interpretation when predefined rules cannot determine the next action.',
+    href: '/artificial-intelligence/ai-automation-services',
+    linkText: 'Explore AI Automation',
+  },
+  {
+    title: 'Legal AI Testing and Evaluation',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Model performance needs to be measured against the documents and tasks the application will handle. Evaluation datasets help identify missed clauses or unsupported responses. Regression testing can detect changes in output quality following model updates, reducing the risk of AI application development mistakes.',
+  },
+];
+
+const LEGAL_SOLUTIONS = [
+  {
+    title: 'AI Contract Review Software',
+    icon: '/icons/industries/journey-01.svg',
+    description:
+      "Contract review platforms examine agreements against an organization's approved terms and review criteria. The software can identify departures from preferred language and highlight provisions requiring closer examination, with findings linked to the corresponding contract clauses.",
+  },
+  {
+    title: 'AI-Powered Legal Research Platforms',
+    icon: '/icons/industries/journey-02.svg',
+    description:
+      'Natural-language search allows lawyers to investigate legal questions without relying exclusively on conventional keyword searches. A custom research platform can retrieve authorities from licensed databases and present source-linked findings, subject to the permissions and coverage of the connected service.',
+  },
+  {
+    title: 'Intelligent Document Management Systems',
+    icon: '/icons/industries/journey-03.svg',
+    description:
+      'Semantic search allows legal professionals to locate documents by meaning, even when their search terms differ from the terminology used in the records. AI-powered document management extends conventional repositories beyond filename searches and manually assigned metadata.',
+  },
+  {
+    title: 'AI eDiscovery Software',
+    icon: '/icons/industries/journey-04.svg',
+    description:
+      'Electronic discovery frequently involves extensive collections of emails and digital records. AI-based classification helps organize potentially responsive material for legal review, while the eDiscovery platform maintains the records needed to document review decisions.',
+  },
+  {
+    title: 'AI Case and Matter Management Software',
+    icon: '/icons/industries/journey-05.svg',
+    description:
+      'AI-enabled matter management software can generate case summaries from recorded activity and highlight outstanding work associated with individual matters. Source-linked summaries allow legal teams to trace the information behind each update.',
+  },
+  {
+    title: 'AI-Powered Legal Drafting Tools',
+    icon: '/icons/industries/journey-06.svg',
+    description:
+      'Approved templates provide the foundation for AI-assisted legal drafting. Matter-specific information can populate preliminary agreements or correspondence, with document controls preserving the required structure for subsequent legal review.',
+  },
+];
+
+const LEGAL_OPERATIONS = [
+  { label: 'Contract Due Diligence', icon: '/icons/industries/interop-01.svg' },
+  { label: 'Litigation Preparation', icon: '/icons/industries/interop-02.svg' },
+  { label: 'Legal Research & Case Analysis', icon: '/icons/industries/interop-03.svg' },
+  { label: 'Client Intake & Matter Assessment', icon: '/icons/industries/interop-04.svg' },
+  { label: 'Regulatory Change Monitoring', icon: '/icons/industries/journey-01.svg' },
+  { label: 'Legal Billing & Time Entry', icon: '/icons/industries/journey-02.svg' },
+];
+
+const CONNECTED_SYSTEMS = [
+  {
+    icon: '/icons/industries/privacy-01.svg',
+    title: 'Legal Practice & Document Systems',
+    description:
+      'Connect matter records and document repositories while preserving confidentiality and version control.',
+  },
+  {
+    icon: '/icons/industries/privacy-02.svg',
+    title: 'Contract & Legal Research Platforms',
+    description:
+      'Integrate AI into contract review and legal research through authorized interfaces.',
+  },
+  {
+    icon: '/icons/industries/privacy-03.svg',
+    title: 'Enterprise & Legacy Systems',
+    description:
+      'Enable controlled information exchange across enterprise applications and legacy legal software.',
+  },
+];
+
+const GOVERNANCE_PILLARS = [
+  {
+    title: 'Confidential Data Protection',
+    image: '/images/home/approach-01.webp',
+    href: '#get-in-touch',
+    description:
+      'Client files may contain privileged communications that require careful handling throughout their lifecycle. Encryption protects data in transit and at rest, while retention controls govern the storage of processed information. The General Data Protection Regulation (GDPR) introduces additional requirements where the processing falls within its scope.',
+  },
+  {
+    title: 'Role-Based Access Controls',
+    image: '/images/home/approach-02.webp',
+    href: '#get-in-touch',
+    description:
+      "A lawyer working on one matter should not automatically receive access to another client's confidential records. Role-based access control (RBAC) can enforce these boundaries, including when users retrieve information through AI features. For U.S. legal practices, ABA Model Rule 1.6 addresses professional obligations concerning the confidentiality of client information.",
+  },
+  {
+    title: 'AI Output Accuracy and Verification',
+    image: '/images/home/approach-03.webp',
+    href: '#get-in-touch',
+    featured: true,
+    description:
+      'Retrieval-Augmented Generation (RAG) can connect model responses to approved legal sources, making the underlying material available for examination. It does not guarantee correct interpretation. The NIST AI Risk Management Framework guides identifying reliability risks and establishing appropriate evaluation practices.',
+  },
+  {
+    title: 'Audit Trails and Activity Monitoring',
+    image: '/images/home/approach-04.webp',
+    href: '#get-in-touch',
+    description:
+      'When questions arise about document access or changes to a legal record, application logs can provide an account of relevant activity. Logging requirements should identify which events need recording and how long those records must remain available. ISO/IEC 27001 offers an established framework for managing information security.',
+  },
+  {
+    title: 'Human Oversight in Legal Decisions',
+    image: '/images/home/approach-05.webp',
+    href: '#get-in-touch',
+    description:
+      "An AI-generated conclusion should not automatically become a legal recommendation or trigger a consequential action. Approval checkpoints allow authorized professionals to examine findings before they enter a formal legal workflow. ABA Formal Opinion 512 addresses professional responsibilities associated with lawyers' use of generative AI.",
+  },
+  {
+    title: 'Security and Compliance Requirements',
+    image: '/images/home/approach-02.webp',
+    href: '#get-in-touch',
+    description:
+      "Legal organizations may impose security requirements beyond the application's standard controls. Some clients require assurance aligned with SOC 2 criteria or independent penetration testing. These expectations need to be established during planning so the engineering team can account for the required safeguards and supporting documentation.",
+  },
+];
+
+const DELIVERY_PROCESS = [
+  {
+    num: '01',
+    title: 'Legal Workflow Discovery',
+    description:
+      "Initial discussions examine how the intended users handle legal work today. The findings establish the application's scope and identify activities outside the proposed automation. These discussions also address fundamental AI project planning questions before development begins.",
+  },
+  {
+    num: '02',
+    title: 'Data Feasibility Assessment',
+    description:
+      'Representative legal documents are examined for consistency and suitability for AI processing. Existing interfaces are reviewed to establish whether the required information is accessible. A broader AI readiness assessment can identify organizational gaps beyond the technical feasibility of the proposed application.',
+  },
+  {
+    num: '03',
+    title: 'AI Architecture Planning',
+    description:
+      "Architecture planning establishes the model integration method and determines how legal documents move through the application's processing pipeline. Technical decisions also address the deployment environment and infrastructure needed for the expected workload.",
+  },
+  {
+    num: '04',
+    title: 'Software Development',
+    description:
+      'Development proceeds through agreed implementation milestones, with working application components available for review. Backend functionality and approved integrations are implemented according to the technical specifications.',
+  },
+  {
+    num: '05',
+    title: 'AI Testing & Validation',
+    description:
+      'The completed application undergoes testing against agreed acceptance criteria using representative legal materials. Results identify defects requiring correction before release, with legal specialists assessing outputs that require domain expertise.',
+  },
+  {
+    num: '06',
+    title: 'Production Deployment',
+    description:
+      'Following release approval, the application is configured for its production environment. Operational monitoring and handover documentation are prepared according to the agreed deployment arrangements.',
+  },
+];
+
+const TECH_TABS = [
+  {
+    id: 'models-llms',
+    label: 'AI Models & LLMs',
+    logos: [
+      { name: 'OpenAI GPT Models', file: 'openai.svg' },
+      { name: 'Anthropic Claude', file: 'anthropic.svg' },
+      { name: 'Google Gemini', file: 'gemini.svg' },
+      { name: 'Meta Llama', file: 'llama.svg' },
+      { name: 'Hugging Face', file: 'huggingface.svg' },
+    ],
+  },
+  {
+    id: 'frameworks-rag',
+    label: 'AI Frameworks & RAG',
+    logos: [
+      { name: 'LangChain', file: 'langchain.svg' },
+      { name: 'LlamaIndex', file: 'llamaindex.svg' },
+      { name: 'LangGraph', file: 'orchestration.svg' },
+      { name: 'Semantic Kernel', file: 'model-eval.svg' },
+      { name: 'Haystack', file: 'doc-pipelines.svg' },
+    ],
+  },
+  {
+    id: 'nlp-doc-ai',
+    label: 'NLP & Document AI',
+    logos: [
+      { name: 'spaCy', file: 'spacy.svg' },
+      { name: 'PyMuPDF', file: 'ocr.svg' },
+      { name: 'Azure Document AI', file: 'azure.webp' },
+      { name: 'Amazon Textract', file: 'aws-textract.svg' },
+      { name: 'Google Document AI', file: 'doc-understanding.svg' },
+    ],
+  },
+  {
+    id: 'backend-app',
+    label: 'Backend & Apps',
+    logos: [
+      { name: 'Python', file: 'python.svg' },
+      { name: 'FastAPI', file: 'fastapi.svg' },
+      { name: 'Node.js', file: 'nodejs.svg' },
+      { name: 'React', file: 'react.svg' },
+      { name: 'Next.js', file: 'nextjs.svg' },
+      { name: 'Flutter', file: 'flutter.svg' },
+    ],
+  },
+  {
+    id: 'db-vector',
+    label: 'Databases & Vector',
+    logos: [
+      { name: 'PostgreSQL', file: 'postgresql.svg' },
+      { name: 'Pinecone', file: 'pinecone.svg' },
+      { name: 'Elasticsearch', file: 'elasticsearch.svg' },
+      { name: 'MongoDB', file: 'mongodb.svg' },
+      { name: 'Redis & pgvector', file: 'app-databases.svg' },
+    ],
+  },
+  {
+    id: 'cloud-deploy',
+    label: 'Cloud & Deployment',
+    logos: [
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'Microsoft Azure', file: 'azure.webp' },
+      { name: 'Google Cloud', file: 'google-cloud.webp' },
+      { name: 'Docker', file: 'docker.svg' },
+      { name: 'Kubernetes', file: 'kubernetes.svg' },
+    ],
+  },
+];
+
+const COST_TIERS = [
+  {
+    num: '01',
+    title: 'Legal AI Proof of Concept',
+    cost: '$25,000-$50,000',
+    timeline: '4–8 Weeks',
+    image: '/images/ai/lifecycle-01.webp',
+    defaultOpen: true,
+    summary:
+      'A focused engagement to establish whether a proposed legal AI capability is technically feasible. Once technical feasibility is established, AI MVP development can provide a limited working product for early user validation.',
+    scope: [
+      'One defined legal AI use case',
+      'Initial model integration',
+      'Functional prototype',
+      'Preliminary performance evaluation',
+    ],
+    cta: 'Discuss Legal PoC',
+  },
+  {
+    num: '02',
+    title: 'Custom Legal AI Application',
+    cost: '$65,000-$150,000',
+    timeline: '3–6 Months',
+    image: '/images/ai/lifecycle-02.webp',
+    defaultOpen: false,
+    summary:
+      'Development of a production application with tailored functionality and selected integrations.',
+    scope: [
+      'Custom web application',
+      'AI model or RAG implementation',
+      'User authentication',
+      'Selected software integrations',
+      'Application testing and deployment',
+    ],
+    cta: 'Get an Estimate',
+  },
+  {
+    num: '03',
+    title: 'Enterprise Legal AI Platform',
+    cost: '$180,000-$450,000+',
+    timeline: '6–12+ Months',
+    image: '/images/ai/lifecycle-03.webp',
+    defaultOpen: false,
+    summary:
+      'A broader platform engagement involving multiple legal workflows or complex enterprise requirements.',
+    scope: [
+      'Multiple AI-enabled legal functions',
+      'Enterprise system integrations',
+      'Advanced access controls',
+      'Audit logging',
+      'AI evaluation capabilities',
+      'Production monitoring',
+    ],
+    cta: 'Discuss Platform Scope',
+  },
+];
+
+const WHY_CHOOSE = [
+  {
+    title: 'End-to-End AI Product Engineering',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Our development team handles the complete application, including AI functionality, backend architecture, and user interfaces. This allows law firms and LegalTech businesses to develop custom software without coordinating multiple engineering vendors.',
+  },
+  {
+    title: 'Experience Across Complex Industries',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'With experience serving 20+ industries, our team understands the engineering demands of applications involving sensitive information, specialized workflows, and third-party integrations. We apply these capabilities to legal AI development while accounting for the specific requirements of each project.',
+  },
+  {
+    title: 'Security-Conscious Development',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      "Confidentiality is a central consideration in legal software. We account for access permissions, data handling, and audit requirements during architecture planning, with safeguards defined according to the application's intended use and deployment environment.",
+  },
+  {
+    title: 'Milestone-Based Delivery',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Development follows agreed milestones with defined deliverables and acceptance criteria. Clients can review completed functionality throughout the project, while changes to the original scope are assessed before implementation.',
+  },
+  {
+    title: 'Flexible AI Architecture',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Custom legal AI applications should remain maintainable as models, APIs, and business requirements change. We structure integrations to reduce unnecessary dependencies and support future improvements without rebuilding the entire platform.',
+  },
+  {
+    title: 'Long-Term Engineering Support',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Software requirements continue to evolve after deployment. Our engineering approach considers maintainability, ongoing updates, and operational monitoring so legal AI products can adapt to changing business needs.',
+  },
+];
+
+const AWARDS = [
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    image: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Chatbot Company in Markham 2026',
+    image: '/icons/accolades/clutch-chatbot-markham-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    image: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+  {
+    name: 'Clutch Top App Development Company in Plano 2026',
+    image: '/icons/accolades/clutch-appdev-toronto-2026.png',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'What is custom legal AI software development?',
+    a: "Custom legal AI software development involves engineering applications for specific legal functions rather than purchasing software with predefined capabilities. The project may involve developing a new LegalTech product or adding specialized AI functionality to an organization's internal systems.",
+  },
+  {
+    q: 'Can AI be integrated into existing legal software?',
+    a: 'Many legal platforms provide APIs that support external integrations. Compatibility depends on the functions exposed by those APIs and any restrictions imposed by the provider. Where direct access is unavailable, a separate integration layer may be necessary.',
+  },
+  {
+    q: 'How does custom legal AI software differ from ready-made legal AI tools?',
+    a: "Ready-made products operate within their provider's available features and configuration options. Custom development gives organizations greater control over functionality and technical design, although it requires a larger initial investment in many cases. The decision between custom and off-the-shelf AI depends on how closely a product meets the organization's requirements.",
+  },
+  {
+    q: 'Can legal AI software provide accurate case law citations?',
+    a: 'Legal AI applications can retrieve authorities from permitted databases and link generated findings to source documents. Citations still require verification because language models may misinterpret legal material or generate inaccurate references. Reliable research workflows should allow lawyers to inspect the original authorities.',
+  },
+  {
+    q: 'How is confidential client information protected in legal AI applications?',
+    a: "Confidentiality depends partly on where data is processed. Organizations using external model APIs should review the provider's retention terms and available data-handling controls. A private deployment may provide greater control over processing, although it introduces additional infrastructure responsibilities.",
+  },
+  {
+    q: 'Can legal AI agents operate without human supervision?',
+    a: 'Agents can perform limited administrative activities within predefined permissions. An agent that updates records or initiates external actions requires more careful control over its authority. The development specification should distinguish actions that can proceed automatically from those requiring approval.',
+  },
+  {
+    q: 'How long does legal AI software development take?',
+    a: 'A focused proof of concept may require several weeks, while a production application generally takes several months. Delays commonly arise when legal data needs extensive preparation or external system access takes longer than expected. The final timeline follows technical discovery.',
+  },
+  {
+    q: 'What affects the cost of custom legal AI software?',
+    a: 'The development estimate reflects the engineering effort required to deliver the application. Specialized model requirements and proprietary integrations can increase that investment. Ongoing expenditure may include model inference charges or infrastructure costs that should be considered separately from the initial build.',
+  },
+];
+
+const legalAiSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Custom Legal AI Software Development Services | Inceptives Digital',
+  description:
+    'Build custom legal AI software for contract review, legal research, and workflow automation. Explore our Legal AI development services and solutions.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/industries/ai-in-legal-tech',
+};
+---
+
+<BaseLayout
+  title="Custom Legal AI Software Development Services | Inceptives Digital"
+  description="Build custom legal AI software for contract review, legal research, and workflow automation. Explore our Legal AI development services and solutions."
+  path="/industries/ai-in-legal-tech"
+  lcpImage="/images/industries/hero-bg.webp"
+  schema={legalAiSchema}
+>
+  <!-- 1. Hero Banner (Healthcare industries layout) -->
+  <section class="relative flex min-h-[560px] lg:min-h-[680px] items-center overflow-hidden bg-[#121c24] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/industries/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="1080"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/industries/hero-bg.mp4"
+        posterSrc="/images/industries/hero-bg.webp"
+        alt="Custom legal AI software development background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-[#0b1620]/60" aria-hidden="true" />
+    </div>
+
+    <div class="site-container relative z-10 py-20">
+      <div class="max-w-[1120px]">
+        <h1 class="text-[36px] sm:text-[48px] lg:text-[60px] 2xl:text-[66px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          <span class="lg:whitespace-nowrap">Custom Legal AI</span>
+          <br />
+          <span class="lg:whitespace-nowrap">Software <span class="hero-accent-gradient">Development</span></span>
+          <br />
+          <span class="lg:whitespace-nowrap"><span class="hero-accent-gradient">Services</span></span>
+        </h1>
+        <p class="mt-5 max-w-[760px] text-[15px] lg:text-[17px] leading-[1.6] text-white/90">
+          Legal work demands precision, and the technology supporting it must meet the same
+          standard. Inceptives Digital develops custom legal AI software tailored to law firms' and
+          LegalTech companies' operational requirements. We focus on practical AI applications that
+          reduce time spent on document-heavy tasks while fitting into established legal processes
+          and maintaining professional oversight.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            <span>Discuss Your Legal AI Project</span>
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Legal Intelligence Begins With Connected Systems (Care Delivery split + right visual) -->
+  <section class="relative overflow-hidden bg-white py-20 lg:py-28">
+    <img
+      src="/images/industries/care-delivery-bg.webp"
+      alt=""
+      width="1920"
+      height="525"
+      loading="lazy"
+      decoding="async"
+      aria-hidden="true"
+      class="pointer-events-none hidden lg:block absolute inset-0 h-full w-full object-cover object-right"
+    />
+    <div class="site-container relative z-10">
+      <div class="max-w-[660px]">
+        <h2 class="figma-h2">
+          Legal Intelligence Begins
+          <br />
+          With Connected Systems
+        </h2>
+        <p class="mt-5 max-w-[620px] text-[15px] xl:text-[16px] leading-[1.65] text-[#2a2e36]">
+          Fragmented case records, disconnected research platforms, and manual information exchange
+          limit the effectiveness of legal AI. We design intelligent solutions around existing
+          legal infrastructure, information accessibility, confidentiality requirements, and
+          professional responsibilities to improve how legal teams manage knowledge and execute
+          their work.
+        </p>
+        <a
+          href="#legal-solutions"
+          class="mt-7 inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+        >
+          Learn More<span class="sr-only"> about Legal AI Solutions</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Custom Legal AI Development Services (6 White Inset-Photo Lifecycle Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-14">
+        <h2 class="figma-h2">Custom Legal AI Development Services</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Our{' '}
+          <a
+            href="/artificial-intelligence/ai-development"
+            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            AI development services
+          </a>{' '}
+          cover the engineering required to build new applications or extend existing legal
+          software with specialized AI capabilities.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {LEGAL_SERVICES.map((svc) => (
+          <article class="flex flex-col overflow-hidden rounded-[22px] border border-black/10 bg-white p-4 transition-shadow duration-300 hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)]">
+            <div class="overflow-hidden rounded-[16px] bg-[#16191f] aspect-[16/10] w-full">
+              <img
+                src={svc.image}
+                alt={svc.title}
+                width="480"
+                height="300"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-4 pt-6">
+              <div>
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{svc.description}</p>
+              </div>
+              <a
+                href={svc.href || '#get-in-touch'}
+                class="mt-7 inline-flex items-center gap-2 text-[15px] font-medium text-black hover:text-[#0047cc] transition-colors"
+              >
+                <span>{svc.linkText || 'Explore Service'}</span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path
+                    d="M2 12L12 2M12 2H4M12 2V10"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Custom Legal AI Software Solutions We Develop (Patient Journey 3x2 green-icon cards) -->
+  <section id="legal-solutions" class="bg-[#f4f4f4] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[860px] text-center">
+        Custom Legal AI Software
+        <br />
+        Solutions We Develop
+      </h2>
+      <p class="mt-4 mx-auto max-w-[720px] text-center text-[15px] xl:text-[16px] leading-[1.6] text-[#2a2e36]">
+        Legal AI products range from contract intelligence platforms to specialized research
+        applications.
+      </p>
+
+      <div class="mx-auto mt-12 lg:mt-14 max-w-[1280px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {LEGAL_SOLUTIONS.map((card) => (
+          <article class="flex min-h-[215px] flex-col justify-start rounded-[18px] border border-black/[0.08] bg-[#f4f4f4] p-7 xl:p-8">
+            <div class="mb-6 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-[#00ce44]">
+              <img
+                src={card.icon}
+                alt=""
+                width="24"
+                height="24"
+                loading="lazy"
+                decoding="async"
+                class="h-[24px] w-[24px] object-contain"
+              />
+            </div>
+            <h3 class="icon-card-title text-black">
+              {card.title}
+            </h3>
+            <p class="icon-card-copy mt-2 text-[#2a2e36]">
+              {card.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Where AI Can Improve Legal Operations (Exact Interop Split + Icon Tabs + Leaf-Shaped 3-Photo Collage) -->
+  <section class="bg-[#f4f4f4] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:items-start">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">
+            Where AI Can Improve
+            <br />
+            Legal Operations
+          </h2>
+          <p class="mt-4 max-w-[560px] text-[15px] xl:text-[16px] leading-[1.6] text-[#2a2e36]">
+            AI supports legal professionals in reviewing complex documents, preparing cases,
+            conducting research, and managing administrative responsibilities. These applications
+            reduce preliminary workloads while preserving professional judgment and oversight across
+            legal operations.
+          </p>
+
+          <div id="legal-ops-tabs" class="mt-8 flex flex-col items-start gap-2.5">
+            {LEGAL_OPERATIONS.map((item, idx) => (
+              <button
+                type="button"
+                data-interop-btn
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'interop-tab-btn inline-flex min-w-[290px] items-center gap-3.5 rounded-[10px] px-4 py-3 text-left text-[16px] xl:text-[17px] transition-colors duration-200 cursor-pointer',
+                  idx === 0
+                    ? 'bg-[#e2e3e5] font-semibold text-black'
+                    : 'bg-transparent font-medium text-[#9ca3af]',
+                ]}
+              >
+                <span
+                  aria-hidden="true"
+                  class="interop-tab-icon h-[26px] w-[26px] shrink-0 transition-colors duration-200"
+                  style={`-webkit-mask: url('${item.icon}') center / contain no-repeat; mask: url('${item.icon}') center / contain no-repeat;`}
+                />
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="mx-auto grid max-w-[640px] aspect-[684/556] grid-cols-[41fr_59fr] gap-3 lg:ml-auto lg:mr-0">
+            <div class="grid grid-rows-2 gap-3 h-full">
+              <div class="h-full w-full overflow-hidden rounded-tl-[30px] rounded-tr-[160px] rounded-br-[30px] rounded-bl-[30px]">
+                <img
+                  src="/images/industries/interop-tl.webp"
+                  alt="Legal contract review and document intelligence workflows"
+                  width="273"
+                  height="277"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <div class="h-full w-full overflow-hidden rounded-tl-[30px] rounded-tr-[30px] rounded-br-[160px] rounded-bl-[30px]">
+                <img
+                  src="/images/industries/interop-bl.webp"
+                  alt="Legal research analysis and regulatory monitoring tools"
+                  width="273"
+                  height="277"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+            <div class="h-full w-full overflow-hidden rounded-[36px]">
+              <img
+                src="/images/industries/interop-right.webp"
+                alt="Enterprise legal operations and matter management infrastructure"
+                width="798"
+                height="1108"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Connect Legal AI With the Systems Your Teams Already Use (Privacy banner + mint cards) -->
+  <section class="bg-[#f4f4f4] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10 lg:mb-12">
+        <div class="lg:col-span-5">
+          <h2 class="figma-h2">
+            Connect Legal AI
+            <br />
+            With the Systems Your
+            <br />
+            Teams Already Use
+          </h2>
+          <p class="mt-4 max-w-[480px] text-[14px] xl:text-[15px] leading-[1.6] text-[#2a2e36]">
+            Legal AI requires controlled access to existing matter records, contracts, and research
+            resources. Our{' '}
+            <a
+              href="/artificial-intelligence/system-integration-api-automation"
+              class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+            >
+              system integration and API automation
+            </a>{' '}
+            capabilities connect these platforms while respecting access permissions, licensing
+            requirements, and established legal workflows.
+          </p>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="overflow-hidden rounded-[20px]">
+            <img
+              src="/images/industries/privacy-banner.webp"
+              alt="Teams reviewing connected legal systems"
+              width="879"
+              height="273"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {CONNECTED_SYSTEMS.map((card) => (
+          <article class="privacy-pillar-card flex min-h-[215px] flex-col justify-start rounded-[20px] border border-black/[0.08] p-7 xl:p-8">
+            <div class="mb-6">
+              <img
+                src={card.icon}
+                alt=""
+                width="46"
+                height="46"
+                loading="lazy"
+                decoding="async"
+                class="h-[46px] w-[46px] object-contain"
+              />
+            </div>
+            <h3 class="text-[20px] xl:text-[22px] font-bold leading-[1.3] text-black">
+              {card.title}
+            </h3>
+            <p class="mt-2 text-[14px] xl:text-[15px] leading-[1.55] text-[#2a2e36]">
+              {card.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. How We Address Confidentiality and Accuracy in Legal AI (Exact HomeApproachSlider) -->
+  <HomeApproachSlider
+    heading="How We Address Confidentiality and Accuracy in Legal AI"
+    subtitle="Legal AI software must protect confidential information and produce verifiable outputs. Security requirements should reflect the application's deployment environment and applicable professional obligations."
+    cards={GOVERNANCE_PILLARS}
+    sliderId="legal-governance-slider"
+  />
+
+  <!-- 8. Real Projects. Practical Engineering Solutions (Homepage Case Studies — 4 Homepage Logos) -->
+  <HomeCaseStudies heading="Real Projects. Practical Engineering Solutions" />
+
+  <!-- 9. What Our Clients Say About Working With Us (About-Us Testimonials) -->
+  <AboutTestimonials heading="What Our Clients Say About Working With Us" />
+
+  <!-- 10. Our Custom Legal AI Software Development Process (Masked Giant 01-06 Reveal) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[660px]">
+            Our Custom Legal AI Software Development Process
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            Development moves from legal workflow assessment to production release, with technical
+            decisions and deliverables reviewed throughout the project.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+        {DELIVERY_PROCESS.map((step) => (
+          <div class="group flex flex-col items-start text-left cursor-pointer select-none">
+            <div class="h-[72px] sm:h-[92px] lg:h-[104px] overflow-hidden flex items-end">
+              <span class="block text-[64px] sm:text-[88px] lg:text-[104px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0047cc]">
+                {step.num}
+              </span>
+            </div>
+            <h3 class="mt-4 text-[18px] lg:text-[20px] font-bold leading-[1.3] text-[#14171f]">
+              {step.title}
+            </h3>
+            <p class="mt-2.5 text-[15px] leading-[1.6] text-[#454a54]">{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Technologies We Use for Custom Legal AI Development (Homepage Tech Stack Tabs) -->
+  <HomePlatformsTabs
+    heading="Technologies We Use for Custom Legal AI Development"
+    subtitle="Our legal AI technology stack supports document processing, AI-powered search, application development, and secure integrations. We select frameworks, models, and infrastructure based on the application's requirements, existing systems, and data-handling needs."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+
+  <!-- 12. What Does Custom Legal AI Software Development Cost? (Exact Careers Expandable Numbered White Card Tabs With Image) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-10 lg:mb-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[620px]">
+            What Does Custom Legal AI Software Development Cost?
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:flex lg:justify-end">
+          <p class="max-w-[560px] text-[14px] xl:text-[15px] leading-[1.6] text-[#2a2e36]">
+            Custom legal AI development costs vary according to the application's scope and technical
+            complexity. These indicative ranges provide an initial reference for planning different
+            types of projects.
+          </p>
+        </div>
+      </div>
+
+      <div id="legal-cost-accordion" class="space-y-5">
+        {COST_TIERS.map((tier) => {
+          const isOpen = Boolean(tier.defaultOpen);
+          return (
+            <article
+              data-tier-card
+              data-open={isOpen ? 'true' : 'false'}
+              class="tier-card rounded-[24px] border border-black/[0.08] bg-white px-6 sm:px-10 lg:px-12 pt-8 lg:pt-10 overflow-hidden cursor-pointer transition-[padding,border-color,background-color] duration-400"
+            >
+              <div
+                data-tier-toggle
+                role="button"
+                tabindex="0"
+                aria-expanded={isOpen ? 'true' : 'false'}
+                class="outline-none"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <div class="flex items-baseline gap-4 sm:gap-6">
+                    <span class="text-[18px] lg:text-[20px] font-bold leading-none text-black w-7 shrink-0">
+                      {tier.num}
+                    </span>
+                    <div>
+                      <h3 class="text-[22px] sm:text-[28px] lg:text-[32px] font-bold leading-[1.2] tracking-[0.01em] text-black">
+                        {tier.title}
+                      </h3>
+                      <p class="mt-1.5 text-[14px] sm:text-[15px] font-semibold text-[#0047cc]">
+                        Estimated Cost: {tier.cost} · Timeline: {tier.timeline}
+                      </p>
+                    </div>
+                  </div>
+
+                  <a
+                    href="#get-in-touch"
+                    data-tier-cta
+                    class="inline-flex h-[42px] shrink-0 items-center gap-3 rounded-full bg-[#003cc5] pl-5 pr-1.5 text-[13.5px] font-medium text-white"
+                  >
+                    <span>{tier.cta}</span>
+                    <span
+                      aria-hidden="true"
+                      class="flex h-[32px] w-[32px] items-center justify-center rounded-full bg-white text-[#003cc5]"
+                    >
+                      <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
+                        <path
+                          d="M2 12L12 2M12 2H4M12 2V10"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+
+                <!-- Typical Scope Pills -->
+                <div class="mt-5 pl-0 sm:pl-[52px] flex flex-wrap gap-2.5 sm:gap-3 max-w-[980px]">
+                  {tier.scope.map((tag) => (
+                    <span class="rounded-full border border-black/[0.08] bg-[#f7f7f8] px-4 sm:px-5 py-2 text-[13px] sm:text-[14px] font-normal text-[#111318]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Smoothly Expanding Body + Bottom-to-Top Image Transition -->
+              <div class="tier-acc-body" data-tier-body data-open={isOpen ? 'true' : 'false'}>
+                <div class="tier-acc-inner pl-0 sm:pl-[52px] lg:pr-[52px]">
+                  <div class="tier-acc-desc pt-6 max-w-[760px]">
+                    <p class="text-[14.5px] xl:text-[15.5px] leading-[1.65] text-[#2a2e36]">
+                      {tier.summary}
+                    </p>
+                  </div>
+
+                  <div class="tier-acc-img-wrap mt-7 overflow-hidden rounded-t-[20px]">
+                    <img
+                      src={tier.image}
+                      alt={tier.title}
+                      width="1353"
+                      height="378"
+                      loading={isOpen ? 'eager' : 'lazy'}
+                      decoding="async"
+                      class="tier-acc-img h-[200px] sm:h-[260px] lg:h-[310px] w-full object-cover grayscale"
+                    />
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Why Choose Inceptives Digital for Legal AI Development? (Dark Photo 6-Card Bento Grid) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">Why Choose Inceptives Digital for Legal AI Development?</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          Building legal AI software requires more than model integration. Inceptives Digital
+          combines product engineering experience with a structured development approach to deliver
+          applications suited to legal workflows, operational requirements, and long-term
+          maintenance.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {WHY_CHOOSE.map((card) => (
+          <article class="group relative flex min-h-[340px] lg:min-h-[380px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-6 xl:p-7 text-white">
+            <img
+              src={card.image}
+              alt={card.title}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <h3 class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">
+                {card.title}
+              </h3>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{card.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. AI Awards Strip (5 Official 2026 PNG Badges — No Visible Heading, No Card Bg, No Text Below) -->
+  <section class="bg-[#f4f5f6] py-14 lg:py-16" data-reveal aria-label="Industry recognition awards">
+    <div class="site-container">
+      <EmblaSlider id="legal-awards-slider" loop={false} align="start">
+        {AWARDS.map((award) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] min-w-0 px-3 flex items-center justify-center py-2">
+            <img
+              src={award.image}
+              alt={award.name}
+              title={award.name}
+              width="170"
+              height="170"
+              loading="lazy"
+              decoding="async"
+              class="h-[130px] sm:h-[148px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 15. Frequently Asked Questions About Legal AI Development (Smooth Exclusive Accordion — Blue Icons) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2 text-center mb-12 lg:mb-14">
+          Frequently Asked Questions About Legal AI Development
+        </h2>
+
+        <div class="divide-y divide-[#dfe2e6] border-y border-[#dfe2e6]" data-faq-group>
+          {FAQS.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-icon shrink-0 text-[#0047cc] transition-transform duration-300" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a pb-6 pr-8">{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy-pillar-card {
+    background: linear-gradient(135deg, #efefef 25%, #e7f8ee 72%, #d2f8e0 100%);
+  }
+
+  .interop-tab-btn .interop-tab-icon {
+    background-color: #b2b2b2;
+  }
+
+  .interop-tab-btn[aria-pressed='true'] .interop-tab-icon {
+    background-color: #023ac6;
+  }
+
+  .tier-card {
+    padding-bottom: 2.25rem;
+  }
+
+  .tier-card[data-open='true'] {
+    padding-bottom: 0;
+  }
+
+  .tier-acc-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tier-acc-body[data-open='true'] {
+    grid-template-rows: 1fr;
+  }
+
+  .tier-acc-inner {
+    overflow: hidden;
+  }
+
+  .tier-acc-desc {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition:
+      opacity 360ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 380ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .tier-acc-body[data-open='true'] .tier-acc-desc {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 440ms cubic-bezier(0.16, 1, 0.3, 1) 60ms,
+      transform 460ms cubic-bezier(0.16, 1, 0.3, 1) 60ms;
+  }
+
+  .tier-acc-img {
+    opacity: 0;
+    transform: translate3d(0, 64px, 0);
+    will-change: transform, opacity;
+    transition:
+      opacity 340ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 380ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .tier-acc-body[data-open='true'] .tier-acc-img {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 560ms cubic-bezier(0.16, 1, 0.3, 1) 80ms,
+      transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+  }
+
+  .faq-q {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14171f;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #454a54;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+</style>
+
+<script>
+  const legalOpsRoot = document.getElementById('legal-ops-tabs');
+  if (legalOpsRoot && legalOpsRoot.dataset.bound !== 'true') {
+    legalOpsRoot.dataset.bound = 'true';
+    const btns = Array.from(legalOpsRoot.querySelectorAll<HTMLButtonElement>('[data-interop-btn]'));
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-[#e2e3e5]', active);
+          b.classList.toggle('font-semibold', active);
+          b.classList.toggle('text-black', active);
+          b.classList.toggle('bg-transparent', !active);
+          b.classList.toggle('font-medium', !active);
+          b.classList.toggle('text-[#9ca3af]', !active);
+        });
+      });
+    });
+  }
+
+  const legalCostRoot = document.getElementById('legal-cost-accordion');
+  if (legalCostRoot && legalCostRoot.dataset.bound !== 'true') {
+    legalCostRoot.dataset.bound = 'true';
+    const cards = Array.from(legalCostRoot.querySelectorAll<HTMLElement>('[data-tier-card]'));
+    const activateCard = (target: HTMLElement) => {
+      if (target.dataset.open === 'true') return;
+      const targetImg = target.querySelector<HTMLImageElement>('img.tier-acc-img');
+      if (targetImg) targetImg.loading = 'eager';
+      cards.forEach((card) => {
+        const isMatch = card === target;
+        card.dataset.open = isMatch ? 'true' : 'false';
+        const toggle = card.querySelector<HTMLElement>('[data-tier-toggle]');
+        const body = card.querySelector<HTMLElement>('[data-tier-body]');
+        toggle?.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
+        if (body) body.dataset.open = isMatch ? 'true' : 'false';
+      });
+    };
+    cards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement | null;
+        if (target?.closest('[data-tier-cta]')) return;
+        activateCard(card);
+      });
+      const toggle = card.querySelector<HTMLElement>('[data-tier-toggle]');
+      toggle?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const target = e.target as HTMLElement | null;
+          if (target?.closest('[data-tier-cta]')) return;
+          e.preventDefault();
+          activateCard(card);
+        }
+      });
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

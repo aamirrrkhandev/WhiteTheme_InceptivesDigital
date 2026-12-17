@@ -1,0 +1,1217 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeHeadlines from '@components/sections/HomeHeadlines.astro';
+import HomeIndustryAccordion from '@components/sections/HomeIndustryAccordion.astro';
+import HomeApproachSlider from '@components/sections/HomeApproachSlider.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+
+const DISCONNECTED_PROBLEMS = [
+  {
+    title: 'Duplicate Data Across Business Systems',
+    icon: '/icons/ai/explore-01.webp',
+    description:
+      'Without a reliable match between customer records, an update can create a duplicate account. Employees then must reconcile the records before they continue their work.',
+  },
+  {
+    title: 'Manual Transfers Between Applications',
+    icon: '/icons/ai/explore-02.webp',
+    description:
+      'Exporting a spreadsheet becomes a recurring task when another department needs its content. Each transfer adds work and leaves the receiving team waiting for the next update.',
+  },
+  {
+    title: 'Delayed Updates Across Teams',
+    icon: '/icons/ai/explore-03.webp',
+    description:
+      'An inventory change reaches the warehouse before it reaches the sales team. Decisions made during that gap can create commitments the business cannot fulfill.',
+  },
+  {
+    title: 'Integration Failures That Go Unnoticed',
+    icon: '/icons/ai/explore-04.webp',
+    description:
+      'A stopped connection may not leave any obvious warning in the applications employees use. Missing updates surface later, when someone investigates an incomplete order or an incorrect report.',
+  },
+];
+
+const INTEGRATION_SERVICES = [
+  {
+    title: 'Custom API Integration Services',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Our custom API integration services connect applications through their available endpoints. Development covers the connector logic and field transformations needed to exchange records in the format each application expects.',
+  },
+  {
+    title: 'Real-Time Data Synchronization',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      "Event-driven synchronization keeps shared records current where connected platforms support timely updates. The implementation defines update intervals and resolves conflicting changes according to each field's authoritative source.",
+  },
+  {
+    title: 'API Workflow Automation',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'API workflow automation triggers actions across connected applications when a business event occurs. Execution tracking shows which steps succeeded and where an interrupted process needs attention.',
+    linkText: 'Explore Process Automation',
+    href: '/artificial-intelligence/business-process-automation',
+  },
+  {
+    title: 'Enterprise Application Integration',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Enterprise system integration services coordinate data exchange across departmental platforms, with shared record definitions and clear ownership of the updates that other teams depend on.',
+  },
+  {
+    title: 'Cloud and SaaS Integration',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Cloud systems integration services connect hosted applications to other SaaS products or on-premises software. Network configuration and account access determine how those environments exchange data.',
+  },
+  {
+    title: 'Legacy System Integration',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Extend access to established software through supported interfaces or purpose-built adapters. The work accommodates older data formats and the operating constraints of applications that remain essential to the business.',
+  },
+  {
+    title: 'Middleware Development',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Middleware gives applications a shared place to translate and route messages. Each product can retain its own interface. Teams maintain transformation rules in the integration layer as connected software changes.',
+  },
+  {
+    title: 'Integration Monitoring and Error Recovery',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Make failed transfers visible to the people responsible for resolving them. Processing histories identify completed steps. Recovery tools let the team retry an affected transfer after correcting the underlying issue.',
+  },
+];
+
+const API_WORKFLOWS = [
+  {
+    title: 'Automated CRM and Sales Workflows',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'An approved opportunity triggers account setup in billing or delivery software. The workflow carries over the relevant details and returns the setup status to the CRM.',
+  },
+  {
+    title: 'Order and Inventory Automation',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      "A confirmed order passes into fulfillment with the details needed to prepare it. Shipment updates return to the storefront, while stock changes follow the inventory system's availability rules.",
+  },
+  {
+    title: 'Finance and Accounting Integrations',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Approved transactions move into accounting without a second round of data entry. Record matching links the originating transaction to its financial entry, giving finance teams a way to investigate discrepancies.',
+  },
+  {
+    title: 'Event-Triggered Business Processes',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'An approved request may require actions from several departments before completion. The workflow tracks required confirmations and shows the originating team which steps still need attention.',
+  },
+];
+
+const INTEGRATED_SYSTEMS = [
+  { title: 'CRM Platforms', icon: '/icons/ai/env-01.webp' },
+  { title: 'ERP Systems', icon: '/icons/ai/env-02.webp' },
+  { title: 'Accounting and Billing Software', icon: '/icons/ai/env-03.webp' },
+  { title: 'eCommerce Platforms', icon: '/icons/ai/env-04.webp' },
+  { title: 'Databases and Internal Software', icon: '/icons/ai/env-05.webp' },
+];
+
+const ARCHITECTURE_PILLARS = [
+  {
+    title: 'Choosing the Right Integration Pattern',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'A direct API request suits an interaction where the caller needs a response before continuing. Event-driven communication lets another application process a change independently. Scheduled transfers suit work that can wait for periodic updates.',
+  },
+  {
+    title: 'Data Mapping Between Systems',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Field mapping defines the meaning of each value and links the identifiers different applications use. For shared data, the design identifies the authoritative source and sets rules for resolving conflicting updates.',
+  },
+  {
+    title: 'Managing Events and Message Delivery',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'A queue can hold work until the receiving service has capacity to process it. Queue retention and message ordering need explicit decisions. The receiving service checks for repeated deliveries before applying the same change again.',
+  },
+  {
+    title: 'Handling API Limits and Failed Requests',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      "Request pacing respects the provider's API limits. Temporary failures can use bounded retries, while invalid records go for correction. Before repeating a write, the integration uses supported idempotency controls or reconciles its outcome with the destination.",
+  },
+  {
+    title: 'Designing for Changes in Connected Systems',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'API versions and record formats change over time. Documented contracts give maintainers a reference for expected behavior, and compatibility tests help identify changes that would break an existing connection.',
+  },
+];
+
+const LEGACY_FEATURED = {
+  category: '',
+  title: 'Assessing Existing Interfaces',
+  excerpt:
+    'The assessment reviews vendor documentation and available access methods. Some applications expose APIs; others rely on file exports or approved database access. These findings establish what the connection can support.',
+  href: '#get-in-touch',
+};
+
+const LEGACY_STORIES = [
+  {
+    id: 'integration-adapters',
+    category: '',
+    title: 'Building Integration Adapters',
+    excerpt:
+      "An adapter translates between the legacy interface and the connected application. It handles the older system's formats without requiring every receiving product to understand them.",
+    href: '#get-in-touch',
+  },
+  {
+    id: 'preserving-workflows',
+    category: '',
+    title: 'Preserving Critical Business Workflows',
+    excerpt:
+      'Changes must respect the periods when the legacy application is busiest. The rollout plan identifies suitable operating windows and gives employees a fallback procedure for interruptions.',
+    href: '#get-in-touch',
+  },
+  {
+    id: 'phased-migration',
+    category: '',
+    title: 'Phased Integration and Migration',
+    excerpt:
+      'Start with one defined data flow. Add further connections after validating its behavior in use. If the business plans a replacement, the roadmap also covers the period when both applications operate together.',
+    href: '#get-in-touch',
+  },
+];
+
+const INTEGRATION_INDUSTRIES = [
+  {
+    num: '01',
+    title: 'AI for Healthcare',
+    subtitle: 'Patient Apps · EHR Connections · Referral Status',
+    description:
+      'Share appointment data with patient-facing applications • Exchange electronic health record (EHR) data through authorized connections • Update referral status across connected care systems.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/healthcare-ai-development-services',
+  },
+  {
+    num: '02',
+    title: 'AI for Financial Services',
+    subtitle: 'Account Sync · Reconciliation · Billing Updates',
+    description:
+      'Synchronize account information across approved platforms • Supply transaction records for reconciliation • Connect billing updates with customer systems.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/fintech-ai-development-services',
+  },
+  {
+    num: '03',
+    title: 'AI for eCommerce and Retail',
+    subtitle: 'Order Fulfillment · Inventory Sync · Returns',
+    description:
+      'Transfer orders into fulfillment systems • Share inventory changes with storefronts • Send returns updates to accounting.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/ecommerce-ai-development-services',
+    defaultActive: true,
+  },
+  {
+    num: '04',
+    title: 'AI for Logistics and Transportation',
+    subtitle: 'Shipment Status · Warehouse Dispatch · Delivery Billing',
+    description:
+      'Share shipment status with customer portals • Connect dispatch records with warehouse software • Return delivery confirmations to billing.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/logistics-ai-development-services',
+  },
+  {
+    num: '05',
+    title: 'AI for Real Estate',
+    subtitle: 'CRM Routing · Listing Channels · Tenancy Sync',
+    description:
+      'Route property inquiries into CRM records • Publish listing updates across connected channels • Link tenancy records with property management software.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/real-estate-ai-solutions',
+  },
+  {
+    num: '06',
+    title: 'AI for Professional Services',
+    subtitle: 'Client Records · Time to Invoicing · Client Portals',
+    description:
+      'Transfer client records into project software • Send approved time entries to invoicing • Share project status with customer portals.',
+    image: '/images/home/industry-default.webp',
+    href: '/industries',
+  },
+];
+
+const SECURITY_PILLARS = [
+  {
+    title: 'Protecting API Credentials',
+    description:
+      'Store credentials in an approved secrets manager with access limited to the integration service and designated administrators. Document rotation and revocation procedures, including who updates each connection.',
+    image: '/images/home/approach-01.webp',
+    href: '#get-in-touch',
+  },
+  {
+    title: 'Enforcing Data Access Permissions',
+    description:
+      'Authentication identifies the calling user or service. Authorization determines which records it may access and which actions it may perform. These checks belong at the receiving interface, even when the request comes from a trusted connector.',
+    image: '/images/home/approach-02.webp',
+    href: '#get-in-touch',
+  },
+  {
+    title: 'Safeguarding Data in Transit',
+    description:
+      'HTTPS with correctly configured TLS protects API traffic during transmission. Payload design also limits the data exchanged, while logging rules keep credentials and unnecessary personal information out of diagnostic records.',
+    image: '/images/home/approach-03.webp',
+    href: '#get-in-touch',
+  },
+  {
+    title: 'Monitoring Integration Health',
+    description:
+      'Monitor the age of pending updates alongside failed requests. Alerts need a named owner and enough transaction context to support investigation, without exposing sensitive payloads to everyone with dashboard access.',
+    image: '/images/home/approach-04.webp',
+    href: '#get-in-touch',
+  },
+];
+
+const PROCESS_STEPS = [
+  {
+    num: '01',
+    title: 'Discovery and Integration Assessment',
+    description:
+      'System integration consulting services begin with a review of the applications involved and the problem the connection must solve. A discovery sprint produces an interface inventory and a scope for the initial release. Projects introducing AI can extend that review to AI readiness.',
+  },
+  {
+    num: '02',
+    title: 'Interface Mapping and Architecture',
+    description:
+      'Engineers document the source and destination of each record. Field mappings capture transformation rules, while the architecture specifies when transfers run and how support teams handle exceptions.',
+  },
+  {
+    num: '03',
+    title: 'Connector and Workflow Development',
+    description:
+      'Our engineers implement the mappings through connectors or middleware. Test environments let the team exercise the connection before it can change live business records.',
+  },
+  {
+    num: '04',
+    title: 'Integration Testing and Validation',
+    description:
+      'Testing follows transactions through to their destination and checks the resulting records. Failure scenarios include delayed responses and repeated events. Business users then validate the completed process against the acceptance criteria.',
+  },
+  {
+    num: '05',
+    title: 'Deployment and Operational Support',
+    description:
+      "Engineers verify the first live transfers during a controlled cutover. The handover identifies each connection's owner and gives the support team instructions for investigating failures.",
+  },
+];
+
+const TECH_TABS = [
+  {
+    id: 'api-protocols',
+    label: 'API Protocols',
+    logos: [
+      { name: 'REST APIs', file: 'rest-api.svg' },
+      { name: 'SOAP Services', file: 'soap.svg' },
+      { name: 'GraphQL', file: 'graphql.svg' },
+      { name: 'Webhooks', file: 'webhooks.svg' },
+    ],
+  },
+  {
+    id: 'middleware-ipaas',
+    label: 'Middleware & iPaaS',
+    logos: [
+      { name: 'Custom Adapters', file: 'custom-adapters.svg' },
+      { name: 'iPaaS Platforms', file: 'ipaas.svg' },
+      { name: 'Apache Camel', file: 'apache-camel.svg' },
+    ],
+  },
+  {
+    id: 'messaging-events',
+    label: 'Messaging & Events',
+    logos: [
+      { name: 'RabbitMQ', file: 'rabbitmq.svg' },
+      { name: 'Apache Kafka', file: 'kafka.svg' },
+      { name: 'Amazon SQS', file: 'amazon-sqs.svg' },
+    ],
+  },
+  {
+    id: 'data-sync',
+    label: 'Data & Sync',
+    logos: [
+      { name: 'SQL Transformations', file: 'sql-transform.svg' },
+      { name: 'ETL Pipelines', file: 'doc-pipelines.svg' },
+      { name: 'Scheduled Synchronization', file: 'event-driven.svg' },
+    ],
+  },
+  {
+    id: 'cloud-infra',
+    label: 'Cloud Infrastructure',
+    logos: [
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'Microsoft Azure', file: 'azure.webp' },
+      { name: 'Google Cloud', file: 'google-cloud.webp' },
+    ],
+  },
+  {
+    id: 'testing-monitoring',
+    label: 'Testing & Monitoring',
+    logos: [
+      { name: 'Postman', file: 'postman.svg' },
+      { name: 'OpenAPI Validation', file: 'openapi.svg' },
+      { name: 'Distributed Tracing', file: 'logging-monitoring.svg' },
+    ],
+  },
+];
+
+const ENGAGEMENT_MODELS = [
+  {
+    title: 'Fixed-Price Development',
+    icon: '/icons/services/ai-data.webp',
+    description:
+      'Use a fixed price for a defined connection with documented interfaces. Agree on deliverables and acceptance criteria before development. The team estimates additions separately.',
+    cta: 'Discuss Fixed-Price Scope',
+  },
+  {
+    title: 'Dedicated Development Team',
+    icon: '/icons/services/digital-engineering.webp',
+    description:
+      'A dedicated team supports an ongoing integration roadmap, keeping engineering knowledge available as the business adds applications or expands the data flows between existing products.',
+    cta: 'Build a Dedicated Team',
+  },
+  {
+    title: 'Time and Materials',
+    icon: '/icons/services/governed-chart.webp',
+    description:
+      'Some interfaces need investigation before the team can estimate the full build. A time and materials engagement lets that work proceed within an agreed budget. Priorities can change as the team resolves technical uncertainties.',
+    cta: 'Explore Flexible Delivery',
+  },
+];
+
+const WHY_CHOOSE = [
+  {
+    title: 'Application Engineering Beyond Standard Connectors',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Our Custom software development covers changes inside applications your business controls. The engagement can include a missing API operation alongside the connector that uses it.',
+  },
+  {
+    title: 'Integration Scope Shaped by Daily Operations',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'The initial scope centers on the handoffs that cost your team time. That gives you a clear reason for each connection before committing to a larger project.',
+  },
+  {
+    title: 'Technical Decisions Your Team Can Maintain',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'We document field mappings and support procedures so future maintainers can assess a change and its effect on connected applications.',
+  },
+  {
+    title: 'Acceptance Based on Completed Business Transactions',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Acceptance follows the transaction into the destination application. Your team checks the resulting record. You can judge release readiness from the work the connection completes.',
+  },
+];
+
+const INTEGRATION_AWARDS = [
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    image: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ai-richmond-hill-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ml-richmond-hill-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    image: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What do system integration services include?',
+    a: 'System integration services connect business applications so they can exchange records or coordinate actions. The scope commonly includes interface assessment and data mapping, followed by connector development and testing. Ongoing support addresses changes in the connected software.',
+  },
+  {
+    q: '2. What is the difference between system integration and API integration?',
+    a: 'Systems integration services address how applications work together, including data ownership and operational dependencies. API integration uses application interfaces to exchange information or initiate actions. It is one approach within a wider integration design, which may also involve messaging or file transfers.',
+  },
+  {
+    q: '3. How much does custom system integration cost?',
+    a: 'System integration pricing depends on the connections required and the condition of their interfaces. Share the applications involved and the transfers you want to automate for a scoped estimate. The estimate should separate development from recurring platform and support costs.',
+  },
+  {
+    q: '4. How long does a system integration project take?',
+    a: 'A focused integration may take around 3–8 weeks once the team confirms scope and system access. Projects involving several dependent applications or undocumented legacy interfaces can take longer. Discovery establishes the milestones and identifies any vendor approvals that affect delivery.',
+  },
+  {
+    q: '5. Can you integrate legacy software with cloud applications?',
+    a: 'Yes. Legacy software can connect through an available interface, including supported file exports when an API is unavailable. An adapter translates the exchange for the cloud application while the older system remains in use.',
+  },
+  {
+    q: '6. What is API workflow automation?',
+    a: 'API workflow automation uses application interfaces to carry out business tasks across connected software. API automation services define the sequence and track completed actions. Automated API testing checks those interfaces during development and maintenance.',
+  },
+  {
+    q: '7. Can you connect CRM and ERP systems?',
+    a: 'Yes. A CRM and ERP integration links shared customer or order data through the interfaces each system provides. Field ownership rules determine which application controls an update when users can edit related information in both.',
+  },
+  {
+    q: '8. How do you handle integration failures and duplicate records?',
+    a: 'Processing logs track completed steps and failed transfers. Idempotency controls help prevent a retry from repeating an action. Record-matching rules help prevent duplicate entries when data moves between applications. The support team investigates unresolved transfers before a controlled replay.',
+  },
+  {
+    q: '9. How do you secure data exchanged between applications?',
+    a: 'Security combines encrypted transport with narrowly scoped access. Credentials need protected storage, and receiving applications must authorize the requested operation. Monitoring and data retention rules govern stored transaction details.',
+  },
+  {
+    q: '10. What support does a system integration need after launch?',
+    a: 'An integration support agreement should assign responsibility for failed transfers and changes to connected APIs. It should also define response times and identify who maintains credentials.',
+  },
+];
+
+const integrationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'System Integration Services & API Automation | Inceptives Digital',
+  description:
+    'System integration services for CRM, ERP, SaaS, and legacy software. Connect business applications and automate API workflows with Inceptives Digital.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/system-integration-api-automation',
+};
+---
+
+<BaseLayout
+  title="System Integration Services & API Automation | Inceptives Digital"
+  description="System integration services for CRM, ERP, SaaS, and legacy software. Connect business applications and automate API workflows with Inceptives Digital."
+  path="/artificial-intelligence/system-integration-api-automation"
+  lcpImage="/images/ai/hero-bg.webp"
+  schema={integrationSchema}
+>
+  <!-- 1. Centered Hero Banner (Exact ArtificialIntelligencePage Video + White Bottom Shadow) -->
+  <section class="relative flex min-h-[600px] lg:min-h-[690px] items-center justify-center overflow-hidden bg-[#16191f] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/ai/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="700"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/ai/hero-bg.mp4"
+        posterSrc="/images/ai/hero-bg.webp"
+        alt="System Integration and API Automation Services background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-black/55" aria-hidden="true" />
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[280px] lg:h-[340px]"
+        style="background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 38%, rgba(255,255,255,0.52) 70%, rgba(255,255,255,0.82) 100%);"
+        aria-hidden="true"
+      />
+    </div>
+    <div class="site-container relative z-10 pt-16 pb-40 lg:pt-20 lg:pb-52 text-center">
+      <div class="mx-auto max-w-[1160px]">
+        <h1 class="text-[36px] sm:text-[50px] lg:text-[64px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          System Integration &amp; <span class="hero-accent-gradient">API Automation Services</span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-[1000px] text-[16px] lg:text-[18px] leading-[1.55] text-white/90">
+          Teams lose time when they have to copy the same business records between applications.
+          Inceptives Digital provides system integration services that connect established software
+          and automate API workflows. We design each connection around how your applications
+          operate, with monitoring that helps teams identify failed transfers.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+          >
+            Discuss Your Integration Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Overlapping Pure White Split Intro Card -->
+  <section class="bg-white pb-16 lg:pb-20">
+    <div class="site-container">
+      <div class="relative z-20 -mt-28 lg:-mt-40 grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center rounded-[28px] bg-white p-8 sm:p-12 lg:p-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">
+            Eliminating the Cost of
+            <br class="hidden sm:inline" />
+            Disconnected Systems
+          </h2>
+          <p class="figma-subtitle mt-5 max-w-[560px]">
+            Fragmented technology environments increase administrative effort and restrict access to
+            reliable information. Connecting applications through structured integration
+            architectures allows information to move between departments, reduces duplicate data
+            entry, and establishes greater consistency across enterprise operations.
+          </p>
+          <div class="mt-8">
+            <a
+              href="/about-us"
+              class="inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+            >
+              Discover Inceptives Digital
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-[22px] bg-[#16191f] aspect-[16/10] w-full">
+            <img
+              src="/images/ai/ambition-split.webp"
+              alt="Structured system integration architectures connecting enterprise platforms"
+              width="760"
+              height="475"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. When Disconnected Systems Slow Down Business Operations (4 Continue Exploring White Cards + Thin Border + Green Icons) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-16">
+        <h2 class="figma-h2">When Disconnected Systems Slow Down Business Operations</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          As more teams need the same information, employees spend more time copying it between
+          systems. Disconnected systems can slow down business operations in more than one way.
+        </p>
+      </div>
+
+      <div class="mx-auto max-w-[1100px] grid grid-cols-1 md:grid-cols-2 gap-6">
+        {DISCONNECTED_PROBLEMS.map((card) => (
+          <article class="flex flex-col justify-between rounded-[22px] border border-black/15 bg-white p-7 xl:p-8 transition-shadow duration-300 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)]">
+            <div>
+              <img
+                src={card.icon}
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+                class="h-[46px] w-[46px] object-contain"
+              />
+              <h3 class="mt-6 figma-card-h3">{card.title}</h3>
+              <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{card.description}</p>
+            </div>
+            <a
+              href="#get-in-touch"
+              class="mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-black hover:text-[#0047cc] transition-colors"
+            >
+              <span>Explore More</span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path
+                  d="M2 12L12 2M12 2H4M12 2V10"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Custom System Integration Services for Connected Business Applications (8 White Inset-Photo Lifecycle Cards) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-14">
+        <h2 class="figma-h2">
+          Custom System Integration Services for Connected Business Applications
+        </h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Connect the applications your teams already use, whether the project involves one API
+          connection or several dependent systems. Our team defines the data exchanged and the
+          actions each connection needs to complete.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {INTEGRATION_SERVICES.map((svc) => (
+          <article class="flex flex-col overflow-hidden rounded-[22px] bg-[#f4f5f6] p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)]">
+            <div class="aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#dfe2e6]">
+              <img
+                src={svc.image}
+                alt={svc.title}
+                width="560"
+                height="350"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between px-2 pt-6 pb-3">
+              <div>
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{svc.description}</p>
+              </div>
+              {svc.href && (
+                <a
+                  href={svc.href}
+                  class="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{svc.linkText}</span>
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. API Automation Services for Business Workflows (4 White Inset-Photo Lifecycle Cards + CTA) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-14">
+        <h2 class="figma-h2">API Automation Services for Business Workflows</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          API automation services use application interfaces to carry out business actions. A change
+          in one system initiates the next step, reducing the need for employees to re-enter records
+          or notify another team. For workflows involving documents or unstructured requests,{' '}
+          <a
+            href="/artificial-intelligence/ai-automation-services"
+            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            AI automation services
+          </a>{' '}
+          can interpret inputs before passing them to connected systems.
+        </p>
+      </div>
+
+      <div class="mx-auto max-w-[1100px] grid grid-cols-1 md:grid-cols-2 gap-6">
+        {API_WORKFLOWS.map((wf) => (
+          <article class="flex flex-col overflow-hidden rounded-[22px] bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)]">
+            <div class="aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#dfe2e6]">
+              <img
+                src={wf.image}
+                alt={wf.title}
+                width="560"
+                height="350"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between px-2 pt-6 pb-3">
+              <div>
+                <h3 class="figma-card-h3">{wf.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{wf.description}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-10 text-center">
+        <a
+          href="#get-in-touch"
+          class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+        >
+          Discuss Your API Automation Requirements
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Business Systems and Platforms We Integrate (Applied Capabilities 3+2 Centered Grid) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[820px] text-center mb-14">
+        <h2 class="figma-h2">Business Systems and Platforms We Integrate</h2>
+        <p class="figma-subtitle mt-4">
+          CRM, ERP, accounting, and SaaS platforms each have different interfaces. Integration
+          planning accounts for those constraints before connecting their data.
+        </p>
+      </div>
+
+      <div class="mx-auto max-w-[1220px] flex flex-wrap justify-center gap-6">
+        {INTEGRATED_SYSTEMS.map((sys) => (
+          <div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex min-h-[175px] flex-col justify-between rounded-[16px] border border-black/10 bg-[#f6f7f8] p-7">
+            <p class="max-w-[240px] text-[18px] lg:text-[20px] font-medium leading-[1.35] text-[#1d2026]">
+              {sys.title}
+            </p>
+            <div class="mt-4 flex justify-end">
+              <img
+                src={sys.icon}
+                alt=""
+                width="54"
+                height="54"
+                loading="lazy"
+                decoding="async"
+                class="h-[52px] w-[52px] object-contain"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. How We Architect Reliable System Integrations (Operationalizing AI Photo-Header Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+        <div class="max-w-[820px]">
+          <h2 class="figma-h2">How We Architect Reliable System Integrations</h2>
+          <p class="figma-subtitle mt-4">
+            Connection design determines how quickly records arrive and what happens when two
+            applications disagree. These decisions need to reflect daily operations, including
+            periods when a connected service is unavailable.
+          </p>
+        </div>
+        <a
+          href="#get-in-touch"
+          class="inline-flex h-[48px] shrink-0 items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+        >
+          Discuss Architecture
+        </a>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6">
+        {ARCHITECTURE_PILLARS.map((item) => (
+          <article class="group w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex flex-col overflow-hidden rounded-[20px] border border-black/10 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#16191f]">
+              <img
+                src={item.image}
+                alt={item.title}
+                width="560"
+                height="350"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0"
+                style="background: linear-gradient(180deg, rgba(16,19,26,0.08) 0%, rgba(16,19,26,0.72) 100%);"
+                aria-hidden="true"
+              />
+              <h3 class="absolute bottom-4 left-5 right-5 text-[20px] lg:text-[21px] font-bold leading-[1.25] text-white">
+                {item.title}
+              </h3>
+            </div>
+            <div class="flex-1 p-6">
+              <p class="text-[15px] leading-[1.6] text-[#454a54]">{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Connecting Legacy Software With Modern Applications (Homepage Headlines Bento Layout) -->
+  <HomeHeadlines
+    heading="Connecting Legacy Software With Modern Applications"
+    subtitle="Older software may contain business logic that is difficult to reproduce elsewhere. Integration planning starts with how that software can exchange information while it remains in service."
+    featured={LEGACY_FEATURED}
+    stories={LEGACY_STORIES}
+    ctaLabel="Review Your Legacy Integration Requirements"
+  />
+
+  <!-- 9. System Integration Solutions Across Industries (Homepage Industry Accordion) -->
+  <HomeIndustryAccordion
+    heading="System Integration Solutions Across Industries"
+    subtitle="Each sector connects distinct operational platforms under strict reliability, reconciliation, and data-governance expectations."
+    industries={INTEGRATION_INDUSTRIES}
+    id="system-integration-industries"
+  />
+
+  <!-- 10. Security and Reliability Across Connected Systems (Homepage Approach Slider) -->
+  <HomeApproachSlider
+    heading="Security and Reliability Across Connected Systems"
+    subtitle="Connected applications exchange business information through interfaces that require controlled access. Security planning defines the permissions each connection needs and establishes responsibility for investigating unexpected activity."
+    cards={SECURITY_PILLARS}
+    sliderId="integration-security-slider"
+  />
+
+  <!-- 11. Our System Integration and Software Projects (Homepage Case Studies — 4 Homepage Logos) -->
+  <HomeCaseStudies
+    heading="Our System Integration and Software Projects"
+    subtitle="Explore selected projects connecting enterprise platforms, automating operational data flows, and modernizing connected software systems."
+  />
+
+  <!-- 12. What Clients Say About Working With Inceptives Digital (About-Us Testimonials) -->
+  <AboutTestimonials
+    heading="What Clients Say About Working With Inceptives Digital"
+    subtitle="Hear from clients about the development process and their experience working with the team."
+  />
+
+  <!-- 13. How We Deliver System Integration Projects (Masked Giant 01-05 Reveal) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[660px]">How We Deliver System Integration Projects</h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            The delivery plan moves from interface assessment to a tested connection and an agreed
+            support handover. Acceptance criteria describe the business result expected at the
+            destination.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+        {PROCESS_STEPS.map((step) => (
+          <div class="group flex flex-col items-start text-left cursor-pointer select-none">
+            <div class="h-[72px] sm:h-[92px] lg:h-[104px] overflow-hidden flex items-end">
+              <span class="block text-[64px] sm:text-[88px] lg:text-[104px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0047cc]">
+                {step.num}
+              </span>
+            </div>
+            <h3 class="mt-4 text-[18px] lg:text-[19px] font-bold leading-[1.3] text-[#14171f]">
+              {step.title}
+            </h3>
+            <p class="mt-2.5 text-[14.5px] leading-[1.6] text-[#454a54]">{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Technologies Behind Our Integration Solutions (Homepage Tech Stack Tabs) -->
+  <HomePlatformsTabs
+    heading="Technologies Behind Our Integration Solutions"
+    subtitle="The technology choices depend on the interfaces available and the amount of operational support the business can maintain. A focused connector and a managed integration platform carry different running costs."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+
+  <!-- 15. Flexible Engagement Models for Integration Projects (Exact Homepage HomeServicesSlider 5-Sided Chamfered Slider) -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden" data-reveal>
+    <div class="site-container">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+        <div class="max-w-[820px]">
+          <h2 class="figma-h2">Flexible Engagement Models for Integration Projects</h2>
+          <p class="figma-subtitle mt-4">
+            The right engagement depends on how much of the integration your team can define before
+            development.
+          </p>
+        </div>
+        <a
+          href="#get-in-touch"
+          class="inline-flex h-[48px] shrink-0 items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+        >
+          Discuss Your Integration Delivery Requirements
+        </a>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="integration-engagement-slider" loop={false} align="start">
+          {ENGAGEMENT_MODELS.map((model) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={model.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{model.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {model.description}
+                  </p>
+                </div>
+
+                <a
+                  href="#get-in-touch"
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{model.cta}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="integration-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="integration-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Previous engagement model"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="integration-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="integration-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Next engagement model"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. Why Choose Inceptives Digital for System Integration? (Dark Photo Bento Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">Why Choose Inceptives Digital for System Integration?</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          Inceptives Digital approaches system integration through the requirements of the
+          applications and teams that depend on them. Each engagement considers the existing
+          architecture, operational priorities, and responsibilities after deployment.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {WHY_CHOOSE.map((card) => (
+          <article class="group relative flex min-h-[300px] lg:min-h-[320px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-7 xl:p-9 text-white">
+            <img
+              src={card.image}
+              alt={card.title}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <h3 class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">
+                {card.title}
+              </h3>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{card.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. Recognition & Awards Strip (5 Official 2026 PNG Badges — No Card Bg, No Text Below) -->
+  <section class="bg-white py-16 lg:py-20" data-reveal>
+    <div class="site-container">
+      <div class="text-center mb-10">
+        <h2 class="figma-h2">
+          Recognition That Reflects
+          <br />
+          Our Standards
+        </h2>
+      </div>
+
+      <EmblaSlider id="integration-awards-slider" loop={false} align="start">
+        {INTEGRATION_AWARDS.map((award) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] min-w-0 px-3 flex items-center justify-center py-2">
+            <img
+              src={award.image}
+              alt={award.name}
+              title={award.name}
+              width="170"
+              height="170"
+              loading="lazy"
+              decoding="async"
+              class="h-[130px] sm:h-[148px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 18. Frequently Asked Questions About System Integration (Smooth Exclusive Accordion — Blue Icons) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2 text-center mb-12 lg:mb-14">
+          Frequently Asked Questions About System Integration
+        </h2>
+
+        <div class="divide-y divide-[#dfe2e6] border-y border-[#dfe2e6]" data-faq-group>
+          {FAQS.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-icon shrink-0 text-[#0047cc] transition-transform duration-300" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a pb-6 pr-8">{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-q {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14171f;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #454a54;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

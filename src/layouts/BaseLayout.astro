@@ -171,10 +171,9 @@ const allSchemas = [globalOrganizationSchema, globalWebsiteSchema, ...pageSchema
 
     <Footer />
 
-    <!-- Core Lightweight Scripts (Lenis desktop-only, Scroll Reveal, Lazy Video, Delayed Tracking) -->
+    <!-- Core Lightweight Scripts (Lenis desktop-only, Lazy Video, Delayed Tracking) -->
     <script>
       import { initSmoothScroll } from '@scripts/smooth-scroll';
-      import { initReveal } from '@scripts/reveal';
       import { initLazyVideos } from '@scripts/video-lazy';
       import { initDelayedTracking } from '@scripts/tracking';
 
@@ -206,7 +205,6 @@ const allSchemas = [globalOrganizationSchema, globalWebsiteSchema, ...pageSchema
         );
 
         requestAnimationFrame(() => {
-          initReveal();
           window.setTimeout(() => {
             initSmoothScroll();
             initLazyVideos();

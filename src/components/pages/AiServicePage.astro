@@ -73,6 +73,10 @@ function cleanTitle(t: string) {
   return (t || '').replace(/\s*\(H[1-6]\)\s*/gi, '').trim();
 }
 
+function cleanCopy(t: string) {
+  return (t || '').replace(/^Subheading:\s*/i, '').trim();
+}
+
 function isUsableTitle(t: string) {
   const s = cleanTitle(t);
   return s.length > 0 && s.toLowerCase() !== 'abc' && !/without a visible heading/i.test(s);
@@ -88,8 +92,8 @@ function splitHeroTitle(title: string) {
 }
 
 function cardSummary(card: Block) {
-  if (card.paragraphs.length > 0 && card.paragraphs[0]) return card.paragraphs[0];
-  if (card.subtitle) return card.subtitle;
+  if (card.paragraphs.length > 0 && card.paragraphs[0]) return cleanCopy(card.paragraphs[0]);
+  if (card.subtitle) return cleanCopy(card.subtitle);
   if (card.bullets.length > 0) return card.bullets.slice(0, 2).join(' · ');
   return '';
 }
@@ -100,11 +104,12 @@ const cardSections = visible.filter((s) => s.cards && s.cards.length >= 2);
 // Slot 2: Intro Split Card
 const introSection = visible[0] ?? null;
 const introTitle = introSection ? cleanTitle(introSection.title) : cleanTitle(page.hero.title);
-const introText =
+const introText = cleanCopy(
   introSection?.paragraphs[0] ||
-  page.hero.paragraphs[1] ||
-  page.hero.paragraphs[0] ||
-  page.description;
+    page.hero.paragraphs[1] ||
+    page.hero.paragraphs[0] ||
+    page.description,
+);
 
 // Slot 4: 3x2 Lifecycle Capabilities Cards (6 uniform photo-top cards)
 const capabilitiesSec =
@@ -238,7 +243,7 @@ const aiSchema = {
         </h1>
         {page.hero.paragraphs[0] && (
           <p class="mx-auto mt-6 max-w-[1000px] text-[16px] lg:text-[18px] leading-[1.55] text-white/90">
-            {page.hero.paragraphs[0]}
+            {cleanCopy(page.hero.paragraphs[0])}
           </p>
         )}
         <div class="mt-8">
@@ -334,7 +339,7 @@ const aiSchema = {
         </div>
         <div class="lg:col-span-6 lg:pt-2">
           <p class="figma-subtitle max-w-[740px]">
-            {processSec?.paragraphs[0] ||
+            {cleanCopy(processSec?.paragraphs[0] || '') ||
               'A structured engineering progression from scoping and data assessment through model validation, production integration, and ongoing governance.'}
           </p>
         </div>
@@ -390,7 +395,7 @@ const aiSchema = {
   <!-- 7. Case Studies (Exact Shared Section 7 with Homepage Logos) -->
   <HomeCaseStudies
     heading={caseStudiesSec ? cleanTitle(caseStudiesSec.title) : 'AI Development in Practice. Real Products, Defined Use Cases.'}
-    subtitle={caseStudiesSec?.paragraphs[0]}
+    subtitle={caseStudiesSec?.paragraphs[0] ? cleanCopy(caseStudiesSec.paragraphs[0]) : undefined}
   />
 
   <!-- 8. Accolades (Exact Shared Section 8) -->

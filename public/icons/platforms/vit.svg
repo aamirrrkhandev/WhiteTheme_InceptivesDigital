@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 44" fill="none">
+  <rect x="6" y="12" width="10" height="10" rx="2" fill="#1d2026"/>
+  <rect x="19" y="12" width="10" height="10" rx="2" stroke="#1d2026" stroke-width="2"/>
+  <rect x="6" y="25" width="10" height="10" rx="2" stroke="#1d2026" stroke-width="2"/>
+  <rect x="19" y="25" width="10" height="10" rx="2" fill="#1d2026"/>
+  <text x="38" y="28" font-family="Inter, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#1d2026" letter-spacing="-0.02em">Vision Transformers</text>
+</svg>

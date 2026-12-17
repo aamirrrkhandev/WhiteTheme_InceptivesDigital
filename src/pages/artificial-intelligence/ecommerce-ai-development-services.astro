@@ -1,0 +1,1286 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+import CostTierAccordion from '@components/sections/CostTierAccordion.astro';
+
+const ECOMMERCE_SERVICES = [
+  {
+    title: 'AI Product Search Development',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Develop semantic search that connects natural-language shopping queries with relevant catalog products. Our engineers configure search indexing and filtering around your product attributes and storefront requirements.',
+  },
+  {
+    title: 'AI Recommendation Engine Development',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Introduce personalized recommendations across product pages and shopping carts. We develop recommendation models using available customer behavior and catalog data, with merchandising rules controlling product eligibility.',
+  },
+  {
+    title: 'AI Shopping Assistant Development',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Build conversational shopping assistants through AI chatbot development that answer product questions and guide purchasing decisions. Our engineers connect responses with approved catalog information and existing customer support workflows.',
+    linkPhrase: 'AI chatbot development',
+    href: '/artificial-intelligence/ai-chatbot-development-services',
+  },
+  {
+    title: 'AI Product Catalog Automation',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Automate product classification and content preparation using AI document processing. Our developers structure supplier information and prepare product descriptions for merchandising teams to review before publication.',
+  },
+  {
+    title: 'Predictive Analytics for eCommerce',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Develop demand forecasting models using historical sales and seasonal patterns. Our engineers build analytical capabilities that support replenishment planning and help retail teams evaluate future inventory requirements.',
+  },
+  {
+    title: 'eCommerce AI Agent Development',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      "Introduce AI agents into permitted retail workflows, including order inquiries and return processing. Our engineers configure connected actions and approval requirements around the store's operational procedures.",
+    linkPhrase: 'AI agents',
+    href: '/artificial-intelligence/ai-agent-development',
+  },
+  {
+    title: 'AI Integration With eCommerce Platforms',
+    description:
+      'Connect intelligent functionality with existing commerce systems through supported APIs and system integration services. The developers integrate catalog and order information while preserving the operational responsibilities of your current platform.',
+    linkPhrase: 'system integration services',
+    href: '/artificial-intelligence/system-integration-api-automation',
+    featured: true,
+  },
+];
+
+const RETAIL_SOLUTIONS = [
+  {
+    title: 'Intelligent Product Discovery Platforms',
+    icon: '/icons/industries/journey-01.svg',
+    description:
+      'Give shoppers a product discovery experience that combines relevant search results with personalized recommendations. Customers can explore suitable alternatives and related items using information from your catalog.',
+  },
+  {
+    title: 'AI Shopping Assistant Applications',
+    icon: '/icons/industries/journey-02.svg',
+    description:
+      'Help customers compare products and resolve questions before checkout. Conversational interfaces provide shopping guidance using approved product details and store policies.',
+  },
+  {
+    title: 'AI Customer Support Platforms',
+    icon: '/icons/industries/journey-03.svg',
+    description:
+      'Manage routine customer inquiries through an application connected to order information and support systems. Service teams receive unresolved cases with the relevant conversation context.',
+  },
+  {
+    title: 'AI Catalog Management Systems',
+    icon: '/icons/industries/journey-04.svg',
+    description:
+      'Provide merchandising teams with a workspace for organizing supplier information and reviewing product content. AI-assisted workflows prepare catalog entries while staff control publication.',
+  },
+  {
+    title: 'Demand Forecasting & Inventory Planning Systems',
+    icon: '/icons/industries/journey-05.svg',
+    description:
+      'Bring sales trends and demand forecasts into a centralized planning interface. Purchasing teams can examine projected requirements and identify products needing replenishment.',
+  },
+  {
+    title: 'Intelligent Order Management Applications',
+    icon: '/icons/industries/journey-06.svg',
+    description:
+      'Give retail operations teams a structured interface for investigating order issues and managing follow-up activities. AI-assisted workflows help organize returns and fulfillment exceptions for review.',
+  },
+];
+
+const INTEGRATION_LAYERS = [
+  {
+    num: '01',
+    line1: 'Product Catalog',
+    line2: 'Integration',
+    title: 'Product Catalog Integration',
+    description:
+      "Connect intelligent search and recommendation features with your product catalog. Integrations provide access to product attributes and categories as your store's approved information changes.",
+  },
+  {
+    num: '02',
+    line1: 'Inventory & Pricing',
+    line2: 'Integration',
+    title: 'Inventory & Pricing Integration',
+    description:
+      'Keep product availability and pricing information aligned with AI-powered shopping experiences. Applications retrieve applicable stock levels and prices through supported commerce interfaces.',
+  },
+  {
+    num: '03',
+    line1: 'Customer Account',
+    line2: 'Integration',
+    title: 'Customer Account Integration',
+    description:
+      'Connect shopping assistants with permitted customer records and purchase history. Authentication requirements govern access to account-specific information and personalized assistance.',
+  },
+  {
+    num: '04',
+    line1: 'Order Management',
+    line2: '& Support Integration',
+    title: 'Order Management & Support Integration',
+    description:
+      'Integrate AI applications with order management and customer support systems. Connected workflows retrieve relevant order statuses and transfer unresolved requests to service teams.',
+  },
+];
+
+const COMPARISON_ROWS = [
+  {
+    requirement: 'Store Workflows',
+    readyMade: 'Standard functionality and configuration',
+    custom: 'Business-specific workflows',
+  },
+  {
+    requirement: 'Platform Integration',
+    readyMade: 'Available connectors',
+    custom: 'Custom API connections',
+  },
+  {
+    requirement: 'Product Information',
+    readyMade: 'Supported catalog fields',
+    custom: 'Processing tailored to catalog requirements',
+  },
+  {
+    requirement: 'AI Functionality',
+    readyMade: 'Vendor-defined features',
+    custom: 'Application-specific model logic',
+  },
+  {
+    requirement: 'Investment',
+    readyMade: 'Licensing and implementation costs',
+    custom: 'Development and operating costs',
+  },
+];
+
+const EVALUATION_ROWS = [
+  {
+    application: 'AI Product Search',
+    focus: 'Search relevance',
+    tests: 'Product matching, filters, unsuccessful queries',
+  },
+  {
+    application: 'Recommendation Engines',
+    focus: 'Recommendation quality',
+    tests: 'Product suitability, availability, merchandising rules',
+  },
+  {
+    application: 'Shopping Assistants',
+    focus: 'Response accuracy',
+    tests: 'Catalog-based answers, unsupported information, escalation',
+  },
+  {
+    application: 'Catalog Automation',
+    focus: 'Data accuracy',
+    tests: 'Attribute extraction, classification, content review',
+  },
+  {
+    application: 'Demand Forecasting',
+    focus: 'Forecast reliability',
+    tests: 'Prediction errors, seasonal patterns, baseline comparison',
+  },
+  {
+    application: 'eCommerce AI Agents',
+    focus: 'Workflow reliability',
+    tests: 'Authorized actions, approvals, failed tasks',
+  },
+];
+
+const DELIVERY_PROCESS = [
+  {
+    num: '01',
+    title: 'eCommerce AI Discovery',
+    description:
+      'We assess your retail workflows, review business readiness for AI, and define the functionality required. Discovery establishes the project scope and expected application behavior before engineering begins.',
+  },
+  {
+    num: '02',
+    title: 'Commerce Data & Architecture',
+    description:
+      "Our engineers review product catalogs and available commerce APIs. The findings determine data readiness and guide the application's technical architecture.",
+  },
+  {
+    num: '03',
+    title: 'AI Model Development',
+    description:
+      'We develop or integrate suitable AI models using representative store data. Initial testing follows an AI MVP validation approach, measuring performance against agreed application requirements.',
+  },
+  {
+    num: '04',
+    title: 'Application Engineering & Integration',
+    description:
+      'Developers implement the application interfaces and connect AI functionality with supported commerce systems. Integration follows available APIs and platform access requirements.',
+  },
+  {
+    num: '05',
+    title: 'Store Workflow Testing & UAT',
+    description:
+      'Testing examines AI outputs and application behavior across relevant shopping scenarios. Your team reviews completed functionality against agreed acceptance criteria.',
+  },
+  {
+    num: '06',
+    title: 'Deployment & Ongoing Support',
+    description:
+      'We deploy the application to its approved production environment and establish monitoring responsibilities. Post-launch support follows the agreed maintenance arrangement.',
+  },
+];
+
+const TECH_TABS = [
+  {
+    id: 'ai-ml',
+    label: 'AI & Machine Learning',
+    logos: [
+      { name: 'Python', file: 'python.svg' },
+      { name: 'OpenAI', file: 'openai.svg' },
+      { name: 'Scikit-learn', file: 'scikit-learn.svg' },
+      { name: 'Model Evaluation', file: 'model-eval.svg' },
+    ],
+  },
+  {
+    id: 'search-recommendations',
+    label: 'Search & Recommendations',
+    logos: [
+      { name: 'Pinecone', file: 'pinecone.svg' },
+      { name: 'Weaviate', file: 'weaviate.svg' },
+      { name: 'Elasticsearch', file: 'elasticsearch.svg' },
+      { name: 'FAISS', file: 'faiss.svg' },
+    ],
+  },
+  {
+    id: 'agents-automation',
+    label: 'AI Agents & Automation',
+    logos: [
+      { name: 'LangChain', file: 'langchain.svg' },
+      { name: 'Workflow Orchestration', file: 'orchestration.svg' },
+      { name: 'Tool Calling', file: 'custom-adapters.svg' },
+    ],
+  },
+  {
+    id: 'app-engineering',
+    label: 'Application Engineering',
+    logos: [
+      { name: 'React', file: 'react.svg' },
+      { name: 'Next.js', file: 'nextjs.svg' },
+      { name: 'Node.js', file: 'nodejs.svg' },
+      { name: 'React Native', file: 'react-native.svg' },
+    ],
+  },
+  {
+    id: 'commerce-data',
+    label: 'Commerce Data Integration',
+    logos: [
+      { name: 'REST APIs', file: 'rest-api.svg' },
+      { name: 'Webhooks', file: 'webhooks.svg' },
+      { name: 'PostgreSQL', file: 'postgresql.svg' },
+      { name: 'App Databases', file: 'app-databases.svg' },
+    ],
+  },
+  {
+    id: 'cloud-deployment',
+    label: 'Cloud & Deployment',
+    logos: [
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'Cloud Storage', file: 'object-storage.svg' },
+      { name: 'Monitoring', file: 'logging-monitoring.svg' },
+      { name: 'CI/CD', file: 'cicd.svg' },
+    ],
+  },
+];
+
+const COST_TIERS = [
+  {
+    num: '01',
+    title: 'eCommerce AI Proof of Concept',
+    cost: '$15,000-$35,000',
+    bestFor: 'Retailers validating a specific AI capability before full development.',
+    summary:
+      'Use AI MVP development to test one AI use case with representative store data. The engagement establishes initial performance and technical feasibility.',
+    deliverables: [
+      'One AI feature prototype',
+      'Initial commerce data preparation',
+      'Model integration and evaluation',
+      'Feasibility findings',
+    ],
+    cta: 'Discuss eCommerce PoC',
+  },
+  {
+    num: '02',
+    title: 'Custom eCommerce AI Application',
+    cost: '$30,000-$100,000',
+    bestFor: 'Businesses commissioning a production-focused AI feature or commerce application.',
+    summary:
+      'Develop a defined AI capability through AI app development services, with the necessary customer-facing or internal interface. The scope includes supported commerce integration and testing for operational use.',
+    deliverables: [
+      'Custom application development',
+      'AI model integration',
+      'Scoped commerce API connectivity',
+      'Testing and deployment',
+    ],
+    cta: 'Get an Estimate',
+  },
+  {
+    num: '03',
+    title: 'Advanced eCommerce AI Platform',
+    cost: '$110,000-$250,000+',
+    bestFor: 'Retailers and marketplaces developing multiple connected AI capabilities.',
+    summary:
+      'Build a platform supporting several shopping or store-management workflows. Catalog complexity and integration requirements determine the final scope.',
+    deliverables: [
+      'Multiple AI-enabled commerce workflows',
+      'Advanced data processing',
+      'Multi-system integrations',
+      'Model evaluation and monitoring',
+      'Production deployment and handover',
+    ],
+    cta: 'Discuss Platform Scope',
+  },
+];
+
+const ENGAGEMENT_MODELS = [
+  {
+    icon: '/icons/services/ai-data.webp',
+    title: 'Fixed-Scope eCommerce AI Development',
+    description:
+      'Commission a defined application with agreed functionality and acceptance criteria. This arrangement suits projects with established requirements and an identifiable commerce integration scope.',
+    cta: 'Discuss Fixed Scope',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/digital-engineering.webp',
+    title: 'Dedicated AI Engineering Team',
+    description:
+      'Extend your product team with AI engineers assigned to ongoing development. Your business retains product direction while dedicated resources handle agreed technical responsibilities.',
+    cta: 'Build Dedicated Team',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/stage-03.webp',
+    title: 'Discovery-Led Development Engagement',
+    description:
+      'Begin with technical discovery when AI requirements or integration dependencies remain uncertain. Our team assesses feasibility and defines the development scope before a larger commitment.',
+    cta: 'Start Discovery',
+    href: '#get-in-touch',
+  },
+];
+
+const WHY_CHOOSE = [
+  {
+    title: 'Commerce & AI Engineering Under One Team',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Our engineers develop AI functionality alongside the applications and backend services it requires. One development team manages the agreed implementation responsibilities across connected product components.',
+  },
+  {
+    title: 'Experience Building Commerce Applications',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'StakBread demonstrates our experience engineering creator storefronts and in-app purchasing within a connected social commerce application.',
+  },
+  {
+    title: 'Applied AI Development Experience',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Projects such as Pets B4 Profit demonstrate AI document processing within working applications, including structured information extraction and administrative review.',
+  },
+  {
+    title: 'Technical Planning Before Development',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Our team examines application requirements and existing dependencies before finalizing the architecture. Discovery establishes development scope and identifies relevant integration constraints.',
+  },
+  {
+    title: 'Clear Delivery Ownership & Support',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Defined milestones establish engineering responsibilities and acceptance criteria. Following deployment, agreed support arrangements cover application issues and subsequent enhancements within the contracted scope.',
+  },
+];
+
+const AWARDS = [
+  {
+    name: 'Clutch Top Recommendation Systems Company in Markham 2026',
+    image: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Recommendation Systems Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ai-richmond-hill-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-richmond-hill-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    image: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What are eCommerce AI development services?',
+    a: 'eCommerce AI development services involve building intelligent features for online stores and marketplaces. These include product search, recommendation engines, shopping assistants, demand forecasting, and integration with existing commerce platforms.',
+  },
+  {
+    q: '2. How much does custom eCommerce AI development cost?',
+    a: 'Indicative costs range from $15,000 to $35,000 for a proof of concept to $110,000-$250,000+ for an advanced platform. Final pricing depends on application scope, data requirements, and integrations.',
+  },
+  {
+    q: '3. How long does it take to develop an eCommerce AI application?',
+    a: 'A focused AI prototype may take several weeks, while a production application generally requires several months. Timelines depend on catalog readiness, development complexity, and platform integration requirements.',
+  },
+  {
+    q: '4. Can AI integrate with our existing eCommerce platform?',
+    a: 'Yes, custom AI features can integrate with existing commerce platforms through supported APIs. Available interfaces determine how applications access product catalogs, inventory information, customer records, and order data.',
+  },
+  {
+    q: '5. Can AI improve product search and recommendations?',
+    a: 'AI can match shopping queries with relevant products and generate recommendations using catalog or customer interaction data. Performance depends on data quality, recommendation relevance, and the merchandising rules applied.',
+  },
+  {
+    q: '6. Can you develop an AI shopping assistant for our online store?',
+    a: 'Yes, Inceptives Digital can develop shopping assistants that answer product questions and support purchasing decisions. Responses can use approved catalog information, with escalation when additional assistance is required.',
+  },
+  {
+    q: '7. What data is required for eCommerce AI development?',
+    a: 'Data requirements depend on the application. Search and recommendations use product catalog information, while demand forecasting requires historical sales records. Personalization may also require permitted customer interaction data.',
+  },
+  {
+    q: '8. Can AI automate product catalog management?',
+    a: 'AI can extract supplier information, classify products, and prepare descriptions using available product attributes. Merchandising teams can review generated content before publishing changes to the storefront.',
+  },
+  {
+    q: '9. Can you add AI functionality without rebuilding our eCommerce website?',
+    a: 'Yes, AI features can often be introduced through supported integrations or targeted enhancements. Existing platform architecture and API availability determine whether changes are possible without a full rebuild.',
+  },
+  {
+    q: '10. How do you maintain eCommerce AI applications after deployment?',
+    a: 'Maintenance can include monitoring application errors, updating integrations, and reviewing AI performance as store information changes. Specific support responsibilities depend on the agreed maintenance arrangement.',
+  },
+];
+
+const ecommerceAiSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'eCommerce AI Development Services | Inceptives Digital',
+  description:
+    'Custom eCommerce AI development services for intelligent product search, recommendation engines, shopping assistants, and commerce automation.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/ecommerce-ai-development-services',
+};
+---
+
+<BaseLayout
+  title="eCommerce AI Development Services | Inceptives Digital"
+  description="Custom eCommerce AI development services for intelligent product search, recommendation engines, shopping assistants, and commerce automation."
+  path="/artificial-intelligence/ecommerce-ai-development-services"
+  lcpImage="/images/industries/hero-bg.webp"
+  schema={ecommerceAiSchema}
+>
+  <!-- 1. Hero Banner (Healthcare industries layout) -->
+  <section class="relative flex min-h-[560px] lg:min-h-[680px] items-center overflow-hidden bg-[#121c24] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/industries/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="1080"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/industries/hero-bg.mp4"
+        posterSrc="/images/industries/hero-bg.webp"
+        alt="eCommerce AI Development Services background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-[#0b1620]/60" aria-hidden="true" />
+    </div>
+
+    <div class="site-container relative z-10 py-20">
+      <div class="max-w-[1120px]">
+        <h1 class="text-[36px] sm:text-[48px] lg:text-[60px] 2xl:text-[66px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          <span class="lg:block">eCommerce AI</span>
+          <span class="lg:block">Development <span class="hero-accent-gradient">Services</span></span>
+        </h1>
+        <p class="mt-5 max-w-[760px] text-[15px] lg:text-[17px] leading-[1.6] text-white/90">
+          Inceptives Digital develops custom AI applications for online retailers and marketplaces.
+          From intelligent product discovery to automated store operations, our engineers build
+          capabilities around your business requirements. We integrate AI into your existing
+          commerce platform or develop new applications that support how customers shop and your
+          teams manage daily operations.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            <span>Discuss Your eCommerce AI Project</span>
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Commerce Intelligence (Care Delivery split) -->
+  <section class="relative overflow-hidden bg-white py-20 lg:py-28">
+    <img
+      src="/images/industries/care-delivery-bg.webp"
+      alt=""
+      width="1920"
+      height="525"
+      loading="lazy"
+      decoding="async"
+      aria-hidden="true"
+      class="pointer-events-none hidden lg:block absolute inset-0 h-full w-full object-cover object-right"
+    />
+    <div class="site-container relative z-10">
+      <div class="max-w-[640px]">
+        <h2 class="figma-h2">
+          Commerce Intelligence Extends Beyond the Customer Journey
+        </h2>
+        <p class="mt-5 text-[15px] xl:text-[16px] leading-[1.65] text-[#2a2e36]">
+          Retailers must respond to changing consumer preferences, fluctuating demand, and
+          increasingly complex inventory requirements. We develop eCommerce AI solutions that
+          connect customer behavior with commercial operations, enabling businesses to improve
+          product discovery, anticipate demand, and make informed merchandising decisions.
+        </p>
+        <a
+          href="#ecommerce-solutions"
+          class="mt-7 inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+        >
+          Explore eCommerce AI Solutions
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Custom AI Development Services for eCommerce (7 White Inset-Photo Lifecycle Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1080px] text-center mb-14">
+        <h2 class="figma-h2">
+          <span class="lg:block">Custom AI Development</span>
+          <span class="lg:block">Services for eCommerce</span>
+        </h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[920px]">
+          Our eCommerce{' '}
+          <a
+            href="/artificial-intelligence/ai-development"
+            class="whitespace-nowrap font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            AI development services
+          </a>{' '}
+          cover customer-facing shopping features and the engineering needed to support retail
+          operations. Inceptives Digital develops individual AI capabilities or integrates them
+          into larger commerce applications.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+        {ECOMMERCE_SERVICES.map((svc) => {
+          const phrase = svc.linkPhrase;
+          const idx = phrase ? svc.description.indexOf(phrase) : -1;
+          const description = (
+            <p class="mt-3 text-[16px] leading-[1.55] text-[#333842]">
+              {idx < 0 ? (
+                svc.description
+              ) : (
+                <>
+                  {svc.description.slice(0, idx)}
+                  <a
+                    href={svc.href}
+                    class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+                  >
+                    {phrase}
+                  </a>
+                  {svc.description.slice(idx + phrase.length)}
+                </>
+              )}
+            </p>
+          );
+          return svc.featured ? (
+            <article class="ai-featured-card flex min-h-[420px] flex-col justify-between rounded-[20px] p-8 xl:p-10">
+              <div>
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                {description}
+              </div>
+              <a
+                href="#get-in-touch"
+                class="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black"
+              >
+                <span>Read More<span class="sr-only"> about {svc.title}</span></span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </article>
+          ) : (
+            <article class="flex flex-col overflow-hidden rounded-[20px] bg-white">
+              <div class="aspect-[16/10] w-full overflow-hidden bg-[#dfe2e6]">
+                <img
+                  src={svc.image}
+                  alt={svc.title}
+                  width="560"
+                  height="350"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <div class="flex-1 p-7 xl:p-8">
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                {description}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AI Solutions for Online Retail & Marketplaces (Patient journey green-circle cards) -->
+  <section id="ecommerce-solutions" class="bg-[#f4f4f4] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[860px] text-center">
+        AI Solutions for Online Retail & Marketplaces
+      </h2>
+      <p class="mt-4 mx-auto max-w-[760px] text-center text-[15px] xl:text-[16px] leading-[1.6] text-[#2a2e36]">
+        Inceptives Digital develops AI-powered eCommerce applications for customer shopping
+        experiences and internal retail operations. Each solution supports a defined business
+        workflow through functionality developed around your platform requirements.
+      </p>
+
+      <div class="mx-auto mt-12 lg:mt-14 max-w-[1280px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {RETAIL_SOLUTIONS.map((card) => (
+          <article class="flex min-h-[215px] flex-col justify-start rounded-[18px] border border-black/[0.08] bg-[#f4f4f4] p-7 xl:p-8">
+            <div class="mb-6 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-[#00ce44]">
+              <img
+                src={card.icon}
+                alt=""
+                width="24"
+                height="24"
+                loading="lazy"
+                decoding="async"
+                class="h-[24px] w-[24px] object-contain"
+              />
+            </div>
+            <h3 class="icon-card-title text-black">{card.title}</h3>
+            <p class="icon-card-copy mt-2 text-[#2a2e36]">{card.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-12 text-center">
+        <a
+          href="#get-in-touch"
+          class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-8 text-[15px] font-medium text-white"
+        >
+          Discuss Your eCommerce AI Project
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AI Integration With Your eCommerce Platform (Clinical layers hairline grid) -->
+  <section class="bg-[#f4f4f4] pt-16 lg:pt-20" data-reveal>
+    <div class="site-container pb-10 lg:pb-12">
+      <h2 class="figma-h2 mx-auto max-w-[860px] text-center">
+        <span class="lg:block">AI Integration With Your</span>
+        <span class="lg:block">eCommerce Platform</span>
+      </h2>
+      <p class="figma-subtitle mt-4 mx-auto max-w-[820px] text-center">
+        Inceptives Digital connects AI applications with your existing commerce infrastructure
+        through supported APIs. Our engineers integrate the product and operational information
+        needed for intelligent shopping experiences while maintaining consistent data access.
+      </p>
+    </div>
+
+    <div class="border-t border-black/15">
+      <div class="site-container">
+        <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-black/15">
+          {INTEGRATION_LAYERS.slice(0, 2).map((layer) => (
+            <article class="py-10 lg:py-14 px-2 sm:px-6 lg:px-12 xl:px-14">
+              <span class="inline-flex h-[40px] w-[40px] items-center justify-center rounded-full bg-[#e4e5e8] text-[15px] font-semibold text-[#0047cc]">
+                {layer.num}
+              </span>
+              <h3 class="mt-5 text-[22px] xl:text-[24px] font-medium leading-[1.28] text-black">
+                {layer.line1}
+                <br />
+                {layer.line2}
+              </h3>
+              <p class="mt-3 max-w-[460px] text-[13px] xl:text-[14px] leading-[1.55] text-[#2a2e36]">
+                {layer.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="border-y border-black/15">
+      <div class="site-container">
+        <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-black/15">
+          {INTEGRATION_LAYERS.slice(2, 4).map((layer) => (
+            <article class="py-10 lg:py-14 px-2 sm:px-6 lg:px-12 xl:px-14">
+              <span class="inline-flex h-[40px] w-[40px] items-center justify-center rounded-full bg-[#e4e5e8] text-[15px] font-semibold text-[#0047cc]">
+                {layer.num}
+              </span>
+              <h3 class="mt-5 text-[22px] xl:text-[24px] font-medium leading-[1.28] text-black">
+                {layer.line1}
+                <br />
+                {layer.line2}
+              </h3>
+              <p class="mt-3 max-w-[460px] text-[13px] xl:text-[14px] leading-[1.55] text-[#2a2e36]">
+                {layer.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Custom eCommerce AI or Ready-Made Tools (Bounded table) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mb-10 lg:mb-12">
+        <h2 class="figma-h2 max-w-[980px]">Custom eCommerce AI or Ready-Made Tools?</h2>
+      </div>
+
+      <div class="overflow-hidden rounded-[12px] border border-black/[0.08] bg-white">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[640px] border-collapse text-left">
+            <thead>
+              <tr class="bg-[#141e27] text-white/80">
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[24%]">
+                  Business Requirement
+                </th>
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[38%]">
+                  Ready-Made AI Tools
+                </th>
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[38%]">
+                  Custom eCommerce AI
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/[0.08]">
+              {COMPARISON_ROWS.map((row) => (
+                <tr class="bg-white">
+                  <td class="px-6 sm:px-8 py-6 text-[16px] font-bold text-[#111318]">
+                    {row.requirement}
+                  </td>
+                  <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                    {row.readyMade}
+                  </td>
+                  <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                    {row.custom}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-10">
+        <span class="shrink-0 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0047cc]">
+          Start bounded
+        </span>
+        <p class="max-w-[820px] text-[14.5px] sm:text-[15px] leading-[1.6] text-[#374151]">
+          Existing commerce platforms provide AI features for common store requirements.{' '}
+          <a
+            href="/blog/custom-ai-development-vs-off-the-shelf-ai"
+            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            Custom AI development
+          </a>{' '}
+          becomes relevant when ready-made products cannot support your catalog structure,
+          operational workflows, or integration needs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. eCommerce AI Testing & Performance Evaluation (Bounded table) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mb-10 lg:mb-12">
+        <h2 class="figma-h2 max-w-[980px]">eCommerce AI Testing & Performance Evaluation</h2>
+      </div>
+
+      <div class="overflow-hidden rounded-[12px] border border-black/[0.08] bg-white">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[640px] border-collapse text-left">
+            <thead>
+              <tr class="bg-[#141e27] text-white/80">
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[26%]">
+                  AI Application
+                </th>
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[24%]">
+                  Evaluation Focus
+                </th>
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[50%]">
+                  What We Test
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/[0.08]">
+              {EVALUATION_ROWS.map((row) => (
+                <tr class="bg-white">
+                  <td class="px-6 sm:px-8 py-6 text-[16px] font-bold text-[#111318]">
+                    {row.application}
+                  </td>
+                  <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                    {row.focus}
+                  </td>
+                  <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                    {row.tests}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-10">
+        <span class="shrink-0 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0047cc]">
+          Start bounded
+        </span>
+        <p class="max-w-[820px] text-[14.5px] sm:text-[15px] leading-[1.6] text-[#374151]">
+          Inceptives Digital evaluates AI applications against representative shopping and
+          store-management scenarios. Testing examines model outputs and application behavior
+          against agreed performance requirements, addressing{' '}
+          <a
+            href="/blog/common-mistakes-when-building-apps-with-ai"
+            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            common AI application mistakes
+          </a>{' '}
+          before production deployment.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Commerce Engineering & Applied AI in Practice (Homepage Case Studies — 4 Homepage Logos) -->
+  <HomeCaseStudies
+    heading="Commerce Engineering & Applied AI in Practice"
+    subtitle="Our portfolio includes social commerce software and AI-powered applications serving different business requirements. These projects demonstrate relevant experience in product engineering and intelligent information processing."
+    ctaLabel="See All Studies"
+    studies={[
+      {
+        category: 'Enterprise Software Engineering',
+        title: 'Digitizing Security Operations for Over 1,000 Field Operatives',
+        tags: ['Workforce Management', 'Real-Time Dispatch', 'Geofencing'],
+        logo: '/icons/case-studies/dps-airem.webp',
+        logoAlt: 'DPS Airem',
+        href: '/insights#case-studies',
+      },
+      {
+        category: 'Applied Artificial Intelligence',
+        title: 'Bringing Financial Transparency to Veterinary Care Through AI',
+        tags: ['Medical Bill Analysis', 'Applied AI', 'Veterinary Technology'],
+        logo: '/icons/case-studies/pets-b4-profit.webp',
+        logoAlt: 'Pets B4 Profit',
+        href: '/insights#case-studies',
+      },
+      {
+        category: 'IoT & Connected Systems',
+        title: 'Transforming Guest Experiences Through Automated Video Production',
+        tags: ['IoT Integration', 'Video Automation', 'Connected Devices'],
+        logo: '/icons/case-studies/family-entertainment-group.webp',
+        logoAlt: 'Family Entertainment Group',
+        href: '/insights#case-studies',
+      },
+      {
+        category: 'Digital Healthcare Engineering',
+        title: 'Unifying Patient Care and Clinical Operations Within a Connected Healthcare Ecosystem',
+        tags: ['Telehealth', 'Digital Payments', 'Practice Management'],
+        logo: '/icons/case-studies/state-of-the-art-chiropractic.webp',
+        logoAlt: 'State of the Art Chiropractic',
+        href: '/insights#case-studies',
+      },
+    ]}
+  />
+
+  <!-- 9. What Clients Say About Our Engineering Work (About-Us Testimonials) -->
+  <AboutTestimonials
+    heading="What Clients Say About Our Engineering Work"
+    subtitle="Our clients work with Inceptives Digital on applications that require technical planning and dependable execution. Their feedback reflects the broader engineering experience behind our software projects."
+    padTop={true}
+  />
+
+  <!-- 10. How We Develop Custom eCommerce AI Applications (Masked Giant 01-06 Reveal) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[660px]">How We Develop Custom eCommerce AI Applications</h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            Inceptives Digital follows a six-stage process for developing new AI applications and
+            integrations with existing commerce platforms. Each stage establishes the technical
+            requirements and deliverables needed for implementation.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+        {DELIVERY_PROCESS.map((step) => (
+          <div class="group flex flex-col items-start text-left cursor-pointer select-none">
+            <div class="h-[72px] sm:h-[92px] lg:h-[104px] overflow-hidden flex items-end">
+              <span class="block text-[64px] sm:text-[88px] lg:text-[104px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0047cc]">
+                {step.num}
+              </span>
+            </div>
+            <h3 class="mt-4 text-[18px] lg:text-[20px] font-bold leading-[1.3] text-[#14171f]">
+              {step.title}
+            </h3>
+            <p class="mt-2.5 text-[15px] leading-[1.6] text-[#454a54]">{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Technologies Behind Our eCommerce AI Applications (Homepage Tech Stack Tabs) -->
+  <HomePlatformsTabs
+    heading="Technologies Behind Our eCommerce AI Applications"
+    subtitle="Technology selection depends on your commerce platform and the AI functionality required. Inceptives Digital selects engineering components according to application performance and compatibility with existing systems."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+
+  <!-- 12. How Much Does Custom eCommerce AI Development Cost? (Cost Tiers) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-12 lg:mb-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[620px]">How Much Does Custom eCommerce AI Development Cost?</h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            AI development costs depend on the intended functionality and the commerce systems the
+            application must support. Inceptives Digital estimates each project according to its
+            engineering scope and integration requirements.
+          </p>
+        </div>
+      </div>
+
+      <CostTierAccordion tiers={COST_TIERS} />
+    </div>
+  </section>
+
+  <!-- 13. eCommerce AI Development Engagement Models (Exact Homepage HomeServicesSlider 5-Sided Chamfered Slider) -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden" data-reveal>
+    <div class="site-container">
+      <div class="mb-12 lg:mb-14">
+        <h2 class="figma-h2 max-w-[1180px]">eCommerce AI Development Engagement Models</h2>
+        <p class="figma-subtitle mt-4 max-w-[960px]">
+          Inceptives Digital offers development arrangements for retailers and marketplaces
+          commissioning new AI applications or enhancing existing products. Each engagement
+          establishes the responsibilities and delivery structure required for the project.
+        </p>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="ecommerce-engagement-slider" loop={false} align="start">
+          {ENGAGEMENT_MODELS.map((item) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={item.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{item.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {item.description}
+                  </p>
+                </div>
+
+                <a
+                  href={item.href}
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{item.cta}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="ecommerce-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="ecommerce-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Previous engagement model"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="ecommerce-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="ecommerce-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Next engagement model"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Why Choose Inceptives Digital for eCommerce AI Development? (Dark Photo 2+3 Bento Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">Why Choose Inceptives Digital for eCommerce AI Development?</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          Inceptives Digital combines software engineering with experience developing commerce
+          platforms and AI-enabled applications. Our delivery approach connects technical decisions
+          with defined project responsibilities.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        {WHY_CHOOSE.map((card, idx) => (
+          <article
+            class={`group relative flex min-h-[340px] lg:min-h-[380px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-6 xl:p-7 text-white ${
+              idx === 0 ? 'md:col-span-7' : idx === 1 ? 'md:col-span-5' : 'md:col-span-4'
+            }`}
+          >
+            <img
+              src={card.image}
+              alt={card.title}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <h3 class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">
+                {card.title}
+              </h3>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{card.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. Recognition & Awards Strip (5 Official 2026 PNG Badges — No Card Bg, No Text Below) -->
+  <section class="bg-white py-16 lg:py-20" data-reveal>
+    <div class="site-container">
+      <div class="text-center mb-10">
+        <h2 class="figma-h2">
+          Pushing Boundaries.
+          <br />
+          Earning Distinction.
+        </h2>
+      </div>
+
+      <EmblaSlider id="ecommerce-awards-slider" loop={false} align="start">
+        {AWARDS.map((award) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] min-w-0 px-3 flex items-center justify-center py-2">
+            <img
+              src={award.image}
+              alt={award.name}
+              title={award.name}
+              width="170"
+              height="170"
+              loading="lazy"
+              decoding="async"
+              class="h-[130px] sm:h-[148px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 16. Frequently Asked Questions About eCommerce AI Development (Smooth Exclusive Accordion — Blue Icons) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2 text-center mb-12 lg:mb-14">
+          Frequently Asked Questions About eCommerce AI Development
+        </h2>
+
+        <div class="divide-y divide-[#dfe2e6] border-y border-[#dfe2e6]" data-faq-group>
+          {FAQS.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-icon shrink-0 text-[#0047cc] transition-transform duration-300" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a pb-6 pr-8">{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ai-featured-card {
+    background: linear-gradient(135deg, #ffffff 0%, #9effbe 100%);
+  }
+
+  .faq-q {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14171f;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #454a54;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

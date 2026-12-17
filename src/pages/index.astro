@@ -16,14 +16,6 @@ import HomeCareersBanner from '@components/sections/HomeCareersBanner.astro';
 import HomeBlogGrid from '@components/sections/HomeBlogGrid.astro';
 import HomeCapabilitiesBento from '@components/sections/HomeCapabilitiesBento.astro';
 
-const HERO_SERVICES = [
-  'AI Transformation & Strategic Advisory',
-  'Intelligent Process Orchestration',
-  'Multi-Agent Systems',
-  'Delivery Accelerators',
-  'LLMOps & Model Orchestration',
-];
-
 const homeSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -87,20 +79,6 @@ const homeSchema = {
           Deep technical expertise and AI-first engineering drives digital product innovation
           and the modernization of complex enterprise systems.
         </p>
-
-        <div class="mt-12 lg:mt-16">
-          <p class="font-mono-label text-[13px] font-medium tracking-[0.08em] text-white/90 mb-5">
-            OUR AI SERVICES
-          </p>
-
-          <div class="flex flex-wrap gap-3 sm:gap-3.5 max-w-[920px]">
-            {HERO_SERVICES.map((service) => (
-              <span class="inline-flex h-[48px] sm:h-[54px] items-center rounded-full border border-white/25 bg-black/35 px-6 sm:px-7 text-[14px] sm:text-[15px] font-normal text-white backdrop-blur-md">
-                {service}
-              </span>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   </section>

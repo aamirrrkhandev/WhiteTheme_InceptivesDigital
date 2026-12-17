@@ -1,0 +1,1170 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeHeadlines from '@components/sections/HomeHeadlines.astro';
+import HomeIndustryAccordion from '@components/sections/HomeIndustryAccordion.astro';
+import HomeApproachSlider from '@components/sections/HomeApproachSlider.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+
+const MANUAL_CHALLENGES = [
+  {
+    title: 'Approval Delays Across Departments',
+    icon: '/icons/services/ai-data.webp',
+    description:
+      'A purchasing request may sit with a manager who has no visibility into its urgency. Without timely routing or escalation, employees spend additional time following up before the process moves forward.',
+    cta: 'Explore Approval Workflows',
+  },
+  {
+    title: 'Repetitive Administrative Work',
+    icon: '/icons/services/digital-engineering.webp',
+    description:
+      'Employees copy information between records or prepare the same reports each week. These activities consume working hours, particularly when staff must check every entry before passing it to another department.',
+    cta: 'Explore Workflow Automation',
+  },
+  {
+    title: 'Unclear Process Ownership',
+    icon: '/icons/services/governed-chart.webp',
+    description:
+      'A request moves from one team to another. Nobody knows who should handle the exception. Without defined responsibilities, the task remains unresolved until someone investigates where the process stopped.',
+    cta: 'Explore Process Governance',
+  },
+];
+
+const BPA_SOLUTIONS = [
+  {
+    title: 'Business Process Automation Consulting',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Before funding automation, determine which processes warrant engineering effort. Product strategy consulting examines current workflows and application constraints, then defines an implementation scope your business can evaluate before committing to development.',
+  },
+  {
+    title: 'Custom Business Process Automation Development',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Standard automation platforms cannot accommodate every operating requirement. We develop custom workflow logic for processes that need application-specific behavior. Existing software remains in place where its architecture permits.',
+  },
+  {
+    title: 'Workflow Automation Services',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'A request may require input from several employees before it is complete. Our workflow automation services establish how tasks move between teams, accounting for conditions that determine when the next step begins.',
+  },
+  {
+    title: 'Approval Workflow Automation',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Approval limits differ across departments. A request exceeding its threshold reaches an authorized reviewer. Rejected submissions return for correction. Overdue decisions follow the escalation rules your business establishes.',
+  },
+  {
+    title: 'Customer Support Automation',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Incoming support requests need clear ownership from the moment they arrive. Automation routes tickets according to their category and priority, while complex cases remain with employees who can resolve them.',
+  },
+  {
+    title: 'Internal Operations Automation',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      "Internal requests shouldn't depend on someone remembering to forward an email. We develop workflows for administrative approvals and employee service requests, with task ownership established at each stage.",
+  },
+  {
+    title: 'Document Process Automation',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'A submitted document may require validation before anyone can approve it. AI automation services check required information and route the record for review. Missing details trigger a correction request.',
+    linkText: 'Explore AI Automation',
+    href: '/artificial-intelligence/ai-automation-services',
+  },
+  {
+    title: 'Reporting and KPI Automation',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Recurring reports should use consistent business definitions. Automated reporting retrieves information from approved sources and prepares scheduled KPI summaries. Managers can review discrepancies before the reports reach stakeholders.',
+  },
+];
+
+const DEPARTMENT_WORKFLOWS = [
+  {
+    title: 'Invoice Processing and Approval',
+    icon: '/icons/ai/explore-01.webp',
+    description:
+      'Finance receives an invoice and checks it against the relevant purchase record. Missing information sends the invoice back for correction. Once the authorized reviewer approves the invoice, the workflow passes it to the next accounting stage. Finance can follow its progress without repeatedly checking with other departments.',
+  },
+  {
+    title: 'Purchase Requests and Procurement',
+    icon: '/icons/ai/explore-02.webp',
+    description:
+      "An employee submits a purchase request within the company's spending policy. The workflow checks the applicable approval requirements before procurement receives authorization to proceed. Once purchasing completes the order, the request record reflects its updated status, giving the originating department a clear view of progress.",
+  },
+  {
+    title: 'Employee Onboarding',
+    icon: '/icons/ai/explore-03.webp',
+    description:
+      "HR confirms a new employee's start date. IT receives the account provisioning request, while the department manager handles role-specific preparations. The workflow tracks outstanding work against the onboarding schedule. HR can identify incomplete requirements before the employee arrives, rather than requesting updates from each department.",
+  },
+  {
+    title: 'Customer Onboarding and Account Setup',
+    icon: '/icons/ai/explore-04.webp',
+    description:
+      'A signed customer agreement initiates the onboarding process, with account details moving to the responsible internal team. Required information undergoes review before account activation proceeds. The account manager can see when outstanding requirements prevent completion and follow up with the employees responsible for resolving them.',
+  },
+  {
+    title: 'Order Fulfillment and Exception Handling',
+    icon: '/icons/ai/explore-05.webp',
+    description:
+      'An approved order enters fulfillment, where the workflow checks inventory availability before releasing it for processing. A stock shortage interrupts the normal sequence. Operations receives the exception and determines the next action. Once the issue clears, the order can return to the appropriate fulfillment stage.',
+  },
+];
+
+const ENGINEERING_FEATURED = {
+  category: '',
+  title: 'Process Triggers and Input Validation',
+  excerpt:
+    'A submitted form or application event can start a business process. Before execution, the workflow checks whether the request contains the information required for its next step. The system can hold incomplete requests for correction before allowing processing to continue.',
+  href: '#get-in-touch',
+};
+
+const ENGINEERING_STORIES = [
+  {
+    id: 'business-rules',
+    category: '',
+    title: 'Business Rules and Conditional Execution',
+    excerpt:
+      'Different requests may follow different paths through the same process, depending on the policies your organization applies. Engineers translate those conditions into execution rules, allowing the workflow to select the appropriate action without requiring employees to make routine routing decisions.',
+    href: '#get-in-touch',
+  },
+  {
+    id: 'approval-states',
+    category: '',
+    title: 'Approval States and Authorization Controls',
+    excerpt:
+      "An automated process may need to pause until an authorized employee makes a decision. The workflow retains the request's current state. Approval permits the next action. Rejection follows the defined correction path, with a record of the decision.",
+    href: '#get-in-touch',
+  },
+  {
+    id: 'exception-handling',
+    category: '',
+    title: 'Exception Handling and Process Recovery',
+    excerpt:
+      'An unavailable application can interrupt execution after earlier steps have succeeded. The workflow records where processing stopped. Recovery rules determine whether the action can safely run again, particularly when duplicate transactions could affect business records or financial operations.',
+    href: '#get-in-touch',
+  },
+  {
+    id: 'execution-monitoring',
+    category: '',
+    title: 'Execution Monitoring and Process History',
+    excerpt:
+      'Operational teams need to distinguish an unfinished request from one that has failed. Execution records identify completed steps and unresolved errors, giving employees a basis for investigating delays. Monitoring can also flag processes that exceed agreed completion thresholds.',
+    href: '#get-in-touch',
+  },
+];
+
+const BPA_INDUSTRIES = [
+  {
+    num: '01',
+    title: 'AI for Healthcare',
+    subtitle: 'Patient Intake · Appointment Tasks · Authorizations',
+    description:
+      'Patient intake and administrative review • Appointment-related task coordination • Internal authorization workflows.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/healthcare-ai-development-services',
+  },
+  {
+    num: '02',
+    title: 'AI for Financial Services',
+    subtitle: 'Transaction Review · Approvals · Reconciliation',
+    description:
+      'Transaction review and escalation • Approval workflows for financial requests • Reconciliation task management.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/fintech-ai-development-services',
+  },
+  {
+    num: '03',
+    title: 'AI for eCommerce and Retail',
+    subtitle: 'Return Approvals · Inventory Purchasing · Escalations',
+    description:
+      'Return and refund approvals • Inventory-related purchasing requests • Customer service escalations.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/ecommerce-ai-development-services',
+    defaultActive: true,
+  },
+  {
+    num: '04',
+    title: 'AI for Logistics and Transportation',
+    subtitle: 'Shipment Exceptions · Dispatch Auth · Delivery Issues',
+    description:
+      'Shipment exception handling • Dispatch authorization requests • Delivery issue escalation.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/logistics-ai-development-services',
+  },
+  {
+    num: '05',
+    title: 'AI for Real Estate',
+    subtitle: 'Tenant Applications · Maintenance · Property Expenses',
+    description:
+      'Tenant application processing • Maintenance request assignment • Property expense approvals.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/real-estate-ai-solutions',
+  },
+  {
+    num: '06',
+    title: 'AI for Professional Services',
+    subtitle: 'Client Onboarding · Timesheets · Project Expenses',
+    description:
+      'Client onboarding • Timesheet authorization • Project expense reviews.',
+    image: '/images/home/industry-default.webp',
+    href: '/industries',
+  },
+  {
+    num: '07',
+    title: 'AI for Education',
+    subtitle: 'Student Enrollment · Document Approval · Requests',
+    description:
+      'Student enrollment administration • Internal document approval • Departmental service requests.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/education-ai-development-services',
+  },
+];
+
+const SECURITY_CONTROLS = [
+  {
+    title: 'Role-Based Access and Permissions',
+    description:
+      'Employees should only access the workflow functions their responsibilities require. Role-based permissions distinguish users who can submit requests from those authorized to approve them. Access rules also govern which records each role can view.',
+    image: '/images/home/approach-01.webp',
+    href: '#get-in-touch',
+  },
+  {
+    title: 'Approval Authority and Decision Controls',
+    description:
+      'A purchasing manager may authorize expenses within a defined limit. Higher-value requests need another level of approval. Automation applies these policies and can prevent employees from approving their own submissions where the business requires separation of duties.',
+    image: '/images/home/approach-02.webp',
+    href: '#get-in-touch',
+  },
+  {
+    title: 'Process History and Audit Records',
+    description:
+      'When someone questions a completed transaction, the organization needs a record of the decisions behind it. Audit logs capture relevant user actions and approval events, with retention requirements established during development.',
+    image: '/images/home/approach-03.webp',
+    href: '#get-in-touch',
+  },
+  {
+    title: 'Data Protection and Secure System Access',
+    description:
+      'Connected workflows may handle confidential business information. The implementation restricts application access through appropriate authentication and permissions. Sensitive data requires protection during transmission and storage. Credentials should remain outside exposed workflow configurations.',
+    image: '/images/home/approach-04.webp',
+    href: '#get-in-touch',
+  },
+];
+
+const APPROACH_STEPS = [
+  {
+    num: '01',
+    title: 'Process Discovery and Automation Assessment',
+    description:
+      'We review the current process with the employees responsible for completing it. A discovery sprint identifies where work slows down and which activities justify automation. The findings establish the initial scope and highlight dependencies that need further investigation.',
+  },
+  {
+    num: '02',
+    title: 'Workflow Design and Business Rule Mapping',
+    description:
+      'Business requirements become a documented workflow with defined decision points. Engineers map the conditions governing each stage, including situations that require employee approval, so stakeholders can review the intended behavior before development begins.',
+  },
+  {
+    num: '03',
+    title: 'Automation Development and System Configuration',
+    description:
+      'The implementation may use an established automation platform or require custom application development. Engineers configure the chosen solution around approved workflow requirements. Where existing software lacks necessary functionality, the team addresses those gaps within the agreed scope.',
+  },
+  {
+    num: '04',
+    title: 'Workflow Testing and Business Validation',
+    description:
+      'A workflow must behave correctly when someone rejects a request or submits incomplete information. Testing examines those scenarios alongside normal execution. Business users then assess the implementation against agreed acceptance criteria before approving its release.',
+  },
+  {
+    num: '05',
+    title: 'Deployment and Process Optimization',
+    description:
+      'Automation enters production through the agreed rollout process. The team investigates issues that emerge during initial use and addresses changes within the support arrangement. Further improvements follow post-launch analytics iteration rather than assumptions made before launch.',
+  },
+];
+
+const TECH_TABS = [
+  {
+    id: 'automation-platforms',
+    label: 'Automation Platforms',
+    logos: [
+      { name: 'Microsoft Power Automate', file: 'power-automate.svg' },
+      { name: 'UiPath', file: 'uipath.svg' },
+      { name: 'n8n', file: 'n8n.svg' },
+      { name: 'Make', file: 'make.svg' },
+    ],
+  },
+  {
+    id: 'custom-workflow',
+    label: 'Custom Engineering',
+    logos: [
+      { name: 'Node.js', file: 'nodejs.svg' },
+      { name: 'Python', file: 'python.svg' },
+      { name: 'Custom Business Logic', file: 'rules-engine.svg' },
+    ],
+  },
+  {
+    id: 'app-connectivity',
+    label: 'App Connectivity',
+    logos: [
+      { name: 'REST APIs', file: 'rest-api.svg' },
+      { name: 'Webhooks', file: 'webhooks.svg' },
+      { name: 'Application Connectors', file: 'crm-erp.svg' },
+    ],
+  },
+  {
+    id: 'data-storage',
+    label: 'Data & Storage',
+    logos: [
+      { name: 'PostgreSQL', file: 'postgresql.svg' },
+      { name: 'MySQL', file: 'mysql.svg' },
+    ],
+  },
+  {
+    id: 'cloud-infra',
+    label: 'Cloud Infrastructure',
+    logos: [
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'Microsoft Azure', file: 'azure.webp' },
+    ],
+  },
+  {
+    id: 'monitoring-testing',
+    label: 'Monitoring & Testing',
+    logos: [
+      { name: 'Execution Logs & Monitoring', file: 'logging-monitoring.svg' },
+      { name: 'Automated Validation', file: 'data-validation.svg' },
+      { name: 'CI/CD Pipelines', file: 'cicd.svg' },
+    ],
+  },
+];
+
+const ENGAGEMENT_MODELS = [
+  {
+    title: 'Fixed-Price Development',
+    icon: '/icons/services/ai-data.webp',
+    description:
+      'Have a workflow with documented requirements and clear acceptance criteria? A fixed-price engagement establishes the agreed deliverables and project cost before development begins. Requests outside the original scope require separate assessment and approval.',
+    cta: 'Discuss Fixed-Price Scope',
+  },
+  {
+    title: 'Dedicated Development Team',
+    icon: '/icons/services/digital-engineering.webp',
+    description:
+      'For businesses pursuing automation across multiple departments, a dedicated team provides ongoing engineering capacity. Developers work through an agreed roadmap, building on their familiarity with your applications as new workflow requirements emerge.',
+    cta: 'Build a Dedicated Team',
+  },
+  {
+    title: 'Time and Materials',
+    icon: '/icons/services/governed-chart.webp',
+    description:
+      'Some processes reveal technical constraints only after engineering work begins. Time and Materials accommodates changes in scope while charging for the effort involved. The engagement requires regular review of priorities and spending to keep decisions informed.',
+    cta: 'Explore Flexible Delivery',
+  },
+];
+
+const WHY_CHOOSE = [
+  {
+    title: 'Engineering Beyond Standard Automation Templates',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Some workflows fit existing automation platforms. Others need functionality those tools cannot provide. Inceptives Digital evaluates these limitations before recommending custom development, so your project scope reflects the actual engineering requirements.',
+  },
+  {
+    title: 'Process Design With Business Team Involvement',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'The employees responsible for a process understand where routine work becomes complicated. We involve relevant stakeholders during workflow planning and review the proposed behavior with them before moving into development.',
+  },
+  {
+    title: 'Development Around Existing Business Software',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Replacing an established application can introduce unnecessary project scope. Our backend and API development capabilities allow the team to examine existing interfaces and determine where automation can work within your current software environment.',
+  },
+  {
+    title: 'Business Validation Before Deployment',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Technical tests cannot establish whether a workflow meets every operational requirement. Your team reviews representative business scenarios before launch. Unresolved discrepancies return to development, with release decisions tied to the agreed acceptance criteria.',
+  },
+];
+
+const BPA_AWARDS = [
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    image: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ai-richmond-hill-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ml-richmond-hill-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    image: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What do business process automation services include?',
+    a: 'Business process automation services cover process assessment and the development of software-driven workflows. An engagement may involve a single approval process or a broader implementation across departments. The exact deliverables depend on the operating requirements and applications involved.',
+  },
+  {
+    q: '2. What is the difference between business process automation and workflow automation?',
+    a: 'Business process automation addresses the full business process, while workflow automation coordinates the tasks within it. For example, procurement automation may include approval routing alongside purchasing activities. The workflow defines how those individual stages progress.',
+  },
+  {
+    q: '3. How much does business process automation cost?',
+    a: 'Costs depend on the number of processes involved and the engineering required to automate them. Existing application capabilities can also affect the estimate. A proposal should distinguish development costs from recurring platform subscriptions and any ongoing support arrangements.',
+  },
+  {
+    q: '4. How long does business process automation implementation take?',
+    a: "Implementation timelines vary with the workflow's complexity and the readiness of existing applications. A documented approval process generally requires less discovery than an undocumented operation spanning several departments. We establish the delivery schedule after reviewing the technical scope.",
+  },
+  {
+    q: '5. Can you automate workflows within our existing business software?',
+    a: 'Yes, where the software provides suitable integration methods or supports the necessary customization. In some cases, automation can use existing application features without substantial changes. Older systems may require additional engineering to accommodate the intended workflow.',
+  },
+  {
+    q: '6. What information should we prepare before starting a BPA project?',
+    a: 'Start with the process you want to improve and the employees responsible for completing it. Existing workflow documentation is useful, although it is not always necessary. During discovery, our team can examine how the process currently operates and identify requirements that need clarification.',
+  },
+  {
+    q: '7. How does business process automation differ from robotic process automation?',
+    a: 'Business process automation manages the overall movement of work through an organization. RPA handles individual repetitive tasks, often through interactions with software interfaces. An organization may use RPA within a larger business process when a suitable API is unavailable.',
+  },
+  {
+    q: '8. Can AI support business process automation?',
+    a: 'Yes. AI can help interpret incoming documents or classify requests when traditional rules cannot reliably handle variable inputs. The workflow can then use that information to determine its next action. Human review may remain necessary when accuracy requirements demand it.',
+  },
+  {
+    q: '9. What happens when an automated business process fails?',
+    a: "The response depends on the workflow's recovery design. Monitoring can identify an interrupted step and preserve information needed for investigation. Some actions may safely resume after correction, while others require employee authorization to avoid repeating a transaction.",
+  },
+  {
+    q: '10. Who maintains business process automation workflows after deployment?',
+    a: 'Maintenance responsibilities depend on the agreed support arrangement. Your internal team may handle routine configuration changes, while development support may be necessary when application interfaces or workflow requirements change. The project agreement should establish responsibility for troubleshooting and future modifications.',
+  },
+];
+
+const bpaSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Business Process Automation Services | Inceptives Digital',
+  description:
+    'Custom business process automation services for workflows, approvals, finance, HR, and operations. Improve business processes with Inceptives Digital.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/business-process-automation',
+};
+---
+
+<BaseLayout
+  title="Business Process Automation Services | Inceptives Digital"
+  description="Custom business process automation services for workflows, approvals, finance, HR, and operations. Improve business processes with Inceptives Digital."
+  path="/artificial-intelligence/business-process-automation"
+  lcpImage="/images/ai/hero-bg.webp"
+  schema={bpaSchema}
+>
+  <!-- 1. Centered Hero Banner (Exact ArtificialIntelligencePage Video + White Bottom Shadow) -->
+  <section class="relative flex min-h-[600px] lg:min-h-[690px] items-center justify-center overflow-hidden bg-[#16191f] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/ai/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="700"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/ai/hero-bg.mp4"
+        posterSrc="/images/ai/hero-bg.webp"
+        alt="Business Process Automation Services background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-black/55" aria-hidden="true" />
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[280px] lg:h-[340px]"
+        style="background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 38%, rgba(255,255,255,0.52) 70%, rgba(255,255,255,0.82) 100%);"
+        aria-hidden="true"
+      />
+    </div>
+    <div class="site-container relative z-10 pt-16 pb-40 lg:pt-20 lg:pb-52 text-center">
+      <div class="mx-auto max-w-[1160px]">
+        <h1 class="text-[36px] sm:text-[50px] lg:text-[64px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          Business Process <span class="hero-accent-gradient">Automation Services</span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-[1000px] text-[16px] lg:text-[18px] leading-[1.55] text-white/90">
+          Manual approvals and repetitive work can slow operations as your business grows.
+          Inceptives Digital provides business process automation services that address these
+          delays through workflows built around your operating requirements. Our team establishes
+          how each process should run, including the decisions employees must continue to make.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+          >
+            Discuss Your Automation Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Overlapping Pure White Split Intro Card -->
+  <section class="bg-white pb-16 lg:pb-20">
+    <div class="site-container">
+      <div class="relative z-20 -mt-28 lg:-mt-40 grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center rounded-[28px] bg-white p-8 sm:p-12 lg:p-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">
+            Redesigning How Work Moves
+            <br class="hidden sm:inline" />
+            Across the Enterprise
+          </h2>
+          <p class="figma-subtitle mt-5 max-w-[560px]">
+            Automating an inefficient process does not necessarily improve its effectiveness.
+            Sustainable operational improvement begins with examining unnecessary approvals,
+            departmental dependencies, and resource allocation before introducing automation into
+            the activities that genuinely benefit from it.
+          </p>
+          <div class="mt-8">
+            <a
+              href="/about-us"
+              class="inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+            >
+              Discover Inceptives Digital
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-[22px] bg-[#16191f] aspect-[16/10] w-full">
+            <img
+              src="/images/ai/ambition-split.webp"
+              alt="Redesigning business processes and automated enterprise workflows"
+              width="760"
+              height="475"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Where Manual Business Processes Slow Down Operations (Exact Homepage HomeServicesSlider 5-Sided Chamfered Slider) -->
+  <section class="bg-white py-16 lg:py-24 overflow-hidden" data-reveal>
+    <div class="site-container">
+      <div class="mb-12 lg:mb-14">
+        <h2 class="figma-h2 max-w-[1180px]">Where Manual Business Processes Slow Down Operations</h2>
+        <p class="figma-subtitle mt-4 max-w-[960px]">
+          As more departments become involved in daily operations, routine work can take longer
+          than it should. These challenges often indicate where business process automation
+          deserves attention.
+        </p>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="bpa-manual-challenges-slider" loop={false} align="start">
+          {MANUAL_CHALLENGES.map((item) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={item.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{item.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {item.description}
+                  </p>
+                </div>
+
+                <a
+                  href="#get-in-touch"
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{item.cta}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="bpa-manual-challenges-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="bpa-manual-challenges-slider"
+          data-auto-hide="true"
+          aria-label="Previous challenge"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="bpa-manual-challenges-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="bpa-manual-challenges-slider"
+          data-auto-hide="true"
+          aria-label="Next challenge"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Custom Business Process Automation Solutions for Everyday Operations (8 White Inset-Photo Lifecycle Cards + CTA) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-14">
+        <h2 class="figma-h2">
+          Custom Business Process Automation Solutions for Everyday Operations
+        </h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Inceptives Digital provides business automation services for processes that require more
+          than routine task scheduling. From internal requests to customer-facing workflows, each
+          solution follows the business rules employees rely on to complete their work.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {BPA_SOLUTIONS.map((svc) => (
+          <article class="flex flex-col overflow-hidden rounded-[22px] bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)]">
+            <div class="aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#dfe2e6]">
+              <img
+                src={svc.image}
+                alt={svc.title}
+                width="560"
+                height="350"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between px-2 pt-6 pb-3">
+              <div>
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{svc.description}</p>
+              </div>
+              {svc.href && (
+                <a
+                  href={svc.href}
+                  class="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{svc.linkText}</span>
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-10 text-center">
+        <a
+          href="#get-in-touch"
+          class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+        >
+          Discuss Your Automation Requirements
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Business Workflows We Automate Across Departments (5 Continue Exploring White Cards + Thin Border + Green Icons) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-16">
+        <h2 class="figma-h2">Business Workflows We Automate Across Departments</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          These services extend to processes involving several departments and business
+          applications. The following examples show how automated workflows handle requests from
+          initiation through completion.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6">
+        {DEPARTMENT_WORKFLOWS.map((card) => (
+          <article class="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex flex-col justify-between rounded-[22px] border border-black/15 bg-white p-7 xl:p-8 transition-shadow duration-300 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)]">
+            <div>
+              <img
+                src={card.icon}
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+                class="h-[46px] w-[46px] object-contain"
+              />
+              <h3 class="mt-6 figma-card-h3">{card.title}</h3>
+              <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{card.description}</p>
+            </div>
+            <a
+              href="#get-in-touch"
+              class="mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-black hover:text-[#0047cc] transition-colors"
+            >
+              <span>Explore More</span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path
+                  d="M2 12L12 2M12 2H4M12 2V10"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. How We Engineer Business Process Automation Workflows (Homepage Headlines Bento Layout) -->
+  <HomeHeadlines
+    heading="How We Engineer Business Process Automation Workflows"
+    subtitle="An automated process must respond correctly when a request changes or an expected action fails. Its underlying design determines how work progresses in those situations and what employees need to resolve."
+    featured={ENGINEERING_FEATURED}
+    stories={ENGINEERING_STORIES}
+    ctaLabel="Discuss Workflow Engineering"
+  />
+
+  <!-- 7. Business Process Automation Across Industries (Homepage Industry Accordion) -->
+  <HomeIndustryAccordion
+    heading="Business Process Automation Across Industries"
+    subtitle="Operational requirements vary between industries, even when their workflows appear similar. Automation must account for the approval rules and business records each organization uses."
+    industries={BPA_INDUSTRIES}
+    id="bpa-industries"
+  />
+
+  <!-- 8. Process Controls, Security, and Auditability (Homepage Approach Slider) -->
+  <HomeApproachSlider
+    heading="Process Controls, Security, and Auditability"
+    subtitle="Business workflows often handle information that employees should access only within their assigned roles. Security planning establishes these boundaries before automated actions reach production."
+    cards={SECURITY_CONTROLS}
+    sliderId="bpa-security-slider"
+  />
+
+  <!-- 9. Our Business Automation and Software Projects (Homepage Case Studies — 4 Homepage Logos) -->
+  <HomeCaseStudies
+    heading="Our Business Automation and Software Projects"
+    subtitle="Explore how we've approached business workflows through custom software development. Each project highlights relevant application functionality and the operational requirements behind its implementation."
+  />
+
+  <!-- 10. What Our Clients Say (About-Us Testimonials) -->
+  <AboutTestimonials
+    heading="What Our Clients Say"
+    subtitle="Hear directly from clients about their experience working with Inceptives Digital, from technical collaboration to project delivery."
+  />
+
+  <!-- 11. Our Business Process Automation Approach (Masked Giant 01-05 Reveal) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[660px]">Our Business Process Automation Approach</h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            Employees understand how work actually moves through their departments, including the
+            exceptions that formal procedures may overlook. Our delivery approach brings those
+            operational details into development before the automation reaches production.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+        {APPROACH_STEPS.map((step) => (
+          <div class="group flex flex-col items-start text-left cursor-pointer select-none">
+            <div class="h-[72px] sm:h-[92px] lg:h-[104px] overflow-hidden flex items-end">
+              <span class="block text-[64px] sm:text-[88px] lg:text-[104px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0047cc]">
+                {step.num}
+              </span>
+            </div>
+            <h3 class="mt-4 text-[18px] lg:text-[19px] font-bold leading-[1.3] text-[#14171f]">
+              {step.title}
+            </h3>
+            <p class="mt-2.5 text-[14.5px] leading-[1.6] text-[#454a54]">{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Technologies Behind Our Business Automation Solutions (Homepage Tech Stack Tabs) -->
+  <HomePlatformsTabs
+    heading="Technologies Behind Our Business Automation Solutions"
+    subtitle="Technology selection begins with the applications your business already uses. An established automation platform may handle a straightforward process, while complex operating rules can require custom software development."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+
+  <!-- 13. Flexible Engagement Models for Business Process Automation (Exact Homepage HomeServicesSlider 5-Sided Chamfered Slider) -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden" data-reveal>
+    <div class="site-container">
+      <div class="mb-12 lg:mb-14">
+        <h2 class="figma-h2 max-w-[1180px]">
+          Flexible Engagement Models for Business Process Automation
+        </h2>
+        <p class="figma-subtitle mt-4 max-w-[960px]">
+          The right engagement depends on how clearly your team understands the workflow and
+          whether additional automation projects are planned. Inceptives Digital offers engagement
+          options that reflect those differences in scope.
+        </p>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="bpa-engagement-slider" loop={false} align="start">
+          {ENGAGEMENT_MODELS.map((model) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={model.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{model.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {model.description}
+                  </p>
+                </div>
+
+                <a
+                  href="#get-in-touch"
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{model.cta}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="bpa-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="bpa-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Previous engagement model"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="bpa-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="bpa-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Next engagement model"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Why Choose Inceptives Digital for Business Process Automation? (Dark Photo Bento Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">Why Choose Inceptives Digital for Business Process Automation?</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          Inceptives Digital approaches business automation through custom software engineering.
+          Our team considers how the proposed workflow will fit your existing applications and
+          operating requirements before recommending an implementation approach.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {WHY_CHOOSE.map((card) => (
+          <article class="group relative flex min-h-[300px] lg:min-h-[320px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-7 xl:p-9 text-white">
+            <img
+              src={card.image}
+              alt={card.title}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <h3 class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">
+                {card.title}
+              </h3>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{card.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. Recognition & Awards Strip (5 Official 2026 PNG Badges — No Card Bg, No Text Below) -->
+  <section class="bg-white py-16 lg:py-20" data-reveal>
+    <div class="site-container">
+      <div class="text-center mb-10">
+        <h2 class="figma-h2">
+          Recognition That Reflects
+          <br />
+          Our Standards
+        </h2>
+      </div>
+
+      <EmblaSlider id="bpa-awards-slider" loop={false} align="start">
+        {BPA_AWARDS.map((award) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] min-w-0 px-3 flex items-center justify-center py-2">
+            <img
+              src={award.image}
+              alt={award.name}
+              title={award.name}
+              width="170"
+              height="170"
+              loading="lazy"
+              decoding="async"
+              class="h-[130px] sm:h-[148px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 16. Frequently Asked Questions About Business Process Automation (Smooth Exclusive Accordion — Blue Icons) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2 text-center mb-12 lg:mb-14">
+          Frequently Asked Questions About Business Process Automation
+        </h2>
+
+        <div class="divide-y divide-[#dfe2e6] border-y border-[#dfe2e6]" data-faq-group>
+          {FAQS.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-icon shrink-0 text-[#0047cc] transition-transform duration-300" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a pb-6 pr-8">{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-q {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14171f;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #454a54;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

@@ -1,0 +1,937 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeIndustryAccordion from '@components/sections/HomeIndustryAccordion.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomeHeadlines from '@components/sections/HomeHeadlines.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+
+const MVP_SERVICES = [
+  {
+    title: 'Custom AI MVP Development',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Our AI app development approach starts with a bespoke MVP designed around your specific use case, data sources, and operational requirements. Built from the architecture up for your problem rather than relying on generic AI app builders or adapting a previous engagement.',
+    linkText: 'Explore AI App Development',
+    href: '/artificial-intelligence/ai-app-development-services',
+  },
+  {
+    title: 'AI Web MVP',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Focused web app development creates a minimal AI product that can validate the core concept with real users. React or Next.js frontend, FastAPI or Node.js backend, AI model integrated and tested under real conditions.',
+  },
+  {
+    title: 'AI Mobile MVP',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'A focused iOS or Android AI application built to prove the concept on mobile. Flutter or React Native for cross-platform delivery. This mobile app MVP development approach validates the core AI capability before full native development begins.',
+  },
+  {
+    title: 'AI SaaS MVP',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'A minimal multi-tenant AI platform built to validate the product concept before full SaaS architecture investment. Core AI feature, basic dashboard, and user access built for early customer validation.',
+  },
+  {
+    title: 'Generative AI MVP',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'A focused generative AI development MVP validates content generation, document intelligence, or knowledge retrieval before a full platform build. RAG architecture, prompt engineering, and retrieval pipeline tested before full platform build.',
+    linkText: 'Explore Generative AI',
+    href: '/artificial-intelligence/generative-ai-development-company',
+  },
+  {
+    title: 'AI Automation MVP',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'An AI automation MVP proves whether a specific operational workflow can be automated reliably before full system investment. One business process automation workflow is tested end-to-end, including exception handling, before full system investment.',
+    linkText: 'Explore AI Automation',
+    href: '/artificial-intelligence/ai-automation-services',
+  },
+  {
+    title: 'Startup AI MVP',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Our startup product development approach keeps the AI MVP lean and focused for early-stage companies with limited runway. Core AI concept validated, architecture confirmed, and investor-ready proof of concept delivered without over-engineering.',
+  },
+  {
+    title: 'Enterprise AI MVP',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'A focused pilot build scoped for established businesses testing AI before organisation-wide deployment. System integration and API automation with existing platforms, along with compliance and security architecture, are validated before full rollout.',
+    linkText: 'Explore System Integration',
+    href: '/artificial-intelligence/system-integration-api-automation',
+  },
+];
+
+const MVP_BUILDING_BLOCKS = [
+  {
+    title: 'Core AI Functionality',
+    icon: '/icons/ai/explore-01.webp',
+    description:
+      'Identify the model-driven capability the MVP must deliver and the minimum functionality users need to test it.',
+  },
+  {
+    title: 'Data Readiness',
+    icon: '/icons/ai/explore-02.webp',
+    description:
+      'Review available datasets and access requirements to establish whether the AI feature can perform on representative inputs.',
+  },
+  {
+    title: 'Application Integrations',
+    icon: '/icons/ai/explore-03.webp',
+    description:
+      'Determine which APIs, backend services, or external systems the MVP needs to support its primary user journey.',
+  },
+  {
+    title: 'First-Release Scope',
+    icon: '/icons/ai/explore-04.webp',
+    description:
+      'Prioritize essential features and define acceptance criteria before allocating development effort to secondary functionality.',
+  },
+];
+
+const MVP_INDUSTRIES = [
+  {
+    num: '01',
+    title: 'AI for Fintech',
+    subtitle: 'Fraud Detection · Credit Scoring · Compliance PoC',
+    description:
+      'Fraud detection model validation on real transaction data • Credit scoring MVP using structured and alternative data • Automated compliance workflow proof of concept.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/fintech-ai-development-services',
+  },
+  {
+    num: '02',
+    title: 'AI for Healthcare',
+    subtitle: 'Clinical Support · Patient RAG Chatbot · Medical Docs',
+    description:
+      'Clinical decision support MVP using machine learning development for predictive models • AI chatbot development for patient assistance using RAG architecture • Medical document processing and summarisation proof.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/healthcare-ai-development-services',
+  },
+  {
+    num: '03',
+    title: 'AI for Ecommerce',
+    subtitle: 'Recommendation Engine · Search & Personalisation · Sentiment',
+    description:
+      'Recommendation engine MVP trained on behavioural data • AI-powered mobile apps for search and personalisation proof of concept • Customer sentiment analysis and segmentation MVP.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/ecommerce-ai-development-services',
+  },
+  {
+    num: '04',
+    title: 'AI for SaaS and Technology',
+    subtitle: 'Embedded Copilots · GenAI Validation · Predictive Analytics',
+    description:
+      'Embedded copilots and AI agent development MVPs for existing SaaS products • Generative AI feature validation before platform build • Predictive analytics MVP for in-product intelligence.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/ai-agent-development',
+    defaultActive: true,
+  },
+  {
+    num: '05',
+    title: 'AI for Legal and Professional Services',
+    subtitle: 'Contract Analysis · Legal Summarisation · RAG Retrieval',
+    description:
+      'Contract analysis and clause extraction proof of concept • Legal document summarisation MVP using natural language processing and LLMs • Knowledge retrieval MVP built on RAG architecture.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/ai-in-legal-tech',
+  },
+  {
+    num: '06',
+    title: 'AI for Education',
+    subtitle: 'Intelligent Tutoring · Automated Grading · Learning Paths',
+    description:
+      'Intelligent tutoring MVP powered by LLM-based models • Automated assessment and grading proof of concept • Personalised learning path MVP using ML algorithms.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/education-ai-development-services',
+  },
+];
+
+const STAGE_COMPARISON = [
+  {
+    factor: 'Primary purpose',
+    poc: 'Test technical feasibility',
+    prototype: 'Test the proposed user experience',
+    mvp: 'Validate a usable product',
+  },
+  {
+    factor: 'Main focus',
+    poc: 'Model capability and data',
+    prototype: 'Interaction design and user flows',
+    mvp: 'Core functionality and user adoption',
+  },
+  {
+    factor: 'Typical audience',
+    poc: 'Internal technical stakeholders',
+    prototype: 'Prospective users and product teams',
+    mvp: 'Early customers or target users',
+  },
+  {
+    factor: 'Deliverable',
+    poc: 'Technical demonstration',
+    prototype: 'Interactive representation',
+    mvp: 'Functional first-release product',
+  },
+  {
+    factor: 'Decision supported',
+    poc: 'Is the AI capability feasible?',
+    prototype: 'Does the experience make sense?',
+    mvp: 'Is further product investment justified?',
+  },
+];
+
+const DELIVERY_STAGES = [
+  {
+    num: '01',
+    title: 'Discovery Sprint',
+    description:
+      'Product strategy consulting defines the business problem, success criteria, and MVP boundaries before development begins. We leave this stage with one clearly scoped AI use case, not three, not five. One. The one worth proving.',
+  },
+  {
+    num: '02',
+    title: 'Data Audit',
+    description:
+      'Data sources identified, quality assessed, and feasibility confirmed against the scoped use case. This is where most AI concepts either get validated or get redirected. Either outcome saves money.',
+  },
+  {
+    num: '03',
+    title: 'Architecture Blueprint',
+    description:
+      'Model selection, data pipeline design, integration requirements, and deployment environment are defined before development begins. The decisions made here determine whether the full build is a continuation or a rebuild.',
+  },
+  {
+    num: '04',
+    title: 'Prototype Sprint',
+    description:
+      'Through interactive prototyping, the core AI capability is integrated into a minimal product interface and tested against real data. Eight to twelve weeks. One working system that processes real inputs and produces real outputs.',
+  },
+  {
+    num: '05',
+    title: 'Validation Gate',
+    description:
+      'Model accuracy, edge case performance, and integration reliability were tested against the success criteria defined in Concept Lock. Risks documented. Limitations surfaced. No surprises after the gate closes.',
+  },
+  {
+    num: '06',
+    title: 'Roadmap Handover',
+    description:
+      'The MVP learnings become the foundation for digital product development and the full build plan that follows. Architecture blueprint, data requirements, team structure, timeline, and investment are defined. The full build starts here, not from scratch.',
+  },
+];
+
+const FEATURED_VALIDATION = {
+  category: '',
+  title: 'User Adoption and Product Fit',
+  excerpt:
+    'Early users reveal whether the product solves a meaningful problem. Track feature adoption, task completion, and recurring feedback to identify which capabilities deserve further development.',
+  href: '#get-in-touch',
+};
+
+const VALIDATION_STORIES = [
+  {
+    id: 'ai-model-performance',
+    category: '',
+    title: 'AI Model Performance',
+    excerpt:
+      'Evaluate AI outputs against representative use cases and defined acceptance criteria. Accuracy, response consistency, and failure patterns help determine whether the model can support broader usage.',
+    href: '#get-in-touch',
+  },
+  {
+    id: 'technical-feasibility',
+    category: '',
+    title: 'Technical Feasibility',
+    excerpt:
+      "Test whether available data and backend integrations support the MVP's core functionality. Early technical findings expose limitations that could affect subsequent development.",
+    href: '#get-in-touch',
+  },
+  {
+    id: 'operating-costs-scalability',
+    category: '',
+    title: 'Operating Costs and Scalability',
+    excerpt:
+      'Measure inference costs, response latency, and infrastructure usage under realistic conditions. These findings help estimate the resources required as product demand increases.',
+    href: '#get-in-touch',
+  },
+];
+
+const TECH_TABS = [
+  {
+    id: 'ai-frameworks',
+    label: 'AI Frameworks & Models',
+    logos: [
+      { name: 'PyTorch', file: 'pytorch.svg' },
+      { name: 'TensorFlow', file: 'tensorflow.svg' },
+      { name: 'HuggingFace Transformers', file: 'huggingface.svg' },
+      { name: 'LangChain', file: 'langchain.svg' },
+      { name: 'LlamaIndex', file: 'llamaindex.svg' },
+      { name: 'GPT-4o', file: 'openai.svg' },
+      { name: 'Claude', file: 'anthropic.svg' },
+      { name: 'Gemini', file: 'gemini.svg' },
+      { name: 'LLaMA 3', file: 'llama.svg' },
+    ],
+  },
+  {
+    id: 'frontend-mobile',
+    label: 'Frontend & Mobile',
+    logos: [
+      { name: 'React', file: 'react.svg' },
+      { name: 'Next.js', file: 'nextjs.svg' },
+      { name: 'Flutter', file: 'flutter.svg' },
+      { name: 'React Native', file: 'react-native.svg' },
+    ],
+  },
+  {
+    id: 'backend-api',
+    label: 'Backend & API',
+    logos: [
+      { name: 'Node.js', file: 'nodejs.svg' },
+      { name: 'FastAPI', file: 'fastapi.svg' },
+      { name: 'Python', file: 'python.svg' },
+      { name: 'REST APIs', file: 'rest-api.svg' },
+      { name: 'GraphQL', file: 'graphql.svg' },
+    ],
+  },
+  {
+    id: 'data-vector',
+    label: 'Data & Vector Infrastructure',
+    logos: [
+      { name: 'Pinecone', file: 'pinecone.svg' },
+      { name: 'Weaviate', file: 'weaviate.svg' },
+      { name: 'FAISS', file: 'faiss.svg' },
+      { name: 'PostgreSQL', file: 'postgresql.svg' },
+      { name: 'MongoDB', file: 'mongodb.svg' },
+    ],
+  },
+  {
+    id: 'cloud-deployment',
+    label: 'Cloud & Deployment',
+    logos: [
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'Google Cloud', file: 'google-cloud.webp' },
+      { name: 'Azure', file: 'azure.webp' },
+      { name: 'Docker', file: 'docker.svg' },
+      { name: 'Kubernetes', file: 'kubernetes.svg' },
+    ],
+  },
+];
+
+const WHY_CHOOSE = [
+  {
+    title: 'AI Feasibility and Model Evaluation',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      "Before development, the team assesses available data and tests model capabilities against the product's core use case. The findings guide architecture and feature decisions.",
+  },
+  {
+    title: 'Cross-Industry Product Experience',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Different markets bring specific operational constraints. Inceptives Digital draws on experience across 20+ industries to account for user requirements and data access during MVP planning.',
+  },
+  {
+    title: 'Established Software Engineering Background',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'With 8+ years of experience and 70+ projects, Inceptives Digital brings custom application engineering capabilities to AI-powered MVP development, including backend architecture and API integration.',
+  },
+  {
+    title: 'Validation Before Product Expansion',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      "Development focuses on the smallest usable release that can test the product's central assumption. Defined acceptance criteria help teams evaluate results before approving additional features.",
+  },
+];
+
+const MVP_AWARDS = [
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    image: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ai-richmond-hill-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Chatbot Company in Markham 2026',
+    image: '/icons/accolades/clutch-chatbot-markham-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    image: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What is an AI MVP?',
+    a: 'A focused, time-boxed build that validates a single AI concept before full investment begins. The goal of MVP development is not a finished product; it is proof that the concept is technically feasible, the data supports the model, and the architecture can scale without being rebuilt.',
+  },
+  {
+    q: '2. How much does AI MVP development cost?',
+    a: 'MVP development cost for a focused AI product typically ranges from $15K to $60K, depending on AI complexity, data readiness, and the interface required for real-user testing. Defined precisely in the Discovery Sprint.',
+  },
+  {
+    q: '3. How long does it take to build an AI MVP?',
+    a: 'Eight to twelve weeks for a focused AI MVP development. Timeline depends on data readiness, model complexity, and the scope confirmed in the Concept Lock stage.',
+  },
+  {
+    q: '4. What is the difference between an AI MVP and a proof of concept?',
+    a: 'A proof of concept tests whether something is technically possible. An AI MVP tests whether it works with real data, real users, and real operational conditions. An MVP is a proof of concept built to production-quality standards with a clear path to a full build.',
+  },
+  {
+    q: '5. How do I know if my idea is ready for an AI MVP?',
+    a: 'If the use case is defined, some relevant data exists, and the business problem is clear enough to set measurable success criteria, it is ready. The AI Readiness Assessment evaluates your specific situation before the first conversation.',
+  },
+  {
+    q: '6. What data do I need to start an AI MVP?',
+    a: 'It depends on the use case. Some MVPs need labelled datasets. Others need documents, transaction records, or API access to existing systems. Data readiness is evaluated in the Data Audit stage before model development begins.',
+  },
+  {
+    q: '7. Can an AI MVP be built on a startup budget?',
+    a: 'Yes. The Startup AI MVP engagement is scoped specifically for early-stage companies with limited runway. Core concept validated, architecture confirmed, and proof delivered without over-engineering. Starting from $15K.',
+  },
+  {
+    q: '8. How do you choose the right AI MVP development partner?',
+    a: 'Look for a studio that starts with Discovery before development, has shipped production AI systems, not just proofs of concept, and will tell you honestly if the concept is not ready to build. The Discovery Sprint is where that conversation happens.',
+  },
+];
+
+const mvpSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'AI MVP Development Services | Validate Your AI Idea',
+  description:
+    'Validate your AI idea with rapid MVP development. Test feasibility, data, architecture, and user value before committing to a full-scale AI build.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/ai-mvp-development',
+};
+---
+
+<BaseLayout
+  title="AI MVP Development Services | Validate Your AI Idea"
+  description="Validate your AI idea with rapid MVP development. Test feasibility, data, architecture, and user value before committing to a full-scale AI build."
+  path="/artificial-intelligence/ai-mvp-development"
+  lcpImage="/images/ai/hero-bg.webp"
+  schema={mvpSchema}
+>
+  <!-- 1. Centered Hero Banner (Exact ArtificialIntelligencePage Video + White Bottom Shadow) -->
+  <section class="relative flex min-h-[600px] lg:min-h-[690px] items-center justify-center overflow-hidden bg-[#16191f] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/ai/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="700"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/ai/hero-bg.mp4"
+        posterSrc="/images/ai/hero-bg.webp"
+        alt="AI MVP Development Services background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-black/55" aria-hidden="true" />
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[280px] lg:h-[340px]"
+        style="background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 38%, rgba(255,255,255,0.52) 70%, rgba(255,255,255,0.82) 100%);"
+        aria-hidden="true"
+      />
+    </div>
+    <div class="site-container relative z-10 pt-16 pb-40 lg:pt-20 lg:pb-52 text-center">
+      <div class="mx-auto max-w-[1160px]">
+        <h1 class="text-[36px] sm:text-[50px] lg:text-[64px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          Validate, Verify, and De-Risk
+          <br class="hidden sm:inline" />
+          Your <span class="hero-accent-gradient">AI Investment</span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-[960px] text-[16px] lg:text-[18px] leading-[1.55] text-white/90">
+          Rapid AI MVP development helps startups and growing businesses validate the direction
+          before committing to full-scale{' '}
+          <a
+            href="/artificial-intelligence/ai-development"
+            class="underline decoration-white/60 underline-offset-4 hover:text-[#6ee7b7]"
+          >
+            AI development
+          </a>
+          . Scope defined, risks identified, proof delivered.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+          >
+            Discuss Your Idea
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Overlapping Pure White Split Intro Card -->
+  <section class="bg-white pb-16 lg:pb-20">
+    <div class="site-container">
+      <div class="relative z-20 -mt-28 lg:-mt-40 grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center rounded-[28px] bg-white p-8 sm:p-12 lg:p-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">
+            Validate the Investment Before
+            <br class="hidden sm:inline" />
+            Scaling the Product
+          </h2>
+          <p class="figma-subtitle mt-5 max-w-[560px]">
+            An AI concept can demonstrate impressive technical capabilities without addressing a
+            commercially viable problem. Early product validation establishes whether the proposed
+            intelligence meets user expectations, performs reliably under realistic conditions, and
+            justifies further development expenditure.
+          </p>
+          <div class="mt-8">
+            <a
+              href="/about-us"
+              class="inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+            >
+              Discover Inceptives Digital
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-[22px] bg-[#16191f] aspect-[16/10] w-full">
+            <img
+              src="/images/ai/ambition-split.webp"
+              alt="Validating AI product feasibility and architecture before scaling"
+              width="760"
+              height="475"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. AI MVP Development Services Scoped Around Your Idea and Your Timeline (8 White Inset-Photo Lifecycle Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-14">
+        <h2 class="figma-h2">
+          AI MVP Development Services Scoped Around Your Idea and Your Timeline
+        </h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Eight focused engagement types. Each one is built to validate a specific AI concept before
+          the full investment begins.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {MVP_SERVICES.map((svc) => (
+          <article class="flex flex-col overflow-hidden rounded-[22px] bg-white p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)]">
+            <div class="aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#dfe2e6]">
+              <img
+                src={svc.image}
+                alt={svc.title}
+                width="560"
+                height="350"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between px-2 pt-6 pb-3">
+              <div>
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{svc.description}</p>
+              </div>
+              {svc.href && (
+                <a
+                  href={svc.href}
+                  class="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{svc.linkText}</span>
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. What Goes Into Custom AI MVP Development? (4 Continue Exploring White Cards + Thin Border + Green Icons) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-16">
+        <h2 class="figma-h2">What Goes Into Custom AI MVP Development?</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Custom AI MVP development services begin with a defined product use case and the technical
+          requirements needed to test it. Early decisions determine what belongs in the first
+          release.
+        </p>
+      </div>
+
+      <div class="mx-auto max-w-[1100px] grid grid-cols-1 md:grid-cols-2 gap-6">
+        {MVP_BUILDING_BLOCKS.map((card) => (
+          <article class="flex flex-col justify-between rounded-[22px] border border-black/15 bg-white p-7 xl:p-8 transition-shadow duration-300 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)]">
+            <div>
+              <img
+                src={card.icon}
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+                class="h-[46px] w-[46px] object-contain"
+              />
+              <h3 class="mt-6 figma-card-h3">{card.title}</h3>
+              <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{card.description}</p>
+            </div>
+            <a
+              href="#get-in-touch"
+              class="mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-black hover:text-[#0047cc] transition-colors"
+            >
+              <span>Explore More</span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path
+                  d="M2 12L12 2M12 2H4M12 2V10"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Industries Where Our AI MVP Development Company Delivers Validated Concepts (Homepage Industry Accordion) -->
+  <HomeIndustryAccordion
+    heading="Industries Where Our AI MVP Development Company Delivers Validated Concepts"
+    subtitle="Every industry has different validation requirements, compliance considerations, and data constraints. We scope the MVP around the specific context."
+    industries={MVP_INDUSTRIES}
+    id="ai-mvp-industries"
+  />
+
+  <!-- 6. AI MVPs Built to Test What Matters First (Homepage Case Studies — 4 Homepage Logos) -->
+  <HomeCaseStudies
+    heading="AI MVPs Built to Test What Matters First"
+    subtitle="Explore focused AI MVPs created to validate demand, technical feasibility, and product value before committing to full-scale development."
+  />
+
+  <!-- 7. What Clients Learned From Launching an AI MVP (About-Us Testimonials) -->
+  <AboutTestimonials
+    heading="What Clients Learned From Launching an AI MVP"
+    subtitle="Hear how clients reduced uncertainty, tested core assumptions, and gained clearer direction before expanding their AI products."
+  />
+
+  <!-- 8. AI Proof of Concept vs. Prototype vs. MVP: Which Should You Build? (Bounded Dark-Header 4-Col Table) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="max-w-[960px] mb-10">
+        <h2 class="figma-h2">AI Proof of Concept vs. Prototype vs. MVP: Which Should You Build?</h2>
+        <p class="figma-subtitle mt-4 max-w-[840px]">
+          Each stage answers a different question about technical feasibility, user experience, or
+          product value.
+        </p>
+      </div>
+
+      <div class="overflow-hidden rounded-[16px] border border-[#e5e7eb] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[760px] border-collapse text-left">
+            <thead>
+              <tr class="bg-[#161e29] text-white">
+                <th class="px-6 py-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/85 w-[20%]">
+                  Factor
+                </th>
+                <th class="px-6 py-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/85 w-[26.6%]">
+                  AI Proof of Concept
+                </th>
+                <th class="px-6 py-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/85 w-[26.6%]">
+                  AI Prototype
+                </th>
+                <th class="px-6 py-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/85 w-[26.6%]">
+                  AI MVP
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#eceef2]">
+              {STAGE_COMPARISON.map((row) => (
+                <tr class="bg-white transition-colors hover:bg-[#f8f9fb]">
+                  <td class="px-6 py-5 text-[15.5px] font-bold text-[#14171f]">{row.factor}</td>
+                  <td class="px-6 py-5 text-[15px] leading-[1.55] text-[#454a54]">{row.poc}</td>
+                  <td class="px-6 py-5 text-[15px] leading-[1.55] text-[#454a54]">
+                    {row.prototype}
+                  </td>
+                  <td class="px-6 py-5 text-[15px] font-medium leading-[1.55] text-[#14171f]">
+                    {row.mvp}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6 px-2">
+        <span class="shrink-0 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0047cc] pt-0.5">
+          START BOUNDED
+        </span>
+        <p class="text-[15px] leading-[1.6] text-[#333842]">
+          Start with the smallest validation stage that answers your highest-risk question — whether
+          model feasibility, user workflow clarity, or real-customer adoption.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. How Our AI MVP Development Company Delivers From Concept to Validated Proof (Masked Giant 01-06 Reveal) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[660px]">
+            How Our AI MVP Development Company Delivers From Concept to Validated Proof
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            Six stages. Each one exists because skipping it produces a proof of concept that proves
+            nothing.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+        {DELIVERY_STAGES.map((step) => (
+          <div class="group flex flex-col items-start text-left cursor-pointer select-none">
+            <div class="h-[72px] sm:h-[92px] lg:h-[104px] overflow-hidden flex items-end">
+              <span class="block text-[64px] sm:text-[88px] lg:text-[104px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0047cc]">
+                {step.num}
+              </span>
+            </div>
+            <h3 class="mt-4 text-[19px] lg:text-[20px] font-bold leading-[1.3] text-[#14171f]">
+              {step.title}
+            </h3>
+            <p class="mt-2.5 text-[15px] leading-[1.6] text-[#454a54]">{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. What Should Your AI MVP Validate Before You Scale? (Homepage Headlines Bento Layout) -->
+  <HomeHeadlines
+    heading="What Should Your AI MVP Validate Before You Scale?"
+    subtitle="An AI MVP should give businesses evidence to guide their next investment decision. Before expanding the product, teams need to assess how users respond, whether the AI performs reliably, and what it costs to operate."
+    featured={FEATURED_VALIDATION}
+    stories={VALIDATION_STORIES}
+    ctaLabel="Discuss Your MVP"
+  />
+
+  <!-- 11. AI MVP Development Services Built on Scalable Technology (Homepage Tech Stack Tabs) -->
+  <HomePlatformsTabs
+    heading="AI MVP Development Services Built on Scalable Technology"
+    subtitle="Fast, focused, and production-ready from day one. Every tool is selected for speed of validation without sacrificing architecture quality."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+
+  <!-- 12. Why Choose Inceptives Digital as Your AI MVP Development Partner? (Dark Photo Bento Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">Why Choose Inceptives Digital as Your AI MVP Development Partner?</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          Selecting an AI MVP development company requires confidence in its ability to assess
+          technical feasibility and deliver a usable first release. Inceptives Digital combines AI
+          engineering with established digital product development experience.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {WHY_CHOOSE.map((card) => (
+          <article class="group relative flex min-h-[300px] lg:min-h-[320px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-7 xl:p-9 text-white">
+            <img
+              src={card.image}
+              alt={card.title}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <h3 class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">
+                {card.title}
+              </h3>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{card.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Recognition & Awards Strip (5 Official 2026 PNG Badges — No Card Bg, No Text Below) -->
+  <section class="bg-white py-16 lg:py-20" data-reveal>
+    <div class="site-container">
+      <div class="text-center mb-10">
+        <h2 class="figma-h2">
+          Recognition That Reflects
+          <br />
+          Our Standards
+        </h2>
+      </div>
+
+      <EmblaSlider id="mvp-awards-slider" loop={false} align="start">
+        {MVP_AWARDS.map((award) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] min-w-0 px-3 flex items-center justify-center py-2">
+            <img
+              src={award.image}
+              alt={award.name}
+              title={award.name}
+              width="170"
+              height="170"
+              loading="lazy"
+              decoding="async"
+              class="h-[130px] sm:h-[148px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 14. Questions About AI MVP Development Worth Asking Before You Start (Smooth Exclusive Accordion) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2 text-center mb-12 lg:mb-14">
+          Questions About AI MVP Development Worth Asking Before You Start
+        </h2>
+
+        <div class="divide-y divide-[#dfe2e6] border-y border-[#dfe2e6]" data-faq-group>
+          {FAQS.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-icon shrink-0 text-[#0047cc] transition-transform duration-300" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a pb-6 pr-8">{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-q {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14171f;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #454a54;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

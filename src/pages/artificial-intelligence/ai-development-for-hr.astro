@@ -1,0 +1,1369 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+
+const HR_SERVICES = [
+  {
+    title: 'Custom HR AI Application Development',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      "Commission AI features built around your workforce requirements. Our engineers develop application logic and backend services that support your HR team's operational processes.",
+  },
+  {
+    title: 'AI-Powered Recruitment Development',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Recruitment teams need reliable candidate information throughout hiring. We engineer resume processing and job-related matching features that support recruiter assessments without removing human decision-making.',
+  },
+  {
+    title: 'AI Agent Engineering for HR',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Introduce AI agents into permitted administrative workflows. Our developers configure system access and approval checkpoints around the actions your HR team authorizes.',
+    href: '/artificial-intelligence/ai-agent-development',
+    linkText: 'Explore AI Agents',
+  },
+  {
+    title: 'HRIS & ATS AI Integration',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Connect new AI functions with the recruitment and employee systems your business already uses. Available APIs determine data access and supported updates across platforms.',
+    href: '/artificial-intelligence/ai-integration-services',
+    linkText: 'Explore AI Integration',
+  },
+  {
+    title: 'HR Document Intelligence & NLP',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Extract structured information from resumes and workforce documents through natural language processing. We develop classification and validation features that reduce repetitive document handling.',
+  },
+  {
+    title: 'Workforce Predictive Analytics',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Use historical staffing records to support workforce planning. Our engineers develop forecasting models and data pipelines that help HR teams assess future capacity requirements.',
+  },
+  {
+    title: 'HR AI Chatbot Development',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Make approved employee information accessible through conversational interfaces. We develop assistants that answer routine policy questions and direct sensitive requests to designated HR personnel.',
+    href: '/artificial-intelligence/ai-chatbot-development-services',
+    linkText: 'Explore AI Chatbots',
+  },
+  {
+    title: 'HR Software AI Modernization',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Add AI functionality to existing HR software without rebuilding the entire platform. Development may include model integration or performance improvements based on its current architecture.',
+  },
+];
+
+const LIFECYCLE_SOLUTIONS = [
+  {
+    title: 'Intelligent Recruitment Management Systems',
+    icon: '/icons/industries/journey-01.svg',
+    description:
+      'Organize job applications and provide recruiters with structured candidate information. Custom workflows help hiring teams coordinate reviews while retaining control over employment decisions.',
+  },
+  {
+    title: 'AI-Powered Employee Onboarding',
+    icon: '/icons/industries/journey-02.svg',
+    description:
+      'Provide new employees with role-specific guidance and assigned onboarding activities. HR teams can monitor completion and intervene when additional assistance is required.',
+  },
+  {
+    title: 'Employee Self-Service & AI Assistants',
+    icon: '/icons/industries/journey-03.svg',
+    description:
+      'Give employees access to approved workplace policies through an AI-powered support interface. The application routes sensitive or unresolved requests to the appropriate HR representative.',
+  },
+  {
+    title: 'Workforce Forecasting & Analytics Software',
+    icon: '/icons/industries/journey-04.svg',
+    description:
+      "Bring staffing records into dashboards designed around your organization's planning requirements. Authorized HR leaders can evaluate workforce trends and forecast future capacity needs.",
+  },
+  {
+    title: 'Personalized Learning & Skills Platforms',
+    icon: '/icons/industries/journey-05.svg',
+    description:
+      'Recommend training resources using documented employee skills and development objectives. HR teams can review suggested learning activities before incorporating them into established programs.',
+  },
+  {
+    title: 'Intelligent HR Document Management',
+    icon: '/icons/industries/journey-06.svg',
+    description:
+      'Organize employee documentation and extract relevant information for administrative review. Access restrictions help control who can view and update confidential workforce records.',
+  },
+];
+
+const COMPARISON_ROWS = [
+  {
+    factor: 'Workflows',
+    offTheShelf: 'Vendor-defined functionality',
+    custom: 'Business-specific features',
+  },
+  {
+    factor: 'Integrations',
+    offTheShelf: 'Available connectors',
+    custom: 'Custom API engineering',
+  },
+  {
+    factor: 'AI Features',
+    offTheShelf: 'Vendor-controlled capabilities',
+    custom: 'Use-case-specific functionality',
+  },
+  {
+    factor: 'Data Access',
+    offTheShelf: 'Vendor-supported options',
+    custom: 'Controls based on architecture',
+  },
+  {
+    factor: 'Investment',
+    offTheShelf: 'Licensing and implementation costs',
+    custom: 'Development and operating costs',
+  },
+];
+
+const HRIS_PILLARS = [
+  'HRIS & ATS Connectivity',
+  'Candidate Status Synchronization',
+  'Employee Record Management',
+  'Access Control & Monitoring',
+];
+
+const SAFEGUARD_ROWS = [
+  {
+    risk: 'Unfair candidate screening outcomes',
+    control: 'Adverse-impact evaluation',
+  },
+  {
+    risk: 'Incorrect candidate information',
+    control: 'Validation and correction workflows',
+  },
+  {
+    risk: 'Disability-related screening barriers',
+    control: 'Accessibility and accommodation considerations',
+  },
+  {
+    risk: 'Unauthorized employee data access',
+    control: 'Role-based permissions',
+  },
+  {
+    risk: 'Unapproved employment actions',
+    control: 'Human approval checkpoints',
+  },
+  {
+    risk: 'Untraceable AI recommendations',
+    control: 'Reviewable logs and audit records',
+  },
+];
+
+const DELIVERY_PROCESS = [
+  {
+    num: '01',
+    title: 'Map the HR Workflow',
+    description:
+      'We examine the current process and define what the proposed application should accomplish. Discovery identifies operational constraints and decisions that need human authorization.',
+  },
+  {
+    num: '02',
+    title: 'Assess Data & Design the Architecture',
+    description:
+      'Engineers review the quality of relevant records and investigate available HR system interfaces. Those findings guide infrastructure decisions and the integration architecture.',
+  },
+  {
+    num: '03',
+    title: 'Develop and Evaluate AI Models',
+    description:
+      'The team develops or integrates appropriate AI models, applying AI MVP validation principles to test performance against representative tasks. Evaluation criteria reflect the intended application and relevant employment risks.',
+    linkPhrase: 'AI MVP validation principles',
+    href: '/blog/ai-mvp-development-guide',
+  },
+  {
+    num: '04',
+    title: 'Engineer the Application & Integrations',
+    description:
+      'Developers implement the user interface and backend functions. Supported APIs connect the application with recruitment or employee information required for the agreed workflow.',
+  },
+  {
+    num: '05',
+    title: 'Validate With HR Stakeholders',
+    description:
+      'HR representatives test the application against agreed acceptance criteria. Evaluation covers output accuracy, integration reliability, and access restrictions before the team prepares a release.',
+  },
+  {
+    num: '06',
+    title: 'Launch, Monitor & Handover',
+    description:
+      'The application moves into its approved production environment. Handover establishes monitoring responsibilities and the support arrangements agreed for continued operation.',
+  },
+];
+
+const TECH_TABS = [
+  {
+    id: 'ai-ml',
+    label: 'AI & Machine Learning',
+    logos: [
+      { name: 'Language Models', file: 'openai.svg' },
+      { name: 'Predictive Models', file: 'scikit-learn.svg' },
+      { name: 'Evaluation', file: 'model-eval.svg' },
+    ],
+  },
+  {
+    id: 'document-intelligence',
+    label: 'Document Intelligence',
+    logos: [
+      { name: 'NLP', file: 'nlp.svg' },
+      { name: 'Text Extraction', file: 'aws-textract.svg' },
+      { name: 'Document Classification', file: 'doc-understanding.svg' },
+    ],
+  },
+  {
+    id: 'ai-agents',
+    label: 'AI Agents',
+    logos: [
+      { name: 'Workflow Orchestration', file: 'orchestration.svg' },
+      { name: 'Tool Integration', file: 'custom-adapters.svg' },
+      { name: 'Action Controls', file: 'rbac.svg' },
+    ],
+  },
+  {
+    id: 'hris-ats',
+    label: 'HRIS & ATS Connectivity',
+    logos: [
+      { name: 'REST APIs', file: 'rest-api.svg' },
+      { name: 'Webhooks', file: 'webhooks.svg' },
+      { name: 'OAuth 2.0', file: 'openapi.svg' },
+    ],
+  },
+  {
+    id: 'app-dev',
+    label: 'Application Development',
+    logos: [
+      { name: 'React', file: 'react.svg' },
+      { name: 'React Native', file: 'react-native.svg' },
+      { name: 'Node.js', file: 'nodejs.svg' },
+      { name: 'PostgreSQL', file: 'postgresql.svg' },
+    ],
+  },
+  {
+    id: 'cloud-infra',
+    label: 'Cloud Infrastructure',
+    logos: [
+      { name: 'Application Hosting', file: 'aws.webp' },
+      { name: 'Data Storage', file: 'object-storage.svg' },
+      { name: 'Monitoring', file: 'grafana.svg' },
+    ],
+  },
+];
+
+const COST_TIERS = [
+  {
+    num: '01',
+    title: 'HR AI Proof of Concept',
+    cost: '$15,000-$35,000',
+    image: '/images/ai/lifecycle-01.webp',
+    defaultOpen: true,
+    summary:
+      'Validate a defined AI use case before committing to full development. This engagement focuses on technical feasibility and initial performance using an agreed dataset.',
+    deliverables: [
+      'One AI workflow prototype',
+      'Limited data processing and model integration',
+      'Initial performance evaluation',
+      'Feasibility findings and technical recommendations',
+    ],
+    cta: 'Discuss HR AI PoC',
+  },
+  {
+    num: '02',
+    title: 'Custom HR AI Application',
+    cost: '$45,000-$110,000',
+    image: '/images/ai/lifecycle-02.webp',
+    defaultOpen: false,
+    summary:
+      'Develop a production-focused HR application with a dedicated interface and backend functionality. The scope can include one supported HRIS or ATS integration.',
+    deliverables: [
+      'Custom application interface and backend',
+      'AI model integration',
+      'One scoped HR system connection',
+      'Role-based access controls',
+      'Functional testing and deployment',
+    ],
+    cta: 'Get an Estimate',
+  },
+  {
+    num: '03',
+    title: 'Multi-Workflow HR AI Platform',
+    cost: '$130,000-$300,000+',
+    image: '/images/ai/lifecycle-03.webp',
+    defaultOpen: false,
+    summary:
+      'Engineer a connected platform supporting multiple recruitment or workforce operations. Complex integrations and employment-related controls determine the final scope.',
+    deliverables: [
+      'Multiple AI-enabled HR workflows',
+      'Connected application modules',
+      'HRIS and ATS integrations',
+      'Advanced user permissions and audit logging',
+      'Model evaluation and production deployment',
+    ],
+    cta: 'Discuss Platform Scope',
+  },
+];
+
+const ENGAGEMENT_MODELS = [
+  {
+    icon: '/icons/services/ai-data.webp',
+    title: 'Fixed-Scope Project Development',
+    description:
+      'Move forward with defined functionality, deliverables, and acceptance criteria. This arrangement suits HR AI projects with established requirements and an agreed implementation scope.',
+    cta: 'Discuss Fixed Scope',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/digital-engineering.webp',
+    title: 'Dedicated HR AI Engineering Team',
+    description:
+      'Extend your product team with dedicated developers working on AI-enabled HR software. Your organization retains product direction while the engineering team handles agreed development responsibilities.',
+    cta: 'Build Dedicated Team',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/stage-03.webp',
+    title: 'Discovery-Led Development Engagement',
+    description:
+      'Start with technical discovery when the full implementation scope remains uncertain. Our team assesses feasibility and integration requirements before defining the larger development engagement.',
+    cta: 'Start Discovery',
+    href: '#get-in-touch',
+  },
+];
+
+const WHY_CHOOSE = [
+  {
+    title: 'AI and Application Engineering Under One Team',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Our developers connect AI functionality with the interfaces and backend services needed to operate the application. One team manages the agreed engineering responsibilities.',
+  },
+  {
+    title: 'Architecture Decisions Grounded in Discovery',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      "Technical assessment establishes the application's requirements and infrastructure limitations before engineering begins. Architecture decisions reflect the proposed functionality and available systems.",
+  },
+  {
+    title: 'Workforce Software Delivery Experience',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'DPS Airem demonstrates experience developing operational software for distributed teams, including attendance management and coordinated shift operations.',
+  },
+  {
+    title: 'Defined Ownership Throughout Development',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Project responsibilities and acceptance criteria give stakeholders a consistent basis for reviewing completed work and addressing requirements throughout delivery.',
+  },
+  {
+    title: 'Post-Launch Support & Maintenance',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Support arrangements cover agreed application issues following deployment. Ongoing maintenance can address future enhancements and changes to connected systems.',
+  },
+];
+
+const AWARDS = [
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    image: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ai-richmond-hill-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ml-richmond-hill-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    image: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What are AI solutions for HR?',
+    a: 'AI solutions for HR are applications that use machine learning or language models to support recruitment and workforce operations. They help HR teams process information and manage routine administrative activities.',
+  },
+  {
+    q: '2. How much does custom HR AI development cost?',
+    a: 'Custom HR AI development may range from approximately $15,000 for a focused proof of concept to $300,000 or more for a complex multi-workflow platform. Final costs depend on functionality, integrations, and evaluation requirements.',
+  },
+  {
+    q: '3. How long does it take to develop an AI-powered HR application?',
+    a: 'Timelines depend on data readiness and application complexity. A limited prototype may take several weeks, while production HR software typically requires several months of engineering and testing.',
+  },
+  {
+    q: '4. Can AI integrate with our existing HRIS or ATS?',
+    a: 'Yes, custom AI applications can integrate with existing HR platforms when appropriate interfaces are available. Vendor APIs and assigned permissions determine which records the application can retrieve or update.',
+  },
+  {
+    q: '5. Can AI help automate recruitment and candidate screening?',
+    a: 'AI can extract information from resumes and organize applications against job-related requirements. Candidate screening tools require appropriate testing and human oversight when their outputs influence employment opportunities.',
+  },
+  {
+    q: '6. How do you protect employee data in HR AI applications?',
+    a: "Employee information can be protected through access restrictions and controlled AI processing. Specific safeguards depend on the data involved, the application's hosting environment, and applicable privacy obligations.",
+  },
+  {
+    q: '7. Should we build custom HR AI or use existing HR software?',
+    a: "Existing HR platforms often meet standard administrative requirements. Custom development becomes more appropriate when specialized features or integrations are unavailable in software that otherwise meets the organization's needs.",
+  },
+  {
+    q: '8. Can HR AI agents automate employee support workflows?',
+    a: 'Yes, HR AI agents can retrieve approved policy information and assist with permitted administrative requests. Sensitive employee issues and consequential changes should follow defined authorization and escalation procedures.',
+  },
+  {
+    q: '9. What do you need before starting an HR AI development project?',
+    a: 'An initial assessment requires the intended workflow, information about workforce data, and details of existing HR systems. These inputs help determine technical feasibility and an appropriate development scope.',
+  },
+  {
+    q: '10. Can you add AI functionality to an existing HR platform?',
+    a: "Yes, Inceptives Digital can assess an existing HR application for AI integration. Suitable enhancements depend on its architecture and interfaces, alongside the organization's operational requirements.",
+  },
+];
+
+const hrAiSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'AI Solutions for HR & Custom Development | Inceptives Digital',
+  description:
+    'Build custom AI solutions for HR with Inceptives Digital. Develop recruitment AI, HR agents, employee assistants, and HRIS-integrated applications.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/ai-development-for-hr',
+};
+---
+
+<BaseLayout
+  title="AI Solutions for HR & Custom Development | Inceptives Digital"
+  description="Build custom AI solutions for HR with Inceptives Digital. Develop recruitment AI, HR agents, employee assistants, and HRIS-integrated applications."
+  path="/artificial-intelligence/ai-development-for-hr"
+  lcpImage="/images/industries/hero-bg.webp"
+  schema={hrAiSchema}
+>
+  <!-- 1. Hero Banner (Healthcare industries layout) -->
+  <section class="relative flex min-h-[560px] lg:min-h-[680px] items-center overflow-hidden bg-[#121c24] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/industries/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="1080"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/industries/hero-bg.mp4"
+        posterSrc="/images/industries/hero-bg.webp"
+        alt="Custom AI Development and Solutions for HR background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-[#0b1620]/60" aria-hidden="true" />
+    </div>
+
+    <div class="site-container relative z-10 py-20">
+      <div class="max-w-[1120px]">
+        <h1 class="text-[36px] sm:text-[48px] lg:text-[60px] 2xl:text-[66px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          <span class="lg:block">Custom AI Development</span>
+          <span class="lg:block">& Solutions for <span class="hero-accent-gradient">HR</span></span>
+        </h1>
+        <p class="mt-5 max-w-[760px] text-[15px] lg:text-[17px] leading-[1.6] text-white/90">
+          Inceptives Digital develops custom AI solutions for HR, including intelligent
+          recruitment platforms, employee assistants, and workforce analytics applications. Our
+          engineers build around your HR workflows, integrating AI functionality with existing
+          HRIS and ATS platforms where supported.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            <span>Discuss Your HR AI Project</span>
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Workforce Intelligence (Care delivery split) -->
+  <section class="relative overflow-hidden bg-white py-20 lg:py-28">
+    <img
+      src="/images/industries/care-delivery-bg.webp"
+      alt=""
+      width="1920"
+      height="900"
+      loading="lazy"
+      decoding="async"
+      class="pointer-events-none absolute inset-0 hidden h-full w-full object-cover object-right lg:block"
+    />
+    <div class="site-container relative">
+      <div class="max-w-[640px]">
+        <h2 class="figma-h2">Workforce Intelligence Starts With Connected HR Operations</h2>
+        <p class="mt-5 max-w-[560px]">
+          Fragmented employee records, manual recruitment processes, and disconnected HR
+          platforms limit workforce visibility. We engineer AI solutions around existing HR
+          infrastructure, employee data privacy, and organizational policies to improve
+          workforce planning and administrative efficiency while preserving human oversight.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#hr-solutions"
+            class="inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            Learn More
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. AI Development Services for HR Teams & HRTech Products (8 White Inset-Photo Lifecycle Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-14">
+        <h2 class="figma-h2">AI Development Services for HR Teams & HRTech Products</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Recruitment systems and workforce applications often need capabilities beyond standard
+          software. Our{' '}
+          <a
+            href="/artificial-intelligence/ai-development"
+            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            AI development services
+          </a>{' '}
+          extend into HR through custom model integration and product engineering. For HRTech
+          businesses, AI HR software development can involve building new products or adding
+          intelligence to established platforms.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {HR_SERVICES.map((svc) => (
+          <article class="flex flex-col overflow-hidden rounded-[22px] border border-black/10 bg-white p-4 transition-shadow duration-300 hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)]">
+            <div class="overflow-hidden rounded-[16px] bg-[#16191f] aspect-[16/10] w-full">
+              <img
+                src={svc.image}
+                alt={svc.title}
+                width="480"
+                height="300"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-4 pt-6">
+              <div>
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{svc.description}</p>
+              </div>
+              <a
+                href={svc.href || '#get-in-touch'}
+                class="mt-7 inline-flex items-center gap-2 text-[15px] font-medium text-black hover:text-[#0047cc] transition-colors"
+              >
+                <span>{svc.linkText || 'Explore Service'}</span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path
+                    d="M2 12L12 2M12 2H4M12 2V10"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AI Solutions for HR Across the Employee Lifecycle (Green-circle cards) -->
+  <section id="hr-solutions" class="bg-[#f4f4f4] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[860px] text-center">
+        AI Solutions for HR Across the Employee Lifecycle
+      </h2>
+      <p class="mt-4 mx-auto max-w-[760px] text-center text-[15px] xl:text-[16px] leading-[1.6] text-[#2a2e36]">
+        Different workforce processes require different application capabilities. Inceptives
+        Digital develops software that supports recruitment, employee administration, and
+        ongoing workforce planning.
+      </p>
+
+      <div class="mx-auto mt-12 lg:mt-14 max-w-[1280px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {LIFECYCLE_SOLUTIONS.map((card) => (
+          <article class="flex min-h-[215px] flex-col justify-start rounded-[18px] border border-black/[0.08] bg-[#f4f4f4] p-7 xl:p-8">
+            <div class="mb-6 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-[#00ce44]">
+              <img
+                src={card.icon}
+                alt=""
+                width="24"
+                height="24"
+                loading="lazy"
+                decoding="async"
+                class="h-[24px] w-[24px] object-contain"
+              />
+            </div>
+            <h3 class="icon-card-title text-black">{card.title}</h3>
+            <p class="icon-card-copy mt-2 text-[#2a2e36]">{card.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-12 text-center">
+        <a
+          href="#get-in-touch"
+          class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-8 text-[15px] font-medium text-white"
+        >
+          Discuss Your HR AI Project
+        </a>
+      </div>
+    </div>
+  </section>
+    </div>
+  </section>
+
+  <!-- 5. Custom HR AI or Off-the-Shelf Software: Which Fits Your Business? (Theme Blue 3-Col Table) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="w-full">
+        <div class="mb-10 lg:mb-12">
+          <h2 class="figma-h2">Custom HR AI or Off-the-Shelf Software: Which Fits Your Business?</h2>
+          <p class="figma-subtitle mt-4 max-w-[840px]">
+            Existing HR software often meets standard administrative requirements. The decision
+            between custom AI development and off-the-shelf solutions becomes important when
+            available products cannot support specialized recruitment processes or necessary
+            integrations.
+          </p>
+        </div>
+
+        <div class="overflow-hidden rounded-[12px] border border-black/[0.08] bg-white">
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[640px] border-collapse text-left">
+              <thead>
+                <tr class="bg-[#141e27] text-white/80">
+                  <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[24%]">
+                    Decision Factor
+                  </th>
+                  <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[38%]">
+                    Off-the-Shelf HR Software
+                  </th>
+                  <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[38%]">
+                    Custom HR AI Development
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-black/[0.08]">
+                {COMPARISON_ROWS.map((row) => (
+                  <tr class="bg-white">
+                    <td class="px-6 sm:px-8 py-6 text-[16px] font-bold text-[#111318]">
+                      {row.factor}
+                    </td>
+                    <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                      {row.offTheShelf}
+                    </td>
+                    <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                      {row.custom}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="mt-6 text-[15.5px] leading-[1.65] text-[#454a54]">
+          Businesses with standard requirements may benefit more from an established platform. When
+          existing products cannot meet the need,{' '}
+          <a
+            href="/services/custom-software-development"
+            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            custom software development
+          </a>{' '}
+          can provide an alternative for specialized HR workflows.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Make HR AI Work With Your Existing HRIS & ATS (Split Checklist + Interop Collage) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">Make HR AI Work With Your Existing HRIS & ATS</h2>
+          <p class="figma-subtitle mt-5 max-w-[560px]">
+            Effective HR AI integration requires consistent workforce information across
+            recruitment and employee management platforms. We establish secure system connections,
+            synchronize authorized records, and monitor data exchange while preserving existing
+            access permissions.
+          </p>
+
+          <ul class="mt-8 space-y-3.5">
+            {HRIS_PILLARS.map((item, idx) => (
+              <li class="flex items-center gap-4 rounded-[14px] border border-black/10 bg-[#f8f9fb] px-5 py-4">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0047cc]/10 text-[13px] font-bold text-[#0047cc]">
+                  0{idx + 1}
+                </span>
+                <span class="text-[16px] font-semibold text-[#14171f]">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="grid grid-cols-12 gap-4">
+            <div class="col-span-5 flex flex-col gap-4">
+              <div class="overflow-hidden rounded-[20px] bg-[#16191f] aspect-[4/3]">
+                <img
+                  src="/images/industries/interop-tl.webp"
+                  alt="HRIS and ATS system connectivity"
+                  width="340"
+                  height="255"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <div class="overflow-hidden rounded-[20px] bg-[#16191f] aspect-[4/3]">
+                <img
+                  src="/images/industries/interop-bl.webp"
+                  alt="Workforce analytics and reporting"
+                  width="340"
+                  height="255"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+            <div class="col-span-7">
+              <div class="overflow-hidden rounded-[20px] bg-[#16191f] h-full min-h-[280px]">
+                <img
+                  src="/images/industries/interop-right.webp"
+                  alt="Engineering connected HR software platforms"
+                  width="460"
+                  height="526"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Safeguards for AI-Assisted Hiring & Employment Decisions (Theme Blue Table) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1040px]">
+        <div class="mb-10 lg:mb-12">
+          <h2 class="figma-h2">Safeguards for AI-Assisted Hiring & Employment Decisions</h2>
+          <p class="figma-subtitle mt-4 max-w-[820px]">
+            Employment-related AI introduces risks that require more scrutiny than routine
+            administrative automation. Our engineering approach considers potential errors and the
+            controls needed for each application's intended use.
+          </p>
+        </div>
+
+        <div class="overflow-hidden rounded-[12px] border border-black/[0.08] bg-white">
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[600px] border-collapse text-left">
+              <thead>
+                <tr class="bg-[#141e27] text-white/80">
+                  <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[45%]">
+                    Employment AI Risk
+                  </th>
+                  <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em]">
+                    Engineering Control
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-black/[0.08]">
+                {SAFEGUARD_ROWS.map((row) => (
+                  <tr class="bg-white">
+                    <td class="px-6 sm:px-8 py-6 text-[16px] font-bold text-[#111318]">
+                      {row.risk}
+                    </td>
+                    <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                      {row.control}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Our Portfolio of AI Builds for HR and Workforce Products (Homepage Case Studies — 4 Homepage Logos) -->
+  <HomeCaseStudies
+    heading="Our Portfolio of AI Builds for HR and Workforce Products"
+    subtitle="AI applications for HR depend on reliable workforce information and interfaces suited to different operational roles. Inceptives Digital has experience engineering these foundations through custom workforce management software."
+    ctaLabel="See All Studies"
+    studies={[
+      {
+        category: 'Enterprise Software Engineering',
+        title: 'Digitizing Security Operations for Over 1,000 Field Operatives',
+        tags: ['Workforce Management', 'Real-Time Dispatch', 'Geofencing'],
+        logo: '/icons/case-studies/dps-airem.webp',
+        logoAlt: 'DPS Airem',
+        href: '/insights#case-studies',
+      },
+      {
+        category: 'Applied Artificial Intelligence',
+        title: 'Bringing Financial Transparency to Veterinary Care Through AI',
+        tags: ['Medical Bill Analysis', 'Applied AI', 'Veterinary Technology'],
+        logo: '/icons/case-studies/pets-b4-profit.webp',
+        logoAlt: 'Pets B4 Profit',
+        href: '/insights#case-studies',
+      },
+      {
+        category: 'IoT & Connected Systems',
+        title: 'Transforming Guest Experiences Through Automated Video Production',
+        tags: ['IoT Integration', 'Video Automation', 'Connected Devices'],
+        logo: '/icons/case-studies/family-entertainment-group.webp',
+        logoAlt: 'Family Entertainment Group',
+        href: '/insights#case-studies',
+      },
+      {
+        category: 'Digital Healthcare Engineering',
+        title: 'Unifying Patient Care and Clinical Operations Within a Connected Healthcare Ecosystem',
+        tags: ['Telehealth', 'Digital Payments', 'Practice Management'],
+        logo: '/icons/case-studies/state-of-the-art-chiropractic.webp',
+        logoAlt: 'State of the Art Chiropractic',
+        href: '/insights#case-studies',
+      },
+    ]}
+  />
+
+  <AboutTestimonials
+    heading="What Our Clients Say About Building With Us"
+    subtitle="Our clients work with Inceptives Digital on software products that require careful planning and reliable execution. Their feedback reflects the broader engineering and delivery experience behind our projects."
+    padTop={true}
+  />
+
+  <!-- 10. From HR Workflow Discovery to Production Deployment (Masked Giant 01-06 Reveal) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[660px]">From HR Workflow Discovery to Production Deployment</h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            Our six-stage process takes the project from planning through application engineering
+            and production handover.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+        {DELIVERY_PROCESS.map((step) => {
+          const phrase = step.linkPhrase;
+          const idx = phrase ? step.description.indexOf(phrase) : -1;
+          return (
+            <div class="group flex flex-col items-start text-left justify-start cursor-pointer select-none">
+              <div class="h-[72px] sm:h-[92px] lg:h-[104px] overflow-hidden flex items-end justify-start">
+                <span class="block text-[64px] sm:text-[88px] lg:text-[104px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0047cc]">
+                  {step.num}
+                </span>
+              </div>
+              <h3 class="mt-4 text-left text-[18px] lg:text-[20px] font-bold leading-[1.3] text-[#14171f]">
+                {step.title}
+              </h3>
+              <p class="mt-2.5 text-left text-[#454a54]">
+                {idx < 0 ? (
+                  step.description
+                ) : (
+                  <>
+                    {step.description.slice(0, idx)}
+                    <a
+                      href={step.href}
+                      class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+                    >
+                      {phrase}
+                    </a>
+                    {step.description.slice(idx + phrase.length)}
+                  </>
+                )}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. HR AI Technology Stack & Engineering Frameworks (Homepage Tech Stack Tabs) -->
+  <HomePlatformsTabs
+    heading="HR AI Technology Stack & Engineering Frameworks"
+    subtitle="The technology stack depends on the application's workload and existing infrastructure. Recruitment software may require document intelligence, while employee assistants rely on information retrieval and conversational AI. Specific models and third-party platforms are selected during technical assessment according to the application's requirements."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+
+  <!-- 12. HR AI Development Costs: What Shapes Your Investment? (Cost Tiers) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-12 lg:mb-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[620px]">HR AI Development Costs: What Shapes Your Investment?</h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            Custom HR AI development typically starts with a focused use case and grows in cost as
+            the application requires more integrations and operational controls. Inceptives Digital
+            scopes each engagement according to its functionality and technical requirements.
+          </p>
+        </div>
+      </div>
+
+      <div id="hr-cost-accordion" class="space-y-5">
+        {COST_TIERS.map((tier) => {
+          const isOpen = Boolean(tier.defaultOpen);
+          return (
+            <article
+              data-tier-card
+              data-open={isOpen ? 'true' : 'false'}
+              class="tier-card rounded-[24px] border border-black/[0.08] bg-white px-6 sm:px-10 lg:px-12 pt-8 lg:pt-10 overflow-hidden cursor-pointer"
+            >
+              <div
+                data-tier-toggle
+                role="button"
+                tabindex="0"
+                aria-expanded={isOpen ? 'true' : 'false'}
+                class="outline-none"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <div class="flex items-baseline gap-4 sm:gap-6">
+                    <span class="text-[18px] lg:text-[20px] font-bold leading-none text-black w-7 shrink-0">
+                      {tier.num}
+                    </span>
+                    <h3 class="text-[22px] sm:text-[28px] lg:text-[34px] font-bold leading-[1.2] tracking-[0.01em] text-black">
+                      {tier.title}
+                    </h3>
+                  </div>
+                  <a
+                    href="#get-in-touch"
+                    data-tier-cta
+                    class="inline-flex h-[42px] shrink-0 items-center gap-3 rounded-full bg-[#003cc5] pl-5 pr-1.5 text-[13.5px] font-medium text-white"
+                  >
+                    <span>Learn More<span class="sr-only"> about {tier.title}</span></span>
+                    <span
+                      aria-hidden="true"
+                      class="flex h-[32px] w-[32px] items-center justify-center rounded-full bg-white text-[#003cc5]"
+                    >
+                      <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
+                        <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+                <div class="mt-5 pl-0 sm:pl-[52px] flex flex-wrap gap-2.5 sm:gap-3 max-w-[980px]">
+                  {tier.deliverables.map((tag) => (
+                    <span class="rounded-full border border-black/[0.08] bg-[#f7f7f8] px-4 sm:px-5 py-2 text-[13px] sm:text-[14px] font-normal text-[#111318]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div class="tier-acc-body" data-tier-body data-open={isOpen ? 'true' : 'false'}>
+                <div class="tier-acc-inner pl-0 sm:pl-[52px] lg:pr-[52px]">
+                  <div class="tier-acc-desc pt-6 max-w-[760px] space-y-2.5">
+                    <p class="text-[14.5px] xl:text-[15.5px] leading-[1.6] text-[#0047cc] font-semibold">
+                      Estimated Investment: {tier.cost}
+                    </p>
+                    <p class="text-[14px] xl:text-[15px] leading-[1.6] text-[#2a2e36]">{tier.summary}</p>
+                  </div>
+                  <div class="tier-acc-img-wrap mt-7 overflow-hidden rounded-t-[20px]">
+                    <img
+                      src={tier.image}
+                      alt={tier.title}
+                      width="1353"
+                      height="378"
+                      loading={isOpen ? 'eager' : 'lazy'}
+                      decoding="async"
+                      class="tier-acc-img h-[200px] sm:h-[260px] lg:h-[310px] w-full object-cover grayscale"
+                    />
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Choose the Right Engagement Model for Your HR AI Project (Exact Homepage HomeServicesSlider 5-Sided Chamfered Slider) -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden" data-reveal>
+    <div class="site-container">
+      <div class="mb-12 lg:mb-14">
+        <h2 class="figma-h2 max-w-[1180px]">
+          Choose the Right Engagement Model for Your HR AI Project
+        </h2>
+        <p class="figma-subtitle mt-4 max-w-[960px]">
+          Whether you're commissioning a new HR application or extending an existing product, the
+          engagement structure should match your development requirements. Inceptives Digital
+          offers three ways to organize engineering delivery.
+        </p>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="hr-engagement-slider" loop={false} align="start">
+          {ENGAGEMENT_MODELS.map((item) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={item.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{item.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {item.description}
+                  </p>
+                </div>
+
+                <a
+                  href={item.href}
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{item.cta}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="hr-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="hr-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Previous engagement model"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="hr-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="hr-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Next engagement model"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Why Choose Inceptives Digital for HR AI Development? (Dark Photo 2+3 Bento Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">Why Choose Inceptives Digital for HR AI Development?</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          Choosing an engineering partner involves assessing software delivery experience and
+          understanding how project responsibilities will be managed. Inceptives Digital brings AI
+          application engineering capabilities and relevant workforce software experience.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        {WHY_CHOOSE.map((card, idx) => (
+          <article
+            class={`group relative flex min-h-[340px] lg:min-h-[380px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-6 xl:p-7 text-white ${
+              idx === 0 ? 'md:col-span-7' : idx === 1 ? 'md:col-span-5' : 'md:col-span-4'
+            }`}
+          >
+            <img
+              src={card.image}
+              alt={card.title}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <h3 class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">
+                {card.title}
+              </h3>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{card.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. Recognition & Awards Strip (5 Official 2026 PNG Badges — No Card Bg, No Text Below) -->
+  <section class="bg-white py-16 lg:py-20" data-reveal>
+    <div class="site-container">
+      <div class="text-center mb-10">
+        <h2 class="figma-h2">
+          Pushing Boundaries.
+          <br />
+          Earning Distinction.
+        </h2>
+      </div>
+
+      <EmblaSlider id="hr-awards-slider" loop={false} align="start">
+        {AWARDS.map((award) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] min-w-0 px-3 flex items-center justify-center py-2">
+            <img
+              src={award.image}
+              alt={award.name}
+              title={award.name}
+              width="170"
+              height="170"
+              loading="lazy"
+              decoding="async"
+              class="h-[130px] sm:h-[148px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 16. HR AI Development: Frequently Asked Questions (Smooth Exclusive Accordion — Blue Icons) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2 text-center mb-12 lg:mb-14">
+          HR AI Development: Frequently Asked Questions
+        </h2>
+
+        <div class="divide-y divide-[#dfe2e6] border-y border-[#dfe2e6]" data-faq-group>
+          {FAQS.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-icon shrink-0 text-[#0047cc] transition-transform duration-300" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a pb-6 pr-8">{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-q {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14171f;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #454a54;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .tier-acc-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tier-acc-body[data-open='true'] { grid-template-rows: 1fr; }
+  .tier-acc-inner { overflow: hidden; }
+  .tier-acc-desc {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition: opacity 360ms ease, transform 380ms ease;
+  }
+  .tier-acc-body[data-open='true'] .tier-acc-desc {
+    opacity: 1;
+    transform: none;
+  }
+  .tier-acc-img {
+    opacity: 0;
+    transform: translate3d(0, 64px, 0);
+    transition: opacity 340ms ease, transform 380ms ease;
+  }
+  .tier-acc-body[data-open='true'] .tier-acc-img {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+
+<script>
+  const hrCostRoot = document.getElementById('hr-cost-accordion');
+  if (hrCostRoot && hrCostRoot.dataset.bound !== 'true') {
+    hrCostRoot.dataset.bound = 'true';
+    const cards = Array.from(hrCostRoot.querySelectorAll<HTMLElement>('[data-tier-card]'));
+    const activateCard = (target: HTMLElement) => {
+      if (target.dataset.open === 'true') return;
+      cards.forEach((card) => {
+        const isMatch = card === target;
+        card.dataset.open = isMatch ? 'true' : 'false';
+        card.querySelector<HTMLElement>('[data-tier-toggle]')?.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
+        const body = card.querySelector<HTMLElement>('[data-tier-body]');
+        if (body) body.dataset.open = isMatch ? 'true' : 'false';
+      });
+    };
+    cards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if ((e.target as HTMLElement | null)?.closest('[data-tier-cta]')) return;
+        activateCard(card);
+      });
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

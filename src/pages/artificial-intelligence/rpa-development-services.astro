@@ -1,0 +1,1005 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeHeadlines from '@components/sections/HomeHeadlines.astro';
+import HomeIndustryAccordion from '@components/sections/HomeIndustryAccordion.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+
+const WHEN_RPA = [
+  {
+    title: 'Repetitive Tasks With Defined Rules',
+    icon: '/icons/ai/explore-01.webp',
+    description:
+      'A task becomes a stronger RPA candidate when employees repeat the same actions frequently. The execution steps must also remain consistent. Processes that require judgment at every stage suit AI agent development better than conventional bots.',
+    linkText: 'Explore AI Agents',
+    href: '/artificial-intelligence/ai-agent-development',
+  },
+  {
+    title: 'Legacy Applications With Limited Integration Options',
+    icon: '/icons/ai/explore-02.webp',
+    description:
+      'Some business applications provide no suitable API for the required operation. RPA can work through supported user interfaces, allowing companies to automate selected tasks while retaining their existing software.',
+  },
+  {
+    title: 'Stable Application Interfaces',
+    icon: '/icons/ai/explore-03.webp',
+    description:
+      'Bots depend on the screens and controls they interact with. Frequent layout changes or unpredictable application behavior can increase maintenance work. Engineers should evaluate those conditions before selecting an automation approach.',
+  },
+  {
+    title: 'Manageable Exceptions and Review Requirements',
+    icon: '/icons/ai/explore-04.webp',
+    description:
+      'Even routine tasks encounter missing records or unexpected responses. An RPA assessment identifies how often those situations occur and determines whether employees can resolve them through a defined review process.',
+  },
+];
+
+const RPA_SERVICES = [
+  {
+    title: 'RPA Consulting Services',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Our RPA consulting services turn an automation requirement into a defined engineering scope. The assessment documents application constraints and implementation options, giving stakeholders a basis for reviewing the proposed investment.',
+  },
+  {
+    title: 'Custom RPA Bot Development',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Your application may require interactions that standard bot templates cannot handle. Custom RPA development accommodates those conditions through task-specific automation logic, with safeguards for unexpected application responses during execution.',
+  },
+  {
+    title: 'Attended RPA Development',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Employees sometimes need assistance within an active software session. Attended bots execute defined interactions while the user works. The employee retains control when a decision or additional information requires attention.',
+  },
+  {
+    title: 'Unattended RPA Development',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Recurring back-office work may qualify for scheduled bot execution. Unattended RPA development establishes how tasks run within managed environments, including the conditions that require an operator to intervene.',
+  },
+  {
+    title: 'Legacy Application and UI Automation',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      "An older business application may lack suitable integration interfaces. We develop bots around supported screen interactions, allowing selected tasks to run without requiring changes to the application's underlying code.",
+  },
+  {
+    title: 'Document and Data Entry Automation',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Structured documents often contain information employees must enter into business applications. Once the required fields are extracted and validated, RPA bots can transfer them through supported interfaces. Incomplete records remain available for employee review.',
+  },
+  {
+    title: 'RPA Implementation Services',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'A developed bot needs the correct runtime environment before production use. Our RPA implementation services configure the required access and execution settings. Scheduling and failure reporting follow the selected deployment model.',
+  },
+  {
+    title: 'RPA Maintenance and Optimization',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Application updates can interrupt bots that depend on specific screens or controls. Maintenance covers affected interactions and recurring execution problems. Engineers can revise existing automation when operating requirements change.',
+  },
+];
+
+const RPA_MODELS = [
+  {
+    title: 'Attended RPA',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      "An attended bot operates within an employee's active session. It suits work where someone needs to initiate an action or review information before proceeding, such as assisting a customer service representative during a live interaction.",
+  },
+  {
+    title: 'Unattended RPA',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'An unattended bot operates within a configured execution environment. Recurring data processing is a common application. Employees do not need to initiate each run, although failed transactions still require operational oversight.',
+  },
+  {
+    title: 'Hybrid RPA',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      "A hybrid arrangement may suit a task that begins with an employee's approval and continues through unattended bot actions. The implementation determines when control changes hands and what happens if a later step fails.",
+  },
+];
+
+const MODEL_COMPARISON = [
+  {
+    consideration: 'How execution starts',
+    attended: 'Employee action',
+    unattended: 'Schedule or trigger',
+    hybrid: 'Depends on the stage',
+  },
+  {
+    consideration: 'Human involvement',
+    attended: 'During the active task',
+    unattended: 'Mainly for exceptions',
+    hybrid: 'At defined handoffs',
+  },
+  {
+    consideration: 'Typical environment',
+    attended: 'User session',
+    unattended: 'Managed execution environment',
+    hybrid: 'Both',
+  },
+  {
+    consideration: 'Suitable example',
+    attended: 'Assisted customer record lookup',
+    unattended: 'Scheduled report extraction',
+    hybrid: 'Approved request followed by bot execution',
+  },
+];
+
+const RPA_TASKS_FEATURED = {
+  category: '',
+  title: 'Legacy Application Data Entry',
+  excerpt:
+    'A business receives structured records that employees must enter into an older application. The bot navigates the required screens and populates approved fields. If the application rejects a record, execution stops for that entry while the team investigates the issue.',
+  href: '#get-in-touch',
+};
+
+const RPA_TASKS_STORIES = [
+  {
+    id: 'spreadsheet-reconciliation',
+    category: '',
+    title: 'Spreadsheet Processing and Reconciliation',
+    excerpt:
+      'Finance teams may compare exported spreadsheets against records from another system. A bot can retrieve the files and check matching fields according to established rules. Discrepancies remain available for review. The automation does not decide how unresolved financial differences should be treated.',
+    href: '#get-in-touch',
+  },
+  {
+    id: 'customer-account-lookup',
+    category: '',
+    title: 'Customer Service Account Lookup',
+    excerpt:
+      'During a customer call, a representative may need information from several application screens. An attended bot can retrieve the relevant records after the employee initiates the action. The representative reviews the information before continuing with the customer.',
+    href: '#get-in-touch',
+  },
+  {
+    id: 'scheduled-report-extraction',
+    category: '',
+    title: 'Scheduled Report Extraction',
+    excerpt:
+      'Some applications require employees to sign in and download the same operational report each morning. An unattended bot can perform these actions using approved access. Missing files or unsuccessful downloads appear in the execution history for investigation.',
+    href: '#get-in-touch',
+  },
+  {
+    id: 'order-shipment-updates',
+    category: '',
+    title: 'Order and Shipment Status Updates',
+    excerpt:
+      'A logistics team receives shipment updates from a source that cannot connect directly with its order management software. RPA can enter validated status changes through the existing interface. Records with conflicting information return to the responsible employee for review.',
+    href: '#get-in-touch',
+  },
+];
+
+const RPA_INDUSTRIES = [
+  {
+    num: '01',
+    title: 'AI for Finance',
+    subtitle: 'Invoice Reconciliation · Regulatory Reporting · Data Sync',
+    description:
+      'Invoice processing and reconciliation automation • Compliance checks and regulatory reporting workflows • Cross-system financial data synchronisation.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/fintech-ai-development-services',
+  },
+  {
+    num: '02',
+    title: 'AI for Healthcare',
+    subtitle: 'Medical Records · Patient Scheduling · Claims Processing',
+    description:
+      'Medical record processing and data extraction automation • Patient scheduling and resource management workflows • Claims processing and insurance workflow automation.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/healthcare-ai-development-services',
+  },
+  {
+    num: '03',
+    title: 'AI for Retail',
+    subtitle: 'Order Fulfilment · Inventory Sync · Returns Automation',
+    description:
+      'Order processing and fulfilment workflow automation • Inventory tracking and stock level synchronisation • AI chatbot development combined with customer returns and support workflow automation.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/ecommerce-ai-development-services',
+    defaultActive: true,
+  },
+  {
+    num: '04',
+    title: 'AI for Manufacturing',
+    subtitle: 'Production Tracking · Quality Control · Supply Chain',
+    description:
+      'Production tracking and operations reporting automation • Quality control data processing and exception routing • Supply chain data synchronisation across platforms.',
+    image: '/images/home/industry-default.webp',
+    href: '/industries',
+  },
+  {
+    num: '05',
+    title: 'AI for Logistics',
+    subtitle: 'Shipment Tracking · Platform Syncing · Customs Docs',
+    description:
+      'Shipment tracking and status update automation • Cross-platform data syncing and reconciliation • Customs documentation and compliance workflow automation.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/logistics-ai-development-services',
+  },
+  {
+    num: '06',
+    title: 'AI for Enterprise Operations',
+    subtitle: 'HR Onboarding · Task Routing · Compliance Monitoring',
+    description:
+      'HR onboarding and offboarding workflow automation • Cross-department task routing and escalation systems • Internal reporting and compliance monitoring automation.',
+    image: '/images/home/industry-default.webp',
+    href: '/artificial-intelligence/ai-development-for-hr',
+  },
+];
+
+const BOT_ENGINEERING = [
+  { title: 'Application Interaction Mapping', icon: '/icons/ai/env-01.webp' },
+  { title: 'UI Selectors and Interaction Stability', icon: '/icons/ai/env-02.webp' },
+  { title: 'Session and Credential Management', icon: '/icons/ai/env-03.webp' },
+  { title: 'Execution Tracking and Transaction Safeguards', icon: '/icons/ai/env-04.webp' },
+  { title: 'Exception Handling and Bot Monitoring', icon: '/icons/ai/env-05.webp' },
+];
+
+const TECH_TABS = [
+  {
+    id: 'enterprise-rpa',
+    label: 'Enterprise RPA Platforms',
+    logos: [
+      { name: 'UiPath', file: 'uipath.svg' },
+      { name: 'Automation Anywhere', file: 'automation-anywhere.svg' },
+      { name: 'Microsoft Power Automate Desktop', file: 'power-automate.svg' },
+      { name: 'SS&C Blue Prism', file: 'blueprism.svg' },
+    ],
+  },
+  {
+    id: 'custom-ui',
+    label: 'Custom UI Automation',
+    logos: [
+      { name: 'Python', file: 'python.svg' },
+      { name: 'Playwright', file: 'playwright.svg' },
+      { name: 'Selenium', file: 'selenium.svg' },
+    ],
+  },
+  {
+    id: 'orchestration',
+    label: 'Orchestration & Monitoring',
+    logos: [
+      { name: 'Execution Scheduling', file: 'orchestration.svg' },
+      { name: 'Bot Runners', file: 'rpa.svg' },
+      { name: 'Activity Logs', file: 'logging-monitoring.svg' },
+      { name: 'Failure Notifications', file: 'event-driven.svg' },
+    ],
+  },
+  {
+    id: 'supporting-eng',
+    label: 'Supporting Engineering',
+    logos: [
+      { name: 'Node.js', file: 'nodejs.svg' },
+      { name: 'Python', file: 'python.svg' },
+      { name: 'REST APIs', file: 'rest-api.svg' },
+    ],
+  },
+];
+
+const DEPLOYMENT_PROCESS = [
+  {
+    num: '01',
+    title: 'Process Assessment and RPA Feasibility',
+    description:
+      'A discovery sprint reviews the existing task and the applications involved. The assessment identifies technical limitations and estimates the development effort. Findings help determine whether RPA is suitable and establish the proposed implementation scope.',
+  },
+  {
+    num: '02',
+    title: 'Bot Design and Proof of Value',
+    description:
+      'Engineers document how the bot should interact with the target application, including the expected result of each action. When compatibility remains uncertain, a limited proof of value tests the critical interaction before the team commits to full development.',
+  },
+  {
+    num: '03',
+    title: 'RPA Bot Development',
+    description:
+      'Development follows the approved task specification, using the selected platform or custom automation tools. Engineers implement the required interactions within the agreed scope. Changes that emerge during development require review before they become part of the deliverable.',
+  },
+  {
+    num: '04',
+    title: 'Bot Testing and Business Validation',
+    description:
+      'Technical testing checks whether the bot performs the required actions and handles known exceptions. Business users then review representative transactions against acceptance criteria. Any unresolved issues return for correction before the team approves deployment.',
+  },
+  {
+    num: '05',
+    title: 'Deployment and Operational Handover',
+    description:
+      'After validation, the bot enters its approved production environment. Engineers verify the production execution settings before operational handover. Operational documentation identifies who monitors failed runs and how incidents should reach the responsible team. Maintenance responsibilities follow the agreed support scope.',
+  },
+];
+
+const WHY_CHOOSE = [
+  {
+    title: 'Automation Decisions Grounded in Technical Feasibility',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      "A repetitive task does not automatically justify an RPA investment. We examine the target application's limitations before recommending development, giving your team a clearer understanding of the proposed scope.",
+  },
+  {
+    title: 'Application Engineering Beyond Bot Configuration',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Some automation requirements extend into application functionality. Our custom software engineering capabilities allow the team to address those dependencies where the business controls the underlying software and the project requires changes.',
+  },
+  {
+    title: 'Technology Selection Based on Application Requirements',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'An enterprise RPA platform may suit one application, while another task needs a custom interaction. The selected approach must account for the software involved. Licensing requirements can also influence the recommendation.',
+  },
+  {
+    title: 'Maintainability Considered From the Start',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'A bot may need updates long after its initial deployment. Interface changes can affect established interactions. We consider these dependencies during planning so the maintenance requirements remain clear to the team responsible for operating the automation.',
+  },
+];
+
+const RPA_AWARDS = [
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    image: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ai-richmond-hill-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ml-richmond-hill-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    image: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What do RPA development services include?',
+    a: "RPA development services cover the assessment and engineering of software bots for repetitive application tasks. Depending on the project, an engagement may include consulting or deployment support. The required work depends on the applications involved and the bot's operating environment.",
+  },
+  {
+    q: '2. How much does custom RPA development cost?',
+    a: 'RPA development costs depend on the complexity of the task and the applications involved. Bots operating across several legacy systems may require more engineering than those handling a stable, repetitive interaction. Platform licensing and maintenance also affect the total investment.',
+  },
+  {
+    q: '3. Are RPA software licenses included in development costs?',
+    a: 'Not necessarily. Commercial RPA platforms may charge separately for development access, bot execution, or orchestration capabilities. Licensing depends on the vendor and deployment model. A project proposal should distinguish those expenses from engineering fees before implementation begins.',
+  },
+  {
+    q: '4. How long does it take to develop and deploy an RPA bot?',
+    a: 'Timelines depend on application compatibility and the interactions the bot must perform. A straightforward task involving stable screens generally requires less development than automation across several restricted applications. Feasibility assessment establishes the expected delivery scope before scheduling begins.',
+  },
+  {
+    q: '5. When should a business avoid using RPA?',
+    a: 'RPA may be unsuitable when applications change frequently or tasks depend on unpredictable human judgment. If the required systems already provide dependable APIs, direct integration may be easier to maintain. A feasibility review should compare these alternatives before development.',
+  },
+  {
+    q: '6. What is the difference between attended and unattended RPA?',
+    a: 'Attended bots assist employees during active software tasks. Unattended bots execute configured actions through schedules or triggers in a managed environment. The appropriate model depends on whether the process requires employees to participate during execution.',
+  },
+  {
+    q: '7. Can RPA automate legacy software without API access?',
+    a: 'Yes, provided the application exposes controls that an automation tool can interact with. Bots may navigate existing screens without requiring changes to the underlying software. Some interfaces impose restrictions that limit the reliability or scope of automation.',
+  },
+  {
+    q: '8. Which RPA development platform should our business choose?',
+    a: 'Platform selection depends on the applications involved and the execution environment. Commercial options include UiPath, Automation Anywhere, Microsoft Power Automate Desktop, and SS&C Blue Prism. Their licensing arrangements and technical capabilities should be assessed against the specific task.',
+  },
+  {
+    q: '9. What is required before an RPA bot can run in production?',
+    a: 'Production deployment requires a suitable execution environment and authorized application access. The team must validate the bot against agreed business scenarios. Operational responsibilities should also identify who monitors unsuccessful runs and handles application-related failures.',
+  },
+  {
+    q: '10. What happens if an RPA bot fails during a transaction?',
+    a: "The bot's recovery design determines the response. Execution records can help identify which actions completed before the interruption. Some failures permit a controlled retry, while others require investigation to prevent duplicate entries or transactions.",
+  },
+  {
+    q: '11. Who maintains RPA bots after deployment?',
+    a: 'Maintenance ownership depends on the project agreement. An internal team may manage routine operations, while development support addresses broken application interactions or changes to bot logic. The agreement should define responsibility for troubleshooting and future modifications.',
+  },
+  {
+    q: '12. How is RPA different from business process automation?',
+    a: 'RPA automates specific software interactions, often through application user interfaces. Business process automation coordinates broader workflows that may involve several departments. An RPA bot can perform individual tasks within a larger automated business process.',
+  },
+];
+
+const rpaSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'RPA Development Services | Inceptives Digital',
+  description:
+    'RPA development services for custom software bots, attended and unattended automation, legacy applications, deployment, and support. Discuss your RPA project.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/rpa-development-services',
+};
+---
+
+<BaseLayout
+  title="RPA Development Services | Inceptives Digital"
+  description="RPA development services for custom software bots, attended and unattended automation, legacy applications, deployment, and support. Discuss your RPA project."
+  path="/artificial-intelligence/rpa-development-services"
+  lcpImage="/images/ai/hero-bg.webp"
+  schema={rpaSchema}
+>
+  <!-- 1. Centered Hero Banner (Exact ArtificialIntelligencePage Video + White Bottom Shadow) -->
+  <section class="relative flex min-h-[600px] lg:min-h-[690px] items-center justify-center overflow-hidden bg-[#16191f] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/ai/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="700"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/ai/hero-bg.mp4"
+        posterSrc="/images/ai/hero-bg.webp"
+        alt="RPA Development Services background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-black/55" aria-hidden="true" />
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[280px] lg:h-[340px]"
+        style="background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 38%, rgba(255,255,255,0.52) 70%, rgba(255,255,255,0.82) 100%);"
+        aria-hidden="true"
+      />
+    </div>
+    <div class="site-container relative z-10 pt-16 pb-40 lg:pt-20 lg:pb-52 text-center">
+      <div class="mx-auto max-w-[1160px]">
+        <h1 class="text-[36px] sm:text-[50px] lg:text-[64px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          RPA Development <span class="hero-accent-gradient">Services</span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-[1000px] text-[16px] lg:text-[18px] leading-[1.55] text-white/90">
+          Employees repeat routine tasks inside business applications, particularly when older
+          systems offer limited automation options. Inceptives Digital provides RPA development
+          services for businesses seeking custom software bots that handle defined tasks within
+          their current systems. Our engineers examine application behavior before development and
+          account for execution failures that could otherwise interrupt daily operations.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+          >
+            Discuss Your RPA Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Overlapping Pure White Split Intro Card -->
+  <section class="bg-white pb-16 lg:pb-20">
+    <div class="site-container">
+      <div class="relative z-20 -mt-28 lg:-mt-40 grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center rounded-[28px] bg-white p-8 sm:p-12 lg:p-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">Is RPA the Right Investment?</h2>
+          <p class="figma-subtitle mt-5 max-w-[560px]">
+            A feasibility assessment should consider transaction volume, development effort, and
+            ongoing maintenance costs. Where an application offers suitable APIs, direct
+            integration may be preferable. Broader processes involving departmental coordination
+            may be better suited to{' '}
+            <a
+              href="/artificial-intelligence/business-process-automation"
+              class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+            >
+              business process automation services
+            </a>
+            .
+          </p>
+          <div class="mt-8">
+            <a
+              href="/about-us"
+              class="inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+            >
+              Discover Inceptives Digital
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-[22px] bg-[#16191f] aspect-[16/10] w-full">
+            <img
+              src="/images/ai/ambition-split.webp"
+              alt="Assessing robotic process automation feasibility and bot architecture"
+              width="760"
+              height="475"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. When Does Your Business Need Robotic Process Automation? (4 Continue Exploring White Cards + Thin Border + Green Icons) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-16">
+        <h2 class="figma-h2">When Does Your Business Need Robotic Process Automation?</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          RPA suits repetitive software tasks with predictable execution steps. Before investing in
+          bot development, businesses should examine application stability and the amount of
+          employee intervention each task requires.
+        </p>
+      </div>
+
+      <div class="mx-auto max-w-[1100px] grid grid-cols-1 md:grid-cols-2 gap-6">
+        {WHEN_RPA.map((card) => (
+          <article class="flex flex-col justify-between rounded-[22px] border border-black/15 bg-white p-7 xl:p-8 transition-shadow duration-300 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)]">
+            <div>
+              <img
+                src={card.icon}
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+                class="h-[46px] w-[46px] object-contain"
+              />
+              <h3 class="mt-6 figma-card-h3">{card.title}</h3>
+              <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{card.description}</p>
+            </div>
+            <a
+              href={card.href || '#get-in-touch'}
+              class="mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-black hover:text-[#0047cc] transition-colors"
+            >
+              <span>{card.linkText || 'Explore More'}</span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path
+                  d="M2 12L12 2M12 2H4M12 2V10"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Custom RPA Development Services for Existing Business Applications (8 White Inset-Photo Lifecycle Cards) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-14">
+        <h2 class="figma-h2">Custom RPA Development Services for Existing Business Applications</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Inceptives Digital provides robotic process automation services for businesses that need
+          software bots developed around their existing applications. Each engagement addresses the
+          technical conditions under which those bots must operate.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {RPA_SERVICES.map((svc) => (
+          <article class="flex flex-col overflow-hidden rounded-[22px] bg-[#f4f5f6] p-5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-shadow duration-300 hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)]">
+            <div class="aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#dfe2e6]">
+              <img
+                src={svc.image}
+                alt={svc.title}
+                width="560"
+                height="350"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between px-2 pt-6 pb-3">
+              <div>
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{svc.description}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Attended, Unattended, or Hybrid RPA: Which Model Fits Your Operations? (Operationalizing AI 3-Col Photo-Header Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 lg:mb-14">
+        <div class="max-w-[820px]">
+          <h2 class="figma-h2">
+            Attended, Unattended, or Hybrid RPA: Which Model Fits Your Operations?
+          </h2>
+          <p class="figma-subtitle mt-4">
+            A bot's execution model affects when employees participate and where the automation
+            runs. The comparison below helps establish which arrangement suits the task before
+            development begins.
+          </p>
+        </div>
+        <a
+          href="#get-in-touch"
+          class="inline-flex h-[48px] shrink-0 items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+        >
+          Discuss Execution Models
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {RPA_MODELS.map((item) => (
+          <article class="group flex flex-col overflow-hidden rounded-[20px] border border-black/10 bg-white shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#16191f]">
+              <img
+                src={item.image}
+                alt={item.title}
+                width="560"
+                height="350"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0"
+                style="background: linear-gradient(180deg, rgba(16,19,26,0.08) 0%, rgba(16,19,26,0.72) 100%);"
+                aria-hidden="true"
+              />
+              <h3 class="absolute bottom-4 left-5 right-5 text-[21px] lg:text-[22px] font-bold leading-[1.25] text-white">
+                {item.title}
+              </h3>
+            </div>
+            <div class="flex-1 p-6">
+              <p class="text-[15px] leading-[1.6] text-[#454a54]">{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Bounded Dark-Header 4-Col Comparison Table (Theme Blue START BOUNDED Note) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="overflow-hidden rounded-[16px] border border-[#e5e7eb] bg-white shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[740px] border-collapse text-left">
+            <thead>
+              <tr class="bg-[#161e29] text-white">
+                <th class="px-6 py-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/85 w-[22%]">
+                  Consideration
+                </th>
+                <th class="px-6 py-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/85 w-[26%]">
+                  Attended RPA
+                </th>
+                <th class="px-6 py-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/85 w-[26%]">
+                  Unattended RPA
+                </th>
+                <th class="px-6 py-5 text-[12px] font-semibold uppercase tracking-[0.08em] text-white/85 w-[26%]">
+                  Hybrid RPA
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#eceef2]">
+              {MODEL_COMPARISON.map((row) => (
+                <tr class="bg-white transition-colors hover:bg-[#f8f9fb]">
+                  <td class="px-6 py-5 text-[15.5px] font-bold text-[#14171f]">
+                    {row.consideration}
+                  </td>
+                  <td class="px-6 py-5 text-[15px] leading-[1.55] text-[#454a54]">{row.attended}</td>
+                  <td class="px-6 py-5 text-[15px] leading-[1.55] text-[#454a54]">
+                    {row.unattended}
+                  </td>
+                  <td class="px-6 py-5 text-[15px] leading-[1.55] text-[#454a54]">{row.hybrid}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6 px-2">
+        <span class="shrink-0 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0047cc] pt-0.5">
+          START BOUNDED
+        </span>
+        <p class="text-[15px] leading-[1.6] text-[#333842]">
+          The selection should follow the actual task requirements. Running a bot unattended offers
+          limited value when the software frequently requires unpredictable employee decisions.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Business Tasks Suitable for Custom RPA Automation (Homepage Headlines Bento Layout) -->
+  <HomeHeadlines
+    heading="Business Tasks Suitable for Custom RPA Automation"
+    subtitle="RPA bots can handle specific interactions inside existing business applications. The examples below illustrate where those interactions may justify custom automation and where employees still need to intervene."
+    featured={RPA_TASKS_FEATURED}
+    stories={RPA_TASKS_STORIES}
+    ctaLabel="Discuss This RPA Task"
+  />
+
+  <!-- 8. Industries Where Our RPA Development Company Delivers Workflow Automation (Homepage Industry Accordion) -->
+  <HomeIndustryAccordion
+    heading="Industries Where Our RPA Development Company Delivers Workflow Automation"
+    subtitle="Every industry has different processes, compliance requirements, and system architectures. We build automation for the specific operational context."
+    industries={RPA_INDUSTRIES}
+    id="rpa-industries"
+  />
+
+  <!-- 9. How We Engineer RPA Bots for Existing Applications (Applied Capabilities 3+2 Centered Grid) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[780px] text-center mb-14">
+        How We Engineer RPA Bots for Existing Applications
+      </h2>
+
+      <div class="mx-auto max-w-[1220px] flex flex-wrap justify-center gap-6">
+        {BOT_ENGINEERING.map((item) => (
+          <div class="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex min-h-[175px] flex-col justify-between rounded-[16px] border border-black/10 bg-[#f6f7f8] p-7">
+            <p class="max-w-[240px] text-[18px] lg:text-[20px] font-medium leading-[1.35] text-[#1d2026]">
+              {item.title}
+            </p>
+            <div class="mt-4 flex justify-end">
+              <img
+                src={item.icon}
+                alt=""
+                width="54"
+                height="54"
+                loading="lazy"
+                decoding="async"
+                class="h-[52px] w-[52px] object-contain"
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. RPA Platforms and Development Technologies (Homepage Tech Stack Tabs) -->
+  <HomePlatformsTabs
+    heading="RPA Platforms and Development Technologies"
+    subtitle="The applications your bots need to operate should guide platform selection. Each RPA implementation must account for task complexity and deployment requirements, including licensing and future maintenance."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+
+  <!-- 11. Our RPA Development and Software Projects (Homepage Case Studies — 4 Homepage Logos) -->
+  <HomeCaseStudies
+    heading="Our RPA Development and Software Projects"
+    subtitle="Explore selected software engineering projects involving business applications and relevant automation functionality. Each case study should identify the requirements behind the implementation and the capabilities the team delivered."
+  />
+
+  <!-- 12. What Clients Say About Working With Inceptives Digital (About-Us Testimonials) -->
+  <AboutTestimonials
+    heading="What Clients Say About Working With Inceptives Digital"
+    subtitle="Client feedback provides insight into our development approach and the collaboration behind completed software projects."
+  />
+
+  <!-- 13. Our RPA Development and Deployment Process (Masked Giant 01-05 Reveal) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[660px]">Our RPA Development and Deployment Process</h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            An RPA project begins with understanding what employees do inside the target
+            application. Our delivery process takes that task from initial assessment to a
+            production bot, with defined requirements and business validation before release.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+        {DEPLOYMENT_PROCESS.map((step) => (
+          <div class="group flex flex-col items-start text-left cursor-pointer select-none">
+            <div class="h-[72px] sm:h-[92px] lg:h-[104px] overflow-hidden flex items-end">
+              <span class="block text-[64px] sm:text-[88px] lg:text-[104px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0047cc]">
+                {step.num}
+              </span>
+            </div>
+            <h3 class="mt-4 text-[18px] lg:text-[19px] font-bold leading-[1.3] text-[#14171f]">
+              {step.title}
+            </h3>
+            <p class="mt-2.5 text-[14.5px] leading-[1.6] text-[#454a54]">{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Why Choose Inceptives Digital for RPA Development? (Dark Photo Bento Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">Why Choose Inceptives Digital for RPA Development?</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          Inceptives Digital brings application engineering experience to RPA projects involving
+          established business software. That broader technical perspective informs decisions about
+          bot development and the changes a client may need beyond the automation itself.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {WHY_CHOOSE.map((card) => (
+          <article class="group relative flex min-h-[300px] lg:min-h-[320px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-7 xl:p-9 text-white">
+            <img
+              src={card.image}
+              alt={card.title}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <h3 class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">
+                {card.title}
+              </h3>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{card.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. Recognition & Awards Strip (5 Official 2026 PNG Badges — No Card Bg, No Text Below) -->
+  <section class="bg-white py-16 lg:py-20" data-reveal>
+    <div class="site-container">
+      <div class="text-center mb-10">
+        <h2 class="figma-h2">
+          Recognition That Reflects
+          <br />
+          Our Standards
+        </h2>
+      </div>
+
+      <EmblaSlider id="rpa-awards-slider" loop={false} align="start">
+        {RPA_AWARDS.map((award) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] min-w-0 px-3 flex items-center justify-center py-2">
+            <img
+              src={award.image}
+              alt={award.name}
+              title={award.name}
+              width="170"
+              height="170"
+              loading="lazy"
+              decoding="async"
+              class="h-[130px] sm:h-[148px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 16. Frequently Asked Questions About RPA Development Services (Smooth Exclusive Accordion — Blue Icons) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2 text-center mb-12 lg:mb-14">
+          Frequently Asked Questions About RPA Development Services
+        </h2>
+
+        <div class="divide-y divide-[#dfe2e6] border-y border-[#dfe2e6]" data-faq-group>
+          {FAQS.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-icon shrink-0 text-[#0047cc] transition-transform duration-300" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a pb-6 pr-8">{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-q {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14171f;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #454a54;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

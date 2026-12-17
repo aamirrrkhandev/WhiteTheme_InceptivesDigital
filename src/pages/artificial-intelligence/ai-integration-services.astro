@@ -1,0 +1,1141 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeHeadlines from '@components/sections/HomeHeadlines.astro';
+import HomeIndustryAccordion from '@components/sections/HomeIndustryAccordion.astro';
+import HomeApproachSlider from '@components/sections/HomeApproachSlider.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+
+const READINESS_CARDS = [
+  {
+    icon: '/icons/services/ai-data.webp',
+    title: 'Existing AI Features and Integration Requirements',
+    description:
+      'Some CRM and SaaS platforms already include AI capabilities. The first step is determining whether those functions satisfy your requirements. Custom integration becomes relevant when the available features cannot support the intended application behavior.',
+    cta: 'Assess Your Platform',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/digital-engineering.webp',
+    title: 'Application Interfaces and Extension Points',
+    description:
+      'Existing software needs a suitable way to communicate with an AI service. Engineers examine available APIs and backend components to determine where the integration can operate without disrupting established functionality.',
+    cta: 'Explore API Integration',
+    href: '/artificial-intelligence/system-integration-api-automation',
+  },
+  {
+    icon: '/icons/services/stage-03.webp',
+    title: 'Business Data Availability and Permissions',
+    description:
+      'An AI feature may depend on customer records or internal documents. The assessment establishes which information the application can access and whether existing permissions support the proposed use case.',
+    cta: 'Review Data Readiness',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/governed-chart.webp',
+    title: 'Performance and Operating Constraints',
+    description:
+      'Model requests introduce processing time and AI development costs that conventional application functions may not incur. Integration planning considers these limitations alongside the expected workload before selecting an implementation approach.',
+    cta: 'Plan Operating Scope',
+    href: '#get-in-touch',
+  },
+];
+
+const INTEGRATION_SERVICES = [
+  {
+    title: 'AI Integration Consulting & Readiness Assessment',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      "Our AI integration consulting services assess the application's interfaces and data requirements before defining the implementation scope. The findings identify technical constraints and the work needed to introduce the proposed feature.",
+  },
+  {
+    title: 'AI Model & API Integration',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      "Model connectivity and API integration must fit the application's backend architecture. We configure AI API connections and handle provider responses. Validation rules determine when the existing software can use the generated result.",
+    href: '/artificial-intelligence/system-integration-api-automation',
+    linkText: 'Explore API Integration',
+  },
+  {
+    title: 'AI CRM Integration Services',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      "Customer information already sits within your CRM. AI integration can introduce account summaries or suggested responses into established workflows, with each employee's access governed by existing record permissions.",
+  },
+  {
+    title: 'Enterprise AI Integration',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Enterprise applications already enforce access and transaction rules. Our AI system integration services connect model capabilities to ERP and internal software without bypassing the controls that govern existing operations.',
+  },
+  {
+    title: 'Generative AI Integration Services',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Generative features should appear where employees already complete their work. We connect supported models to existing application functions, with review controls before users save or publish generated content.',
+    href: '/artificial-intelligence/generative-ai-development-company',
+    linkText: 'Explore Generative AI',
+  },
+  {
+    title: 'AI Data & Knowledge Integration',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'A model needs relevant business information, not unrestricted access to company records. RAG development services supply approved context through retrieval, while permission checks limit which sources each request can use.',
+  },
+  {
+    title: 'Legacy Software AI Integration',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Older applications may lack modern APIs. We examine available interfaces. Where feasible, custom adapters connect AI functionality to the software. Unsupported connections remain outside the proposed scope.',
+  },
+  {
+    title: 'AI Integration Testing & Production Support',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'An AI feature must work under real application conditions. Testing examines model responses and provider failures before release, while post-launch changes follow agreed maintenance responsibilities and account for hidden software development costs.',
+  },
+];
+
+const INTEGRATED_CAPABILITIES = [
+  {
+    title: 'AI-Assisted CRM Record Summaries',
+    icon: '/icons/ai/explore-01.webp',
+    description:
+      'A sales representative opens an existing CRM account before a renewal call. The integrated feature prepares a briefing from notes and previous interactions that the representative can access. Original records remain available when a detail needs checking.',
+  },
+  {
+    title: 'Document Intake and Information Extraction',
+    icon: '/icons/ai/explore-02.webp',
+    description:
+      "When a supplier uploads a document through a business portal, AI extraction can populate the application's required fields from its contents. Entries that fail validation return to an employee for correction before the system creates or updates a record.",
+  },
+  {
+    title: 'Enterprise Knowledge Search',
+    icon: '/icons/ai/explore-03.webp',
+    description:
+      'Employees may search for a company policy without knowing its exact title. AI-enabled search identifies relevant passages across repositories they can access, displaying the sources alongside the results. Users can inspect the wording before relying on it.',
+  },
+  {
+    title: 'Predictive Insights in Existing Dashboards',
+    icon: '/icons/ai/explore-04.webp',
+    description:
+      'Historical order volumes already appear in the operations dashboard. An integrated predictive model can add demand estimates alongside recorded figures, with the interface clearly distinguishing forecasts from actual results so managers understand which numbers remain estimates.',
+  },
+  {
+    title: 'Customer Support Assistance',
+    icon: '/icons/ai/explore-05.webp',
+    description:
+      "A support agent opens a ticket. An integrated assistant, supported by AI chatbot development, prepares a suggested response from approved help content. The agent can edit it. Requests outside the feature's permitted scope follow the ticketing platform's existing escalation process.",
+    href: '/artificial-intelligence/ai-chatbot-development-services',
+    linkText: 'Explore AI Chatbots',
+  },
+  {
+    title: 'AI-Assisted Content Preparation',
+    icon: '/icons/ai/explore-06.webp',
+    description:
+      "Within an existing product catalog, merchandising staff can request descriptions based on approved item attributes. AI prepares a draft inside the editing interface, but the catalog's normal review and publishing controls determine whether the content goes live.",
+  },
+];
+
+const ARCHITECTURE_FEATURED = {
+  category: 'Architecture Mediation',
+  title: 'Application Entry Points and Backend Mediation',
+  excerpt:
+    'A user action inside the application starts an AI request. Backend services route that request to the selected provider, keeping API credentials outside the client interface. The response returns through the application rather than bypassing its established business logic.',
+  href: '#get-in-touch',
+};
+
+const ARCHITECTURE_STORIES = [
+  {
+    id: 'authorized-data-context',
+    category: 'Data & Permissions',
+    title: 'Authorized Data and Context Assembly',
+    excerpt:
+      "Before calling the model, backend services assemble the records or document passages the feature needs, applying the application's existing permissions to each source. If essential information is unavailable, the feature follows its defined handling path rather than generating a potentially unsupported answer.",
+    href: '#get-in-touch',
+  },
+  {
+    id: 'model-api-connectivity',
+    category: 'API Controls',
+    title: 'Model API Connectivity and Usage Controls',
+    excerpt:
+      'AI providers impose limits on request rates and response times. Engineers configure the connection around those constraints. The application must handle throttling or timeouts without leaving an active user request in an uncertain state.',
+    href: '#get-in-touch',
+  },
+  {
+    id: 'response-validation',
+    category: 'Validation Rules',
+    title: 'Response Validation and Application Rules',
+    excerpt:
+      'An AI provider can return a correctly formatted response containing unusable values. The application checks required fields. It also evaluates results against accepted business rules. Outputs that fail validation remain outside the destination record until someone resolves the issue.',
+    href: '#get-in-touch',
+  },
+  {
+    id: 'failure-handling',
+    category: 'Resilience',
+    title: 'Failure Handling and Application Fallbacks',
+    excerpt:
+      'When an AI service becomes unavailable, the feature needs a defined failure state that does not interrupt unrelated application functions. Depending on the use case, the software may offer an approved non-AI fallback or attempt a controlled retry.',
+    href: '#get-in-touch',
+  },
+  {
+    id: 'request-monitoring',
+    category: 'Diagnostics',
+    title: 'Request Monitoring and Integration Diagnostics',
+    excerpt:
+      'Failures can originate in the AI provider or the surrounding application. Request-level diagnostics record response times and error types. Sensitive prompts and customer records should stay out of routine logs. These records help engineers investigate integration problems.',
+    href: '#get-in-touch',
+  },
+];
+
+const INDUSTRY_INTEGRATIONS = [
+  {
+    num: '01',
+    title: 'AI For Healthcare',
+    subtitle: 'Clinical & Patient Operations.',
+    description:
+      'AI-assisted clinical document summarization for professional review · Patient intake information extraction · Internal medical policy search.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+  },
+  {
+    num: '02',
+    title: 'AI For Fintech & Banking',
+    subtitle: 'Financial Applications & Review.',
+    description:
+      'Customer support assistance within banking applications · Financial document analysis for authorized teams · AI-assisted transaction review preparation.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+  },
+  {
+    num: '03',
+    title: 'AI For Retail & E-Commerce',
+    subtitle: 'Catalog & Customer Service.',
+    description:
+      'Product description generation within catalog systems · AI-assisted customer service responses · Product attribute extraction from supplier records.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+    defaultActive: true,
+  },
+  {
+    num: '04',
+    title: 'AI For Logistics & Transportation',
+    subtitle: 'Supply Chain & Transport Records.',
+    description:
+      'Shipment exception summarization · Predictive insights within logistics dashboards · Transport document information extraction.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+  },
+  {
+    num: '05',
+    title: 'AI For Real Estate',
+    subtitle: 'Property Portals & Leases.',
+    description:
+      'Lease document analysis · Property listing content assistance · Tenant inquiry support within existing portals.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+  },
+  {
+    num: '06',
+    title: 'AI For Education & EdTech',
+    subtitle: 'Learning Platforms & Knowledge.',
+    description:
+      'Curriculum content assistance within learning platforms · Student support knowledge assistants · Educational document processing.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+  },
+  {
+    num: '07',
+    title: 'AI For Travel & Hospitality',
+    subtitle: 'Booking Platforms & Guest Support.',
+    description:
+      'Booking policy retrieval · Multilingual customer support assistance · Travel content preparation within booking platforms.',
+    image: '/images/home/industry-default.webp',
+    href: '#get-in-touch',
+  },
+];
+
+const SECURITY_CARDS = [
+  {
+    title: 'Data Access and Provider Handling',
+    description:
+      'Business records should reach an AI provider only when the application authorizes their use. The integration limits the information shared to what the request requires. Provider retention terms and processing locations require review before sensitive workloads go live.',
+    image: '/images/home/approach-02.webp',
+    href: '#get-in-touch',
+    featured: false,
+  },
+  {
+    title: 'Output Controls and Human Review',
+    description:
+      'An AI-generated recommendation may satisfy the required format and still be wrong. For consequential actions, the business defines who reviews the result and who may authorize changes to customer or operational records under its existing approval policy.',
+    image: '/images/home/approach-03.webp',
+    href: '#get-in-touch',
+    featured: true,
+  },
+  {
+    title: 'Prompt Injection and Application Protection',
+    description:
+      'Customer messages can contain instructions intended to redirect an AI feature. Retrieved documents can too. Application code must verify permissions before any privileged action involving business systems. A model response cannot grant itself access or authority.',
+    image: '/images/home/approach-04.webp',
+    href: '#get-in-touch',
+    featured: false,
+  },
+  {
+    title: 'Staged Releases and Rollback Planning',
+    description:
+      'A limited release gives selected users a chance to assess the AI feature inside their usual workflows. Where the software permits, feature flags allow engineers to disable the integration without undoing unrelated application changes. The rollout plan identifies who can approve that decision.',
+    image: '/images/home/approach-05.webp',
+    href: '#get-in-touch',
+    featured: false,
+  },
+  {
+    title: 'Monitoring and Model Change Governance',
+    description:
+      'A provider update may change responses even when application code stays the same. Candidate configurations need evaluation against approved test cases. After release, operational reviews look for unexpected behavior. Designated owners decide whether to investigate or revert a change.',
+    image: '/images/home/approach-02.webp',
+    href: '#get-in-touch',
+    featured: false,
+  },
+];
+
+const DELIVERY_PROCESS = [
+  {
+    num: '01',
+    title: 'Application Assessment and AI Readiness',
+    description:
+      'We examine the existing application alongside the AI feature your team wants to introduce. The assessment identifies available interfaces and dependencies that could affect implementation. Its findings establish the initial scope and identify questions that may require an AI MVP development approach before implementation.',
+    linkPhrase: 'AI MVP development approach',
+    href: '/blog/ai-mvp-development-guide',
+  },
+  {
+    num: '02',
+    title: 'Integration Architecture and Model Selection',
+    description:
+      'Engineers compare suitable AI services using representative requests from the intended feature, drawing on our AI development capabilities. The resulting plan identifies where AI functionality fits within the current product and establishes which decisions stakeholders need to approve before development.',
+    linkPhrase: 'AI development capabilities',
+    href: '/artificial-intelligence/ai-development',
+  },
+  {
+    num: '03',
+    title: 'AI Integration Development',
+    description:
+      "The team implements the approved feature through the application's supported interfaces. Development follows the agreed requirements and includes supporting changes identified during design. If an unexpected dependency affects the scope, we review its impact before adding the work.",
+  },
+  {
+    num: '04',
+    title: 'Integration Testing and Business Validation',
+    description:
+      'Technical testing checks expected requests and provider failures. Business users then review the feature inside their normal workflow, using the agreed acceptance criteria to assess its behavior. The team resolves discrepancies before requesting approval for production release.',
+  },
+  {
+    num: '05',
+    title: 'Controlled Deployment and Operational Handover',
+    description:
+      'After business approval, the feature reaches production through the rollout plan agreed with the client. Handover identifies who monitors the integration and how incidents reach the responsible team. Any additional support follows the terms established for the engagement.',
+  },
+];
+
+const TECH_TABS = [
+  {
+    id: 'ai-models-inference',
+    label: 'AI Models and Inference Services',
+    logos: [
+      { name: 'OpenAI GPT', file: 'openai.svg' },
+      { name: 'Anthropic Claude', file: 'anthropic.svg' },
+      { name: 'Google Gemini', file: 'gemini.svg' },
+      { name: 'Predictive Endpoints', file: 'model-eval.svg' },
+    ],
+  },
+  {
+    id: 'backend-ai-apis',
+    label: 'Backend and AI API Integration',
+    logos: [
+      { name: 'Node.js', file: 'nodejs.svg' },
+      { name: 'Python', file: 'python.svg' },
+      { name: 'FastAPI', file: 'fastapi.svg' },
+      { name: 'REST APIs', file: 'rest-api.svg' },
+      { name: 'Provider SDKs', file: 'openapi.svg' },
+    ],
+  },
+  {
+    id: 'enterprise-connectivity',
+    label: 'Enterprise Application Connectivity',
+    logos: [
+      { name: 'CRM & ERP APIs', file: 'crm-erp.svg' },
+      { name: 'Webhooks', file: 'webhooks.svg' },
+      { name: 'Custom Adapters', file: 'custom-adapters.svg' },
+    ],
+  },
+  {
+    id: 'data-retrieval',
+    label: 'Business Data and Retrieval',
+    logos: [
+      { name: 'PostgreSQL', file: 'postgresql.svg' },
+      { name: 'App Databases', file: 'app-databases.svg' },
+      { name: 'Retrieval Pipelines', file: 'doc-pipelines.svg' },
+    ],
+  },
+  {
+    id: 'cloud-deployment',
+    label: 'Cloud and Deployment Infrastructure',
+    logos: [
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'Microsoft Azure', file: 'azure.webp' },
+      { name: 'Google Cloud', file: 'google-cloud.webp' },
+      { name: 'Docker', file: 'docker.svg' },
+    ],
+  },
+  {
+    id: 'testing-monitoring',
+    label: 'AI Integration Testing and Monitoring',
+    logos: [
+      { name: 'API Testing', file: 'postman.svg' },
+      { name: 'Response Evaluation', file: 'data-validation.svg' },
+      { name: 'Error Logging', file: 'logging-monitoring.svg' },
+      { name: 'Latency Monitoring', file: 'grafana.svg' },
+    ],
+  },
+];
+
+const WHY_CHOOSE = [
+  {
+    title: 'Application Engineering Beyond Model Connectivity',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      "AI integration often requires changes inside the application, even when model access is straightforward. Our backend and API development capabilities help extend the functionality the feature depends on, within the client's approved scope.",
+    linkPhrase: 'backend and API development',
+    href: '/backend-api-development',
+  },
+  {
+    title: 'Integration Decisions Based on Existing Capabilities',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'A standard feature may already cover part of your requirement. We distinguish that functionality from work requiring custom engineering, giving stakeholders a clearer understanding of what the proposed engagement actually includes.',
+  },
+  {
+    title: 'Collaboration With Existing Product Teams',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Established products have maintainers and release constraints that new integrations must respect. We coordinate technical changes with the team responsible for that software, keeping ownership of the affected components clear.',
+  },
+  {
+    title: 'Business Validation Before Production Release',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Technical testing establishes whether the integration behaves as specified. Your product team determines whether the feature fits its operating requirements. Release approval remains tied to the acceptance criteria agreed for the engagement.',
+  },
+  {
+    title: 'Maintainability Considered During Development',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'AI providers can change how an established integration behaves after launch. We document dependencies that could require intervention and establish who handles future changes under the agreed support arrangement.',
+  },
+];
+
+const AWARDS = [
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    image: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ai-richmond-hill-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ml-richmond-hill-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    image: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What do AI integration services include?',
+    a: 'AI integration services connect AI functionality to applications a business already uses. The scope may involve backend changes that allow the software to send authorized information to a model and handle its response. Testing and post-launch responsibilities follow the agreed engagement.',
+  },
+  {
+    q: '2. How much does AI integration cost?',
+    a: 'A focused integration using an existing AI API usually requires less engineering than a project involving substantial legacy software changes. Costs also reflect how the application must handle model outputs. A scoped proposal should distinguish development expenses from recurring provider fees.',
+  },
+  {
+    q: '3. What ongoing costs should businesses expect after AI integration?',
+    a: 'AI providers may charge according to model usage, even after development ends. Hosting expenses or platform subscriptions can also apply, depending on the selected solution. Maintenance costs should account for changes to provider APIs and existing application interfaces.',
+  },
+  {
+    q: '4. How long does AI integration take?',
+    a: 'An application with accessible backend interfaces may support a focused AI feature without extensive architectural changes. Older software can require additional investigation before implementation begins. The development schedule should follow an assessment of the existing application and intended functionality.',
+  },
+  {
+    q: '5. Can AI be added to existing software without rebuilding it?',
+    a: 'Yes, when the application supports suitable integrations or the necessary modifications. Existing APIs can provide access to AI services while retaining established functionality. More restrictive applications may require additional backend components before the feature can operate.',
+  },
+  {
+    q: '6. Can AI integrate with our existing CRM system?',
+    a: 'CRM applications can support AI-assisted functionality when their APIs and permissions allow it. For example, an account summary can use customer information available to the authorized employee. The exact integration depends on the CRM platform and its configuration.',
+  },
+  {
+    q: '7. Should we use built-in AI features or develop a custom integration?',
+    a: "Start by evaluating the AI features already available within your software. Test whether they support the intended task and can access the information your team needs. Custom integration becomes relevant when those capabilities cannot meet the application's requirements.",
+  },
+  {
+    q: '8. How do you choose the right AI model for an existing application?',
+    a: "Model selection begins with representative examples of the intended task. Engineers compare suitable options against the application's performance requirements. Provider data-handling terms and integration constraints also influence the decision. No single model fits every use case.",
+  },
+  {
+    q: '9. Can generative AI be integrated into existing business applications?',
+    a: 'Yes. Generative AI can support content drafting or document summarization within established software. The integration determines how permitted information reaches the model, while the application retains its normal review controls before generated content becomes final.',
+  },
+  {
+    q: '10. How do you protect sensitive information during AI integration?',
+    a: "Access restrictions should apply before business information reaches an external AI service. The implementation must also account for the selected provider's data-handling arrangements. Sensitive operations require application-level authorization rather than relying on model instructions alone.",
+  },
+  {
+    q: '11. What happens if an integrated AI model generates an incorrect response?',
+    a: 'An AI output can satisfy formatting requirements and still contain inaccurate information. The application should define which results require employee review before affecting business records. Unsupported outputs follow the agreed correction or fallback process.',
+  },
+  {
+    q: "12. Can AI integration affect our existing application's performance?",
+    a: 'Yes. External model requests introduce processing time that can affect the user experience. Engineers evaluate whether those requests should run immediately or through asynchronous processing. The application also needs appropriate behavior when the AI provider becomes unavailable.',
+  },
+  {
+    q: '13. Who maintains an AI integration after deployment?',
+    a: 'Maintenance ownership depends on the support agreement. Provider API updates can require changes even when the existing application remains otherwise unchanged. The agreement should identify who investigates production issues and handles future integration modifications.',
+  },
+  {
+    q: '14. How should we choose an AI integration company?',
+    a: "Review the provider's experience with existing applications similar to yours. Ask how the proposed integration will work within your software and how the team plans to validate it. Maintenance responsibilities should be clear before the engagement begins.",
+  },
+];
+
+const aiIntegrationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'AI Integration Services | Inceptives Digital',
+  description:
+    'AI integration services for CRM, enterprise software, and existing applications. Connect AI models to your business systems with Inceptives Digital.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/ai-integration-services',
+};
+---
+
+<BaseLayout
+  title="AI Integration Services | Inceptives Digital"
+  description="AI integration services for CRM, enterprise software, and existing applications. Connect AI models to your business systems with Inceptives Digital."
+  path="/artificial-intelligence/ai-integration-services"
+  lcpImage="/images/ai/hero-bg.webp"
+  schema={aiIntegrationSchema}
+>
+  <!-- 1. Centered Hero Banner (Exact ArtificialIntelligencePage Video + White Bottom Shadow) -->
+  <section class="relative flex min-h-[600px] lg:min-h-[690px] items-center justify-center overflow-hidden bg-[#16191f] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/ai/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="700"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/ai/hero-bg.mp4"
+        posterSrc="/images/ai/hero-bg.webp"
+        alt="AI Integration Services background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-black/55" aria-hidden="true" />
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[280px] lg:h-[340px]"
+        style="background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 38%, rgba(255,255,255,0.52) 70%, rgba(255,255,255,0.82) 100%);"
+        aria-hidden="true"
+      />
+    </div>
+    <div class="site-container relative z-10 pt-16 pb-40 lg:pt-20 lg:pb-52 text-center">
+      <div class="mx-auto max-w-[1160px]">
+        <h1 class="text-[36px] sm:text-[50px] lg:text-[64px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          AI Integration <span class="hero-accent-gradient">Services</span>
+        </h1>
+        <p class="mx-auto mt-6 max-w-[1000px] text-[16px] lg:text-[18px] leading-[1.55] text-white/90">
+          A customer record summary may look like a small addition to your CRM. Behind it, the
+          application needs authorized data access and a way to handle uncertain model responses.
+          Inceptives Digital provides AI integration services within our broader{' '}
+          <a
+            href="/artificial-intelligence/ai-development"
+            class="underline underline-offset-4 hover:text-white transition-colors"
+          >
+            AI development services
+          </a>
+          , bringing these capabilities into existing business software.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+          >
+            Discuss Your AI Integration Project
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Overlapping Pure White Split Intro Card -->
+  <section class="bg-white pb-16 lg:pb-20">
+    <div class="site-container">
+      <div class="relative z-20 -mt-28 lg:-mt-40 grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center rounded-[28px] bg-white p-8 sm:p-12 lg:p-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">Introduce Intelligence Without Replacing Your Infrastructure</h2>
+          <p class="figma-subtitle mt-5 max-w-[560px]">
+            AI adoption does not always require a new technology ecosystem. Existing enterprise
+            applications can accommodate intelligent capabilities through carefully selected
+            integration points, enabling organizations to modernize functionality incrementally
+            while protecting established workflows and previous technology investments.
+          </p>
+          <div class="mt-8">
+            <a
+              href="/about-us"
+              class="inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+            >
+              Discover Inceptives Digital
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-[22px] bg-[#16191f] aspect-[16/10] w-full">
+            <img
+              src="/images/ai/ambition-split.webp"
+              alt="Introducing AI capabilities into existing enterprise software architecture"
+              width="760"
+              height="475"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Is Your Existing Software Ready for AI Integration? (Exact Homepage HomeServicesSlider 5-Sided Chamfered Slider) -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden" data-reveal>
+    <div class="site-container">
+      <div class="mb-12 lg:mb-14">
+        <h2 class="figma-h2 max-w-[1180px]">
+          Is Your Existing Software Ready for AI Integration?
+        </h2>
+        <p class="figma-subtitle mt-4 max-w-[960px]">
+          Before selecting a model, establish what your existing software can accommodate.
+          Available interfaces and data access often determine how much development the proposed AI
+          feature requires.
+        </p>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="ai-integration-readiness-slider" loop={false} align="start">
+          {READINESS_CARDS.map((item) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={item.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{item.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {item.description}
+                  </p>
+                </div>
+
+                <a
+                  href={item.href}
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{item.cta}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="ai-integration-readiness-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="ai-integration-readiness-slider"
+          data-auto-hide="true"
+          aria-label="Previous readiness factor"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="ai-integration-readiness-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="ai-integration-readiness-slider"
+          data-auto-hide="true"
+          aria-label="Next readiness factor"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Custom AI Integration Services for Existing Business Applications (8 White Inset-Photo Lifecycle Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-14">
+        <h2 class="figma-h2">Custom AI Integration Services for Existing Business Applications</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Inceptives Digital integrates AI capabilities into software that already supports
+          business operations. Our services address the engineering needed to connect selected
+          models while preserving the application's existing functions and controls.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {INTEGRATION_SERVICES.map((svc) => (
+          <article class="flex flex-col overflow-hidden rounded-[22px] border border-black/10 bg-white p-4 transition-shadow duration-300 hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)]">
+            <div class="overflow-hidden rounded-[16px] bg-[#16191f] aspect-[16/10] w-full">
+              <img
+                src={svc.image}
+                alt={svc.title}
+                width="480"
+                height="300"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-4 pt-6">
+              <div>
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{svc.description}</p>
+              </div>
+              <a
+                href={svc.href || '#get-in-touch'}
+                class="mt-7 inline-flex items-center gap-2 text-[15px] font-medium text-black hover:text-[#0047cc] transition-colors"
+              >
+                <span>{svc.linkText || 'Explore Service'}</span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path
+                    d="M2 12L12 2M12 2H4M12 2V10"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. AI Capabilities We Integrate Into Business Software (6 Continue Exploring White Cards + Thin Border + Green Icons) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-16">
+        <h2 class="figma-h2">AI Capabilities We Integrate Into Business Software</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          The value of an AI feature becomes clearer when viewed inside the application. These
+          examples show how employees interact with integrated functionality during familiar
+          business tasks.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {INTEGRATED_CAPABILITIES.map((card) => (
+          <article class="flex flex-col justify-between rounded-[22px] border border-black/15 bg-white p-7 xl:p-8 transition-shadow duration-300 hover:shadow-[0_12px_30px_rgba(0,0,0,0.06)]">
+            <div>
+              <img
+                src={card.icon}
+                alt=""
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+                class="h-[46px] w-[46px] object-contain"
+              />
+              <h3 class="mt-6 figma-card-h3">{card.title}</h3>
+              <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{card.description}</p>
+            </div>
+            <a
+              href={card.href || '#get-in-touch'}
+              class="mt-8 inline-flex items-center gap-2 text-[15px] font-medium text-black hover:text-[#0047cc] transition-colors"
+            >
+              <span>{card.linkText || 'Explore More'}</span>
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path
+                  d="M2 12L12 2M12 2H4M12 2V10"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. How We Connect AI to Your Application Architecture (Homepage Headlines Bento Grid) -->
+  <HomeHeadlines
+    heading="How We Connect AI to Your Application Architecture"
+    subtitle="Adding AI to an existing application involves more than sending requests to a model. The software must prepare the necessary information, handle returned results, and continue operating when an external service becomes unavailable."
+    featured={ARCHITECTURE_FEATURED}
+    stories={ARCHITECTURE_STORIES}
+    ctaLabel="Discuss Architecture"
+  />
+
+  <!-- 7. Bringing AI Capabilities Into Industry Operations (Homepage Industry Accordion) -->
+  <HomeIndustryAccordion
+    heading="Bringing AI Capabilities Into Industry Operations"
+    subtitle="Industry requirements influence which AI capabilities an application needs and how it handles sensitive information. Each integration must reflect the software environment and business processes already in use."
+    industries={INDUSTRY_INTEGRATIONS}
+  />
+
+  <!-- 8. Security and Controlled AI Deployment (Homepage Approach Slider) -->
+  <HomeApproachSlider
+    heading="Security and Controlled AI Deployment"
+    subtitle="Adding AI creates another route through which business information can move. Security planning establishes the boundaries of that access and the conditions under which model-driven functionality may reach production."
+    cards={SECURITY_CARDS}
+    sliderId="ai-integration-security-slider"
+  />
+
+  <!-- 9. Our AI Integration Projects and Case Studies (Homepage Case Studies — 4 Homepage Logos) -->
+  <HomeCaseStudies
+    heading="Our AI Integration Projects and Case Studies"
+    subtitle="Explore software engineering projects involving AI functionality within business applications. Each case study should explain the existing environment and the integration responsibilities the team handled."
+    ctaLabel="See All Studies"
+  />
+
+  <!-- 10. What Clients Say About Working With Inceptives Digital (About-Us Testimonials) -->
+  <AboutTestimonials
+    heading="What Clients Say About Working With Inceptives Digital"
+    subtitle="Client feedback provides insight into the development experience and collaboration behind completed software projects."
+    padTop={true}
+  />
+
+  <!-- 11. Our AI Integration Development Process Designed For Your Ease (Masked Giant 01-05 Reveal) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[660px]">
+            Our AI Integration Development Process Designed For Your Ease
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            Introducing AI into established software calls for clear decisions about its role and
+            the work required. Our delivery process moves from feasibility to client validation,
+            with agreed operational responsibilities after launch.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+        {DELIVERY_PROCESS.map((step) => {
+          const phrase = step.linkPhrase;
+          const at = phrase ? step.description.indexOf(phrase) : -1;
+          return (
+            <div class="group flex flex-col items-start justify-start text-left cursor-pointer select-none">
+              <div class="h-[72px] sm:h-[92px] lg:h-[104px] overflow-hidden flex items-end">
+                <span class="block text-[64px] sm:text-[88px] lg:text-[104px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0047cc]">
+                  {step.num}
+                </span>
+              </div>
+              <h3 class="mt-4 text-[18px] lg:text-[19px] font-bold leading-[1.3] text-[#14171f] text-left">
+                {step.title}
+              </h3>
+              <p class="mt-2.5 text-[14.5px] leading-[1.6] text-[#454a54] text-left">
+                {at < 0 ? step.description : (
+                  <>
+                    {step.description.slice(0, at)}
+                    <a href={step.href} class="font-semibold text-[#0047cc] underline underline-offset-4">{phrase}</a>
+                    {step.description.slice(at + phrase.length)}
+                  </>
+                )}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. AI Integration Technologies and Platforms (Homepage Tech Stack Tabs) -->
+  <HomePlatformsTabs
+    heading="AI Integration Technologies and Platforms"
+    subtitle="Existing applications determine which AI services and backend components an integration can support. Technology selection follows the software's architecture and operating requirements, rather than a fixed stack."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+  <section class="bg-white pb-16 lg:pb-20">
+    <div class="site-container">
+      <p class="mx-auto max-w-[860px] text-center text-[16px] lg:text-[18px] leading-[1.6] text-[#333842]">
+        The selected technologies must support the AI feature within your existing application. Some integrations can use managed model APIs, while others need additional backend functionality or dedicated infrastructure.
+      </p>
+    </div>
+  </section>
+
+  <!-- 13. Why Choose Inceptives Digital for AI Integration? (Dark Photo Bento Grid — 3+2 Centered) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">Why Choose Inceptives Digital for AI Integration?</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          Adding AI to an established product affects software that existing teams already
+          maintain. Inceptives Digital's application engineering experience informs how those
+          changes are scoped and coordinated.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        {WHY_CHOOSE.map((card, idx) => {
+          const phrase = card.linkPhrase;
+          const at = phrase ? card.description.indexOf(phrase) : -1;
+          return (
+            <article
+              class:list={[
+                'group relative flex min-h-[340px] lg:min-h-[380px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-6 xl:p-7 text-white',
+                idx === 0 && 'md:col-span-7',
+                idx === 1 && 'md:col-span-5',
+                idx > 1 && 'md:col-span-4',
+              ]}
+            >
+              <img
+                src={card.image}
+                alt={card.title}
+                width="640"
+                height="360"
+                loading="lazy"
+                decoding="async"
+                class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              />
+              <div
+                class="absolute inset-0"
+                style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+                aria-hidden="true"
+              />
+              <div class="relative z-10">
+                <h3 class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">
+                  {card.title}
+                </h3>
+                <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">
+                  {at < 0 ? card.description : (
+                    <>
+                      {card.description.slice(0, at)}
+                      <a href={card.href} class="font-semibold text-white underline underline-offset-4">{phrase}</a>
+                      {card.description.slice(at + phrase.length)}
+                    </>
+                  )}
+                </p>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Recognition & Awards Strip (5 Official 2026 PNG Badges — No Card Bg, No Text Below) -->
+  <section class="bg-white py-16 lg:py-20" data-reveal>
+    <div class="site-container">
+      <div class="text-center mb-10">
+        <h2 class="figma-h2">
+          Recognition That Reflects
+          <br />
+          Our Standards
+        </h2>
+      </div>
+
+      <EmblaSlider id="ai-integration-awards-slider" loop={false} align="start">
+        {AWARDS.map((award) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] min-w-0 px-3 flex items-center justify-center py-2">
+            <img
+              src={award.image}
+              alt={award.name}
+              title={award.name}
+              width="170"
+              height="170"
+              loading="lazy"
+              decoding="async"
+              class="h-[130px] sm:h-[148px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 15. Frequently Asked Questions About AI Integration Services (Smooth Exclusive Accordion — Blue Icons) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2 text-center mb-12 lg:mb-14">
+          Frequently Asked Questions About AI Integration Services
+        </h2>
+
+        <div class="divide-y divide-[#dfe2e6] border-y border-[#dfe2e6]" data-faq-group>
+          {FAQS.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-icon shrink-0 text-[#0047cc] transition-transform duration-300" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a pb-6 pr-8">{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-q {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14171f;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #454a54;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

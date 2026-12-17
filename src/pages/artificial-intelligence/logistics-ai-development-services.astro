@@ -1,0 +1,1626 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+
+const LOGISTICS_SERVICES = [
+  {
+    title: 'Custom Logistics AI Software Development',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Develop AI capabilities within new or existing logistics applications. Engineering covers backend functionality and application architecture, with features structured around the operational processes the software must support.',
+  },
+  {
+    title: 'Predictive AI & Machine Learning Development',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Historical shipment records and vehicle information can support predictive models when the data is sufficiently reliable. Machine learning development includes data preparation and model evaluation, with performance measured against the intended operational use.',
+    linkPhrase: 'Machine learning development',
+    href: '/artificial-intelligence/machine-learning-development-services',
+  },
+  {
+    title: 'Optimization Algorithm Development for Logistics',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Delivery schedules involve constraints that a simple shortest-path calculation cannot address. Optimization engineering incorporates requirements such as vehicle capacity and service windows. The selected method depends on the complexity of the planning problem.',
+  },
+  {
+    title: 'AI Agent Development for Logistics Operations',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Freight operations frequently require information to move between disconnected systems. AI agent development supports controlled task execution and information retrieval, with staff approval required for actions carrying operational or financial consequences.',
+    linkPhrase: 'AI agent development',
+    href: '/artificial-intelligence/ai-agent-development',
+  },
+  {
+    title: 'Freight Document AI & Intelligent Processing',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Freight documentation often arrives in inconsistent formats. Document AI development covers classification and extraction from shipping records, with validation procedures for information that must enter an operational system.',
+  },
+  {
+    title: 'Computer Vision Development for Logistics',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Cargo inspection and warehouse monitoring may require information that conventional system records cannot capture. Computer vision development supports image classification and visual inspection, subject to suitable imaging conditions and representative training data.',
+    linkPhrase: 'Computer vision development',
+    href: '/artificial-intelligence/computer-vision-development-services',
+  },
+  {
+    title: 'Logistics AI Integration Engineering',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Operational information often resides across multiple applications. Integration engineering establishes the interfaces and data pipelines required to connect AI functionality with authorized logistics systems.',
+  },
+  {
+    title: 'AI Modernization for Existing Logistics Software',
+    description:
+      'Established transportation software can gain AI capabilities without replacing its core operational functions. Modernization focuses on the components requiring modification, with compatibility assessed against the existing architecture.',
+    featured: true,
+    href: '#get-in-touch',
+  },
+];
+
+const LOGISTICS_SOLUTIONS = [
+  {
+    title: 'AI Route Planning & Dispatch Platforms',
+    icon: '/icons/industries/journey-01.svg',
+    description:
+      'Dispatch teams can plan deliveries around vehicle availability and delivery windows. The application evaluates feasible route options against operational constraints, allowing planners to review assignments before dispatch.',
+  },
+  {
+    title: 'Predictive Shipment ETA & Visibility Systems',
+    icon: '/icons/industries/journey-02.svg',
+    description:
+      'Shipment tracking applications display estimated arrival times alongside recorded movement events. Operations teams can review predicted delays and identify consignments that may require customer updates or intervention.',
+  },
+  {
+    title: 'Predictive Fleet Maintenance Applications',
+    icon: '/icons/industries/journey-03.svg',
+    description:
+      'Fleet managers can examine vehicle information and maintenance-risk estimates within a dedicated application. Supporting records remain accessible, allowing maintenance teams to determine which equipment requires inspection.',
+  },
+  {
+    title: 'AI Freight Audit & Invoice Processing Platforms',
+    icon: '/icons/industries/journey-04.svg',
+    description:
+      'Freight audit applications support invoice review against relevant shipment and rate information. Potential discrepancies appear for staff examination before financial records are approved.',
+  },
+  {
+    title: 'Warehouse Intelligence & Operations Platforms',
+    icon: '/icons/industries/journey-05.svg',
+    description:
+      'Warehouse teams can examine activity records and operational recommendations through a management interface. The application supports planning decisions while retaining the underlying warehouse system as the source of operational records.',
+  },
+  {
+    title: 'AI Load Matching & Capacity Planning Applications',
+    icon: '/icons/industries/journey-06.svg',
+    description:
+      'Freight brokers can review available loads alongside carrier capacity and equipment requirements. Suggested matches help planners examine suitable options, with final assignment remaining subject to business approval.',
+  },
+  {
+    title: 'Logistics Customer Support & Shipment Assistant Applications',
+    icon: '/icons/industries/journey-01.svg',
+    description:
+      'Customers can request shipment information through an assistant connected to approved tracking records. More complex inquiries pass to support staff, preserving visibility into issues that require operational investigation.',
+  },
+  {
+    title: 'Freight Demand Forecasting & Logistics Analytics Platforms',
+    icon: '/icons/industries/journey-02.svg',
+    description:
+      'Logistics planners can examine historical freight volumes and forecasting estimates in one application. Lane-level analysis supports capacity planning, with predictions kept distinct from confirmed operational demand.',
+  },
+];
+
+const CONNECTED_SYSTEMS = [
+  { label: 'Transportation Management Systems', icon: '/icons/industries/interop-01.svg' },
+  { label: 'Warehouse Management Systems', icon: '/icons/industries/interop-02.svg' },
+  { label: 'Fleet Telematics & GPS', icon: '/icons/industries/interop-03.svg' },
+  { label: 'ERP, Carrier APIs & EDI', icon: '/icons/industries/interop-04.svg' },
+];
+
+const COMPARISON_ROWS = [
+  {
+    requirement: 'Operational Workflows',
+    existing: 'Vendor-defined features and configurations',
+    custom: 'Functionality developed around specific freight operations',
+  },
+  {
+    requirement: 'Predictive Capabilities',
+    existing: 'Available forecasting and analytics features',
+    custom: 'Models developed using relevant operational data',
+  },
+  {
+    requirement: 'TMS & WMS Connectivity',
+    existing: 'Supported integrations and connectors',
+    custom: 'Custom connections where interfaces permit',
+  },
+  {
+    requirement: 'Data Access & Control',
+    existing: 'Vendor-supported permissions',
+    custom: 'Controls established within the application architecture',
+  },
+  {
+    requirement: 'Investment',
+    existing: 'Licensing and configuration costs',
+    custom: 'Development and ongoing operating costs',
+  },
+];
+
+const VALIDATION_ROWS = [
+  {
+    application: 'Shipment ETA Prediction',
+    focus: 'Arrival-time reliability',
+    tests: 'Prediction error, lane coverage, changing shipment conditions',
+  },
+  {
+    application: 'Route Planning & Optimization',
+    focus: 'Operational feasibility',
+    tests: 'Vehicle capacity, delivery windows, route cost, driver restrictions',
+  },
+  {
+    application: 'Predictive Fleet Maintenance',
+    focus: 'Maintenance prediction quality',
+    tests: 'False alerts, missed failures, equipment-specific performance',
+  },
+  {
+    application: 'Freight Document Intelligence',
+    focus: 'Extraction accuracy',
+    tests: 'Invoice discrepancies, missing fields, document variations',
+  },
+  {
+    application: 'Warehouse Intelligence',
+    focus: 'Recommendation reliability',
+    tests: 'Operational constraints, task suitability, exception handling',
+  },
+  {
+    application: 'AI Load Matching',
+    focus: 'Matching relevance',
+    tests: 'Equipment requirements, available capacity, carrier eligibility',
+  },
+  {
+    application: 'Freight Demand Forecasting',
+    focus: 'Forecast reliability',
+    tests: 'Historical error, seasonal variation, lane-level performance',
+  },
+];
+
+const RELIABILITY_CONTROLS = [
+  {
+    num: '01',
+    line1: 'Operational',
+    line2: 'Data Access',
+    description:
+      'Restrict shipment, carrier, and customer information according to authorized roles',
+  },
+  {
+    num: '02',
+    line1: 'Human Approval',
+    line2: 'Controls',
+    description:
+      'Require review for consequential dispatch changes or financial actions',
+  },
+  {
+    num: '03',
+    line1: 'Data',
+    line2: 'Synchronization',
+    description:
+      'Identify stale records and manage delayed or incomplete external updates',
+  },
+  {
+    num: '04',
+    line1: 'Exception',
+    line2: 'Handling',
+    description:
+      'Provide defined fallback behavior when AI outputs or integrations are unavailable',
+  },
+  {
+    num: '05',
+    line1: 'Decision',
+    line2: 'Traceability',
+    description:
+      'Record relevant inputs and actions for operational review',
+  },
+  {
+    num: '06',
+    line1: 'Production',
+    line2: 'Monitoring',
+    description:
+      'Monitor model performance and integration failures after deployment',
+  },
+];
+
+const DELIVERY_PROCESS = [
+  {
+    num: '01',
+    title: 'Defining the Logistics AI Use Case',
+    description:
+      'The initial assessment establishes the operational problem and the decisions the application must support. An AI readiness assessment can identify unresolved data or workflow dependencies before confirming the scope of custom development.',
+  },
+  {
+    num: '02',
+    title: 'Shipment Data Readiness & System Access',
+    description:
+      'Engineers examine the relevant shipment records and available system interfaces. Historical coverage and missing information influence the proposed modeling approach, while TMS and WMS permissions establish integration boundaries.',
+  },
+  {
+    num: '03',
+    title: 'AI Model Development & Operational Testing',
+    description:
+      'Predictive models or optimization methods are developed according to approved requirements. Performance is evaluated against representative operational data. An AI MVP development approach can help validate uncertain functionality before the full application is commissioned.',
+  },
+  {
+    num: '04',
+    title: 'Logistics Application Engineering & Integration',
+    description:
+      'The approved AI capability is implemented within the operational application. Backend development supports the required interfaces, while compatible external systems provide authorized access to relevant records.',
+  },
+  {
+    num: '05',
+    title: 'Dispatcher & Operations Team Acceptance Testing',
+    description:
+      'Dispatchers and other designated operational users review the application using agreed scenarios. Testing examines whether recommendations respect business constraints and whether exceptions are handled appropriately before release approval.',
+  },
+  {
+    num: '06',
+    title: 'Production Deployment & Model Monitoring',
+    description:
+      'Deployment follows stakeholder approval. Handover establishes responsibilities for monitoring model performance and maintaining supported integrations, with ongoing work governed by the agreed support arrangement.',
+  },
+];
+
+const TECH_TABS = [
+  {
+    id: 'ai-ml',
+    label: 'AI & Machine Learning',
+    logos: [
+      { name: 'Python', file: 'python.svg' },
+      { name: 'PyTorch', file: 'pytorch.svg' },
+      { name: 'TensorFlow', file: 'tensorflow.svg' },
+      { name: 'Model Evaluation', file: 'model-eval.svg' },
+    ],
+  },
+  {
+    id: 'optimization-agents',
+    label: 'Optimization & Agents',
+    logos: [
+      { name: 'OpenAI', file: 'openai.svg' },
+      { name: 'Workflow Orchestration', file: 'orchestration.svg' },
+      { name: 'Rules & Constraints', file: 'rules-engine.svg' },
+      { name: 'Tool Calling', file: 'custom-adapters.svg' },
+    ],
+  },
+  {
+    id: 'doc-intelligence',
+    label: 'Document Intelligence',
+    logos: [
+      { name: 'OCR', file: 'ocr.svg' },
+      { name: 'NLP', file: 'nlp.svg' },
+      { name: 'Document Understanding', file: 'doc-understanding.svg' },
+      { name: 'Document Pipelines', file: 'doc-pipelines.svg' },
+    ],
+  },
+  {
+    id: 'app-engineering',
+    label: 'Application Engineering',
+    logos: [
+      { name: 'React', file: 'react.svg' },
+      { name: 'Next.js', file: 'nextjs.svg' },
+      { name: 'Node.js', file: 'nodejs.svg' },
+      { name: 'Flutter', file: 'flutter.svg' },
+      { name: 'React Native', file: 'react-native.svg' },
+    ],
+  },
+  {
+    id: 'logistics-integrations',
+    label: 'Logistics Integrations',
+    logos: [
+      { name: 'REST APIs', file: 'rest-api.svg' },
+      { name: 'Webhooks', file: 'webhooks.svg' },
+      { name: 'TMS/WMS Connectors', file: 'crm-erp.svg' },
+    ],
+  },
+  {
+    id: 'data-infra',
+    label: 'Data & Infrastructure',
+    logos: [
+      { name: 'PostgreSQL', file: 'postgresql.svg' },
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'Monitoring', file: 'logging-monitoring.svg' },
+      { name: 'Data Pipelines', file: 'data-validation.svg' },
+    ],
+  },
+];
+
+const COST_TIERS = [
+  {
+    num: '01',
+    title: 'Logistics AI Proof of Concept',
+    cost: '$20,000-$45,000',
+    image: '/images/ai/lifecycle-01.webp',
+    defaultOpen: true,
+    bestFor:
+      'Logistics companies evaluating a specific AI capability before committing to full application development.',
+    summary:
+      'A focused proof of concept tests whether the proposed model or optimization approach performs adequately using representative operational data. Development remains limited to the agreed use case, with evaluation findings informing the next investment decision.',
+    deliverables: [
+      'One AI capability prototype',
+      'Initial logistics data preparation',
+      'Model or optimization evaluation',
+      'Technical feasibility findings',
+    ],
+    cta: 'Discuss Logistics PoC',
+  },
+  {
+    num: '02',
+    title: 'Custom Logistics AI Application',
+    cost: '$60,000-$150,000',
+    image: '/images/ai/lifecycle-02.webp',
+    defaultOpen: false,
+    bestFor:
+      'Freight operators, 3PL providers, or logistics technology companies commissioning a production-focused AI application.',
+    summary:
+      'Development covers a defined AI capability within a working software product. The scope may include shipment ETA prediction or intelligent dispatch functionality, with a supported logistics system integration where required.',
+    deliverables: [
+      'Custom application interface and backend',
+      'AI model or optimization engine integration',
+      'Scoped TMS, WMS, or telematics connectivity',
+      'Operational access controls and application testing',
+      'Production deployment',
+    ],
+    cta: 'Get an Estimate',
+  },
+  {
+    num: '03',
+    title: 'Advanced Logistics AI Platform',
+    cost: '$180,000-$400,000+',
+    image: '/images/ai/lifecycle-03.webp',
+    defaultOpen: false,
+    bestFor:
+      'Logistics businesses developing connected AI functionality across multiple operational workflows.',
+    summary:
+      'Advanced platforms may combine predictive analytics with planning and operational intelligence. Multiple system integrations increase the engineering scope, particularly when information must be synchronized across carriers or logistics facilities.',
+    deliverables: [
+      'Multiple AI-enabled logistics workflows',
+      'Advanced operational data processing',
+      'Multi-system integration architecture',
+      'Model performance evaluation and monitoring',
+      'Production deployment and technical handover',
+    ],
+    cta: 'Discuss Platform Scope',
+  },
+];
+
+const ENGAGEMENT_MODELS = [
+  {
+    icon: '/icons/services/ai-data.webp',
+    title: 'Fixed-Scope Logistics AI Development',
+    description:
+      'Commission a project against agreed functionality and acceptance criteria. Development follows defined deliverables, making this arrangement suitable when the logistics workflows and required integrations are already established.',
+    cta: 'Discuss Fixed Scope',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/digital-engineering.webp',
+    title: 'Dedicated AI Engineering Team',
+    description:
+      'Extend an existing logistics technology team with dedicated engineering resources. The client retains product direction while the assigned engineers support continued AI development within agreed responsibilities.',
+    cta: 'Build Dedicated Team',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/stage-03.webp',
+    title: 'Discovery-Led Logistics AI Development',
+    description:
+      'Begin with technical discovery when operational data or integration requirements need investigation. The assessment establishes feasible AI approaches and identifies implementation dependencies before the larger development scope is approved.',
+    cta: 'Start Discovery',
+    href: '#get-in-touch',
+  },
+];
+
+const WHY_CHOOSE = [
+  {
+    title: 'Experience With Connected Operational Applications',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'DPS Airem demonstrates experience developing software for distributed field operations, including GPS tracking and offline synchronization. These capabilities are relevant to logistics applications that depend on location information and field activity records.',
+  },
+  {
+    title: 'AI Engineering Beyond Model Integration',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'A predictive model requires supporting application functionality before operations teams can use its outputs. Inceptives Digital combines AI implementation with backend engineering and interface development through its broader AI app development services.',
+  },
+  {
+    title: 'Integration Planning Around Existing Logistics Systems',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'TMS and WMS platforms manage records that an AI application may need to access. Engineering assessments identify supported interfaces and data dependencies before the integration architecture is finalized.',
+  },
+  {
+    title: 'Evaluation Against Operational Requirements',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'AI performance must be measured against the decisions the application supports. Model evaluation considers representative logistics records and operational constraints, with findings reviewed before production deployment.',
+  },
+  {
+    title: 'Defined Delivery Responsibilities & Continued Support',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      'Project milestones establish deliverables and acceptance requirements. Following deployment, support arrangements can cover model monitoring and application maintenance according to the agreed scope.',
+  },
+];
+
+const AWARDS = [
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    image: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ai-richmond-hill-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ml-richmond-hill-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    image: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What do logistics AI development services include?',
+    a: 'Logistics AI development services cover custom predictive models and operational applications for freight and transportation businesses. Projects may include optimization algorithms, document intelligence, or AI integration with existing logistics software, depending on the approved requirements.',
+  },
+  {
+    q: '2. How much does custom logistics AI development cost?',
+    a: 'Indicative costs range from $20,000 to $45,000 for a proof of concept and $60,000 to $150,000 for a custom application. Advanced logistics AI platforms may require $180,000-$400,000 or more. Final investment depends on the scope and integration requirements.',
+  },
+  {
+    q: '3. How long does it take to develop a logistics AI application?',
+    a: 'A focused proof of concept may take several weeks, while production applications typically require several months. Development schedules depend on data readiness and application complexity. TMS integrations and external carrier systems may introduce additional dependencies.',
+  },
+  {
+    q: '4. Can AI integrate with our existing transportation management system?',
+    a: 'Yes, when the TMS provides compatible interfaces and the organization authorizes the required access. Integration can support shipment information retrieval or approved workflow updates. The technical assessment establishes which connections are feasible.',
+  },
+  {
+    q: '5. Can AI improve route planning and delivery scheduling?',
+    a: "AI-assisted planning can evaluate route options using vehicle capacity and delivery requirements. Optimization methods must account for the operation's actual constraints. Performance should be tested against existing planning methods before deployment.",
+  },
+  {
+    q: '6. How does AI predict shipment arrival times?',
+    a: 'Shipment ETA models use relevant historical records and available tracking information to estimate arrival times. Reliability depends on data coverage and changing transport conditions. Predictions require evaluation across representative routes and shipments.',
+  },
+  {
+    q: '7. Can AI automate freight invoice and document processing?',
+    a: "Document AI can extract shipment information and identify potential discrepancies in freight invoices. Validation helps identify uncertain results before updates are approved. Financial decisions should follow the organization's established review procedures.",
+  },
+  {
+    q: '8. Can AI be added to existing logistics software?',
+    a: 'Yes. Compatible logistics applications may support AI functionality through available APIs or backend modifications. An architectural assessment establishes whether the required capability can be added without replacing the existing platform.',
+  },
+  {
+    q: '9. What data is required for logistics AI development?',
+    a: 'The required information depends on the application. ETA models need suitable shipment histories, while maintenance models require relevant vehicle records. Data quality and access permissions should be assessed before selecting the AI approach.',
+  },
+  {
+    q: '10. What support does a logistics AI application need after deployment?',
+    a: 'Ongoing support may include model performance monitoring and maintenance of connected logistics systems. Operational changes can also require updated evaluation criteria. Responsibilities should be defined in the development and support agreement.',
+  },
+];
+
+const logisticsAiSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Logistics AI Development Services | Inceptives Digital',
+  description:
+    'Custom logistics AI development services for shipment forecasting, fleet intelligence, freight automation, and integration with existing TMS and WMS platforms.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/logistics-ai-development-services',
+};
+---
+
+<BaseLayout
+  title="Logistics AI Development Services | Inceptives Digital"
+  description="Custom logistics AI development services for shipment forecasting, fleet intelligence, freight automation, and integration with existing TMS and WMS platforms."
+  path="/artificial-intelligence/logistics-ai-development-services"
+  lcpImage="/images/industries/hero-bg.webp"
+  schema={logisticsAiSchema}
+>
+  <!-- 1. Hero Banner (Healthcare industries layout) -->
+  <section class="relative flex min-h-[560px] lg:min-h-[680px] items-center overflow-hidden bg-[#121c24] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/industries/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="1080"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/industries/hero-bg.mp4"
+        posterSrc="/images/industries/hero-bg.webp"
+        alt="Logistics AI development services background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-[#0b1620]/60" aria-hidden="true" />
+    </div>
+
+    <div class="site-container relative z-10 py-20">
+      <div class="max-w-[1120px]">
+        <h1 class="text-[36px] sm:text-[48px] lg:text-[60px] 2xl:text-[66px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          <span class="lg:whitespace-nowrap">Logistics AI Development</span>
+          <br />
+          <span class="lg:whitespace-nowrap">Services & <span class="hero-accent-gradient">Solutions</span></span>
+        </h1>
+        <p class="mt-5 max-w-[760px] text-[15px] lg:text-[17px] leading-[1.6] text-white/90">
+          Inceptives Digital provides logistics AI development services for freight operators, 3PL
+          providers, and transportation technology companies. Our engineering capabilities include
+          predictive models, intelligent freight automation, and custom applications that connect to
+          existing logistics systems. We scope development around operational requirements and the
+          quality of available logistics data.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            <span>Discuss Your Logistics AI Project</span>
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Supply Chain Performance (Care Delivery split) -->
+  <section class="relative overflow-hidden bg-white py-20 lg:py-28">
+    <img
+      src="/images/industries/care-delivery-bg.webp"
+      alt=""
+      width="1920"
+      height="525"
+      loading="lazy"
+      decoding="async"
+      aria-hidden="true"
+      class="pointer-events-none hidden lg:block absolute inset-0 h-full w-full object-cover object-right"
+    />
+    <div class="site-container relative z-10">
+      <div class="max-w-[660px]">
+        <h2 class="figma-h2">
+          Supply Chain Performance Depends on Operational Intelligence
+        </h2>
+        <p class="mt-5 text-[15px] xl:text-[16px] leading-[1.65] text-[#2a2e36]">
+          Logistics businesses operate under fluctuating demand, transportation constraints, and
+          unpredictable disruptions. We develop AI solutions that improve shipment visibility,
+          anticipate operational bottlenecks, and optimize resource allocation, helping
+          organizations maintain delivery reliability while controlling operational costs.
+        </p>
+        <a
+          href="#logistics-solutions"
+          class="mt-7 inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+        >
+          Explore Logistics AI Solutions
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Custom Logistics AI Development Services for Freight & Transportation Software (8 White Inset-Photo Lifecycle Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1100px] text-center mb-14">
+        <h2 class="figma-h2">
+          <span class="lg:block">Custom Logistics AI Development Services</span>
+          <span class="lg:block">for Freight & Transportation Software</span>
+        </h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Logistics AI engineering must account for operational constraints that conventional
+          software may handle through fixed rules. Inceptives Digital provides{' '}
+          <a
+            href="/artificial-intelligence/ai-development"
+            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            AI development services
+          </a>{' '}
+          for custom logistics applications, with model development and software architecture
+          determined by the requirements of the operation.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+        {LOGISTICS_SERVICES.map((svc) => {
+          const phrase = svc.linkPhrase;
+          const idx = phrase ? svc.description.indexOf(phrase) : -1;
+          const description = (
+            <p class="mt-3 text-[16px] leading-[1.55] text-[#333842]">
+              {idx < 0 ? (
+                svc.description
+              ) : (
+                <>
+                  {svc.description.slice(0, idx)}
+                  <a
+                    href={svc.href}
+                    class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+                  >
+                    {phrase}
+                  </a>
+                  {svc.description.slice(idx + phrase.length)}
+                </>
+              )}
+            </p>
+          );
+          return svc.featured ? (
+            <article class="ai-featured-card flex min-h-[420px] flex-col justify-between rounded-[20px] p-8 xl:p-10">
+              <div>
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                {description}
+              </div>
+              <a
+                href={svc.href}
+                class="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black"
+              >
+                <span>Read More<span class="sr-only"> about {svc.title}</span></span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </article>
+          ) : (
+            <article class="flex flex-col overflow-hidden rounded-[20px] bg-white">
+              <div class="aspect-[16/10] w-full overflow-hidden bg-[#dfe2e6]">
+                <img
+                  src={svc.image}
+                  alt={svc.title}
+                  width="560"
+                  height="350"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <div class="flex-1 p-7 xl:p-8">
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                {description}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Custom AI Solutions (Patient journey green-circle cards) -->
+  <section id="logistics-solutions" class="bg-[#f4f4f4] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[860px] text-center">
+        Custom AI Solutions We Develop
+        <br />
+        for Logistics Companies & 3PL Providers
+      </h2>
+      <p class="mt-4 mx-auto max-w-[760px] text-center text-[15px] xl:text-[16px] leading-[1.6] text-[#2a2e36]">
+        Logistics teams need applications that support decisions within their established
+        operations. A dispatch platform must account for delivery commitments, while freight audit
+        software handles financial exceptions. Each application serves a distinct operational
+        purpose and requires functionality suited to its users.
+      </p>
+
+      <div class="mx-auto mt-12 lg:mt-14 max-w-[1280px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {LOGISTICS_SOLUTIONS.map((card) => (
+          <article class="flex min-h-[215px] flex-col justify-start rounded-[18px] border border-black/[0.08] bg-[#f4f4f4] p-7 xl:p-8">
+            <div class="mb-6 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-[#00ce44]">
+              <img
+                src={card.icon}
+                alt=""
+                width="24"
+                height="24"
+                loading="lazy"
+                decoding="async"
+                class="h-[24px] w-[24px] object-contain"
+              />
+            </div>
+            <h3 class="icon-card-title text-black">
+              {card.title}
+            </h3>
+            <p class="icon-card-copy mt-2 text-[#2a2e36]">
+              {card.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Connect Logistics AI With Your Existing Operational Systems (Exact Interop Split + Icon Tabs + Leaf-Shaped 3-Photo Collage) -->
+  <section class="bg-[#f4f4f4] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">
+            Connect Logistics AI With Your
+            <br />
+            Existing Operational Systems
+          </h2>
+          <p class="mt-4 max-w-[560px] text-[15px] xl:text-[16px] leading-[1.6] text-[#2a2e36]">
+            Logistics AI relies on consistent access to shipment, inventory, and fleet information.
+            Our{' '}
+            <a
+              href="/artificial-intelligence/system-integration-api-automation"
+              class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+            >
+              system integration services
+            </a>{' '}
+            enable authorized data exchange across logistics platforms while maintaining existing
+            operational workflows and system integrity.
+          </p>
+
+          <div id="logistics-interop-tabs" class="mt-8 flex flex-col items-start gap-2.5">
+            {CONNECTED_SYSTEMS.map((item, idx) => (
+              <button
+                type="button"
+                data-interop-btn
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class:list={[
+                  'interop-tab-btn inline-flex min-w-[290px] items-center gap-3.5 rounded-[10px] px-4 py-3 text-left text-[16px] xl:text-[17px] transition-colors duration-200 cursor-pointer',
+                  idx === 0
+                    ? 'bg-[#e2e3e5] font-semibold text-black'
+                    : 'bg-transparent font-medium text-[#9ca3af]',
+                ]}
+              >
+                <span
+                  aria-hidden="true"
+                  class="interop-tab-icon h-[26px] w-[26px] shrink-0 transition-colors duration-200"
+                  style={`-webkit-mask: url('${item.icon}') center / contain no-repeat; mask: url('${item.icon}') center / contain no-repeat;`}
+                />
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="mx-auto grid max-w-[640px] aspect-[684/556] grid-cols-[41fr_59fr] gap-3 lg:ml-auto lg:mr-0">
+            <div class="grid grid-rows-2 gap-3 h-full">
+              <div class="h-full w-full overflow-hidden rounded-tl-[30px] rounded-tr-[160px] rounded-br-[30px] rounded-bl-[30px]">
+                <img
+                  src="/images/industries/interop-tl.webp"
+                  alt="Transportation management system and API integration"
+                  width="273"
+                  height="277"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <div class="h-full w-full overflow-hidden rounded-tl-[30px] rounded-tr-[30px] rounded-br-[160px] rounded-bl-[30px]">
+                <img
+                  src="/images/industries/interop-bl.webp"
+                  alt="Warehouse management and fleet telematics data pipelines"
+                  width="273"
+                  height="277"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+            <div class="h-full w-full overflow-hidden rounded-[36px]">
+              <img
+                src="/images/industries/interop-right.webp"
+                alt="Connected enterprise logistics infrastructure and ERP synchronization"
+                width="798"
+                height="1108"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. When Does Custom Logistics AI Development Make More Sense (Bounded table) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mb-10 lg:mb-12">
+        <h2 class="figma-h2 max-w-[920px]">
+          When Does Custom Logistics AI Development Make More Sense Than Existing Software?
+        </h2>
+      </div>
+
+      <div class="overflow-hidden rounded-[12px] border border-black/[0.08] bg-white">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[640px] border-collapse text-left">
+            <thead>
+              <tr class="bg-[#141e27] text-white/80">
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[24%]">
+                  Business Requirement
+                </th>
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[38%]">
+                  Existing Logistics Software
+                </th>
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[38%]">
+                  Custom Logistics AI Development
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/[0.08]">
+              {COMPARISON_ROWS.map((row) => (
+                <tr class="bg-white">
+                  <td class="px-6 sm:px-8 py-6 text-[16px] font-bold text-[#111318]">
+                    {row.requirement}
+                  </td>
+                  <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                    {row.existing}
+                  </td>
+                  <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                    {row.custom}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-10">
+        <span class="shrink-0 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0047cc]">
+          Start bounded
+        </span>
+        <p class="max-w-[820px] text-[14.5px] sm:text-[15px] leading-[1.6] text-[#374151]">
+          Existing TMS and fleet management platforms may already provide the required
+          functionality. The{' '}
+          <a
+            href="/blog/custom-ai-development-vs-off-the-shelf-ai"
+            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            custom AI versus off-the-shelf software
+          </a>{' '}
+          decision depends on operational requirements and the limitations of available products.
+          When the project primarily involves conventional tracking or workflow features,{' '}
+          <a
+            href="/services/custom-software-development"
+            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            custom software development
+          </a>{' '}
+          may be more appropriate than specialized AI engineering.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. How We Validate AI Performance in Logistics Applications (Bounded table) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mb-10 lg:mb-12">
+        <h2 class="figma-h2 max-w-[860px]">
+          How We Validate AI Performance in Logistics Applications
+        </h2>
+      </div>
+
+      <div class="overflow-hidden rounded-[12px] border border-black/[0.08] bg-white">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[640px] border-collapse text-left">
+            <thead>
+              <tr class="bg-[#141e27] text-white/80">
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[28%]">
+                  Logistics AI Application
+                </th>
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[24%]">
+                  Evaluation Focus
+                </th>
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[48%]">
+                  What We Test
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/[0.08]">
+              {VALIDATION_ROWS.map((row) => (
+                <tr class="bg-white">
+                  <td class="px-6 sm:px-8 py-6 text-[16px] font-bold text-[#111318]">
+                    {row.application}
+                  </td>
+                  <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                    {row.focus}
+                  </td>
+                  <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                    {row.tests}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-10">
+        <span class="shrink-0 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0047cc]">
+          Start bounded
+        </span>
+        <p class="max-w-[820px] text-[14.5px] sm:text-[15px] leading-[1.6] text-[#374151]">
+          An accurate shipment forecast has different acceptance criteria from a feasible delivery
+          schedule. Each capability requires testing against representative logistics records, with
+          performance measured against operational constraints and an appropriate baseline.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Building Logistics AI Around Operational Reliability & Data Control (Clinical layers hairline grid) -->
+  <section class="bg-[#f4f4f4] pt-16 lg:pt-20" data-reveal>
+    <div class="site-container pb-10 lg:pb-12">
+      <h2 class="figma-h2 mx-auto max-w-[1020px] text-center">
+        Building Logistics AI Around
+        <br />
+        Operational Reliability & Data Control
+      </h2>
+      <p class="figma-subtitle mt-4 mx-auto max-w-[840px] text-center">
+        Logistics operations continue even when shipment updates arrive late or connected systems
+        become temporarily unavailable. AI applications need defined responses to these
+        conditions, with operational teams retaining control over decisions that affect freight
+        movement and financial records.
+      </p>
+    </div>
+
+    <div class="border-t border-black/15">
+      <div class="site-container">
+        <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-black/15">
+          {RELIABILITY_CONTROLS.slice(0, 3).map((item) => (
+            <article class="py-10 lg:py-14 px-2 sm:px-6 lg:px-12 xl:px-14">
+              <span class="inline-flex h-[40px] w-[40px] items-center justify-center rounded-full bg-[#e4e5e8] text-[15px] font-semibold text-[#0047cc]">
+                {item.num}
+              </span>
+              <h3 class="mt-5 text-[22px] xl:text-[24px] font-medium leading-[1.28] text-black">
+                {item.line1}
+                <br />
+                {item.line2}
+              </h3>
+              <p class="mt-3 max-w-[360px] text-[13px] xl:text-[14px] leading-[1.55] text-[#2a2e36]">
+                {item.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="border-y border-black/15">
+      <div class="site-container">
+        <div class="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-black/15">
+          {RELIABILITY_CONTROLS.slice(3, 6).map((item) => (
+            <article class="py-10 lg:py-14 px-2 sm:px-6 lg:px-12 xl:px-14">
+              <span class="inline-flex h-[40px] w-[40px] items-center justify-center rounded-full bg-[#e4e5e8] text-[15px] font-semibold text-[#0047cc]">
+                {item.num}
+              </span>
+              <h3 class="mt-5 text-[22px] xl:text-[24px] font-medium leading-[1.28] text-black">
+                {item.line1}
+                <br />
+                {item.line2}
+              </h3>
+              <p class="mt-3 max-w-[360px] text-[13px] xl:text-[14px] leading-[1.55] text-[#2a2e36]">
+                {item.description}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Software Engineering Projects Relevant to Logistics AI Development (Homepage Case Studies — 4 Homepage Logos) -->
+  <HomeCaseStudies
+    heading="Software Engineering Projects Relevant to Logistics AI Development"
+  />
+
+  <!-- 10. What Clients Say About Our Software Development Work (About-Us Testimonials) -->
+  <AboutTestimonials
+    heading="What Clients Say About Our Software Development Work"
+    subtitle="Evaluating a development partner involves examining how technical decisions are made during delivery. These client accounts provide perspective on the engineering and project management experience beyond the initial proposal."
+  />
+
+  <!-- 11. Inceptives Digital’s Custom Logistics AI Development Process -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-12 lg:mb-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[680px]">
+            Inceptives Digital’s Custom
+            <br />
+            Logistics AI Development Process
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            Shipment history does not always reflect current operating conditions. Before an AI
+            approach is selected, the available data must support the intended predictions or
+            planning decisions. Development then proceeds against defined requirements, with
+            operational teams reviewing the application before release.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {DELIVERY_PROCESS.map((step) => (
+          <article class="flex h-full flex-col rounded-[18px] border border-black/[0.08] bg-[#f4f4f4] p-7 xl:p-8">
+            <span class="inline-flex h-[40px] w-[40px] items-center justify-center rounded-full bg-[#e4e5e8] text-[15px] font-semibold text-[#0047cc]">
+              {step.num}
+            </span>
+            <h3 class="mt-5 text-[22px] xl:text-[24px] font-medium leading-[1.28] text-black">
+              {step.title}
+            </h3>
+            <p class="mt-3 text-[14px] xl:text-[15px] leading-[1.55] text-[#2a2e36]">
+              {step.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Technology Stack for Building Logistics AI Applications (Homepage Tech Stack Tabs) -->
+  <HomePlatformsTabs
+    heading="Technology Stack for Building Logistics AI Applications"
+    subtitle="Logistics AI applications must process operational information while remaining compatible with established transportation software. Technology selection depends on the intended workload and required integrations. Predictive models and optimization engines may require different technical approaches."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+
+  <!-- 13. Logistics AI Development Cost: Estimated Investment by Project Scope (Exact Careers Expandable Numbered White Card Tabs With Image) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-10 lg:mb-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[640px]">
+            <span class="lg:block">Logistics AI Development</span>
+            <span class="lg:block">Cost: Estimated Investment</span>
+            <span class="lg:block">by Project Scope</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:flex lg:justify-end">
+          <p class="max-w-[640px] text-[14px] xl:text-[15px] leading-[1.6] text-[#2a2e36]">
+            <span class="lg:block">
+              The cost of logistics AI development depends on the operational problem and the
+              software required to support it.
+            </span>
+            <span class="lg:block">
+              An ETA prediction prototype involves less engineering than a production dispatch
+              application.
+            </span>
+            <span class="lg:block">
+              Data preparation and TMS integration can influence{' '}
+              <a
+                href="/blog/ai-development-cost"
+                class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+              >
+                AI development costs
+              </a>
+              , particularly when records are distributed across multiple systems.
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div id="logistics-cost-accordion" class="space-y-5">
+        {COST_TIERS.map((tier) => {
+          const isOpen = Boolean(tier.defaultOpen);
+          return (
+            <article
+              data-tier-card
+              data-open={isOpen ? 'true' : 'false'}
+              class="tier-card rounded-[24px] border border-black/[0.08] bg-white px-6 sm:px-10 lg:px-12 pt-8 lg:pt-10 overflow-hidden cursor-pointer transition-[padding,border-color,background-color] duration-400"
+            >
+              <div
+                data-tier-toggle
+                role="button"
+                tabindex="0"
+                aria-expanded={isOpen ? 'true' : 'false'}
+                class="outline-none"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <div class="flex items-baseline gap-4 sm:gap-6">
+                    <span class="text-[18px] lg:text-[20px] font-bold leading-none text-black w-7 shrink-0">
+                      {tier.num}
+                    </span>
+                    <h3 class="text-[22px] sm:text-[28px] lg:text-[34px] font-bold leading-[1.2] tracking-[0.01em] text-black">
+                      {tier.title}
+                    </h3>
+                  </div>
+
+                  <a
+                    href="#get-in-touch"
+                    data-tier-cta
+                    class="inline-flex h-[42px] shrink-0 items-center gap-3 rounded-full bg-[#003cc5] pl-5 pr-1.5 text-[13.5px] font-medium text-white"
+                  >
+                    <span>Learn More<span class="sr-only"> about {tier.title}</span></span>
+                    <span
+                      aria-hidden="true"
+                      class="flex h-[32px] w-[32px] items-center justify-center rounded-full bg-white text-[#003cc5]"
+                    >
+                      <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
+                        <path
+                          d="M2 12L12 2M12 2H4M12 2V10"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+
+                <!-- Typical Deliverables Pills -->
+                <div class="mt-5 pl-0 sm:pl-[52px] flex flex-wrap gap-2.5 sm:gap-3 max-w-[980px]">
+                  {tier.deliverables.map((tag) => (
+                    <span class="rounded-full border border-black/[0.08] bg-[#f7f7f8] px-4 sm:px-5 py-2 text-[13px] sm:text-[14px] font-normal text-[#111318]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Smoothly Expanding Body + Bottom-to-Top Image Transition -->
+              <div class="tier-acc-body" data-tier-body data-open={isOpen ? 'true' : 'false'}>
+                <div class="tier-acc-inner pl-0 sm:pl-[52px] lg:pr-[52px]">
+                  <div class="tier-acc-desc pt-6 max-w-[760px] space-y-2.5">
+                    <p class="text-[14.5px] xl:text-[15.5px] leading-[1.6] text-[#0047cc] font-semibold">
+                      Estimated Investment: {tier.cost}
+                    </p>
+                    <p class="text-[14.5px] xl:text-[15.5px] leading-[1.6] text-[#111318]">
+                      <span class="font-semibold">Best For:</span> {tier.bestFor}
+                    </p>
+                    <p class="text-[14px] xl:text-[15px] leading-[1.6] text-[#2a2e36]">
+                      {tier.summary}
+                    </p>
+                  </div>
+
+                  <div class="tier-acc-img-wrap mt-7 overflow-hidden rounded-t-[20px]">
+                    <img
+                      src={tier.image}
+                      alt={tier.title}
+                      width="1353"
+                      height="378"
+                      loading={isOpen ? 'eager' : 'lazy'}
+                      decoding="async"
+                      class="tier-acc-img h-[200px] sm:h-[260px] lg:h-[310px] w-full object-cover grayscale"
+                    />
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 14. Choose the Right Engagement Model for Your Logistics AI Project (Exact Homepage HomeServicesSlider 5-Sided Chamfered Slider) -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden" data-reveal>
+    <div class="site-container">
+      <div class="mb-12 lg:mb-14">
+        <h2 class="figma-h2 max-w-[1180px]">
+          Choose the Right Engagement Model for Your Logistics AI Project
+        </h2>
+        <p class="figma-subtitle mt-4 max-w-[960px]">
+          A defined operational requirement may support a fixed-scope development engagement. Where
+          shipment data quality or system compatibility remains uncertain, an initial technical
+          assessment can establish feasibility. Logistics technology companies with established
+          products may instead require dedicated engineering capacity.
+        </p>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="logistics-engagement-slider" loop={false} align="start">
+          {ENGAGEMENT_MODELS.map((item) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={item.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{item.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {item.description}
+                  </p>
+                </div>
+
+                <a
+                  href={item.href}
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{item.cta}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="logistics-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="logistics-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Previous engagement model"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="logistics-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="logistics-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Next engagement model"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. Why Logistics Companies Choose Inceptives Digital for AI Development (Dark Photo 2+3 Bento Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">
+          Why Logistics Companies Choose Inceptives Digital for AI Development
+        </h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          Selecting an AI engineering partner involves assessing the software it has delivered and
+          the technical responsibilities it can assume. Relevant project experience provides a
+          stronger basis for that decision than broad claims about logistics expertise.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+        {WHY_CHOOSE.map((card, idx) => (
+          <article
+            class={`group relative flex min-h-[340px] lg:min-h-[380px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-6 xl:p-7 text-white ${
+              idx < 2 ? 'md:col-span-3' : 'md:col-span-2'
+            }`}
+          >
+            <img
+              src={card.image}
+              alt={card.title}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <h3 class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">
+                {card.title}
+              </h3>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{card.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 16. AI Awards Strip (5 Official 2026 PNG Badges — No Visible Heading, No Card Bg, No Text Below) -->
+  <section class="bg-white py-14 lg:py-16" data-reveal aria-label="Industry recognition awards">
+    <div class="site-container">
+      <EmblaSlider id="logistics-awards-slider" loop={false} align="start">
+        {AWARDS.map((award) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] min-w-0 px-3 flex items-center justify-center py-2">
+            <img
+              src={award.image}
+              alt={award.name}
+              title={award.name}
+              width="170"
+              height="170"
+              loading="lazy"
+              decoding="async"
+              class="h-[130px] sm:h-[148px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 17. Logistics AI Development Services: Frequently Asked Questions (Smooth Exclusive Accordion — Blue Icons) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2 text-center mb-12 lg:mb-14">
+          Logistics AI Development Services: Frequently Asked Questions
+        </h2>
+
+        <div class="divide-y divide-[#dfe2e6] border-y border-[#dfe2e6]" data-faq-group>
+          {FAQS.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-icon shrink-0 text-[#0047cc] transition-transform duration-300" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a pb-6 pr-8">{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ai-featured-card {
+    background: linear-gradient(135deg, #ffffff 0%, #9effbe 100%);
+  }
+
+  .interop-tab-btn .interop-tab-icon {
+    background-color: #b2b2b2;
+  }
+
+  .interop-tab-btn[aria-pressed='true'] .interop-tab-icon {
+    background-color: #023ac6;
+  }
+
+  .tier-card {
+    padding-bottom: 2.25rem;
+  }
+
+  .tier-card[data-open='true'] {
+    padding-bottom: 0;
+  }
+
+  .tier-acc-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tier-acc-body[data-open='true'] {
+    grid-template-rows: 1fr;
+  }
+
+  .tier-acc-inner {
+    overflow: hidden;
+  }
+
+  .tier-acc-desc {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition:
+      opacity 360ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 380ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .tier-acc-body[data-open='true'] .tier-acc-desc {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 440ms cubic-bezier(0.16, 1, 0.3, 1) 60ms,
+      transform 460ms cubic-bezier(0.16, 1, 0.3, 1) 60ms;
+  }
+
+  .tier-acc-img {
+    opacity: 0;
+    transform: translate3d(0, 64px, 0);
+    will-change: transform, opacity;
+    transition:
+      opacity 340ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 380ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .tier-acc-body[data-open='true'] .tier-acc-img {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 560ms cubic-bezier(0.16, 1, 0.3, 1) 80ms,
+      transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+  }
+
+  .faq-q {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14171f;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #454a54;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+</style>
+
+<script>
+  const logisticsInteropRoot = document.getElementById('logistics-interop-tabs');
+  if (logisticsInteropRoot && logisticsInteropRoot.dataset.bound !== 'true') {
+    logisticsInteropRoot.dataset.bound = 'true';
+    const btns = Array.from(logisticsInteropRoot.querySelectorAll<HTMLButtonElement>('[data-interop-btn]'));
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+          b.classList.toggle('bg-[#e2e3e5]', active);
+          b.classList.toggle('font-semibold', active);
+          b.classList.toggle('text-black', active);
+          b.classList.toggle('bg-transparent', !active);
+          b.classList.toggle('font-medium', !active);
+          b.classList.toggle('text-[#9ca3af]', !active);
+        });
+      });
+    });
+  }
+
+  const logisticsCostRoot = document.getElementById('logistics-cost-accordion');
+  if (logisticsCostRoot && logisticsCostRoot.dataset.bound !== 'true') {
+    logisticsCostRoot.dataset.bound = 'true';
+    const cards = Array.from(logisticsCostRoot.querySelectorAll<HTMLElement>('[data-tier-card]'));
+    const activateCard = (target: HTMLElement) => {
+      if (target.dataset.open === 'true') return;
+      const targetImg = target.querySelector<HTMLImageElement>('img.tier-acc-img');
+      if (targetImg) targetImg.loading = 'eager';
+      cards.forEach((card) => {
+        const isMatch = card === target;
+        card.dataset.open = isMatch ? 'true' : 'false';
+        const toggle = card.querySelector<HTMLElement>('[data-tier-toggle]');
+        const body = card.querySelector<HTMLElement>('[data-tier-body]');
+        toggle?.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
+        if (body) body.dataset.open = isMatch ? 'true' : 'false';
+      });
+    };
+    cards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement | null;
+        if (target?.closest('[data-tier-cta]')) return;
+        activateCard(card);
+      });
+      const toggle = card.querySelector<HTMLElement>('[data-tier-toggle]');
+      toggle?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const target = e.target as HTMLElement | null;
+          if (target?.closest('[data-tier-cta]')) return;
+          e.preventDefault();
+          activateCard(card);
+        }
+      });
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

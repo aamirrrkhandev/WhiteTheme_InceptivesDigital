@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 36" fill="none">
+  <rect x="8" y="8" width="20" height="20" rx="5" stroke="#14171f" stroke-width="2.2"/>
+  <path d="M18 13v10M13 18h10" stroke="#14171f" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="36" y="24" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#14171f">scispaCy</text>
+</svg>

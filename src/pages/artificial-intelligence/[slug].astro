@@ -1,49 +1,11 @@
 ---
 import AiServicePage from '@components/pages/AiServicePage.astro';
 
-import aiAppDevelopment from '@data/ai-service-pages/ai-app-development-services.json';
-import aiMvpDevelopment from '@data/ai-service-pages/ai-mvp-development.json';
-import aiIntegration from '@data/ai-service-pages/ai-integration-services.json';
-import aiAgentDevelopment from '@data/ai-service-pages/ai-agent-development.json';
-import aiChatbotDevelopment from '@data/ai-service-pages/ai-chatbot-development-services.json';
-import generativeAiDevelopment from '@data/ai-service-pages/generative-ai-development-company.json';
 import llmDevelopment from '@data/ai-service-pages/llm-development-services.json';
-import ragDevelopment from '@data/ai-service-pages/rag-development-services.json';
-import aiAutomation from '@data/ai-service-pages/ai-automation-services.json';
-import businessProcessAutomation from '@data/ai-service-pages/business-process-automation.json';
-import rpaDevelopment from '@data/ai-service-pages/rpa-development-services.json';
-import systemIntegrationApi from '@data/ai-service-pages/system-integration-api-automation.json';
-import healthcareAi from '@data/ai-service-pages/healthcare-ai-development-services.json';
-import fintechAi from '@data/ai-service-pages/fintech-ai-development-services.json';
-import hrAi from '@data/ai-service-pages/ai-development-for-hr.json';
-import legalAi from '@data/ai-service-pages/industries__ai-in-legal-tech.json';
-import ecommerceAi from '@data/ai-service-pages/ecommerce-ai-development-services.json';
-import realEstateAi from '@data/ai-service-pages/real-estate-ai-solutions.json';
-import educationAi from '@data/ai-service-pages/education-ai-development-services.json';
-import logisticsAi from '@data/ai-service-pages/logistics-ai-development-services.json';
 
 export function getStaticPaths() {
   const entries = [
-    ['ai-app-development-services', aiAppDevelopment],
-    ['ai-mvp-development', aiMvpDevelopment],
-    ['ai-integration-services', aiIntegration],
-    ['ai-agent-development', aiAgentDevelopment],
-    ['ai-chatbot-development-services', aiChatbotDevelopment],
-    ['generative-ai-development-company', generativeAiDevelopment],
     ['llm-development-services', llmDevelopment],
-    ['rag-development-services', ragDevelopment],
-    ['ai-automation-services', aiAutomation],
-    ['business-process-automation', businessProcessAutomation],
-    ['rpa-development-services', rpaDevelopment],
-    ['system-integration-api-automation', systemIntegrationApi],
-    ['healthcare-ai-development-services', healthcareAi],
-    ['fintech-ai-development-services', fintechAi],
-    ['ai-development-for-hr', hrAi],
-    ['ai-in-legal-tech', legalAi],
-    ['ecommerce-ai-development-services', ecommerceAi],
-    ['real-estate-ai-solutions', realEstateAi],
-    ['education-ai-development-services', educationAi],
-    ['logistics-ai-development-services', logisticsAi],
   ] as const;
 
   return entries.map(([slug, page]) => ({

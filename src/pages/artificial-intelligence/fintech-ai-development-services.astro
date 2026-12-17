@@ -1,0 +1,1391 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import OptimizedVideo from '@components/common/OptimizedVideo.astro';
+import EmblaSlider from '@components/sliders/EmblaSlider.astro';
+import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
+const FINTECH_SERVICES = [
+  {
+    title: 'Custom Fintech AI Application Development',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Commission AI functionality around your financial product requirements. Our engineers develop models, backend services, and application logic that support intelligent features within new products or existing fintech platforms.',
+  },
+  {
+    title: 'AI Fraud Detection Development',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Transaction monitoring requires reliable risk indicators and consistent data processing. We engineer machine learning capabilities that examine unusual payment patterns and support investigation workflows for financial operations teams.',
+  },
+  {
+    title: 'Financial AI Agent Development',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      "Our AI agent development capabilities support financial workflows involving document retrieval and permitted system actions. Engineers configure execution boundaries and access permissions around the application's operational requirements.",
+    href: '/artificial-intelligence/ai-agent-development',
+    linkText: 'Explore AI Agents',
+  },
+  {
+    title: 'Financial Document Intelligence',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Convert financial statements and onboarding documents into structured application data. We develop OCR and natural language processing workflows that support document classification and validation within financial software.',
+  },
+  {
+    title: 'Predictive Analytics for Financial Risk',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      "Historical financial records can support forecasting and risk assessment. Our engineers develop predictive models and data-processing pipelines with evaluation criteria suited to the application's intended financial use.",
+  },
+  {
+    title: 'Banking API & AI Integration',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Connect AI components with financial infrastructure through supported APIs. Our developers implement authenticated data exchange and error handling around existing banking software and payment systems.',
+    href: '/artificial-intelligence/ai-integration-services',
+    linkText: 'Explore AI Integration',
+  },
+  {
+    title: 'AI Chatbot Development for Fintech',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Financial support applications frequently handle routine customer inquiries and account-related requests. We develop conversational interfaces that retrieve permitted information and route sensitive cases through established verification procedures.',
+    href: '/artificial-intelligence/ai-chatbot-development-services',
+    linkText: 'Explore AI Chatbots',
+  },
+  {
+    title: 'Fintech AI Modernization',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Extend existing financial platforms through AI integration and targeted fintech app development. Our engineers introduce new model capabilities and improve application performance within the available architecture.',
+  },
+];
+
+const FINTECH_SOLUTIONS = [
+  {
+    title: 'AI Fraud Monitoring Platforms',
+    icon: '/icons/industries/journey-01.svg',
+    description:
+      'Equip fraud analysts with an application for reviewing transaction alerts and suspicious account activity. Case management workflows support investigation and escalation according to established operational procedures.',
+  },
+  {
+    title: 'AI-Powered Lending Applications',
+    icon: '/icons/industries/journey-02.svg',
+    description:
+      'Develop lending platforms that organize borrower information and present model-assisted credit risk assessments. Loan officers can examine supporting records and evaluate recommendations within the existing lending process.',
+  },
+  {
+    title: 'Financial Document Processing Systems',
+    icon: '/icons/industries/journey-03.svg',
+    description:
+      'Process bank statements and invoices through AI-assisted extraction. Validation interfaces help operations teams identify incomplete information and correct document-processing errors before further use.',
+  },
+  {
+    title: 'AI Banking Assistants',
+    icon: '/icons/industries/journey-04.svg',
+    description:
+      'Give customers conversational access to authorized account information and financial product support. The application handles routine requests while directing sensitive account matters through appropriate verification procedures.',
+  },
+  {
+    title: 'Financial Transaction Analytics Platforms',
+    icon: '/icons/industries/journey-05.svg',
+    description:
+      'Consolidate transaction activity into dashboards designed around your reporting requirements. AI models can identify unusual patterns and support operational forecasting using available financial records.',
+  },
+  {
+    title: 'AI-Assisted KYC Platforms',
+    icon: '/icons/industries/journey-06.svg',
+    description:
+      'Organize customer identity records and due-diligence information within a structured review application. AI-assisted checks identify missing details or inconsistencies for authorized compliance personnel to investigate.',
+  },
+  {
+    title: 'AI Personal Finance Applications',
+    icon: '/icons/industries/journey-01.svg',
+    description:
+      'Help users examine spending activity through intelligent transaction categorization and personalized insights. Applications present budget information and recurring expenses using permitted account data.',
+  },
+];
+
+const BANKING_PILLARS = [
+  'Banking & Payment API Connectivity',
+  'Financial Data Pipelines',
+  'Transaction Synchronization',
+  'Controlled AI Execution',
+];
+
+const RISK_ROWS = [
+  {
+    risk: 'Legitimate transactions flagged as fraud',
+    control: 'False-positive evaluation and analyst review',
+  },
+  {
+    risk: 'Suspicious activity missed',
+    control: 'False-negative monitoring',
+  },
+  {
+    risk: 'Inaccurate credit risk assessments',
+    control: 'Data validation and model testing',
+  },
+  {
+    risk: 'Unauthorized financial actions',
+    control: 'Authorization and approval controls',
+  },
+  {
+    risk: 'Sensitive financial data exposure',
+    control: 'Restricted access and data minimization',
+  },
+  {
+    risk: 'Model performance deterioration',
+    control: 'Drift monitoring and reevaluation',
+  },
+  {
+    risk: 'Untraceable recommendations',
+    control: 'Model records and audit trails',
+  },
+];
+
+const DELIVERY_PROCESS = [
+  {
+    num: '01',
+    title: 'Financial AI Discovery',
+    description:
+      'Evaluate the intended use case and identify where AI can support the financial workflow. We define application requirements and establish responsibilities for consequential decisions.',
+  },
+  {
+    num: '02',
+    title: 'Data Assessment & Architecture',
+    description:
+      'Examine transaction records and available financial APIs before finalizing the technical architecture. The assessment identifies data limitations and system dependencies that influence development.',
+  },
+  {
+    num: '03',
+    title: 'AI Model Development',
+    description:
+      'Develop or integrate suitable AI models using representative financial information. Evaluation follows AI MVP validation principles, measuring performance against agreed criteria and identifying errors relevant to the intended application.',
+    linkPhrase: 'AI MVP validation principles',
+    href: '/blog/ai-mvp-development-guide',
+  },
+  {
+    num: '04',
+    title: 'Application Engineering',
+    description:
+      'Implement application interfaces and backend functionality. Supported APIs connect the required financial systems, while transaction execution remains subject to independent application controls.',
+  },
+  {
+    num: '05',
+    title: 'Financial Workflow Testing',
+    description:
+      'Test model outputs and application behavior under expected and exceptional conditions. QA covers integration failures and authorization restrictions before stakeholders review the release.',
+  },
+  {
+    num: '06',
+    title: 'Deployment & Monitoring',
+    description:
+      'Launch the application in its approved environment and establish operational monitoring. Handover defines technical responsibilities and the agreed arrangements for ongoing support.',
+  },
+];
+
+const TECH_TABS = [
+  {
+    id: 'ai-ml',
+    label: 'AI & Machine Learning',
+    logos: [
+      { name: 'Language Models', file: 'openai.svg' },
+      { name: 'Python', file: 'python.svg' },
+      { name: 'Predictive Modeling', file: 'scikit-learn.svg' },
+      { name: 'Model Evaluation', file: 'model-eval.svg' },
+    ],
+  },
+  {
+    id: 'financial-doc',
+    label: 'Financial Document Intelligence',
+    logos: [
+      { name: 'OCR', file: 'ocr.svg' },
+      { name: 'Text Extraction', file: 'aws-textract.svg' },
+      { name: 'Document Classification', file: 'doc-understanding.svg' },
+      { name: 'Information Retrieval', file: 'faiss.svg' },
+    ],
+  },
+  {
+    id: 'agents-automation',
+    label: 'AI Agents & Automation',
+    logos: [
+      { name: 'Workflow Orchestration', file: 'orchestration.svg' },
+      { name: 'Tool Calling', file: 'custom-adapters.svg' },
+      { name: 'Execution Controls', file: 'rbac.svg' },
+    ],
+  },
+  {
+    id: 'backend-api',
+    label: 'Backend & API Engineering',
+    logos: [
+      { name: 'Node.js', file: 'nodejs.svg' },
+      { name: 'REST APIs', file: 'rest-api.svg' },
+      { name: 'Webhooks', file: 'webhooks.svg' },
+    ],
+  },
+  {
+    id: 'data-storage',
+    label: 'Data Engineering & Storage',
+    logos: [
+      { name: 'PostgreSQL', file: 'postgresql.svg' },
+      { name: 'MySQL', file: 'mysql.svg' },
+      { name: 'Redis', file: 'app-databases.svg' },
+      { name: 'Structured Pipelines', file: 'sql-transform.svg' },
+    ],
+  },
+  {
+    id: 'auth-security',
+    label: 'Authentication & Security',
+    logos: [
+      { name: 'OAuth 2.0', file: 'openapi.svg' },
+      { name: 'JWT', file: 'rest-api.svg' },
+      { name: 'Role-Based Access', file: 'rbac.svg' },
+      { name: 'Encryption', file: 'data-validation.svg' },
+      { name: 'Audit Logging', file: 'logging-monitoring.svg' },
+    ],
+  },
+  {
+    id: 'cloud-deploy',
+    label: 'Cloud & Deployment',
+    logos: [
+      { name: 'AWS', file: 'aws.webp' },
+      { name: 'Application Monitoring', file: 'grafana.svg' },
+      { name: 'Deployment Pipelines', file: 'cicd.svg' },
+    ],
+  },
+];
+
+const COST_TIERS = [
+  {
+    num: '01',
+    title: 'Fintech AI Proof of Concept',
+    cost: '$20,000-$45,000',
+    image: '/images/ai/lifecycle-01.webp',
+    defaultOpen: true,
+    bestFor:
+      'Businesses validating a defined financial AI use case before full application development.',
+    summary:
+      'A proof of concept evaluates one capability using an agreed dataset and limited functionality. The engagement establishes initial performance and technical feasibility.',
+    deliverables: [
+      'One AI use-case prototype',
+      'Financial data preparation',
+      'Initial model integration',
+      'Performance evaluation',
+      'Feasibility findings and recommendations',
+    ],
+    cta: 'Discuss Fintech PoC',
+  },
+  {
+    num: '02',
+    title: 'Custom Fintech AI Application',
+    cost: '$65,000-$160,000',
+    image: '/images/ai/lifecycle-02.webp',
+    defaultOpen: false,
+    linkPhrase: 'cost to build a fintech app',
+    href: '/blog/cost-to-build-a-fintech-app',
+    bestFor:
+      'Fintech businesses commissioning a production-focused application with defined AI functionality.',
+    summary:
+      'Development includes the required application interfaces and backend services. The scope can cover a supported financial API and operational controls that influence the cost to build a fintech app.',
+    deliverables: [
+      'Custom application and backend development',
+      'AI model integration and evaluation',
+      'Scoped financial API connectivity',
+      'Access controls and audit logging',
+      'Integration testing and deployment',
+    ],
+    cta: 'Get an Estimate',
+  },
+  {
+    num: '03',
+    title: 'Advanced Fintech AI Platform',
+    cost: '$180,000-$450,000+',
+    image: '/images/ai/lifecycle-03.webp',
+    defaultOpen: false,
+    bestFor:
+      'Organizations developing multiple AI capabilities within a connected financial platform.',
+    summary:
+      'The scope may include transaction analysis across several workflows and integration with multiple financial systems. More complex applications require additional evaluation and monitoring.',
+    deliverables: [
+      'Multiple financial AI workflows',
+      'Advanced financial data processing',
+      'Multi-system integration architecture',
+      'Model validation and monitoring',
+      'Transaction authorization controls',
+      'Production deployment and technical handover',
+    ],
+    cta: 'Discuss Platform Scope',
+  },
+];
+
+const ENGAGEMENT_MODELS = [
+  {
+    icon: '/icons/services/ai-data.webp',
+    title: 'Fixed-Scope Fintech AI Development',
+    description:
+      'Commission a defined AI application with agreed functionality and acceptance criteria. The project scope establishes development responsibilities and review milestones before engineering begins.',
+    cta: 'Discuss Fixed Scope',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/digital-engineering.webp',
+    title: 'Dedicated AI Engineering Team',
+    description:
+      'Extend your existing fintech development team with dedicated AI engineers. Your organization retains product direction while the assigned resources manage agreed implementation responsibilities.',
+    cta: 'Build Dedicated Team',
+    href: '#get-in-touch',
+  },
+  {
+    icon: '/icons/services/stage-03.webp',
+    title: 'Discovery-Led Development Engagement',
+    description:
+      'Start with a focused technical assessment when data dependencies or integration requirements remain uncertain. Discovery establishes feasibility and defines the proposed architecture before the larger development commitment.',
+    cta: 'Start Discovery',
+    href: '#get-in-touch',
+  },
+];
+
+const WHY_CHOOSE = [
+  {
+    title: 'AI & Application Engineering Under One Team',
+    image: '/images/ai/lifecycle-01.webp',
+    description:
+      'Our engineers develop AI components alongside the application interfaces and backend services they require. Coordinated technical ownership supports delivery across the agreed product scope.',
+  },
+  {
+    title: 'Technical Decisions Before Development',
+    image: '/images/ai/lifecycle-02.webp',
+    description:
+      'Financial data access and external integration requirements influence the implementation architecture. We assess these dependencies during discovery before finalizing the technical scope.',
+  },
+  {
+    title: 'Experience Building Payment-Enabled Applications',
+    image: '/images/ai/lifecycle-03.webp',
+    description:
+      'Inceptives Digital has developed payment-enabled software with Stripe Connect integrations, provider payout workflows, and transaction management capabilities. This experience informs our approach to financial application engineering.',
+  },
+  {
+    title: 'Defined Engineering Ownership',
+    image: '/images/ai/lifecycle-04.webp',
+    description:
+      'Project milestones and acceptance criteria establish a basis for reviewing completed work. Stakeholders can evaluate technical delivery against the agreed requirements throughout development.',
+  },
+  {
+    title: 'Support Beyond Initial Deployment',
+    image: '/images/ai/lifecycle-05.webp',
+    description:
+      "Post-launch support can cover agreed application issues and maintenance needs. Additional enhancement work follows the responsibilities established within the client's support arrangement.",
+  },
+];
+
+const AWARDS = [
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+    image: '/icons/accolades/clutch-ai-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Artificial Intelligence Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ai-richmond-hill-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Markham 2026',
+    image: '/icons/accolades/clutch-ml-markham-2026.png',
+  },
+  {
+    name: 'Clutch Top Machine Learning Company in Richmond Hill 2026',
+    image: '/icons/accolades/clutch-ml-richmond-hill-2026.png',
+  },
+  {
+    name: 'RightFirms Top Artificial Intelligence Company 2026',
+    image: '/icons/accolades/rightfirms-ai-2026.png',
+  },
+];
+
+const FAQS = [
+  {
+    q: '1. What are fintech AI development services?',
+    a: "Fintech AI development services involve engineering intelligent functionality for financial software. They include fraud analysis, predictive modeling, financial document processing, AI agents, and integration with financial systems. The technical scope depends on the application's requirements and operational environment.",
+  },
+  {
+    q: '2. How much does fintech AI development cost?',
+    a: 'Indicative fintech AI development costs range from $20,000-$45,000 for a proof of concept to $180,000-$450,000+ for advanced platforms. Production-focused applications typically fall between these ranges. Final pricing depends on model complexity and integration requirements.',
+  },
+  {
+    q: '3. How long does it take to develop a fintech AI application?',
+    a: 'A limited AI prototype may take several weeks, while a production fintech application commonly requires several months. Data readiness and financial API integration affect delivery timelines. More extensive model validation or external provider requirements can add development work.',
+  },
+  {
+    q: '4. Can AI detect fraudulent financial transactions?',
+    a: 'AI models can identify unusual transaction activity and generate fraud risk indicators. Their effectiveness depends on suitable data and evaluation against representative scenarios. Financial operators should govern investigations and consequential actions through established procedures.',
+  },
+  {
+    q: '5. Can AI integrate with existing banking or payment systems?',
+    a: 'Yes, AI applications can connect with financial systems using supported APIs. The available interfaces determine which information the application can access or update. Some financial integrations require separate provider agreements or regulated partner involvement.',
+  },
+  {
+    q: '6. Can AI support credit scoring and lending decisions?',
+    a: 'AI can analyze borrower information and support credit risk assessments. Lending applications require appropriate model evaluation and review controls. Financial institutions must also account for relevant fair-lending and adverse-action requirements.',
+  },
+  {
+    q: '7. How do you protect sensitive financial data in AI applications?',
+    a: 'Financial AI applications can use encryption and role-based permissions to restrict access to sensitive information. Processing controls depend on the deployment architecture and the type of records involved. Specific requirements vary according to the financial product.',
+  },
+  {
+    q: '8. Can you add AI features to an existing fintech platform?',
+    a: 'Yes, Inceptives Digital can assess existing fintech software for AI integration. Development may involve model functionality or backend enhancements. The application architecture and available financial APIs determine the feasible implementation approach.',
+  },
+  {
+    q: '9. How do you monitor fintech AI models after deployment?',
+    a: 'Production monitoring can track model performance and unexpected outputs. Connected applications may also require integration-error monitoring and periodic evaluation. The maintenance arrangement establishes the responsibilities for ongoing oversight.',
+  },
+  {
+    q: '10. What information is required before starting a fintech AI project?',
+    a: 'The initial assessment requires details of the intended financial workflow and available data sources. Information about existing systems and expected outcomes helps determine implementation feasibility and development scope.',
+  },
+];
+
+const fintechAiSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Fintech AI Development Services | Inceptives Digital',
+  description:
+    'Custom fintech AI development services for fraud detection, financial AI agents, predictive analytics, document intelligence, and financial system integration.',
+  provider: { '@type': 'Organization', name: 'Inceptives Digital' },
+  url: 'https://inceptivesdigital.com/artificial-intelligence/fintech-ai-development-services',
+};
+---
+
+<BaseLayout
+  title="Fintech AI Development Services | Inceptives Digital"
+  description="Custom fintech AI development services for fraud detection, financial AI agents, predictive analytics, document intelligence, and financial system integration."
+  path="/artificial-intelligence/fintech-ai-development-services"
+  lcpImage="/images/industries/hero-bg.webp"
+  schema={fintechAiSchema}
+>
+  <!-- 1. Hero Banner (Healthcare industries layout) -->
+  <section class="relative flex min-h-[560px] lg:min-h-[680px] items-center overflow-hidden bg-[#121c24] text-white">
+    <div class="absolute inset-0 z-0">
+      <img
+        src="/images/industries/hero-bg.webp"
+        alt=""
+        width="1920"
+        height="1080"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-center"
+      />
+      <OptimizedVideo
+        mp4Src="/videos/industries/hero-bg.mp4"
+        posterSrc="/images/industries/hero-bg.webp"
+        alt="Fintech AI Development Services background"
+        desktopOnly={true}
+        eagerHero={true}
+        class="absolute inset-0"
+      />
+      <div class="absolute inset-0 bg-[#0b1620]/60" aria-hidden="true" />
+    </div>
+
+    <div class="site-container relative z-10 py-20">
+      <div class="max-w-[1120px]">
+        <h1 class="text-[36px] sm:text-[48px] lg:text-[60px] 2xl:text-[66px] font-bold leading-[1.1] tracking-[0.01em] text-white">
+          <span class="lg:block">Fintech AI</span>
+          <span class="lg:block">Development <span class="hero-accent-gradient">Services</span></span>
+        </h1>
+        <p class="mt-5 max-w-[760px] text-[15px] lg:text-[17px] leading-[1.6] text-white/90">
+          Financial applications depend on reliable data and precise transaction handling.
+          Inceptives Digital provides fintech AI development services for businesses building
+          intelligent financial products or extending existing platforms. Our engineers develop
+          fraud detection capabilities, financial AI agents, predictive models, and document
+          intelligence systems around your application requirements.
+        </p>
+        <div class="mt-8">
+          <a
+            href="#get-in-touch"
+            class="inline-flex h-[50px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            <span>Discuss Your Fintech AI Project</span>
+            <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Overlapping Pure White Split Intro Card -->
+  <section class="bg-white pb-16 lg:pb-20">
+    <div class="site-container">
+      <div class="relative z-20 -mt-28 lg:-mt-40 grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center rounded-[28px] bg-white p-8 sm:p-12 lg:p-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">Financial Innovation Requires Trust at Every Transaction</h2>
+          <p class="figma-subtitle mt-5 max-w-[560px]">
+            Financial institutions must balance innovation with regulatory obligations, transaction
+            security, and customer confidence. We design fintech AI solutions around financial
+            risk, data integrity, and operational accountability, helping businesses improve
+            decision-making and service efficiency without compromising the reliability of
+            financial operations.
+          </p>
+          <div class="mt-8">
+            <a
+              href="#fintech-solutions"
+              class="inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[#00359e]"
+            >
+              Explore Fintech AI Solutions
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-[22px] bg-[#16191f] aspect-[16/10] w-full">
+            <img
+              src="/images/ai/ambition-split.webp"
+              alt="Trustworthy fintech AI architecture and financial operations engineering"
+              width="760"
+              height="475"
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Custom AI Development Services for Fintech Products (8 White Inset-Photo Lifecycle Cards) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-14">
+        <h2 class="figma-h2">Custom AI Development Services for Fintech Products</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[820px]">
+          Financial software requires specialized engineering when AI interacts with transaction
+          histories, customer accounts, or financial decisions. Our{' '}
+          <a
+            href="/artificial-intelligence/ai-development"
+            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+          >
+            AI development services
+          </a>{' '}
+          cover model integration and application engineering for fintech companies introducing
+          intelligent capabilities into their products.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {FINTECH_SERVICES.map((svc) => (
+          <article class="flex flex-col overflow-hidden rounded-[22px] border border-black/10 bg-white p-4 transition-shadow duration-300 hover:shadow-[0_14px_34px_rgba(0,0,0,0.07)]">
+            <div class="overflow-hidden rounded-[16px] bg-[#16191f] aspect-[16/10] w-full">
+              <img
+                src={svc.image}
+                alt={svc.title}
+                width="480"
+                height="300"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover"
+              />
+            </div>
+            <div class="flex flex-1 flex-col justify-between p-4 pt-6">
+              <div>
+                <h3 class="figma-card-h3">{svc.title}</h3>
+                <p class="mt-3 text-[15px] leading-[1.6] text-[#454a54]">{svc.description}</p>
+              </div>
+              <a
+                href={svc.href || '#get-in-touch'}
+                class="mt-7 inline-flex items-center gap-2 text-[15px] font-medium text-black hover:text-[#0047cc] transition-colors"
+              >
+                <span>{svc.linkText || 'Explore Service'}</span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path
+                    d="M2 12L12 2M12 2H4M12 2V10"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AI Solutions for Fintech Businesses (Patient journey green-circle cards) -->
+  <section id="fintech-solutions" class="bg-[#f4f4f4] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <h2 class="figma-h2 mx-auto max-w-[860px] text-center">
+        AI Solutions for Fintech Businesses
+      </h2>
+      <p class="mt-4 mx-auto max-w-[760px] text-center text-[15px] xl:text-[16px] leading-[1.6] text-[#2a2e36]">
+        Inceptives Digital develops custom AI solutions for fintech companies operating payment
+        platforms, lending products, and financial applications. Each solution supports defined
+        operational workflows and integrates with the infrastructure required for its intended
+        use.
+      </p>
+
+      <div class="mx-auto mt-12 lg:mt-14 max-w-[1280px] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {FINTECH_SOLUTIONS.map((card) => (
+          <article class="flex min-h-[215px] flex-col justify-start rounded-[18px] border border-black/[0.08] bg-[#f4f4f4] p-7 xl:p-8">
+            <div class="mb-6 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-[#00ce44]">
+              <img
+                src={card.icon}
+                alt=""
+                width="24"
+                height="24"
+                loading="lazy"
+                decoding="async"
+                class="h-[24px] w-[24px] object-contain"
+              />
+            </div>
+            <h3 class="icon-card-title text-black">{card.title}</h3>
+            <p class="icon-card-copy mt-2 text-[#2a2e36]">{card.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-12 text-center">
+        <a
+          href="#get-in-touch"
+          class="inline-flex h-[50px] items-center justify-center rounded-[8px] bg-[#0047cc] px-8 text-[15px] font-medium text-white"
+        >
+          Discuss Your Fintech AI Project
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Connect Fintech AI With Banking and Payment Systems (Split 4-Point Checklist + Interop Collage) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2">Connect Fintech AI With Banking and Payment Systems</h2>
+          <p class="figma-subtitle mt-5 max-w-[560px]">
+            Financial AI requires reliable access to account information and transaction records.
+            Our integration architecture supports secure financial data exchange, accurate
+            transaction synchronization, and authorized AI actions while maintaining separation
+            between model processing and financial execution.
+          </p>
+
+          <ul class="mt-8 space-y-3.5">
+            {BANKING_PILLARS.map((item, idx) => (
+              <li class="flex items-center gap-4 rounded-[14px] border border-black/10 bg-white px-5 py-4">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0047cc]/10 text-[13px] font-bold text-[#0047cc]">
+                  0{idx + 1}
+                </span>
+                <span class="text-[16px] font-semibold text-[#14171f]">{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="grid grid-cols-12 gap-4">
+            <div class="col-span-5 flex flex-col gap-4">
+              <div class="overflow-hidden rounded-[20px] bg-[#16191f] aspect-[4/3]">
+                <img
+                  src="/images/industries/interop-tl.webp"
+                  alt="Banking and payment API connectivity"
+                  width="340"
+                  height="255"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+              <div class="overflow-hidden rounded-[20px] bg-[#16191f] aspect-[4/3]">
+                <img
+                  src="/images/industries/interop-bl.webp"
+                  alt="Financial data pipelines and analytics"
+                  width="340"
+                  height="255"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+            <div class="col-span-7">
+              <div class="overflow-hidden rounded-[20px] bg-[#16191f] h-full min-h-[280px]">
+                <img
+                  src="/images/industries/interop-right.webp"
+                  alt="Engineers designing financial AI integration architecture"
+                  width="460"
+                  height="526"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Financial AI Risk Management & Model Validation (Bounded table) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mb-10 lg:mb-12">
+        <h2 class="figma-h2 max-w-[980px]">Financial AI Risk Management & Model Validation</h2>
+      </div>
+
+      <div class="overflow-hidden rounded-[12px] border border-black/[0.08] bg-white">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[600px] border-collapse text-left">
+            <thead>
+              <tr class="bg-[#141e27] text-white/80">
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em] w-[45%]">
+                  Financial AI Risk
+                </th>
+                <th class="px-6 sm:px-8 py-4 text-[11.5px] font-semibold uppercase tracking-[0.08em]">
+                  Engineering Control
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-black/[0.08]">
+              {RISK_ROWS.map((row) => (
+                <tr class="bg-white">
+                  <td class="px-6 sm:px-8 py-6 text-[16px] font-bold text-[#111318]">
+                    {row.risk}
+                  </td>
+                  <td class="px-6 sm:px-8 py-6 text-[15px] leading-[1.55] text-[#4b5563]">
+                    {row.control}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row sm:items-baseline gap-3 sm:gap-10">
+        <span class="shrink-0 text-[12px] font-bold uppercase tracking-[0.08em] text-[#0047cc]">
+          Start bounded
+        </span>
+        <p class="max-w-[820px] text-[14.5px] sm:text-[15px] leading-[1.6] text-[#374151]">
+          Financial AI applications require controls suited to the risks they introduce. Inceptives
+          Digital addresses model reliability, sensitive data access, and decision oversight through
+          engineering safeguards aligned with each application's intended financial use.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Real Projects Demonstrating Our AI Engineering Capabilities (Homepage Case Studies — 4 Homepage Logos) -->
+  <HomeCaseStudies
+    heading="Real Projects Demonstrating Our AI Engineering Capabilities"
+    subtitle="Explore software engineering projects spanning applied AI, connected systems, workforce management, and digital payment ecosystems."
+    ctaLabel="See All Studies"
+    studies={[
+      {
+        category: 'Enterprise Software Engineering',
+        title: 'Digitizing Security Operations for Over 1,000 Field Operatives',
+        tags: ['Workforce Management', 'Real-Time Dispatch', 'Geofencing'],
+        logo: '/icons/case-studies/dps-airem.webp',
+        logoAlt: 'DPS Airem',
+        href: '/insights#case-studies',
+      },
+      {
+        category: 'Applied Artificial Intelligence',
+        title: 'Bringing Financial Transparency to Veterinary Care Through AI',
+        tags: ['Medical Bill Analysis', 'Applied AI', 'Veterinary Technology'],
+        logo: '/icons/case-studies/pets-b4-profit.webp',
+        logoAlt: 'Pets B4 Profit',
+        href: '/insights#case-studies',
+      },
+      {
+        category: 'IoT & Connected Systems',
+        title: 'Transforming Guest Experiences Through Automated Video Production',
+        tags: ['IoT Integration', 'Video Automation', 'Connected Devices'],
+        logo: '/icons/case-studies/family-entertainment-group.webp',
+        logoAlt: 'Family Entertainment Group',
+        href: '/insights#case-studies',
+      },
+      {
+        category: 'Digital Healthcare Engineering',
+        title: 'Unifying Patient Care and Clinical Operations Within a Connected Healthcare Ecosystem',
+        tags: ['Telehealth', 'Digital Payments', 'Practice Management'],
+        logo: '/icons/case-studies/state-of-the-art-chiropractic.webp',
+        logoAlt: 'State of the Art Chiropractic',
+        href: '/insights#case-studies',
+      },
+    ]}
+  />
+
+  <!-- 8. What Clients Say About Working With Inceptives Digital (About-Us Testimonials) -->
+  <AboutTestimonials
+    heading="What Clients Say About Working With Inceptives Digital"
+    padTop={true}
+  />
+
+  <!-- 9. How Inceptives Digital Develops Fintech AI Applications (Masked Giant 01-06 Reveal) -->
+  <section class="bg-white py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-16 lg:mb-20">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[660px]">
+            How Inceptives Digital Develops Fintech AI Applications
+          </h2>
+        </div>
+        <div class="lg:col-span-6 lg:pt-2">
+          <p class="figma-subtitle max-w-[740px]">
+            Financial AI projects need clear requirements before models connect with transaction
+            records and operational systems. Inceptives Digital follows six development stages,
+            with defined deliverables and acceptance criteria throughout implementation.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+        {DELIVERY_PROCESS.map((step) => {
+          const phrase = step.linkPhrase;
+          const idx = phrase ? step.description.indexOf(phrase) : -1;
+          return (
+            <div class="group flex flex-col items-start text-left justify-start cursor-pointer select-none">
+              <div class="h-[72px] sm:h-[92px] lg:h-[104px] overflow-hidden flex items-end justify-start">
+                <span class="block text-[64px] sm:text-[88px] lg:text-[104px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0047cc]">
+                  {step.num}
+                </span>
+              </div>
+              <h3 class="mt-4 text-left text-[18px] lg:text-[20px] font-bold leading-[1.3] text-[#14171f]">
+                {step.title}
+              </h3>
+              <p class="mt-2.5 text-left text-[#454a54]">
+                {idx < 0 ? (
+                  step.description
+                ) : (
+                  <>
+                    {step.description.slice(0, idx)}
+                    <a
+                      href={step.href}
+                      class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+                    >
+                      {phrase}
+                    </a>
+                    {step.description.slice(idx + phrase.length)}
+                  </>
+                )}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Fintech AI Technology Stack We Use (Homepage Tech Stack Tabs) -->
+  <HomePlatformsTabs
+    heading="Fintech AI Technology Stack We Use"
+    subtitle="Technology selection depends on the financial product's infrastructure and processing requirements. Our engineers evaluate the capabilities required for each AI feature before finalizing the application stack."
+    tabs={TECH_TABS}
+    wrapCentered={true}
+  />
+
+  <!-- 11. How Much Does Custom Fintech AI Development Cost? (Learn More accordion) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start mb-10 lg:mb-14">
+        <div class="lg:col-span-6">
+          <h2 class="figma-h2 max-w-[620px]">How Much Does Custom Fintech AI Development Cost?</h2>
+        </div>
+        <div class="lg:col-span-6 lg:flex lg:justify-end">
+          <p class="max-w-[640px] text-[14px] xl:text-[15px] leading-[1.6] text-[#2a2e36]">
+            Development costs depend on the intended AI functionality, the financial systems
+            involved, and the underlying{' '}
+            <a
+              href="/blog/ai-development-cost"
+              class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+            >
+              AI development cost factors
+            </a>
+            . Inceptives Digital estimates projects according to the engineering scope and
+            integration requirements.
+          </p>
+        </div>
+      </div>
+
+      <div id="fintech-cost-accordion" class="space-y-5">
+        {COST_TIERS.map((tier) => {
+          const isOpen = Boolean(tier.defaultOpen);
+          const phrase = tier.linkPhrase;
+          const idx = phrase ? tier.summary.indexOf(phrase) : -1;
+          return (
+            <article
+              data-tier-card
+              data-open={isOpen ? 'true' : 'false'}
+              class="tier-card rounded-[24px] border border-black/[0.08] bg-white px-6 sm:px-10 lg:px-12 pt-8 lg:pt-10 overflow-hidden cursor-pointer transition-[padding,border-color,background-color] duration-400"
+            >
+              <div
+                data-tier-toggle
+                role="button"
+                tabindex="0"
+                aria-expanded={isOpen ? 'true' : 'false'}
+                class="outline-none"
+              >
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <div class="flex items-baseline gap-4 sm:gap-6">
+                    <span class="text-[18px] lg:text-[20px] font-bold leading-none text-black w-7 shrink-0">
+                      {tier.num}
+                    </span>
+                    <h3 class="text-[22px] sm:text-[28px] lg:text-[34px] font-bold leading-[1.2] tracking-[0.01em] text-black">
+                      {tier.title}
+                    </h3>
+                  </div>
+
+                  <a
+                    href="#get-in-touch"
+                    data-tier-cta
+                    class="inline-flex h-[42px] shrink-0 items-center gap-3 rounded-full bg-[#003cc5] pl-5 pr-1.5 text-[13.5px] font-medium text-white"
+                  >
+                    <span>Learn More<span class="sr-only"> about {tier.title}</span></span>
+                    <span
+                      aria-hidden="true"
+                      class="flex h-[32px] w-[32px] items-center justify-center rounded-full bg-white text-[#003cc5]"
+                    >
+                      <svg width="11" height="11" viewBox="0 0 14 14" fill="none">
+                        <path
+                          d="M2 12L12 2M12 2H4M12 2V10"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+
+                <div class="mt-5 pl-0 sm:pl-[52px] flex flex-wrap gap-2.5 sm:gap-3 max-w-[980px]">
+                  {tier.deliverables.map((tag) => (
+                    <span class="rounded-full border border-black/[0.08] bg-[#f7f7f8] px-4 sm:px-5 py-2 text-[13px] sm:text-[14px] font-normal text-[#111318]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div class="tier-acc-body" data-tier-body data-open={isOpen ? 'true' : 'false'}>
+                <div class="tier-acc-inner pl-0 sm:pl-[52px] lg:pr-[52px]">
+                  <div class="tier-acc-desc pt-6 max-w-[760px] space-y-2.5">
+                    <p class="text-[14.5px] xl:text-[15.5px] leading-[1.6] text-[#0047cc] font-semibold">
+                      Estimated Investment: {tier.cost}
+                    </p>
+                    <p class="text-[14.5px] xl:text-[15.5px] leading-[1.6] text-[#111318]">
+                      <span class="font-semibold">Best For:</span> {tier.bestFor}
+                    </p>
+                    <p class="text-[14px] xl:text-[15px] leading-[1.6] text-[#2a2e36]">
+                      {idx < 0 ? (
+                        tier.summary
+                      ) : (
+                        <>
+                          {tier.summary.slice(0, idx)}
+                          <a
+                            href={tier.href}
+                            class="font-semibold text-[#0047cc] underline underline-offset-4 hover:text-[#00359e]"
+                          >
+                            {phrase}
+                          </a>
+                          {tier.summary.slice(idx + phrase.length)}
+                        </>
+                      )}
+                    </p>
+                  </div>
+
+                  <div class="tier-acc-img-wrap mt-7 overflow-hidden rounded-t-[20px]">
+                    <img
+                      src={tier.image}
+                      alt={tier.title}
+                      width="1353"
+                      height="378"
+                      loading={isOpen ? 'eager' : 'lazy'}
+                      decoding="async"
+                      class="tier-acc-img h-[200px] sm:h-[260px] lg:h-[310px] w-full object-cover grayscale"
+                    />
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Fintech AI Development Engagement Models (Exact Homepage HomeServicesSlider 5-Sided Chamfered Slider) -->
+  <section class="bg-white py-20 lg:py-28 overflow-hidden" data-reveal>
+    <div class="site-container">
+      <div class="mb-12 lg:mb-14">
+        <h2 class="figma-h2 max-w-[1180px]">Fintech AI Development Engagement Models</h2>
+        <p class="figma-subtitle mt-4 max-w-[960px]">
+          Inceptives Digital offers three engagement arrangements for fintech businesses with
+          different engineering requirements. Each model establishes how the development team will
+          work within the agreed project scope.
+        </p>
+      </div>
+
+      <div class="relative">
+        <EmblaSlider id="fintech-engagement-slider" loop={false} align="start">
+          {ENGAGEMENT_MODELS.map((item) => (
+            <div class="flex-[0_0_88%] sm:flex-[0_0_52%] lg:flex-[0_0_35.5%] pr-6">
+              <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-5 sm:p-8 xl:p-9">
+                <svg
+                  class="pointer-events-none absolute inset-0 h-full w-full"
+                  viewBox="0 0 560 340"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                    stroke="#E2E4E8"
+                    stroke-width="1"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="relative z-10">
+                  <div class="flex items-start gap-5 mb-6">
+                    <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                      <img
+                        src={item.icon}
+                        alt=""
+                        width="36"
+                        height="36"
+                        loading="lazy"
+                        decoding="async"
+                        class="h-9 w-9 object-contain brightness-0"
+                      />
+                    </div>
+                    <h3 class="figma-card-h3 pr-12">{item.title}</h3>
+                  </div>
+
+                  <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                    {item.description}
+                  </p>
+                </div>
+
+                <a
+                  href={item.href}
+                  class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc] transition-colors"
+                >
+                  <span>{item.cta}</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M2 12L12 2M12 2H4M12 2V10"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </article>
+            </div>
+          ))}
+        </EmblaSlider>
+
+        <div
+          data-embla-prev-fade="fintech-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 left-0 z-10 w-[140px] bg-gradient-to-r from-white via-white/80 to-transparent opacity-0 transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-prev="fintech-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Previous engagement model"
+          class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black opacity-0 pointer-events-none transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M20 3L3 16L20 29V3Z" />
+          </svg>
+        </button>
+
+        <div
+          data-embla-next-fade="fintech-engagement-slider"
+          class="pointer-events-none hidden lg:block absolute inset-y-0 right-0 z-10 w-[160px] bg-gradient-to-l from-white via-white/80 to-transparent transition-opacity duration-250"
+          aria-hidden="true"
+        />
+        <button
+          type="button"
+          data-embla-next="fintech-engagement-slider"
+          data-auto-hide="true"
+          aria-label="Next engagement model"
+          class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 flex h-12 w-12 items-center justify-center text-black transition-opacity duration-250 cursor-pointer"
+        >
+          <svg width="24" height="32" viewBox="0 0 24 32" fill="currentColor" aria-hidden="true">
+            <path d="M4 3L21 16L4 29V3Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Why Choose Inceptives Digital for Fintech AI Development? (Dark Photo 2+3 Bento Grid) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[1020px] text-center mb-12 lg:mb-14">
+        <h2 class="figma-h2">Why Choose Inceptives Digital for Fintech AI Development?</h2>
+        <p class="figma-subtitle mt-4 mx-auto max-w-[840px]">
+          Inceptives Digital combines custom software engineering with AI application development
+          capabilities. Our delivery approach emphasizes technical feasibility and clearly defined
+          implementation responsibilities.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        {WHY_CHOOSE.map((card, idx) => (
+          <article
+            class={`group relative flex min-h-[340px] lg:min-h-[380px] flex-col justify-end overflow-hidden rounded-[22px] bg-[#16191f] p-6 xl:p-7 text-white ${
+              idx === 0 ? 'md:col-span-7' : idx === 1 ? 'md:col-span-5' : 'md:col-span-4'
+            }`}
+          >
+            <img
+              src={card.image}
+              alt={card.title}
+              width="640"
+              height="360"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+            <div
+              class="absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10">
+              <h3 class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">
+                {card.title}
+              </h3>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{card.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Recognition & Awards Strip (5 Official 2026 PNG Badges — No Card Bg, No Text Below) -->
+  <section class="bg-white py-16 lg:py-20" data-reveal>
+    <div class="site-container">
+      <div class="text-center mb-10">
+        <h2 class="figma-h2">
+          Pushing Boundaries.
+          <br />
+          Earning Distinction.
+        </h2>
+      </div>
+
+      <EmblaSlider id="fintech-awards-slider" loop={false} align="start">
+        {AWARDS.map((award) => (
+          <div class="flex-[0_0_50%] sm:flex-[0_0_33.333%] lg:flex-[0_0_20%] min-w-0 px-3 flex items-center justify-center py-2">
+            <img
+              src={award.image}
+              alt={award.name}
+              title={award.name}
+              width="170"
+              height="170"
+              loading="lazy"
+              decoding="async"
+              class="h-[130px] sm:h-[148px] w-auto object-contain transition-transform duration-300 hover:scale-105"
+            />
+          </div>
+        ))}
+      </EmblaSlider>
+    </div>
+  </section>
+
+  <!-- 15. Frequently Asked Questions About Fintech AI Development (Smooth Exclusive Accordion — Blue Icons) -->
+  <section class="bg-[#f4f5f6] py-20 lg:py-24" data-reveal>
+    <div class="site-container">
+      <div class="mx-auto max-w-[960px]">
+        <h2 class="figma-h2 text-center mb-12 lg:mb-14">
+          Frequently Asked Questions About Fintech AI Development
+        </h2>
+
+        <div class="divide-y divide-[#dfe2e6] border-y border-[#dfe2e6]" data-faq-group>
+          {FAQS.map((item, idx) => (
+            <div class="faq-item" data-open={idx === 0 ? 'true' : 'false'}>
+              <button
+                type="button"
+                class="faq-trigger flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={idx === 0 ? 'true' : 'false'}
+              >
+                <span class="faq-q">{item.q}</span>
+                <span class="faq-icon shrink-0 text-[#0047cc] transition-transform duration-300" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                      d="M10 4V16M4 10H16"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-a pb-6 pr-8">{item.a}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq-q {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #14171f;
+  }
+
+  @media (min-width: 640px) {
+    .faq-q {
+      font-size: 21px;
+    }
+  }
+
+  .faq-a {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #454a54;
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 280ms ease;
+  }
+
+  .faq-panel-inner {
+    overflow: hidden;
+  }
+
+  .faq-item[data-open='true'] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-item[data-open='true'] .faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .tier-acc-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .tier-acc-body[data-open='true'] {
+    grid-template-rows: 1fr;
+  }
+
+  .tier-acc-inner {
+    overflow: hidden;
+  }
+
+  .tier-acc-desc {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+    transition:
+      opacity 360ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 380ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .tier-acc-body[data-open='true'] .tier-acc-desc {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 440ms cubic-bezier(0.16, 1, 0.3, 1) 60ms,
+      transform 460ms cubic-bezier(0.16, 1, 0.3, 1) 60ms;
+  }
+
+  .tier-acc-img {
+    opacity: 0;
+    transform: translate3d(0, 64px, 0);
+    will-change: transform, opacity;
+    transition:
+      opacity 340ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 380ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .tier-acc-body[data-open='true'] .tier-acc-img {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    transition:
+      opacity 560ms cubic-bezier(0.16, 1, 0.3, 1) 80ms,
+      transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+  }
+</style>
+
+<script>
+  const fintechCostRoot = document.getElementById('fintech-cost-accordion');
+  if (fintechCostRoot && fintechCostRoot.dataset.bound !== 'true') {
+    fintechCostRoot.dataset.bound = 'true';
+    const cards = Array.from(fintechCostRoot.querySelectorAll<HTMLElement>('[data-tier-card]'));
+    const activateCard = (target: HTMLElement) => {
+      if (target.dataset.open === 'true') return;
+      const targetImg = target.querySelector<HTMLImageElement>('img.tier-acc-img');
+      if (targetImg) targetImg.loading = 'eager';
+      cards.forEach((card) => {
+        const isMatch = card === target;
+        card.dataset.open = isMatch ? 'true' : 'false';
+        const toggle = card.querySelector<HTMLElement>('[data-tier-toggle]');
+        const body = card.querySelector<HTMLElement>('[data-tier-body]');
+        toggle?.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
+        if (body) body.dataset.open = isMatch ? 'true' : 'false';
+      });
+    };
+    cards.forEach((card) => {
+      card.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement | null;
+        if (target?.closest('[data-tier-cta]')) return;
+        activateCard(card);
+      });
+      const toggle = card.querySelector<HTMLElement>('[data-tier-toggle]');
+      toggle?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          const target = e.target as HTMLElement | null;
+          if (target?.closest('[data-tier-cta]')) return;
+          e.preventDefault();
+          activateCard(card);
+        }
+      });
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-faq-group]').forEach((group) => {
+    const items = Array.from(group.querySelectorAll<HTMLElement>('.faq-item'));
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-trigger');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const isOpen = item.getAttribute('data-open') === 'true';
+        items.forEach((other) => {
+          other.setAttribute('data-open', 'false');
+          other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.setAttribute('data-open', 'true');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  });
+</script>

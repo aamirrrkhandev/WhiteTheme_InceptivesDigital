@@ -1,14 +1,26 @@
 ---
 import EmblaSlider from '@components/sliders/EmblaSlider.astro';
 
+interface Study {
+  category: string;
+  title: string;
+  tags: string[];
+  logo: string;
+  logoAlt: string;
+  href: string;
+}
+
 interface Props {
   heading?: string;
   subtitle?: string;
+  bgClass?: string;
+  ctaLabel?: string;
+  studies?: Study[];
 }
 
-const { heading, subtitle } = Astro.props;
+const { heading, subtitle, bgClass = 'bg-[#f4f5f6]', ctaLabel = 'Explore Our Portfolio', studies } = Astro.props;
 
-const STUDIES = [
+const STUDIES: Study[] = [
   {
     category: 'Enterprise Software Engineering',
     title: 'Digitizing Security Operations for Over 1,000 Field Operatives',
@@ -42,9 +54,11 @@ const STUDIES = [
     href: '/insights#case-studies',
   },
 ];
+
+const items = studies ?? STUDIES;
 ---
 
-<section class="bg-[#f4f5f6] py-20 lg:py-28 overflow-hidden" data-reveal>
+<section class={`${bgClass} py-20 lg:py-28 overflow-hidden`} data-reveal>
   <!-- Top Header aligned to site-container -->
   <div class="site-container">
     <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-6 mb-12 lg:mb-14">
@@ -70,7 +84,7 @@ const STUDIES = [
           href="/insights#case-studies"
           class="inline-flex h-[48px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
         >
-          Explore Our Portfolio
+          {ctaLabel}
           <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
             <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
@@ -105,9 +119,9 @@ const STUDIES = [
   <!-- Right-bleed Carousel (starts aligned with left container margin, bleeds to right edge like Figma) -->
   <div class="studies-bleed-wrap w-full">
     <EmblaSlider id="home-studies-slider" loop={false} align="start">
-      {STUDIES.map((study) => (
+      {items.map((study) => (
         <div class="flex-[0_0_86%] sm:flex-[0_0_56%] md:flex-[0_0_42%] lg:flex-[0_0_34%] pr-6">
-          <article class="flex h-full min-h-[450px] flex-col justify-between rounded-[18px] bg-white overflow-hidden">
+          <article class="flex h-full min-h-[450px] flex-col justify-between rounded-[18px] border border-black/[0.08] bg-white overflow-hidden">
             <div class="p-7 xl:p-8 flex-1 flex flex-col">
               <span class="text-[14px] font-medium text-[#1ec760]">
                 {study.category}

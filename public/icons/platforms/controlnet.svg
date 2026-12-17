@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" fill="none">
+  <path d="M8 22H34M21 9V35" stroke="#1d2026" stroke-width="2.3" stroke-linecap="round"/>
+  <circle cx="21" cy="22" r="7" stroke="#1d2026" stroke-width="2.2" fill="#ffffff"/>
+  <text x="44" y="29" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="700" fill="#1d2026" letter-spacing="-0.02em">ControlNet</text>
+</svg>

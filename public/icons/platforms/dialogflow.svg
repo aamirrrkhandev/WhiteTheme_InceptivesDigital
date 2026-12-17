@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 44" fill="none">
+  <path d="M22 6L36 14V28L22 36L14 31.5V39L8 34V14L22 6Z" fill="#1d2026"/>
+  <path d="M22 12L30 16.5V25.5L22 30L14 25.5V16.5L22 12Z" fill="#ffffff"/>
+  <text x="46" y="29" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#1d2026" letter-spacing="-0.02em">Dialogflow</text>
+</svg>

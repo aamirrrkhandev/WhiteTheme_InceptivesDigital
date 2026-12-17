@@ -1,10 +1,6 @@
 ---
-import ArtificialIntelligencePage from '@components/pages/ArtificialIntelligencePage.astro';
+import AiServicePage from '@components/pages/AiServicePage.astro';
+import page from '@data/ai-service-pages/nlp-development-services.json';
 ---
 
-<ArtificialIntelligencePage
-  title="Natural Language Processing | Inceptives Digital"
-  path="/artificial-intelligence/natural-language-processing"
-  formId="natural-language-processing-form"
-  formName="Natural Language Processing Page Form"
-/>
+<AiServicePage page={page} path="/artificial-intelligence/natural-language-processing" />

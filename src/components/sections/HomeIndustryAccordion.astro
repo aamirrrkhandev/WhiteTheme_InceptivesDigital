@@ -4,6 +4,8 @@ export interface IndustryItem {
   title: string;
   subtitle?: string;
   description: string;
+  linkPhrase?: string;
+  linkHref?: string;
   image: string;
   href: string;
   defaultActive?: boolean;
@@ -13,6 +15,7 @@ interface Props {
   heading?: string;
   subtitle?: string;
   industries?: IndustryItem[];
+  accordionId?: string;
 }
 
 const DEFAULT_INDUSTRIES: IndustryItem[] = [
@@ -77,6 +80,7 @@ const {
   heading = 'Domain Intelligence at the Core of Industry Transformation',
   subtitle = 'Specialized industry knowledge shapes our engineering practice. We bring technological sophistication to the distinct operating environments and evolving priorities of global enterprises.',
   industries = DEFAULT_INDUSTRIES,
+  accordionId = 'industry-accordion',
 } = Astro.props;
 const INDUSTRIES = industries;
 ---
@@ -95,7 +99,8 @@ const INDUSTRIES = industries;
 
     <!-- Interactive 6-Panel Horizontal Accordion (Desktop) / Vertical Stack (Mobile) -->
     <div
-      id="industry-accordion"
+      id={accordionId}
+      data-industry-accordion
       class="flex flex-col lg:flex-row gap-3.5 xl:gap-5 lg:h-[620px]"
     >
       {INDUSTRIES.map((ind) => (
@@ -142,7 +147,20 @@ const INDUSTRIES = industries;
                 </p>
               )}
               <p class="mt-3.5 text-[15px] sm:text-[16px] leading-[1.6] text-white/80">
-                {ind.description}
+                {ind.linkPhrase && ind.description.includes(ind.linkPhrase) ? (
+                  <>
+                    {ind.description.slice(0, ind.description.indexOf(ind.linkPhrase))}
+                    <a
+                      href={ind.linkHref}
+                      class="font-semibold text-white underline underline-offset-4"
+                    >
+                      {ind.linkPhrase}
+                    </a>
+                    {ind.description.slice(ind.description.indexOf(ind.linkPhrase) + ind.linkPhrase.length)}
+                  </>
+                ) : (
+                  ind.description
+                )}
               </p>
             </div>
 
@@ -210,29 +228,35 @@ const INDUSTRIES = industries;
 
 <script>
   function initIndustryAccordion() {
-    const container = document.getElementById('industry-accordion');
-    if (!container || container.dataset.bound === 'true') return;
-    container.dataset.bound = 'true';
+    document.querySelectorAll<HTMLElement>('[data-industry-accordion]').forEach((container) => {
+      if (container.dataset.bound === 'true') return;
+      container.dataset.bound = 'true';
 
-    const panels = Array.from(container.querySelectorAll<HTMLElement>('[data-industry-panel]'));
-    const activate = (target: HTMLElement) => {
-      panels.forEach((p) => {
-        const isActive = p === target;
-        p.dataset.active = isActive ? 'true' : 'false';
-        p.setAttribute('aria-expanded', isActive ? 'true' : 'false');
-      });
-    };
+      const panels = Array.from(container.querySelectorAll<HTMLElement>('[data-industry-panel]'));
+      const activate = (target: HTMLElement) => {
+        panels.forEach((p) => {
+          const isActive = p === target;
+          p.dataset.active = isActive ? 'true' : 'false';
+          p.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+        });
+      };
 
-    panels.forEach((panel) => {
-      panel.addEventListener('click', (e) => {
-        if ((e.target as HTMLElement).closest('a')) return;
-        activate(panel);
-      });
-      panel.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
+      // On mobile (< 1024px), default to panel 01 active
+      if (panels.length > 0 && window.matchMedia('(max-width: 1023px)').matches) {
+        activate(panels[0]);
+      }
+
+      panels.forEach((panel) => {
+        panel.addEventListener('click', (e) => {
+          if ((e.target as HTMLElement).closest('a')) return;
           activate(panel);
-        }
+        });
+        panel.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            activate(panel);
+          }
+        });
       });
     });
   }

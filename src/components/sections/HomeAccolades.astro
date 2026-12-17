@@ -2,7 +2,23 @@
 import EmblaSlider from '@components/sliders/EmblaSlider.astro';
 import { assetExists } from '@/utils/assetExists';
 
-const ACCOLADES = [
+export interface AccoladeItem {
+  name: string;
+  logo?: string;
+  caption: string;
+}
+
+interface Props {
+  heading?: string;
+  subtitle?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  sliderId?: string;
+  accolades?: AccoladeItem[];
+  colorBadges?: boolean;
+}
+
+const DEFAULT_ACCOLADES: AccoladeItem[] = [
   {
     name: 'Exelon',
     logo: '/icons/accolades/exelon.webp',
@@ -29,43 +45,59 @@ const ACCOLADES = [
     caption: 'IT Honor Roll For Diversity, Equity & Inclusion 2024 & 2022',
   },
 ];
+
+const {
+  heading = 'Pushing Boundaries. Earning Distinction.',
+  subtitle = 'Recognition from established technology industry platforms and business publications reflects the caliber of our engineering practice and commitment to client delivery.',
+  ctaLabel = 'Explore Our Recognition',
+  ctaHref = '/company',
+  sliderId = 'home-accolades-slider',
+  accolades = DEFAULT_ACCOLADES,
+  colorBadges = false,
+} = Astro.props;
+
+const ACCOLADES = accolades;
 ---
 
 <section class="bg-[#f4f5f6] py-16 lg:py-24 overflow-hidden" data-reveal>
   <div class="site-container">
     <div class="mx-auto max-w-[820px] text-center mb-12 lg:mb-16">
       <h2 class="figma-h2">
-        Pushing Boundaries. Earning Distinction.
+        {heading}
       </h2>
       <p class="figma-subtitle mt-4">
-        Recognition from established technology industry platforms and business publications reflects
-        the caliber of our engineering practice and commitment to client delivery.
+        {subtitle}
       </p>
-      <a
-        href="/company"
-        class="mt-8 inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
-      >
-        Explore Our Recognition
-      </a>
+      {ctaLabel && (
+        <a
+          href={ctaHref}
+          class="mt-8 inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
+        >
+          {ctaLabel}
+        </a>
+      )}
     </div>
   </div>
 
   <!-- Exact Figma Full-Bleed Horizontal Carousel -->
   <div class="relative w-full">
-    <EmblaSlider id="home-accolades-slider" loop={true} align="center">
+    <EmblaSlider id={sliderId} loop={true} align="center">
       {ACCOLADES.map((item) => (
         <div class="flex-[0_0_82%] sm:flex-[0_0_48%] md:flex-[0_0_36%] lg:flex-[0_0_28%] px-3">
           <div class="flex h-[270px] lg:h-[290px] flex-col justify-between rounded-[18px] bg-white p-8">
-            <div class="h-[68px] flex items-center">
-              {assetExists(item.logo) ? (
+            <div class:list={[colorBadges ? 'h-[140px]' : 'h-[68px]', 'flex items-center']}>
+              {item.logo && assetExists(item.logo) ? (
                 <img
                   src={item.logo}
                   alt={item.name}
                   width="200"
-                  height="62"
+                  height={colorBadges ? '136' : '62'}
                   loading="lazy"
                   decoding="async"
-                  class="max-h-[60px] max-w-[200px] w-auto object-contain grayscale"
+                  class:list={[
+                    'w-auto object-contain',
+                    colorBadges ? 'max-h-[134px] max-w-[160px]' : 'max-h-[60px] max-w-[200px] grayscale',
+                  ]}
                 />
               ) : (
                 <span class="text-[26px] font-bold tracking-tight text-[#1d2026]">
