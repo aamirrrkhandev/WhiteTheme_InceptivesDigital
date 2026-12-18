@@ -15,6 +15,7 @@ interface Props {
   subtitle?: string;
   cards?: ApproachCard[];
   sliderId?: string;
+  disableLinks?: boolean;
 }
 
 const DEFAULT_CARDS: ApproachCard[] = [
@@ -57,6 +58,7 @@ const {
   subtitle = 'Technical rigor and architectural foresight underpin every engagement, with engineering decisions grounded in the long-term ambitions of our clients.',
   cards = DEFAULT_CARDS,
   sliderId = 'home-approach-slider',
+  disableLinks = false,
 } = Astro.props;
 
 const APPROACH_CARDS = cards;
@@ -122,15 +124,24 @@ const APPROACH_CARDS = cards;
                 </p>
               </div>
 
-              <a
-                href={card.href}
-                class="inline-flex items-center gap-2 text-[14px] font-bold text-black"
-              >
-                <span>Read More<span class="sr-only"> about {card.title}</span></span>
-                <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
+              {disableLinks ? (
+                <span class="inline-flex items-center gap-2 text-[14px] font-bold text-black">
+                  <span>Read More</span>
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              ) : (
+                <a
+                  href={card.href}
+                  class="inline-flex items-center gap-2 text-[14px] font-bold text-black"
+                >
+                  <span>Read More<span class="sr-only"> about {card.title}</span></span>
+                  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              )}
             </div>
           </article>
         </div>

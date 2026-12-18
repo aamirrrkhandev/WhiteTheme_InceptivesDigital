@@ -4,6 +4,9 @@ import { assetExists } from '@/utils/assetExists';
 export interface PlatformTab {
   id: string;
   label: string;
+  description?: string;
+  linkPhrase?: string;
+  linkHref?: string;
   logos: { name: string; file: string }[];
 }
 
@@ -24,6 +27,7 @@ const DEFAULT_TABS: PlatformTab[] = [
       { name: 'Google Cloud', file: 'google-cloud.webp' },
       { name: 'Oracle Cloud Infrastructure', file: 'oracle-cloud.webp' },
       { name: 'IBM Cloud', file: 'ibm-cloud.webp' },
+      { name: 'DigitalOcean', file: 'digitalocean.svg' },
     ],
   },
   {
@@ -44,8 +48,10 @@ const DEFAULT_TABS: PlatformTab[] = [
       { name: 'Snowflake', file: 'snowflake.svg' },
       { name: 'Databricks', file: 'databricks.webp' },
       { name: 'Microsoft Fabric', file: 'fabric.svg' },
+      { name: 'Apache Spark', file: 'spark.svg' },
       { name: 'Tableau', file: 'tableau.webp' },
       { name: 'Microsoft Power BI', file: 'powerbi.svg?v=2' },
+      { name: 'Google BigQuery', file: 'bigquery.svg' },
     ],
   },
   {
@@ -55,6 +61,8 @@ const DEFAULT_TABS: PlatformTab[] = [
       { name: 'OpenAI', file: 'openai.svg' },
       { name: 'Anthropic', file: 'anthropic.svg' },
       { name: 'Google Gemini', file: 'gemini.svg' },
+      { name: 'Hugging Face', file: 'huggingface.svg' },
+      { name: 'Meta Llama', file: 'llama.svg' },
       { name: 'TensorFlow', file: 'tensorflow.svg' },
       { name: 'PyTorch', file: 'pytorch.svg' },
     ],
@@ -67,6 +75,7 @@ const DEFAULT_TABS: PlatformTab[] = [
       { name: 'UiPath', file: 'uipath.svg?v=2' },
       { name: 'Automation Anywhere', file: 'automation-anywhere.svg' },
       { name: 'n8n', file: 'n8n.svg' },
+      { name: 'Make', file: 'make.svg' },
       { name: 'Zapier', file: 'zapier.svg' },
     ],
   },
@@ -91,12 +100,12 @@ const PLATFORM_TABS = tabs.map((tab) => {
         : isSingleRowCentered
           ? 'flex-wrap items-center justify-center gap-y-8 lg:gap-x-14 transition-opacity duration-300'
           : 'flex-wrap items-center justify-center gap-y-8 transition-opacity duration-300'
-      : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-12 items-center justify-items-center transition-opacity duration-300',
+      : 'flex-nowrap items-center justify-between gap-6 xl:gap-8 transition-opacity duration-300',
     itemWidthClass: wrapCentered
       ? isSingleRowSpread || isSingleRowCentered
         ? 'w-1/2 sm:w-1/3 lg:w-auto'
         : 'w-1/2 sm:w-1/3 lg:w-1/6'
-      : '',
+      : 'flex-1 min-w-0',
   };
 });
 ---
@@ -151,6 +160,21 @@ const PLATFORM_TABS = tabs.map((tab) => {
             idx === 0 ? 'block opacity-100' : 'hidden opacity-0',
           ]}
         >
+          {tab.description && (
+            <p class="mx-auto mb-8 max-w-[860px] text-center text-[16px] leading-[1.6] text-[#333842]">
+              {tab.linkPhrase && tab.description.includes(tab.linkPhrase) ? (
+                <>
+                  {tab.description.slice(0, tab.description.indexOf(tab.linkPhrase))}
+                  <a href={tab.linkHref} class="text-[#0047cc] underline underline-offset-2">
+                    {tab.linkPhrase}
+                  </a>
+                  {tab.description.slice(tab.description.indexOf(tab.linkPhrase) + tab.linkPhrase.length)}
+                </>
+              ) : (
+                tab.description
+              )}
+            </p>
+          )}
           <!-- Mobile/Tablet Smooth Infinite Marquee (< 1024px) -->
           <div class="lg:hidden overflow-hidden platform-marquee-mask py-2">
             <div class="platform-marquee-track flex w-max items-center">
@@ -168,7 +192,7 @@ const PLATFORM_TABS = tabs.map((tab) => {
                             height="44"
                             loading="lazy"
                             decoding="async"
-                            class="max-h-[38px] max-w-[140px] w-auto object-contain grayscale"
+                            class="max-h-[38px] max-w-[140px] w-auto object-contain grayscale transition-all duration-300 hover:grayscale-0 cursor-pointer"
                           />
                         ) : (
                           <span class="whitespace-nowrap text-[16px] font-semibold tracking-tight text-black/65">
@@ -183,8 +207,8 @@ const PLATFORM_TABS = tabs.map((tab) => {
             </div>
           </div>
 
-          <!-- Desktop Layout (>= 1024px — 100% preserved) -->
-          <div class:list={['hidden', wrapCentered ? 'lg:flex' : 'lg:grid', tab.panelClass]}>
+          <!-- Desktop Layout (>= 1024px) -->
+          <div class:list={['hidden lg:flex', tab.panelClass]}>
             {tab.logos.map((logo) => {
               const logoSrc = `/icons/platforms/${logo.file}`;
               return (
@@ -197,7 +221,7 @@ const PLATFORM_TABS = tabs.map((tab) => {
                       height="48"
                       loading="lazy"
                       decoding="async"
-                      class="max-h-[44px] max-w-[168px] w-auto object-contain grayscale"
+                      class="max-h-[44px] max-w-[168px] w-auto object-contain grayscale transition-all duration-300 hover:grayscale-0 cursor-pointer"
                     />
                   ) : (
                     <span class="text-[18px] font-semibold tracking-tight text-black/65">

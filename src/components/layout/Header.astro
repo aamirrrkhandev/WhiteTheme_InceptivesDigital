@@ -44,13 +44,13 @@ const currentPath = Astro.url.pathname;
         const isActive =
           currentPath === menu.href || currentPath.startsWith(`${menu.href}/`) || hasActiveChild;
         return (
-          <a
-            href={menu.href}
+          <button
+            type="button"
             data-mega-trigger={menu.id}
             aria-expanded="false"
             aria-controls={`mega-panel-${menu.id}`}
             class:list={[
-              'group inline-flex items-center gap-1 xl:gap-1.5 py-2 text-[14px] min-[1400px]:text-[16px] font-normal tracking-[0.01em] whitespace-nowrap transition-colors duration-200 hover:text-[#0047cc] cursor-pointer',
+              'group inline-flex items-center gap-1 xl:gap-1.5 border-0 bg-transparent py-2 text-[14px] min-[1400px]:text-[16px] font-normal tracking-[0.01em] whitespace-nowrap transition-colors duration-200 hover:text-[#0047cc] cursor-pointer',
               isActive ? 'text-[#0047cc]' : 'text-black',
             ]}
           >
@@ -72,7 +72,7 @@ const currentPath = Astro.url.pathname;
                 stroke-linejoin="round"
               />
             </svg>
-          </a>
+          </button>
         );
       })}
 

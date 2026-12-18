@@ -15,10 +15,20 @@ interface Props {
   subtitle?: string;
   bgClass?: string;
   ctaLabel?: string;
+  ctaHref?: string;
   studies?: Study[];
+  disableLinks?: boolean;
 }
 
-const { heading, subtitle, bgClass = 'bg-[#f4f5f6]', ctaLabel = 'Explore Our Portfolio', studies } = Astro.props;
+const {
+  heading,
+  subtitle,
+  bgClass = 'bg-[#f4f5f6]',
+  ctaLabel = 'Explore Our Portfolio',
+  ctaHref = '/insights#case-studies',
+  studies,
+  disableLinks = false,
+} = Astro.props;
 
 const STUDIES: Study[] = [
   {
@@ -80,15 +90,26 @@ const items = studies ?? STUDIES;
       </div>
 
       <div class="flex flex-row lg:flex-col items-center lg:items-end gap-4 shrink-0">
-        <a
-          href="/insights#case-studies"
-          class="inline-flex h-[48px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
-        >
-          {ctaLabel}
-          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-            <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
+        {disableLinks ? (
+          <span
+            class="inline-flex h-[48px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            {ctaLabel}
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        ) : (
+          <a
+            href={ctaHref}
+            class="inline-flex h-[48px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
+          >
+            {ctaLabel}
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        )}
         <!-- Exact Figma Circular Shaft Arrows (← →) -->
         <div class="flex items-center gap-3">
           <button
@@ -152,15 +173,26 @@ const items = studies ?? STUDIES;
               </div>
             </div>
 
-            <a
-              href={study.href}
-              class="flex items-center gap-2 border-t border-black/[0.06] px-7 xl:px-8 py-5 text-[15px] font-semibold text-black"
-            >
-              <span>Explore Case Study</span>
-              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
+            {disableLinks ? (
+              <span
+                class="flex items-center gap-2 border-t border-black/[0.06] px-7 xl:px-8 py-5 text-[15px] font-semibold text-black"
+              >
+                <span>Explore Case Study</span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            ) : (
+              <a
+                href={study.href}
+                class="flex items-center gap-2 border-t border-black/[0.06] px-7 xl:px-8 py-5 text-[15px] font-semibold text-black"
+              >
+                <span>Explore Case Study</span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            )}
           </article>
         </div>
       ))}

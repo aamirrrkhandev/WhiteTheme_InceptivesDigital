@@ -37,21 +37,19 @@ const EPISODES = [
         From the earliest product decisions to the complexities of operating at scale, our team
         remains invested in the direction and development of your venture.
       </p>
-      <a
-        href="#engineering-principles"
-        class="mt-8 inline-flex h-[52px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
+      <span
+        class="mt-8 inline-flex h-[52px] items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
       >
         Discover Our Engineering Approach
         <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
           <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-      </a>
+      </span>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 xl:gap-8">
       {EPISODES.map((ep) => (
-        <a
-          href={ep.href}
+        <article
           class="group relative flex min-h-[290px] lg:min-h-0 lg:aspect-[16/10] w-full flex-col justify-end overflow-hidden rounded-[20px] bg-neutral-900 p-6 sm:p-8 lg:p-9 text-white"
         >
           <img
@@ -61,7 +59,7 @@ const EPISODES = [
             height="506"
             loading="lazy"
             decoding="async"
-            class="absolute inset-0 h-full w-full object-cover"
+            class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
             onerror="this.style.display='none'"
           />
 
@@ -90,7 +88,7 @@ const EPISODES = [
               </svg>
             </span>
           </div>
-        </a>
+        </article>
       ))}
     </div>
   </div>

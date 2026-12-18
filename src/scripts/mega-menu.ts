@@ -14,8 +14,8 @@ export function initMegaMenu(): void {
   const mobileToggle = document.getElementById('mobile-menu-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
 
-  let closeTimer: number | null = null;
   let hideDrawerTimer: number | null = null;
+  let closeTimer: number | null = null;
   let activeMenuId: string | null = null;
   const desktopMenu = window.matchMedia('(min-width: 1024px)');
 
@@ -56,7 +56,7 @@ export function initMegaMenu(): void {
     }
   }
 
-  const clearTimers = () => {
+  const clearCloseTimer = () => {
     if (closeTimer !== null) {
       window.clearTimeout(closeTimer);
       closeTimer = null;
@@ -64,7 +64,7 @@ export function initMegaMenu(): void {
   };
 
   const closeAll = () => {
-    clearTimers();
+    clearCloseTimer();
     activeMenuId = null;
 
     triggers.forEach((btn) => {
@@ -81,13 +81,17 @@ export function initMegaMenu(): void {
     backdrop?.classList.remove('is-open');
   };
 
-  const scheduleClose = (delay = 70) => {
-    if (closeTimer !== null) window.clearTimeout(closeTimer);
-    closeTimer = window.setTimeout(closeAll, delay);
+  const scheduleClose = () => {
+    if (window.innerWidth < 1024 || !activeMenuId) return;
+    clearCloseTimer();
+    closeTimer = window.setTimeout(() => {
+      closeTimer = null;
+      closeAll();
+    }, 120);
   };
 
   const openMenu = (id: string) => {
-    clearTimers();
+    clearCloseTimer();
     activeMenuId = id;
     if (panelsHost && panelsHost.dataset.primed !== 'true') {
       panelsHost.dataset.primed = 'true';
@@ -119,75 +123,50 @@ export function initMegaMenu(): void {
   triggers.forEach((btn) => {
     const id = btn.dataset.megaTrigger!;
 
+    btn.addEventListener('click', (event) => {
+      if (window.innerWidth < 1024) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (activeMenuId === id) closeAll();
+      else openMenu(id);
+    });
+
     btn.addEventListener('mouseenter', () => {
-      if (window.innerWidth >= 1024) openMenu(id);
+      if (activeMenuId === id) clearCloseTimer();
     });
 
     btn.addEventListener('mouseleave', () => {
-      if (window.innerWidth >= 1024) scheduleClose(110);
-    });
-
-    btn.addEventListener('click', () => {
-      closeAll();
-    });
-  });
-
-  // Close when hovering direct nav links (like Careers) or brand logo
-  header.querySelectorAll<HTMLElement>('nav a:not([data-mega-trigger]), a[aria-label="Inceptives Digital Home"]').forEach((el) => {
-    el.addEventListener('mouseenter', () => {
-      if (window.innerWidth >= 1024) closeAll();
+      if (activeMenuId === id) scheduleClose();
     });
   });
 
   panels.forEach((panel) => {
     const box = panel.querySelector<HTMLElement>('[data-mega-box]') ?? panel;
-    box.addEventListener('mouseenter', clearTimers);
-    box.addEventListener('mouseleave', (e) => {
-      if (window.innerWidth < 1024) return;
-      // If pointer went straight up into the header nav bar, allow smooth trigger switching; otherwise close immediately (0ms delay)
-      if (e.clientY <= box.getBoundingClientRect().top + 2) {
-        scheduleClose(60);
-      } else {
-        closeAll();
-      }
+    box.addEventListener('mouseenter', () => {
+      if (panel.dataset.megaPanel === activeMenuId) clearCloseTimer();
+    });
+    box.addEventListener('mouseleave', () => {
+      if (panel.dataset.megaPanel === activeMenuId) scheduleClose();
     });
     panel.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', closeAll);
     });
   });
 
-  // Guarantee immediate 0ms close whenever pointer moves outside trigger strip + active white box (left, right, bottom, or top)
-  document.addEventListener(
-    'mousemove',
-    (e) => {
-      if (!activeMenuId || window.innerWidth < 1024) return;
-      const activePanel = header.querySelector<HTMLElement>(`[data-mega-panel="${activeMenuId}"]`);
-      const box = activePanel?.querySelector<HTMLElement>('[data-mega-box]');
-      const nav = header.querySelector<HTMLElement>('nav');
-      if (!box || !nav) return;
-
-      const x = e.clientX;
-      const y = e.clientY;
-      const boxRect = box.getBoundingClientRect();
-      const navRect = nav.getBoundingClientRect();
-
-      const inBox = x >= boxRect.left && x <= boxRect.right && y >= boxRect.top - 14 && y <= boxRect.bottom;
-      const inNav = x >= navRect.left - 8 && x <= navRect.right + 8 && y >= 0 && y <= boxRect.top + 4;
-
-      if (!inBox && !inNav) {
-        closeAll();
-      }
-    },
-    { passive: true }
-  );
-
-  document.documentElement.addEventListener('mouseleave', () => {
-    if (activeMenuId) closeAll();
-  });
-
   backdrop?.addEventListener('mouseenter', () => {
-    if (window.innerWidth >= 1024) closeAll();
+    if (activeMenuId && window.innerWidth >= 1024) closeAll();
   });
+
+  document.addEventListener('click', (event) => {
+    if (!activeMenuId || window.innerWidth < 1024) return;
+    const target = event.target;
+    if (!(target instanceof Node)) return;
+    const activePanel = header.querySelector<HTMLElement>(`[data-mega-panel="${activeMenuId}"]`);
+    const activeTrigger = header.querySelector<HTMLElement>(`[data-mega-trigger="${activeMenuId}"]`);
+    if (activePanel?.contains(target) || activeTrigger?.contains(target)) return;
+    closeAll();
+  });
+
   backdrop?.addEventListener('click', closeAll);
 
   // Mobile Drawer

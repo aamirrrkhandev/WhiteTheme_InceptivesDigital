@@ -16,6 +16,7 @@ interface Props {
   sliderId?: string;
   accolades?: AccoladeItem[];
   colorBadges?: boolean;
+  disableLinks?: boolean;
 }
 
 const DEFAULT_ACCOLADES: AccoladeItem[] = [
@@ -54,6 +55,7 @@ const {
   sliderId = 'home-accolades-slider',
   accolades = DEFAULT_ACCOLADES,
   colorBadges = false,
+  disableLinks = false,
 } = Astro.props;
 
 const ACCOLADES = accolades;
@@ -74,12 +76,20 @@ const ACCOLADES = accolades;
         {subtitle}
       </p>
       {ctaLabel && (
-        <a
-          href={ctaHref}
-          class="mt-8 inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
-        >
-          {ctaLabel}
-        </a>
+        disableLinks ? (
+          <span
+            class="mt-8 inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white"
+          >
+            {ctaLabel}
+          </span>
+        ) : (
+          <a
+            href={ctaHref}
+            class="mt-8 inline-flex h-[48px] items-center justify-center rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e]"
+          >
+            {ctaLabel}
+          </a>
+        )
       )}
     </div>
   </div>
@@ -122,6 +132,6 @@ const ACCOLADES = accolades;
 
 <style>
   .home-accolades-heading {
-    font-size: 45px;
+    font-size: 40px;
   }
 </style>

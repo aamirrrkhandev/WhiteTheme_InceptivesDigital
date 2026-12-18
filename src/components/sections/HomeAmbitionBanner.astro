@@ -16,20 +16,26 @@
         decoding="async"
         class="h-full w-full object-cover object-[70%_top] sm:object-[72%_center] lg:object-right"
       />
-      <!-- Mobile white readability fade (keeps building logo visible at top, text crisp at bottom) -->
+      <!-- Mobile/Tablet white readability fade (building logo clear at top, text crisp at bottom) -->
       <div
         class="lg:hidden absolute inset-0"
-        style="background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.45) 38%, rgba(255,255,255,0.88) 68%, rgba(255,255,255,0.96) 100%);"
+        style="background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.38) 40%, rgba(255,255,255,0.88) 68%, rgba(255,255,255,0.97) 100%);"
+        aria-hidden="true"
+      />
+      <!-- Laptop/Desktop subtle left readability scrim (keeps right building logo 100% clear) -->
+      <div
+        class="hidden lg:block absolute inset-0"
+        style="background: linear-gradient(90deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.38) 38%, rgba(255,255,255,0) 54%);"
         aria-hidden="true"
       />
     </div>
 
-    <div class="site-container relative z-10 pt-36 pb-10 sm:pt-40 lg:py-16">
-      <div class="max-w-[1040px]">
+    <div class="site-container relative z-10 pt-44 pb-10 sm:pt-52 lg:py-16">
+      <div class="max-w-[540px] lg:max-w-[48%] xl:max-w-[50%]">
         <h2 class="home-ambition-heading font-bold leading-[1.14] tracking-[0.01em] text-[#1d2026]">
-          Bring Architectural Foresight<br />
-          to Your Next Technology<br />
-          Investment
+          <span class="lg:block lg:whitespace-nowrap">Bring Architectural Foresight</span>
+          <span class="lg:block lg:whitespace-nowrap">to Your Next Technology</span>
+          <span class="lg:block">Investment</span>
         </h2>
 
         <a
@@ -48,8 +54,8 @@
 
 <style>
   .home-ambition-heading {
-    font-size: 60px;
+    font-size: clamp(22px, 2.15vw, 40px);
     font-weight: 700;
-    line-height: 1.14;
+    line-height: 1.16;
   }
 </style>

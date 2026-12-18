@@ -38,7 +38,7 @@ const turnstileSiteKey = THIRD_PARTY_APIS_ENABLED
     <div class="overflow-hidden rounded-[24px] bg-white">
       <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <!-- Left Full-Bleed Building Card (Exact Figma 50/50 split) -->
-        <div class="lg:col-span-6 relative flex min-h-[420px] lg:min-h-[640px] flex-col justify-between overflow-hidden bg-[#0e131d] p-8 sm:p-12 lg:p-16 text-white">
+        <div class="git-left lg:col-span-6 relative flex min-h-[420px] lg:min-h-[640px] flex-col justify-between overflow-hidden bg-[#0e131d] p-8 sm:p-12 lg:p-16 text-white">
           <img
             src="/images/home/get-in-touch-bg.webp"
             alt=""
@@ -79,8 +79,8 @@ const turnstileSiteKey = THIRD_PARTY_APIS_ENABLED
         </div>
 
         <!-- Right Pure White Lead Form -->
-        <div class="lg:col-span-6 flex flex-col justify-center bg-white p-8 sm:p-12 lg:p-16 xl:p-20">
-          <p class="text-[20px] sm:text-[24px] font-medium tracking-[-0.015em] text-[#1d2026] mb-10">
+        <div class="git-right lg:col-span-6 flex flex-col justify-center bg-white p-8 sm:p-12 lg:p-16 xl:p-20">
+          <p class="git-lead text-[20px] sm:text-[24px] font-medium tracking-[-0.015em] text-[#1d2026] mb-10">
             {formLead}
           </p>
 
@@ -183,6 +183,53 @@ const turnstileSiteKey = THIRD_PARTY_APIS_ENABLED
     </div>
   </div>
 </section>
+
+<style>
+  /* Compact Get In Touch section on standard laptops (1280x720, 1366x768) so full card fits in viewport */
+  @media (min-width: 1024px) and (max-height: 760px) {
+    #get-in-touch {
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+    }
+
+    #get-in-touch .git-left {
+      min-height: 450px;
+      padding: 2rem 2.25rem;
+    }
+
+    #get-in-touch .git-left h2 {
+      margin-top: 1.5rem;
+      font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+    }
+
+    #get-in-touch .git-right {
+      padding: 1.75rem 2.25rem;
+    }
+
+    #get-in-touch .git-lead {
+      font-size: 20px;
+      margin-bottom: 1.25rem;
+    }
+
+    #get-in-touch [data-lead-form] > :not([hidden]) ~ :not([hidden]) {
+      margin-top: 1.15rem;
+    }
+
+    #get-in-touch [data-lead-form] input,
+    #get-in-touch [data-lead-form] textarea {
+      padding-top: 0.4rem;
+      padding-bottom: 0.4rem;
+    }
+
+    #get-in-touch [data-lead-form] textarea {
+      max-height: 68px;
+    }
+
+    #get-in-touch [data-lead-form] button[type='submit'] {
+      height: 48px;
+    }
+  }
+</style>
 
 <script>
   import { submitLeadForm } from '@scripts/submit-lead';
@@ -314,7 +361,7 @@ const turnstileSiteKey = THIRD_PARTY_APIS_ENABLED
 
 <style>
   .home-discuss-heading {
-    font-size: 50px;
+    font-size: 40px;
     font-weight: 700;
   }
 </style>

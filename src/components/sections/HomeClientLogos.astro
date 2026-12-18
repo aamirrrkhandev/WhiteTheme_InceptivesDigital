@@ -15,7 +15,7 @@ const DEFAULT_CLIENT_LOGOS: LogoItem[] = [
   { name: 'Alphabet', src: '/icons/clients/alphabet.webp?v=2' },
   { name: 'Amazon', src: '/icons/clients/amazon.webp?v=2' },
   { name: 'SoftBank', src: '/icons/clients/softbank.webp?v=2' },
-  { name: 'Accenture', src: '/icons/clients/accenture.webp?v=2' },
+  { name: 'Accenture', src: '/icons/clients/accenture.webp?v=4' },
   { name: 'Mitsubishi Electric', src: '/icons/clients/mitsubishi.webp?v=2' },
   { name: 'Baidu', src: '/icons/clients/baidu.webp?v=2' },
   { name: 'Microsoft', src: '/icons/clients/microsoft.webp?v=2' },
@@ -72,7 +72,7 @@ const CLIENT_LOGOS = customLogos ?? DEFAULT_CLIENT_LOGOS;
     <!-- 7x3 Open Inner-Hairline Grid (No outer border — exact Figma look) -->
     <div class="client-logo-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
       {CLIENT_LOGOS.map((logo) => (
-        <div class="client-logo-cell flex h-[112px] sm:h-[126px] lg:h-[138px] items-center justify-center px-6">
+        <div class="client-logo-cell group flex h-[112px] sm:h-[126px] lg:h-[138px] items-center justify-center px-6">
           <img
             src={logo.src}
             alt={logo.name}
@@ -80,7 +80,7 @@ const CLIENT_LOGOS = customLogos ?? DEFAULT_CLIENT_LOGOS;
             height="42"
             loading="lazy"
             decoding="async"
-            class="max-h-[36px] max-w-[126px] w-auto object-contain grayscale opacity-90"
+            class="max-h-[36px] max-w-[126px] w-auto object-contain grayscale opacity-90 transition-[filter,opacity] duration-300 ease-out group-hover:grayscale-0 group-hover:opacity-100"
             onerror="this.style.display='none';this.nextElementSibling.style.display='inline';"
           />
           <span style="display:none" class="text-[15px] font-semibold tracking-tight text-black/55">
@@ -94,7 +94,7 @@ const CLIENT_LOGOS = customLogos ?? DEFAULT_CLIENT_LOGOS;
 
 <style>
   .home-partnerships-heading {
-    font-size: 36px;
+    font-size: 40px;
     font-weight: 700;
     line-height: 1.18;
   }

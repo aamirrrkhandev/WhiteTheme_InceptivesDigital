@@ -27,6 +27,8 @@ const WORKFLOW_PILLARS = [
     icon: '/icons/services/cloud-infrastructure.webp',
     description:
       "An agent's reliability depends on decisions made before development begins. Its architecture determines which tools it can access, how it maintains progress during a task, and what happens when an operation fails. Poorly defined execution rules can create problems that become expensive to correct after deployment.",
+    linkPhrase: 'Poorly defined execution',
+    linkHref: 'https://inceptivesdigital.com/blog/common-mistakes-when-building-apps-with-ai',
     cta: 'Explore Agent Architecture',
   },
 ];
@@ -175,6 +177,8 @@ const INTEGRATION_CARDS = [
     icon: '/icons/ai/explore-03.webp',
     description:
       "Retrieval-augmented generation allows agents to reference information held in business documents or knowledge repositories. Relevant content is retrieved when needed, reducing dependence on the model's general knowledge.",
+    linkPhrase: 'Retrieval-augmented generation',
+    linkHref: '/artificial-intelligence/generative-ai-development-company',
   },
   {
     title: '4. Agent State Management and Execution Recovery',
@@ -261,6 +265,8 @@ const PROCESS_STEPS = [
     title: 'Discovery and Use Case Assessment',
     description:
       'The discovery sprint examines existing business processes to identify opportunities for agent-based automation. Workflow requirements, system dependencies, and expected outcomes are documented to establish a practical development scope with measurable acceptance criteria.',
+    linkPhrase: 'discovery sprint',
+    linkHref: '/services/product-discovery',
   },
   {
     num: '02',
@@ -292,21 +298,25 @@ const TECH_TABS = [
   {
     id: 'frameworks',
     label: 'Frameworks & Libraries',
+    description: 'The foundation layer for every autonomous capability is built into the agent.',
     logos: [
       { name: 'PyTorch', file: 'pytorch.svg' },
       { name: 'TensorFlow', file: 'tensorflow.svg' },
       { name: 'Hugging Face Transformers', file: 'huggingface.svg' },
       { name: 'LangChain', file: 'langchain.svg' },
+      { name: 'LlamaIndex', file: 'llamaindex.svg' },
+      { name: 'AutoGen', file: 'autogen.svg' },
       { name: 'CrewAI', file: 'crewai.svg' },
     ],
   },
   {
     id: 'vector',
-    label: 'Vector & Retrieval Systems',
+    label: 'Vector and Retrieval Systems',
+    description: 'The retrieval infrastructure that grounds agent responses and decisions in your company data.',
     logos: [
       { name: 'Pinecone', file: 'pinecone.svg' },
       { name: 'Weaviate', file: 'weaviate.svg' },
-      { name: 'Milvus', file: 'milvus.svg' },
+      { name: 'FAISS', file: 'faiss.svg' },
       { name: 'ChromaDB', file: 'chromadb.svg' },
       { name: 'Elasticsearch', file: 'elasticsearch.svg' },
     ],
@@ -314,23 +324,30 @@ const TECH_TABS = [
   {
     id: 'backend',
     label: 'Backend and API',
+    description:
+      'Backend API development provides the server-side infrastructure that connects AI models to the agent application layer.',
+    linkPhrase: 'Backend API development',
+    linkHref: 'https://inceptivesdigital.com/backend-api-development',
     logos: [
       { name: 'Node.js', file: 'nodejs.svg' },
       { name: 'FastAPI', file: 'fastapi.svg' },
       { name: 'Python', file: 'python.svg' },
       { name: 'Flask', file: 'flask.svg' },
+      { name: 'REST APIs', file: 'rest-api.svg' },
       { name: 'GraphQL', file: 'graphql.svg' },
     ],
   },
   {
     id: 'cloud',
     label: 'Cloud & MLOps',
+    description: 'Deployment, scaling, and monitoring infrastructure for production AI agents.',
     logos: [
       { name: 'AWS SageMaker', file: 'aws.webp' },
       { name: 'Google Vertex AI', file: 'google-cloud.webp' },
       { name: 'Azure ML', file: 'azure.webp' },
       { name: 'Docker', file: 'docker.svg' },
       { name: 'Kubernetes', file: 'kubernetes.svg' },
+      { name: 'MLflow', file: 'mlflow.svg' },
     ],
   },
 ];
@@ -444,6 +461,8 @@ const ENGAGEMENT_MODELS = [
     icon: '/icons/company/svc-03.webp',
     description:
       'A dedicated engagement provides continued engineering capacity for businesses developing or expanding AI-powered products. The team works against an agreed roadmap, supporting feature development and ongoing technical improvements.',
+    linkPhrase: 'AI-powered products',
+    linkHref: '/artificial-intelligence/ai-app-development-services',
   },
 ];
 
@@ -483,6 +502,8 @@ const FAQS = [
   {
     q: '2. How does an AI agent differ from a chatbot?',
     a: "An AI chatbot primarily handles conversations and information requests. An AI agent extends those capabilities through tool-based task execution, such as retrieving customer records or updating a support ticket. Some modern chatbots also include agent functionality, so the distinction depends on the system's capabilities.",
+    linkPhrase: 'AI chatbot',
+    linkHref: '/artificial-intelligence/ai-chatbot-development-services',
   },
   {
     q: '3. How much does AI agent development cost?',
@@ -495,6 +516,8 @@ const FAQS = [
   {
     q: '5. Can AI agents integrate with existing enterprise systems?',
     a: 'Yes. We connect agents to CRM, ERP, databases, SaaS platforms, internal APIs, and existing web applications. Integration architecture is defined in Discovery before development begins.',
+    linkPhrase: 'web applications',
+    linkHref: 'https://inceptivesdigital.com/web-app-development-company',
   },
   {
     q: '6. What AI agent frameworks do you build with?',
@@ -616,7 +639,7 @@ const agentSchema = {
               alt="Moving From AI Assistance to Autonomous Execution"
               width="820"
               height="512"
-              loading="lazy"
+              loading="eager"
               decoding="async"
               class="h-full w-full object-cover"
             />
@@ -924,9 +947,9 @@ const agentSchema = {
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 xl:gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
         {INTEGRATION_CARDS.map((card) => (
-          <article class="flex min-h-[290px] flex-col justify-between rounded-[20px] border border-black/[0.08] bg-white p-8">
+          <article class="flex min-h-[340px] flex-col justify-between rounded-[20px] bg-white p-8">
             <div>
               <div class="h-14 w-14 flex items-center justify-start mb-6">
                 <img
@@ -940,13 +963,25 @@ const agentSchema = {
                 />
               </div>
               <h3 class="figma-card-h3">{card.title}</h3>
-              <p class="mt-4 text-[15px] leading-[1.6] text-[#333842]">{card.description}</p>
+              <p class="mt-4 text-[15px] leading-[1.6] text-[#333842]">
+                {card.linkPhrase && card.description.includes(card.linkPhrase) ? (
+                  <>
+                    {card.description.slice(0, card.description.indexOf(card.linkPhrase))}
+                    <a href={card.linkHref} class="text-[#0047cc] underline underline-offset-2">
+                      {card.linkPhrase}
+                    </a>
+                    {card.description.slice(card.description.indexOf(card.linkPhrase) + card.linkPhrase.length)}
+                  </>
+                ) : (
+                  card.description
+                )}
+              </p>
             </div>
             <a
               href="#get-in-touch"
               class="mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc]"
             >
-              <span>Explore Integration</span>
+              <span>Explore More</span>
               <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -1028,16 +1063,28 @@ const agentSchema = {
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
         {PROCESS_STEPS.map((step) => (
-          <div class="group flex flex-col items-start rounded-[20px] bg-[#f4f5f6] p-7 lg:p-8 cursor-pointer select-none">
-            <div class="h-[64px] sm:h-[82px] overflow-hidden flex items-end">
-              <span class="block text-[58px] sm:text-[76px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[26%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0038cc]">
+          <div class="group flex flex-col items-start text-left cursor-pointer select-none">
+            <div class="h-[72px] sm:h-[96px] lg:h-[108px] overflow-hidden flex items-end justify-start">
+              <span class="block text-[64px] sm:text-[96px] lg:text-[112px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0038cc]">
                 {step.num}
               </span>
             </div>
-            <h3 class="figma-card-h3 mt-4">{step.title}</h3>
-            <p class="mt-3 text-[15px] leading-[1.6] text-[#333842]">{step.description}</p>
+            <h3 class="figma-card-h3 mt-3 text-left">{step.title}</h3>
+            <p class="mt-3 text-left text-[15px] leading-[1.6] text-[#333842]">
+              {step.linkPhrase && step.description.includes(step.linkPhrase) ? (
+                <>
+                  {step.description.slice(0, step.description.indexOf(step.linkPhrase))}
+                  <a href={step.linkHref} class="text-[#0047cc] underline underline-offset-2">
+                    {step.linkPhrase}
+                  </a>
+                  {step.description.slice(step.description.indexOf(step.linkPhrase) + step.linkPhrase.length)}
+                </>
+              ) : (
+                step.description
+              )}
+            </p>
           </div>
         ))}
       </div>
@@ -1049,6 +1096,7 @@ const agentSchema = {
     heading="AI Agent Development Technologies and Frameworks"
     subtitle="Every tool below is selected for the specific requirements of the build. Not listed because we know the name. Listed because we have used it in production."
     tabs={TECH_TABS}
+    wrapCentered={true}
   />
 
   <!-- 15. Why Choose Inceptives Digital for AI Agent Development? (Exact HomeCapabilitiesBento Dark Photo Grid) -->
@@ -1058,15 +1106,21 @@ const agentSchema = {
         <h2 class="figma-h2">Why Choose Inceptives Digital for AI Agent Development?</h2>
         <p class="figma-subtitle mt-4">
           Our studio brings 8+ years of digital product engineering experience to custom AI agent
-          development. The approach combines product strategy with practical software architecture,
-          helping startups and growing businesses plan agent integrations around their existing
-          systems.
+          development. The approach combines
+          <a
+            href="https://inceptivesdigital.com/product-strategy-consulting"
+            class="text-[#0047cc] underline underline-offset-2"
+          >
+            product strategy
+          </a>
+          with practical software architecture, helping startups and growing businesses plan agent
+          integrations around their existing systems.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {WHY_CHOOSE_CARDS.map((card) => (
-          <div class="group relative flex min-h-[340px] lg:min-h-[380px] flex-col justify-end overflow-hidden rounded-[20px] bg-neutral-900 p-6 sm:p-7 text-white">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {WHY_CHOOSE_CARDS.slice(0, 2).map((card) => (
+          <div class="group relative flex min-h-[300px] lg:min-h-[340px] flex-col justify-end overflow-hidden rounded-[20px] bg-neutral-900 p-7 sm:p-9 text-white">
             <img
               src={card.image}
               alt={card.lead}
@@ -1079,6 +1133,32 @@ const agentSchema = {
             />
             <div
               class="pointer-events-none absolute inset-0" style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
+              aria-hidden="true"
+            />
+            <div class="relative z-10 max-w-[600px]">
+              <p class="!text-[18px] lg:!text-[20px] font-bold !leading-[1.3] text-white">{card.lead}</p>
+              <p class="mt-2 !text-[15px] !leading-[1.55] text-white/90">{card.body}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {WHY_CHOOSE_CARDS.slice(2).map((card) => (
+          <div class="group relative flex min-h-[280px] lg:min-h-[320px] flex-col justify-end overflow-hidden rounded-[20px] bg-neutral-900 p-6 sm:p-7 text-white">
+            <img
+              src={card.image}
+              alt={card.lead}
+              width="520"
+              height="320"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover"
+              onerror="this.style.display='none'"
+            />
+            <div
+              class="pointer-events-none absolute inset-0"
+              style="background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.68) 72%, rgba(0,0,0,0.92) 100%);"
               aria-hidden="true"
             />
             <div class="relative z-10">
@@ -1102,8 +1182,13 @@ const agentSchema = {
           <p class="max-w-[560px] text-[14px] xl:text-[15px] leading-[1.6] text-[#2a2e36]">
             AI agent development costs depend on the workflow complexity and the systems the agent
             needs to access. Integration requirements and the level of operational autonomy can also
-            influence AI development costs, particularly when agents must interact with existing
-            enterprise systems.
+            influence
+            <a
+              href="https://inceptivesdigital.com/blog/ai-development-cost"
+              class="text-[#0047cc] underline underline-offset-2"
+            >
+              AI development costs
+            </a>, particularly when agents must interact with existing enterprise systems.
           </p>
         </div>
       </div>
@@ -1144,7 +1229,7 @@ const agentSchema = {
                     data-tier-cta
                     class="inline-flex h-[42px] shrink-0 items-center gap-3 rounded-full bg-[#003cc5] pl-5 pr-1.5 text-[13.5px] font-medium text-white"
                   >
-                    <span>Discuss Scope</span>
+                    <span>Learn More<span class="sr-only"> about {tier.title}</span></span>
                     <span
                       aria-hidden="true"
                       class="flex h-[32px] w-[32px] items-center justify-center rounded-full bg-white text-[#003cc5]"
@@ -1215,33 +1300,57 @@ const agentSchema = {
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {ENGAGEMENT_MODELS.map((item) => (
-          <article class="flex min-h-[320px] flex-col justify-between rounded-[20px] border border-black/[0.08] bg-white p-8">
-            <div>
-              <div class="mb-7 h-[52px] flex items-center">
-                <img
-                  src={item.icon}
-                  alt=""
-                  width="52"
-                  height="52"
-                  loading="lazy"
-                  decoding="async"
-                  class="h-[48px] w-auto object-contain"
-                />
+          <article class="relative flex h-full min-h-[300px] sm:min-h-[340px] flex-col justify-between bg-white p-6 sm:p-8 xl:p-9">
+            <svg
+              class="pointer-events-none absolute inset-0 h-full w-full"
+              viewBox="0 0 560 340"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M18 1 H448 L559 82 V322 Q559 339 542 339 H18 Q1 339 1 322 V18 Q1 1 18 1 Z"
+                stroke="#E2E4E8"
+                stroke-width="1"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+            <div class="relative z-10">
+              <div class="flex items-start gap-5 mb-6">
+                <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-[12px] border border-black/[0.08] bg-white">
+                  <img
+                    src={item.icon}
+                    alt=""
+                    width="36"
+                    height="36"
+                    loading="lazy"
+                    decoding="async"
+                    class="h-9 w-9 object-contain"
+                  />
+                </div>
+                <h3 class="figma-card-h3 pr-10">{item.title}</h3>
               </div>
-              <h3 class="text-[20px] xl:text-[22px] font-bold leading-[1.3] text-black">
-                {item.title}
-              </h3>
-              <p class="mt-3 text-[14px] xl:text-[15px] leading-[1.6] text-[#2a2e36]">
-                {item.description}
+              <p class="text-[15px] xl:text-[16px] leading-[1.6] text-[#333842]">
+                {item.linkPhrase && item.description.includes(item.linkPhrase) ? (
+                  <>
+                    {item.description.slice(0, item.description.indexOf(item.linkPhrase))}
+                    <a href={item.linkHref} class="text-[#0047cc] underline underline-offset-2">
+                      {item.linkPhrase}
+                    </a>
+                    {item.description.slice(item.description.indexOf(item.linkPhrase) + item.linkPhrase.length)}
+                  </>
+                ) : (
+                  item.description
+                )}
               </p>
             </div>
             <a
               href="#get-in-touch"
-              class="mt-8 inline-flex items-center gap-1.5 text-[14px] font-medium text-black hover:text-[#0047cc]"
+              class="relative z-10 mt-8 inline-flex items-center gap-2 text-[15px] font-semibold text-black hover:text-[#0047cc]"
             >
-              <span>Discuss Engagement</span>
+              <span>Explore {item.title}</span>
               <svg width="11" height="11" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                 <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -1306,7 +1415,19 @@ const agentSchema = {
               </button>
               <div class="faq-panel" data-faq-panel>
                 <div class="faq-panel-inner">
-                  <p class="faq-a pt-3 pr-8 leading-[1.7] text-[#333842]">{faq.a}</p>
+                  <p class="faq-a pt-3 pr-8 leading-[1.7] text-[#333842]">
+                    {faq.linkPhrase && faq.a.includes(faq.linkPhrase) ? (
+                      <>
+                        {faq.a.slice(0, faq.a.indexOf(faq.linkPhrase))}
+                        <a href={faq.linkHref} class="text-[#0047cc] underline underline-offset-2">
+                          {faq.linkPhrase}
+                        </a>
+                        {faq.a.slice(faq.a.indexOf(faq.linkPhrase) + faq.linkPhrase.length)}
+                      </>
+                    ) : (
+                      faq.a
+                    )}
+                  </p>
                 </div>
               </div>
             </div>

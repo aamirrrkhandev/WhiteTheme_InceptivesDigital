@@ -1,4 +1,10 @@
 ---
+interface Props {
+  ctaHref?: string;
+}
+
+const { ctaHref = '/artificial-intelligence' } = Astro.props;
+
 const AI_CARDS = [
   {
     title: 'AI Agent Development',
@@ -39,22 +45,20 @@ const AI_CARDS = [
         </p>
       </div>
 
-      <a
-        href="/artificial-intelligence"
-        class="inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#00359e] self-start"
+      <span
+        class="inline-flex h-[52px] shrink-0 items-center justify-center gap-2 rounded-[8px] bg-[#0047cc] px-7 text-[15px] font-medium text-white self-start"
       >
         Discover Our Advanced AI Services
         <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
           <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-      </a>
+      </span>
     </div>
 
     <!-- 3 Cards Grid -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6 xl:gap-8">
       {AI_CARDS.map((card) => (
-        <a
-          href={card.href}
+        <article
           class="flex flex-col overflow-hidden rounded-[18px] border border-black/10 bg-white"
         >
           <div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-900">
@@ -79,7 +83,7 @@ const AI_CARDS = [
               {card.description}
             </p>
           </div>
-        </a>
+        </article>
       ))}
     </div>
   </div>
@@ -91,7 +95,7 @@ const AI_CARDS = [
   }
 
   .home-ai-card-title {
-    font-size: 30px;
+    font-size: 25px;
     font-weight: 400;
   }
 </style>

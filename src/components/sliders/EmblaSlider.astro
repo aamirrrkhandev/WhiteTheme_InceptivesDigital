@@ -47,6 +47,9 @@ const { id, loop = true, align = 'start', class: className = '' } = Astro.props;
       }
     });
     activeInstances.clear();
+    document.querySelectorAll<HTMLElement>('[data-embla-slider]').forEach((s) => {
+      s.dataset.emblaInit = 'false';
+    });
   }
 
   async function mountSlider(root: HTMLElement, signal: AbortSignal) {
@@ -128,5 +131,9 @@ const { id, loop = true, align = 'start', class: className = '' } = Astro.props;
   }
 
   window.addEventListener('pagehide', cleanupSliders);
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) initSliders();
+  });
+  document.addEventListener('astro:page-load', initSliders);
   initSliders();
 </script>

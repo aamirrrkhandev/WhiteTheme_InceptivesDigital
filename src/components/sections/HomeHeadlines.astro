@@ -14,6 +14,7 @@ interface Props {
   secondaryFeatured?: Omit<HeadlineStory, 'id'>;
   stories?: HeadlineStory[];
   ctaLabel?: string;
+  disableLinks?: boolean;
 }
 
 const DEFAULT_STORIES: HeadlineStory[] = [
@@ -66,6 +67,7 @@ const {
   secondaryFeatured,
   stories = DEFAULT_STORIES,
   ctaLabel = 'Read Full Story',
+  disableLinks = false,
 } = Astro.props;
 
 const STORIES = stories;
@@ -139,16 +141,28 @@ const INITIAL_FEATURED = featured;
               </p>
             </div>
 
-            <a
-              id="headline-featured-link"
-              href={INITIAL_FEATURED.href}
-              class="mt-7 inline-flex items-center gap-2 text-[15px] font-semibold text-black self-start"
-            >
-              <span>{ctaLabel}</span>
-              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
+            {disableLinks ? (
+              <span
+                id="headline-featured-link"
+                class="mt-7 inline-flex items-center gap-2 text-[15px] font-semibold text-black self-start"
+              >
+                <span>{ctaLabel}</span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            ) : (
+              <a
+                id="headline-featured-link"
+                href={INITIAL_FEATURED.href}
+                class="mt-7 inline-flex items-center gap-2 text-[15px] font-semibold text-black self-start"
+              >
+                <span>{ctaLabel}</span>
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            )}
           </div>
         </article>
 
@@ -214,7 +228,7 @@ const INITIAL_FEATURED = featured;
 
 <style>
   .home-paradigm-heading {
-    font-size: 36px;
+    font-size: 40px;
     font-weight: 700;
     line-height: 1.16;
   }

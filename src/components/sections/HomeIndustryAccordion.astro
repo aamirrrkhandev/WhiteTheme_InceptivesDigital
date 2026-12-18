@@ -16,6 +16,7 @@ interface Props {
   subtitle?: string;
   industries?: IndustryItem[];
   accordionId?: string;
+  disableLinks?: boolean;
 }
 
 const DEFAULT_INDUSTRIES: IndustryItem[] = [
@@ -27,6 +28,7 @@ const DEFAULT_INDUSTRIES: IndustryItem[] = [
       'Our healthcare engineering expertise spans interoperable clinical systems and intelligent care platforms tailored to complex regulatory environments.',
     image: '/images/home/industry-default.webp',
     href: '/industries/healthcare',
+    defaultActive: true,
   },
   {
     num: '02',
@@ -45,7 +47,6 @@ const DEFAULT_INDUSTRIES: IndustryItem[] = [
       'Greater operational control through connected mobility platforms. Real-time fleet intelligence and predictive logistics capabilities support complex transportation networks.',
     image: '/images/home/industry-default.webp',
     href: '/industries/logistics',
-    defaultActive: true,
   },
   {
     num: '04',
@@ -81,8 +82,13 @@ const {
   subtitle = 'Specialized industry knowledge shapes our engineering practice. We bring technological sophistication to the distinct operating environments and evolving priorities of global enterprises.',
   industries = DEFAULT_INDUSTRIES,
   accordionId = 'industry-accordion',
+  disableLinks = false,
 } = Astro.props;
 const INDUSTRIES = industries;
+const activeIndex = Math.max(
+  0,
+  INDUSTRIES.findIndex((ind) => ind.defaultActive),
+);
 ---
 
 <section class="bg-[#f4f5f6] py-20 lg:py-28" data-reveal>
@@ -109,13 +115,13 @@ const INDUSTRIES = industries;
       data-industry-accordion
       class="flex flex-col lg:flex-row gap-3.5 xl:gap-5 lg:h-[620px]"
     >
-      {INDUSTRIES.map((ind) => (
+      {INDUSTRIES.map((ind, index) => (
         <div
           data-industry-panel
-          data-active={ind.defaultActive ? 'true' : 'false'}
+          data-active={index === activeIndex ? 'true' : 'false'}
           tabindex="0"
           role="button"
-          aria-expanded={ind.defaultActive ? 'true' : 'false'}
+          aria-expanded={index === activeIndex ? 'true' : 'false'}
           class="industry-panel group relative overflow-hidden rounded-[20px] bg-[#d8dadc] cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
         >
           <!-- Background Photo (visible when active) -->
@@ -132,11 +138,11 @@ const INDUSTRIES = industries;
           <div class="industry-overlay absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/25 opacity-0 transition-opacity duration-500" />
 
           <!-- Inactive Vertical Label (Desktop) -->
-          <div class="industry-collapsed relative z-10 flex lg:flex-col items-center justify-between h-full px-6 py-5 lg:py-8">
-            <span class="lg:[writing-mode:vertical-rl] lg:rotate-180 text-[18px] lg:text-[22px] font-medium text-[#1d2026] lg:mt-auto lg:mb-6">
+          <div class="industry-collapsed relative z-10 flex lg:flex-col items-center justify-between h-full px-6 py-5 lg:py-5 2xl:py-8">
+            <span class="lg:[writing-mode:vertical-rl] lg:rotate-180 lg:whitespace-nowrap text-[18px] lg:text-[16px] xl:text-[18px] 2xl:text-[22px] font-medium text-[#1d2026] lg:mt-auto lg:mb-4 2xl:mb-6">
               {ind.title}
             </span>
-            <span class="flex h-[54px] w-[54px] lg:h-[62px] lg:w-[62px] shrink-0 items-center justify-center rounded-full bg-white text-[18px] font-medium text-[#1d2026]">
+            <span class="flex h-[54px] w-[54px] lg:h-[50px] lg:w-[50px] 2xl:h-[62px] 2xl:w-[62px] shrink-0 items-center justify-center rounded-full bg-white text-[16px] 2xl:text-[18px] font-medium text-[#1d2026]">
               {ind.num}
             </span>
           </div>
@@ -175,15 +181,26 @@ const INDUSTRIES = industries;
                 {ind.num}
               </span>
 
-              <a
-                href={ind.href}
-                aria-label={`Explore ${ind.title}`}
-                class="flex h-[56px] w-[56px] lg:h-[64px] lg:w-[64px] items-center justify-center rounded-full bg-white text-black"
-              >
-                <svg width="20" height="20" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                  <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
+              {disableLinks ? (
+                <span
+                  aria-hidden="true"
+                  class="flex h-[56px] w-[56px] lg:h-[64px] lg:w-[64px] items-center justify-center rounded-full bg-white text-black"
+                >
+                  <svg width="20" height="20" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </span>
+              ) : (
+                <a
+                  href={ind.href}
+                  aria-label={`Explore ${ind.title}`}
+                  class="flex h-[56px] w-[56px] lg:h-[64px] lg:w-[64px] items-center justify-center rounded-full bg-white text-black"
+                >
+                  <svg width="20" height="20" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -199,13 +216,30 @@ const INDUSTRIES = industries;
 
   /* Desktop horizontal flex accordion */
   @media (min-width: 1024px) {
+    [data-industry-accordion] {
+      height: min(620px, calc(100dvh - var(--header-height) - 40px));
+      min-height: 440px;
+    }
     .industry-panel {
-      flex: 0 0 130px;
+      flex: 0 0 92px;
       height: 100%;
     }
     .industry-panel[data-active='true'] {
       flex: 1 1 auto;
       background-color: #111419;
+    }
+    .industry-panel[data-active='true'] .industry-expanded {
+      padding: 2rem 2.25rem;
+    }
+  }
+
+  /* Large desktop (1536px+): exact Figma 130px strips & 620px height */
+  @media (min-width: 1536px) {
+    .industry-panel {
+      flex: 0 0 130px;
+    }
+    .industry-panel[data-active='true'] .industry-expanded {
+      padding: 3rem;
     }
   }
 
@@ -261,10 +295,8 @@ const INDUSTRIES = industries;
         });
       };
 
-      // On mobile (< 1024px), default to panel 01 active
-      if (panels.length > 0 && window.matchMedia('(max-width: 1023px)').matches) {
-        activate(panels[0]);
-      }
+      const openPanel = panels.find((panel) => panel.dataset.active === 'true') ?? panels[0];
+      if (openPanel) activate(openPanel);
 
       panels.forEach((panel) => {
         panel.addEventListener('click', (e) => {

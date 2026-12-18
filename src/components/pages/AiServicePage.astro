@@ -4,6 +4,8 @@ import OptimizedVideo from '@components/common/OptimizedVideo.astro';
 import HomeClientLogos from '@components/sections/HomeClientLogos.astro';
 import HomeCaseStudies from '@components/sections/HomeCaseStudies.astro';
 import HomeAccolades from '@components/sections/HomeAccolades.astro';
+import AboutTestimonials from '@components/sections/AboutTestimonials.astro';
+import HomePlatformsTabs from '@components/sections/HomePlatformsTabs.astro';
 
 interface Cta {
   kind: string;
@@ -123,11 +125,25 @@ const lifecycleCards = (capabilitiesSec?.cards || []).slice(0, 6).map((card, i) 
 }));
 
 // Slot 5: 4-Step Masked Number Reveal (01-04)
+const describedProcess =
+  cardSections.find(
+    (s) =>
+      s.cards.filter((c) => c.paragraphs?.[0]).length >= 4 &&
+      /scalable|operational model|problem definition/i.test(`${s.title} ${s.subtitle} ${s.cards[0]?.title || ''}`),
+  ) || null;
 const processSec =
+  describedProcess ||
   visible.find((s) => s.layout === 'process-numbered-steps' && s.cards.length >= 3) ||
   cardSections.find((s) => /process|how we|from .+ to|approach|roadmap|lifecycle|steps/i.test(s.title) && s.cards.length >= 3) ||
   cardSections.find((s) => s !== capabilitiesSec && s.cards.length >= 4) ||
   null;
+const detailedSteps = (processSec?.cards || [])
+  .filter((c) => c.paragraphs?.[0])
+  .map((c, i) => ({
+    num: String(i + 1).padStart(2, '0'),
+    title: cleanTitle(c.title),
+    description: cleanCopy(c.paragraphs[0]),
+  }));
 const rawSteps = (processSec?.cards || []).slice(0, 4);
 const architectureSteps =
   rawSteps.length >= 4
@@ -167,6 +183,94 @@ const finalEnvItems =
 
 // Slot 7: Case Studies Heading/Subtitle
 const caseStudiesSec = visible.find((s) => s.layout === 'case-studies') || null;
+const testimonialSec = visible.find((s) => /what clients say/i.test(s.title)) || null;
+const stackSec = visible.find((s) => /technology stack/i.test(s.title)) || null;
+const faqSec = visible.find((s) => s.faqs?.length) || null;
+
+const LOGO_FILES: Record<string, string> = {
+  PyTorch: 'pytorch.svg',
+  TensorFlow: 'tensorflow.svg',
+  'Scikit-learn': 'scikit-learn.svg',
+  XGBoost: 'xgboost.svg',
+  LightGBM: 'lightgbm.svg',
+  Keras: 'keras.svg',
+  'Apache Spark': 'spark.svg',
+  Kafka: 'kafka.svg',
+  Airflow: 'airflow.svg',
+  dbt: 'dbt.svg',
+  BigQuery: 'bigquery.svg',
+  Snowflake: 'snowflake.svg',
+  Redshift: 'redshift.svg',
+  MLflow: 'mlflow.svg',
+  Kubeflow: 'kubeflow.svg',
+  DVC: 'dvc.svg',
+  'Weights and Biases': 'wandb.svg',
+  'Model monitoring pipelines': 'grafana.svg',
+  'AWS SageMaker': 'aws.webp',
+  'Google Vertex AI': 'google-cloud.webp',
+  'Azure ML': 'azure.webp',
+  Docker: 'docker.svg',
+  Kubernetes: 'kubernetes.svg',
+  Python: 'python.svg',
+  FastAPI: 'fastapi.svg',
+  'REST APIs': 'rest-api.svg',
+  SQL: 'sql.svg',
+  GraphQL: 'graphql.svg',
+};
+
+const stackTabs = (stackSec?.cards || []).map((card, i) => {
+  const description = cleanCopy(card.subtitle || card.paragraphs[0] || '');
+  return {
+    id: `stack-${i + 1}`,
+    label: cleanTitle(card.title),
+    description,
+    linkPhrase: description.includes('AI app development') ? 'AI app development' : undefined,
+    linkHref: '/artificial-intelligence/ai-app-development-services',
+    logos: card.bullets.map((name) => ({ name, file: LOGO_FILES[name] || 'missing.svg' })),
+  };
+});
+
+const FAQ_LINKS = [
+  { phrase: 'RPA development', href: '/artificial-intelligence/rpa-development-services' },
+  { phrase: 'AI development', href: '/artificial-intelligence/ai-development' },
+  { phrase: 'Discovery Sprint', href: '/services/product-discovery' },
+  { phrase: 'AI MVP', href: '/artificial-intelligence/ai-mvp-development' },
+  { phrase: 'custom software', href: 'https://inceptivesdigital.com/custom-software-development' },
+];
+
+function answerParts(text: string) {
+  const hits: { start: number; end: number; phrase: string; href: string }[] = [];
+  for (const link of FAQ_LINKS) {
+    let from = 0;
+    while (from < text.length) {
+      const start = text.indexOf(link.phrase, from);
+      if (start < 0) break;
+      hits.push({ start, end: start + link.phrase.length, phrase: link.phrase, href: link.href });
+      from = start + link.phrase.length;
+    }
+  }
+  hits.sort((a, b) => a.start - b.start);
+  const parts: { text: string; href?: string }[] = [];
+  let cursor = 0;
+  for (const hit of hits) {
+    if (hit.start < cursor) continue;
+    if (hit.start > cursor) parts.push({ text: text.slice(cursor, hit.start) });
+    parts.push({ text: hit.phrase, href: hit.href });
+    cursor = hit.end;
+  }
+  if (cursor < text.length) parts.push({ text: text.slice(cursor) });
+  return parts.length ? parts : [{ text }];
+}
+
+const faqItems = faqSec
+  ? [
+      ...(faqSec.subtitle && faqSec.paragraphs[0]
+        ? [{ q: cleanCopy(faqSec.subtitle), a: cleanCopy(faqSec.paragraphs[0]) }]
+        : []),
+      ...faqSec.faqs.map((item) => ({ q: item.q, a: item.a })),
+    ]
+  : [];
+const processIntro = cleanCopy(processSec?.subtitle || processSec?.paragraphs[0] || '');
 
 // Slot 9: 3x2 Continue Exploring Cards (6 white cards with explore icons)
 const exploreSec =
@@ -339,12 +443,43 @@ const aiSchema = {
         </div>
         <div class="lg:col-span-6 lg:pt-2">
           <p class="figma-subtitle max-w-[740px]">
-            {cleanCopy(processSec?.paragraphs[0] || '') ||
+            {processIntro ||
               'A structured engineering progression from scoping and data assessment through model validation, production integration, and ongoing governance.'}
           </p>
         </div>
       </div>
 
+      {detailedSteps.length >= 4 ? (
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
+          {detailedSteps.map((step) => (
+            <div class="group flex flex-col items-start text-left cursor-pointer select-none">
+              <div class="h-[72px] sm:h-[96px] lg:h-[108px] overflow-hidden flex items-end justify-start">
+                <span class="block text-[64px] sm:text-[96px] lg:text-[112px] font-bold leading-[0.9] tracking-[-0.02em] text-[#d4d6da] translate-y-0 lg:translate-y-[32%] transition-all duration-400 ease-out lg:group-hover:translate-y-0 group-hover:text-[#0038cc]">
+                  {step.num}
+                </span>
+              </div>
+              <h3 class="figma-card-h3 mt-3 text-left">{step.title}</h3>
+              <p class="mt-3 text-left text-[15px] leading-[1.6] text-[#333842]">
+                {step.description.includes('AI MVP development guide') ? (
+                  <>
+                    {step.description.slice(0, step.description.indexOf('AI MVP development guide'))}
+                    <a href="https://inceptivesdigital.com/blog/ai-mvp-development-guide" class="text-[#0047cc] underline underline-offset-2">AI MVP development guide</a>
+                    {step.description.slice(step.description.indexOf('AI MVP development guide') + 'AI MVP development guide'.length)}
+                  </>
+                ) : step.description.includes('Post-launch analytics and iteration') ? (
+                  <>
+                    {step.description.slice(0, step.description.indexOf('Post-launch analytics and iteration'))}
+                    <a href="https://inceptivesdigital.com/post-launch-analytics-iteration" class="text-[#0047cc] underline underline-offset-2">Post-launch analytics and iteration</a>
+                    {step.description.slice(step.description.indexOf('Post-launch analytics and iteration') + 'Post-launch analytics and iteration'.length)}
+                  </>
+                ) : (
+                  step.description
+                )}
+              </p>
+            </div>
+          ))}
+        </div>
+      ) : (
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
         {architectureSteps.map((step) => (
           <div class="group flex flex-col items-center text-center cursor-pointer select-none">
@@ -359,8 +494,18 @@ const aiSchema = {
           </div>
         ))}
       </div>
+      )}
     </div>
   </section>
+
+  {testimonialSec && (
+    <AboutTestimonials
+      heading={cleanTitle(testimonialSec.title)}
+      subtitle={cleanCopy(testimonialSec.paragraphs[0] || '')}
+      showSubtitle={true}
+      padTop={true}
+    />
+  )}
 
   <!-- 6. Applied Capabilities / Engagement Models (Exact Figma 3+2 Centered Grid) -->
   <section class="bg-[#f4f5f6] py-20 lg:py-24">
@@ -398,8 +543,8 @@ const aiSchema = {
     subtitle={caseStudiesSec?.paragraphs[0] ? cleanCopy(caseStudiesSec.paragraphs[0]) : undefined}
   />
 
-  <!-- 8. Accolades (Exact Shared Section 8) -->
-  <HomeAccolades />
+  {page.id !== 'machine-learning-development-services' && <HomeAccolades />}
+
 
   <!-- 9. Continue Exploring 3x2 Cards (Exact ArtificialIntelligencePage Section 9) -->
   {exploreCards.length > 0 && (
@@ -441,6 +586,79 @@ const aiSchema = {
               </a>
             </article>
           ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {stackTabs.length > 0 && stackSec && (
+    <HomePlatformsTabs
+      heading={cleanTitle(stackSec.title)}
+      subtitle={cleanCopy(stackSec.paragraphs[0] || '')}
+      tabs={stackTabs}
+      wrapCentered={true}
+    />
+  )}
+
+  {page.id === 'machine-learning-development-services' && (
+  <HomeAccolades
+    sliderId="ml-accolades-slider"
+    colorBadges={true}
+    ctaLabel=""
+    accolades={[
+      {
+        name: 'Clutch Top Machine Learning Company in Markham 2026',
+        logo: '/icons/accolades/clutch-ml-markham-2026.png',
+        caption: 'Clutch Top Machine Learning Company in Markham 2026',
+      },
+      {
+        name: 'Clutch Top Machine Learning Company in Richmond Hill 2026',
+        logo: '/icons/accolades/clutch-ml-richmond-hill-2026.png',
+        caption: 'Clutch Top Machine Learning Company in Richmond Hill 2026',
+      },
+      {
+        name: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+        logo: '/icons/accolades/clutch-ai-markham-2026.png',
+        caption: 'Clutch Top Artificial Intelligence Company in Markham 2026',
+      },
+      {
+        name: 'Clutch Top Artificial Intelligence Company in Richmond Hill 2026',
+        logo: '/icons/accolades/clutch-ai-richmond-hill-2026.png',
+        caption: 'Clutch Top Artificial Intelligence Company in Richmond Hill 2026',
+      },
+      {
+        name: 'RightFirms Top Artificial Intelligence Company 2026',
+        logo: '/icons/accolades/rightfirms-ai-2026.png',
+        caption: 'RightFirms Top Artificial Intelligence Company 2026',
+      },
+    ]}
+  />
+  )}
+
+  {faqItems.length > 0 && faqSec && (
+    <section class="bg-white py-20 lg:py-24 border-t border-black/[0.06]">
+      <div class="site-container">
+        <div class="mx-auto max-w-[960px]">
+          <h2 class="figma-h2">{cleanTitle(faqSec.title)}</h2>
+          <div class="mt-10 divide-y divide-black/10 border-t border-b border-black/10">
+            {faqItems.map((faq, idx) => (
+              <details class="group py-5" open={idx === 0}>
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-[19px] sm:text-[21px] font-semibold leading-[1.4] text-black">
+                  <span>{idx + 1}. {faq.q}</span>
+                  <span class="text-[24px] font-normal text-[#0047cc] group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p class="pt-3 pr-8 text-[16px] leading-[1.7] text-[#333842]">
+                  {answerParts(faq.a).map((part) =>
+                    part.href ? (
+                      <a href={part.href} class="text-[#0047cc] underline underline-offset-2">{part.text}</a>
+                    ) : (
+                      part.text
+                    )
+                  )}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </div>
     </section>
