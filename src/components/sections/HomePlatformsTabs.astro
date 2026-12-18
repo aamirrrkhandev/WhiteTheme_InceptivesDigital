@@ -100,7 +100,7 @@ const PLATFORM_TABS = tabs.map((tab) => {
         : isSingleRowCentered
           ? 'flex-wrap items-center justify-center gap-y-8 lg:gap-x-14 transition-opacity duration-300'
           : 'flex-wrap items-center justify-center gap-y-8 transition-opacity duration-300'
-      : 'flex-nowrap items-center justify-between gap-6 xl:gap-8 transition-opacity duration-300',
+      : 'flex-nowrap items-center justify-between gap-4 xl:gap-8 transition-opacity duration-300',
     itemWidthClass: wrapCentered
       ? isSingleRowSpread || isSingleRowCentered
         ? 'w-1/2 sm:w-1/3 lg:w-auto'
@@ -212,7 +212,7 @@ const PLATFORM_TABS = tabs.map((tab) => {
             {tab.logos.map((logo) => {
               const logoSrc = `/icons/platforms/${logo.file}`;
               return (
-                <div class:list={['flex h-[64px] items-center justify-center px-3', tab.itemWidthClass]}>
+                <div class:list={['flex h-[56px] xl:h-[64px] items-center justify-center px-2 xl:px-3', tab.itemWidthClass]}>
                   {assetExists(logoSrc) ? (
                     <img
                       src={logoSrc}
@@ -221,7 +221,7 @@ const PLATFORM_TABS = tabs.map((tab) => {
                       height="48"
                       loading="lazy"
                       decoding="async"
-                      class="max-h-[44px] max-w-[168px] w-auto object-contain grayscale transition-all duration-300 hover:grayscale-0 cursor-pointer"
+                      class="platform-logo-img block mx-auto h-auto w-auto object-contain object-center grayscale transition-all duration-300 hover:grayscale-0 cursor-pointer"
                     />
                   ) : (
                     <span class="text-[18px] font-semibold tracking-tight text-black/65">
@@ -241,6 +241,18 @@ const PLATFORM_TABS = tabs.map((tab) => {
 <style>
   .home-platforms-heading {
     font-size: 40px;
+  }
+
+  .platform-logo-img {
+    max-width: min(100%, 168px);
+    max-height: 44px;
+  }
+
+  @media (min-width: 1024px) and (max-width: 1439px) {
+    .platform-logo-img {
+      max-width: min(100%, 128px);
+      max-height: 32px;
+    }
   }
 
   .platform-tabs-bar {

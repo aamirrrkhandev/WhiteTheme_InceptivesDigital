@@ -178,6 +178,13 @@ p:not(.font-mono-label),
     p.icon-card-copy {
       font-size: 16px !important;
     }
+
+    footer p:not(.font-mono-label),
+    footer .footer-text-link,
+    footer .footer-office-country {
+      font-size: 14px !important;
+      line-height: 22px;
+    }
   }
 
   @media (min-width: 1536px) {

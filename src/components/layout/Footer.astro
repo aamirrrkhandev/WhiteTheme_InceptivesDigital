@@ -132,11 +132,11 @@ import { assetExists } from '@/utils/assetExists';
                 class="h-[20px] w-[20px] rounded-full object-cover shrink-0"
                 onerror="this.style.display='none'"
               />
-              <span class="text-[16px] leading-[16px] font-medium text-black">
+              <span class="footer-office-country text-[16px] leading-[16px] font-medium text-black">
                 {office.country}
               </span>
             </div>
-            <p class="text-[16px] leading-[25.6px] text-black/90">
+            <p class="footer-office-address text-[16px] leading-[25.6px] text-black/90">
               {office.address}
             </p>
           </div>
@@ -184,5 +184,14 @@ import { assetExists } from '@/utils/assetExists';
   footer p:not(.font-mono-label) {
     font-size: 16px !important;
     line-height: 24px;
+  }
+
+  @media (min-width: 1024px) and (max-width: 1535px) {
+    footer .footer-text-link,
+    footer .footer-office-country,
+    footer p:not(.font-mono-label) {
+      font-size: 14px !important;
+      line-height: 22px;
+    }
   }
 </style>
